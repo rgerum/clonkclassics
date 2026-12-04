@@ -289,8 +289,8 @@ void DoBridge(C4Object *clk);
 void DoGravity(C4Object *cobj, BOOL fFloatFriction=TRUE);
 // 4.07: 0x4093d0
 void StopActionDelayCommand(C4Object *cobj);
-// 4.07: 0x409400
-BOOL ReduceLineSegments(C4Object *cObj);
+// 4.07: 0x409400 (works on the shape, as in Planet)
+BOOL ReduceLineSegments(C4Shape &rShape);
 // 4.07: 0x4201c0 (Def/object face surfaces: recreated when the size changed)
 BOOL RecheckSurface(SURFACE &sfcSurface, int iWdt, int iHgt);
 

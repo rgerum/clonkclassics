@@ -23,8 +23,8 @@ const BYTE C4EP_Blast  = 0,
 
 // Flags of C4EffectType::Die
 const BYTE C4EP_DieInSolid      = 1,
-           C4EP_DieInLiquid     = 2,
-           C4EP_DieOutsideLiquid= 4;
+           C4EP_DieInLiquid     = 2, // 4.07: density>=25, so solid too
+           C4EP_DieOutsideLiquid= 4; // 4.07: density<25
 
 // 4.07: sizeof 0x10 (constant table EffectType[3] at 0x444070)
 struct C4EffectType
@@ -32,10 +32,10 @@ struct C4EffectType
   BYTE Phases;      // +0x0 phases until the particle dies
   BYTE Delay;       // +0x1 frames per phase
   int YDir;         // +0x4 vertical move per frame
-  BYTE XJitter;     // +0x8 random horizontal move (SafeRandom(3)-1 when set)
+  BYTE XJitter;     // +0x8 random horizontal move (SafeRandom(3)-1 when set, on !iTick2 frames)
   BYTE Die;         // +0x9 C4EP_Die* flags
   BYTE RandomMove;  // +0xa YDir is applied only if !SafeRandom(RandomMove) (0: always)
-  int Wind;         // +0xc drifts with Weather.GetWind
+  int Wind;         // +0xc drifts one pixel with Weather.GetWind when Abs(wind/5)>iTick10+1
   };
 
 extern const C4EffectType EffectType[C4EP_MaxType]; // 4.07: 0x444070

@@ -25,8 +25,7 @@ globals. The headers keep that:
   `C4Sky`, `C4SoundSystem`, `C4MusicSystem`, `C4Engine`, `C4Menu`,
   `C4GameMessageList`).
 - The definitions of all globals are in `src/engine/C4Globals.cpp`, grouped by
-  subsystem in 1998 address order. That file only compiles for now (it is
-  in `c4headers`, not `c4engine`).
+  subsystem in 1998 address order. It is part of `c4engine`.
 
 ## Subsystems and their headers
 

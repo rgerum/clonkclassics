@@ -51,10 +51,10 @@ class C4Menu
     static void Control(C4Object *cObj, BYTE byCom);
   };
 
-// Text clipped to the rect; iAlign 0 left, 1 centered, 2 right (4.07?)
+// Shadowed text clipped to the rect; iAlign 0 left, 1 centered, 2 right
 // 4.07: 0x414760
-void DrawTextClipped(const char *szText, int iX, int iY, int iWdt, int iHgt, int iAlign);
-// A symbol (phase iPhase of fctSymbol) with "%s%d" of iValue ('+' if fSign and positive)
+void DrawTextClipped(const char *szText, int iX, int iY, int iWdt, int iHgt, int iAlign, BYTE byCol);
+// A symbol (phase iPhase of fctSymbol) with "%s%d" of iValue ('+' if fSign and not negative)
 // 4.07: 0x414820
 void DrawFacetValue(C4Facet &fctSymbol, int iPhase, int iValue, int iX, int iY, int iWdt, int iHgt, BYTE byCol, BOOL fSign);
 // A scrolled row of iPhases phases of fctPhases, iSelection framed

@@ -19,3 +19,9 @@ extern HINSTANCE ResourceInstance;          // 4.07: 0x44b140
 void SetStringResource(HINSTANCE hResInst);
 // 4.07: 0x405c70
 char *LoadResStr(WORD id);
+
+// Port: LoadLibrary/FreeLibrary for resource modules (Clonk.c4x, the
+// language DLLs). The handle holds the module's RT_STRING table; NULL if
+// the file cannot be read or has no resources.
+HINSTANCE LoadResourceModule(const char *szFilename);
+void FreeResourceModule(HINSTANCE hModule);

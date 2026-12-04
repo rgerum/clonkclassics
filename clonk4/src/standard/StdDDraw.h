@@ -83,7 +83,8 @@ void SetRect(RECT &rect, int left, int top, int right, int bottom);
 // collide with the members of the calling C4Engine::Clear
 void DeInitDirectDraw();
 // 4.07: 0x401120 (TSV: CStdDDraw::CreateDirectDraw) also sets the cooperative level (0x11) and the 8-bit display mode
-BOOL CreateDirectDraw();
+// (the disassembly shows InitDirectDraw passing its three arguments)
+BOOL CreateDirectDraw(HWND hWnd, int iResX, int iResY);
 // 4.07: 0x4011a0 (TSV: CStdDDraw::CreatePrimarySurfaces) primary+back, palette and clipper
 BOOL CreatePrimarySurfaces();
 // 4.07: 0x401300 (TSV: CStdDDraw::Init) 4.07? name invented after InitDirectInput; fullscreen only
@@ -186,7 +187,7 @@ void NoPattern();
 BOOL SetPixel(SURFACE sfcDest, int tx, int ty, BYTE col);
 // 4.07: 0x407870 (TSV: CStdDDraw::GetPixel)
 BYTE GetPixel(SURFACE sfcSource, int fx, int fy);
-// 4.07: 0x4078f0 (TSV: CStdDDraw::DrawBox) uses Pattern if defined
+// 4.07: 0x4078f0 (TSV: CStdDDraw::DrawBox) uses Pattern if defined; clipped to the surface only (not ClipX1..)
 void DrawBox(SURFACE sfcDest, int iX1, int iY1, int iX2, int iY2, BYTE byCol);
 // 4.07: 0x407ab0 (TSV: CStdDDraw::DrawHorizontalLine)
 void DrawHorizontalLine(SURFACE sfcDest, int x1, int x2, int y, BYTE col);

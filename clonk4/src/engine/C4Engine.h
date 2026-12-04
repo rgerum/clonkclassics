@@ -26,6 +26,7 @@
 const int C4AS_None     = 0,
           C4AS_Running  = 1, // ExecuteApplication runs the game
           C4AS_Quit     = 2, // clear the engine and quit
+          C4AS_AbortQuery = 3, // Esc pressed: abort message shown, waiting for the confirm key
           C4AS_GameOver = 4; // game over message shown, waiting for the player
 
 const int C4CriticalTimerDelay = 28; // ms (timeBeginPeriod/timeSetEvent 0x1c)
@@ -48,6 +49,8 @@ extern int AppState;            // 4.07: 0x49d868 (C4AS_*)
 extern HMODULE hLanguageModule; // 4.07: 0x49d870 (C4XLng%s.dll; not loaded for "DE")
 extern UINT CriticalTimerID;    // 4.07: 0x49d874 (timeSetEvent)
 extern BOOL CriticalTimerPeriod;// 4.07: 0x49d878 (timeBeginPeriod succeeded)
+// 0x49d86c (WM_ACTIVATEAPP's wParam) and 0x49d87c (the confirm key of the
+// abort message) are file statics of C4Engine.cpp.
 
 int WinMain(HINSTANCE hInst, HINSTANCE hPrevInst, char *szCmdLine, int iCmdShow); // 4.07: 0x42e760
 BOOL InitApplication(HINSTANCE hInst, int iCmdShow, const char *szCmdLine); // 4.07: 0x42e7f0

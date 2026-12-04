@@ -81,7 +81,7 @@ class C4Player: public C4PlayerInfoCore
     BOOL NoSave;                 // +0x854 4.07?: Save does nothing when set; nothing sets it
   public:
     BOOL Init(int iNumber, const char *szFilename); // 4.07: 0x427470 (opens the player file, loads core and crew infos)
-    BOOL Save(const char *szFilename); // 4.07: 0x427610 4.07?: parameter (Ghidra lost it; Name+".c4p" when empty)
+    BOOL Save(const char *szFilename); // 4.07: 0x427610 (ret 4: one parameter; Name+".c4p" when NULL or empty)
     BOOL ScenarioInit(); // 4.07: 0x427e70
     BOOL FinalInit();    // 4.07: 0x4282c0
     void Execute();      // 4.07: 0x427170
@@ -101,7 +101,7 @@ class C4Player: public C4PlayerInfoCore
     void PlaceReadyVehic(int tx1, int tx2, int ty); // 4.07: 0x427af0
     void PlaceReadyMaterial(int tx1, int tx2, int ty); // 4.07: 0x427c60
   public:
-    // The crew info chain (Planet's C4ObjectInfoList, __thiscall on the player in 4.07)
+    // The crew info chain (Planet's C4ObjectInfoList, __thiscall on the player in 4.07; in C4ObjectInfoList.cpp)
     C4ObjectInfo *CrewInfoGetIdle(C4ID c_id); // 4.07: 0x426e30 (TSV: C4ObjectInfoList::GetIdle; c_id 0 = any; recruits the info)
     C4ObjectInfo *CrewInfoAdd(C4ObjectInfoCore *pCore); // 4.07: 0x426ec0 (TSV: C4ObjectInfoList::Add; copies the core into a new info)
     C4ObjectInfo *CrewInfoNew(C4ID c_id); // 4.07: 0x426f70 (TSV: C4ObjectInfoList::New; name from Names.txt)

@@ -2,27 +2,14 @@
 
 /* Core component of a scenario file */
 
-#include <C4Scenario.h>
-
-#ifdef C4_HAVE_GROUP
-#include <C4Group.h>
-#endif
+#include <C4Include.h>
 
 // 4.07 inlines Random as rand()%iRange.
-#if __has_include(<StdRandom.h>)
-#include <StdRandom.h>
-#else
-// TODO: StdRandom.h
 static inline int Random(int iRange)
 	{
 	if (!iRange) return 0;
 	return rand()%iRange;
 	}
-#endif
-
-#ifdef C4_HAVE_REGISTRATION
-const char *CalcRegistrationCode(const char *szName, const char *szKey); // 4.07: 0x4291c0
-#endif
 
 //================================= C4Scenario ==============================================
 
@@ -54,25 +41,17 @@ void C4Scenario::Default()
 // 4.07: 0x41ca10
 BOOL C4Scenario::Load(C4Group &hGroup)
   {
-#ifdef C4_HAVE_GROUP
   int iSize;
   if (!hGroup.AccessEntry("C4Scenario.c4b",&iSize)) return FALSE;
   if (iSize!=sizeof(C4Scenario)) return FALSE;
   if (!hGroup.Read(this,sizeof(C4Scenario))) return FALSE;
   return (10*Head.Ver1+Head.Ver2==16);
-#else
-  return FALSE; // TODO: C4Group
-#endif
   }
 
 // 4.07: 0x41ca80
 BOOL C4Scenario::Save(C4Group &hGroup)
   {
-#ifdef C4_HAVE_GROUP
   return hGroup.Add("C4Scenario.c4b",this,sizeof(C4Scenario),FALSE);
-#else
-  return FALSE; // TODO: C4Group
-#endif
   }
 
 // Port: the checks of Load on a memory buffer.
@@ -88,6 +67,42 @@ BOOL C4Scenario::Valid()
   {
   return (10*Head.Ver1+Head.Ver2==16);
   }
+
+// 4.07: 0x41c890
+// Weighted average of the section ratings. Game and Landscape rate 0 with
+// weight 0; one player's start (iPlayer 0..3) has weight 1, otherwise all
+// four have 0.25 each.
+int C4Scenario::GetDifficulty(int iPlayer, C4DefList &rDefs)
+	{
+	int iSum=0,iWeightSum=0;
+	AddWeightedRating(Game.GetDifficulty(),0.0,&iSum,&iWeightSum);
+	AddWeightedRating(Game.GetDifficulty(),0.0,&iSum,&iWeightSum); // 4.07: C4SLandscape::GetDifficulty, the same folded stub
+	AddWeightedRating(Weather.GetDifficulty(),1.0,&iSum,&iWeightSum);
+	AddWeightedRating(Realism.GetDifficulty(),1.0,&iSum,&iWeightSum);
+	AddWeightedRating(Disasters.GetDifficulty(),1.0,&iSum,&iWeightSum);
+	AddWeightedRating(Animals.GetDifficulty(rDefs),1.0,&iSum,&iWeightSum);
+	if (Inside(iPlayer,0,C4S_MaxPlayer-1))
+		AddWeightedRating(PlrStart[iPlayer].GetDifficulty(rDefs),1.0,&iSum,&iWeightSum);
+	else
+		for (int cnt=0; cnt<C4S_MaxPlayer; cnt++)
+			AddWeightedRating(PlrStart[cnt].GetDifficulty(rDefs),0.25,&iSum,&iWeightSum);
+	return RatingPercent(iSum,iWeightSum);
+	}
+
+// 4.07: 0x41bfb0
+// The products are truncated (__ftol) separately for the sum and the weight.
+void AddWeightedRating(int iRating, double dWeight, int *ipSum, int *ipWeightSum)
+	{
+	*ipSum += (int) (iRating*dWeight);
+	*ipWeightSum += (int) (dWeight*100.0);
+	}
+
+// 4.07: 0x41bfe0
+int RatingPercent(int iSum, int iWeightSum)
+	{
+	if (!iWeightSum) return 0;
+	return BoundBy(iSum*100/iWeightSum,0,100);
+	}
 
 //================================= C4SVal ==============================================
 
@@ -159,11 +174,7 @@ BOOL C4SHead::IsUnregisteredExtension(const char *szRegName, const char *szKeyLi
 	for (int cseg=0; SCopySegment(szKeyList,cseg,szSegment,';',100); cseg++)
 		{
 		SClearFrontBack(szSegment);
-#ifdef C4_HAVE_REGISTRATION
 		if (SEqual(szSegment,CalcRegistrationCode(szRegName,AddOnKey))) return FALSE;
-#else
-		// TODO: CalcRegistrationCode (0x4291c0)
-#endif
 		}
 	return TRUE;
 	}
@@ -185,6 +196,13 @@ void C4SGame::Default()
 	ZeroMem(fbuf,sizeof(fbuf));
   }
 
+// 4.07: 0x41ccf0
+// 4.07: a stub returning 0 (ret 4: it takes the def list like the others).
+int C4SGame::GetDifficulty()
+	{
+	return 0;
+	}
+
 //================================= C4SPlrStart ==============================================
 
 // 4.07: 0x41cd00
@@ -195,6 +213,20 @@ void C4SPlrStart::Default()
   PositionX=PositionY=-1;
 	ZeroMem(fbuf,sizeof(fbuf));
   }
+
+// 4.07: 0x41cd50
+// The fewer start resources, the harder: 100 minus the start value per 50.
+int C4SPlrStart::GetDifficulty(C4DefList &rDefs)
+	{
+	int iValue = Wealth.Std + Crew.Std*25
+	           + ReadyBase.GetValue(rDefs)
+	           + ReadyVehic.GetValue(rDefs)
+	           + ReadyMaterial.GetValue(rDefs)
+	           + BuildKnowledge.GetValue(rDefs)/10
+	           + HomeBaseMaterial.GetValue(rDefs)/10
+	           + HomeBaseProduction.GetValue(rDefs)/10;
+	return BoundBy(100-iValue*100/5000,0,100);
+	}
 
 //================================= C4SLandscape ==============================================
 
@@ -245,6 +277,18 @@ void C4SWeather::Default()
 	ZeroMem(fbuf,sizeof(fbuf));
   }
 
+// 4.07: 0x41d000
+int C4SWeather::GetDifficulty()
+	{
+	int iSum=0,iWeightSum=0;
+	AddWeightedRating(Climate.GetPercent(),1.0,&iSum,&iWeightSum);
+	AddWeightedRating(Rain.GetPercent(),2.0,&iSum,&iWeightSum);
+	AddWeightedRating(Lightning.GetPercent(),1.0,&iSum,&iWeightSum);
+	AddWeightedRating(StartSeason.GetPercent(),0.2,&iSum,&iWeightSum);
+	AddWeightedRating(YearSpeed.GetPercent(),0.2,&iSum,&iWeightSum);
+	return RatingPercent(iSum,iWeightSum);
+	}
+
 //================================= C4SAnimals ==============================================
 
 // 4.07: 0x41d0e0
@@ -253,6 +297,12 @@ void C4SAnimals::Default()
   {
 	ZeroMem(fbuf,sizeof(fbuf));
   }
+
+// 4.07: 0x41d100
+int C4SAnimals::GetDifficulty(C4DefList &rDefs)
+	{
+	return BoundBy(FreeLife.GetValue(rDefs)/3,0,100);
+	}
 
 //================================= C4SRealism ==============================================
 
@@ -266,6 +316,17 @@ void C4SRealism::Default()
 	ZeroMem(fbuf,sizeof(fbuf));
   }
 
+// 4.07: 0x41d160
+int C4SRealism::GetDifficulty()
+	{
+	int iSum=0,iWeightSum=0;
+	AddWeightedRating(ConstructionNeedsMaterial*100,5.0,&iSum,&iWeightSum);
+	AddWeightedRating(MassAffectsPushing*100,1.0,&iSum,&iWeightSum);
+	AddWeightedRating(StructuresSnowIn*100,1.0,&iSum,&iWeightSum);
+	AddWeightedRating(StructuresNeedEnergy*100,3.0,&iSum,&iWeightSum);
+	return RatingPercent(iSum,iWeightSum);
+	}
+
 //================================= C4SDisasters ==============================================
 
 // 4.07: 0x41d230
@@ -274,3 +335,13 @@ void C4SDisasters::Default()
   {
 	ZeroMem(fbuf,sizeof(fbuf));
   }
+
+// 4.07: 0x41d250
+int C4SDisasters::GetDifficulty()
+	{
+	int iSum=0,iWeightSum=0;
+	AddWeightedRating(Earthquake.GetPercent(),1.0,&iSum,&iWeightSum);
+	AddWeightedRating(Meteorite.GetPercent(),1.0,&iSum,&iWeightSum);
+	AddWeightedRating(Volcano.GetPercent(),1.0,&iSum,&iWeightSum);
+	return RatingPercent(iSum,iWeightSum);
+	}

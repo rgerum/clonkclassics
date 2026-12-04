@@ -24,7 +24,7 @@
 // whole on 64-bit systems.
 typedef intptr_t C4Value;
 
-const int C4MaxVariable  = 10, // 4.07?: ten dwords at +0x08 (Var/AssignVar)
+const int C4MaxVariable  = 10, // ten dwords at +0x08 (Var/AssignVar)
           C4MaxParameter =  5, // C4Object::Call passes five
           C4MaxFnPar     = 10; // parameters of a script function call
 
@@ -42,13 +42,14 @@ class C4Thread
   public:
     const char *cPos;                 // +0x00 current position in the script text
     C4Object *cObj;                   // +0x04 calling object (NULL for the scenario script)
-    C4Value Variable[C4MaxVariable];  // +0x08 4.07?: no recovered function uses it (Var/AssignVar at 0x42b560/0x42b540)
+    C4Value Variable[C4MaxVariable];  // +0x08 Var/AssignVar (0..9)
     C4Value Parameter[C4MaxParameter];// +0x30 set by the caller (Par)
     BOOL SkipNextStatement;           // +0x44 (if)
     BOOL Return;                      // +0x48 stops Execute (return)
     BOOL NextStatementAdjacent;       // +0x4c no ';' after this statement (if)
     int32_t ErrorType;                // +0x50 C4SCR_*
     char *ErrorMessage;               // +0x54 heap copy
+    const char *PortScriptStart;      // Port: where the thread started (bounds the error excerpt)
   public:
     C4Value Execute(); // 4.07: 0x42ba00 (runs statements until Return or an error; shows the error if Config.DebugMode)
     C4Value ExecuteStatement(); // 4.07: 0x42b7a0

@@ -135,7 +135,7 @@ class C4Viewport
     void DrawLine(int iX1, int iY1, int iX2, int iY2, BYTE byCol1, BYTE byCol2, BYTE *pDrawn);
   };
 
-// Locks the output surface (lpBack, StdDDraw.h) into OutputBuffer/OutputPitch
+// Locks the output surface (lpTarget, StdDDraw.h) into OutputBuffer/OutputPitch
 // 4.07: 0x417bf0
 bool LockOutputSurface();
 // 4.07: 0x417c20

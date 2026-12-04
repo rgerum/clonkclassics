@@ -313,8 +313,10 @@ class C4DefList
   protected:
     C4Def *FirstDef; // +0x0
   public:
-    int Load(C4Group &hGroup); // 4.07: 0x40e4f0 (every *.c4d in the group)
-    int Load(const char *szFilename); // 4.07: 0x40e600 (opens the group, then Load(hGroup))
+    // 4.07: both take the load flags and the language (C4Def::Load); C4Game::InitDefs
+    // passes C4D_Load_Bitmap|Script|Desc|ActMap (0x1e) and Config.Language.
+    int Load(C4Group &hGroup, DWORD dwLoadWhat, const char *szLanguage); // 4.07: 0x40e4f0 (every *.c4d in the group)
+    int Load(const char *szFilename, DWORD dwLoadWhat, const char *szLanguage); // 4.07: 0x40e600 (opens the group, then Load(hGroup))
     void Add(C4Def *pDef); // 4.07: 0x40e6c0 (replaces a def of the same id)
     BOOL Remove(C4ID id); // 4.07: 0x40e6f0
     void Clear(); // 4.07: 0x40e760

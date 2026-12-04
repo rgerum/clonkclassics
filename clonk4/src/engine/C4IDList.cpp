@@ -2,11 +2,7 @@
 
 /* At static list of C4IDs */
 
-#include <C4IDList.h>
-
-#ifdef C4_HAVE_DEFLIST
-#include <C4Def.h>
-#endif
+#include <C4Include.h>
 
 // 4.07: 0x41c130
 C4IDList::C4IDList()
@@ -117,7 +113,6 @@ BOOL C4IDList::Consolidate()
   return fCons;
   }
 
-#ifdef C4_HAVE_DEFLIST // TODO: enable once C4Def/C4DefList exist
 
 // 4.07: 0x41c2f0
 // Access by category-sorted index
@@ -204,4 +199,31 @@ void C4IDList::Load(C4DefList &rDefs, DWORD dwCategory)
 		id[cnt] = cdef->id;
 	}
 
-#endif // C4_HAVE_DEFLIST
+// 4.07: 0x414f80
+// The ids of dwCategory as a row of pictures (height iHgt, as many as fit
+// in iWdt), scrolled so that iSelection is in the middle; the selected one
+// is highlighted. Counts ("%dx") are drawn at the bottom right of each
+// picture if fCounts, zero counts only if fShowZero.
+void C4IDList::Draw(C4IDList *pList, int iSelection, DWORD dwCategory, int iX, int iY, int iWdt, int iHgt, BOOL fShowZero, BOOL fCounts)
+	{
+	int iCount,iItemWdt,iFirstItem,cnt;
+	C4ID c_id; int c_count;
+	if (iHgt<1) return;
+	if ((iCount=iWdt/iHgt)<1) return;
+	iItemWdt=iWdt/iCount;
+	DrawBox(lpTarget,iX,iY,iX+iWdt-1,iY+iHgt-1,0);
+	// First visible item
+	iFirstItem=Max(pList->GetNumberOfIDs(Game.Defs,dwCategory)-iCount,0);
+	if (iSelection-iCount/2<0) iFirstItem=0;
+	else if (iSelection-iCount/2<=iFirstItem) iFirstItem=iSelection-iCount/2;
+	// Draw
+	for (cnt=0; (c_id=pList->GetID(Game.Defs,dwCategory,cnt,&c_count)); cnt++)
+		if (Inside(cnt,iFirstItem,iFirstItem+iCount-1))
+			{
+			DrawDefPicture(c_id,0,iX,iY,iItemWdt,iHgt,cnt==iSelection);
+			sprintf(OSTR,"%dx",c_count);
+			if (fCounts && ((c_count>0) || fShowZero))
+				StringOutShadow(OSTR,iX+iItemWdt-1,iY+iHgt-TextHeight(0)-1,5,1,2);
+			iX+=iItemWdt;
+			}
+	}

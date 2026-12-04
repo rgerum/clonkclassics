@@ -81,7 +81,7 @@ class C4Config
     static const char *AtLogPath(const char *szFilename);  // 4.07: 0x40be80
   protected:
     // 4.07: cdecl helpers: the registry root plus szSection, then ::GetRegistryDWord
-    static BOOL GetRegistryDWord(const char *szSection, const char *szValueName, DWORD *lpdwValue); // 4.07: 0x40b850 (always TRUE)
+    static BOOL GetRegistryDWord(const char *szSection, const char *szValueName, DWORD *lpdwValue); // 4.07: 0x40b850 (FALSE if the value is missing)
     static int LoadBoundedDWord(const char *szSection, const char *szValueName, int iDefault, int iMin, int iMax); // 4.07: 0x40b8b0 (registry DWORD bounded to iMin..iMax)
   };
 

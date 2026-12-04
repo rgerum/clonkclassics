@@ -19,6 +19,11 @@
 // display mode; InitDirectDraw sets the resolution). Returns NULL on failure.
 HWND PlatformCreateMainWindow(const char *szTitle);
 void PlatformDestroyMainWindow();
+// Graphics package: shows changes to the primary surface that are still
+// waiting (drawing into the visible primary outside PageFlip is shown at
+// most once per frame). The event pump calls it when it is idle, and with
+// fRedraw on window events (resize, expose) to draw the picture again.
+void PlatformVideoRefresh(BOOL fRedraw=FALSE);
 
 // Input package: processes all pending SDL events. It updates the key and
 // joystick state read by DInputX and forwards window and mouse events.
