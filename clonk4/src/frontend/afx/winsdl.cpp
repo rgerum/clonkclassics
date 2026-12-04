@@ -106,6 +106,10 @@ void AfxUpdateMainWindow()
   if (!g_fWindowShown)
     {
     SDL_ShowWindow(g_pWindow);
+    // Port: Windows activated a newly shown top-level window; macOS does not
+    // bring an app started from a terminal to the front by itself. This also
+    // brings the frontend back after a round in the engine.
+    SDL_RaiseWindow(g_pWindow);
     g_fWindowShown = TRUE;
     }
   AfxScreenChanged();
