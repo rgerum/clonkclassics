@@ -21,16 +21,52 @@ goal is a historically faithful 4.07 that compiles and runs on modern systems
 
 ## Building
 
-    brew install cmake zlib                # sdl2 later, for the game itself
-    cmake -S . -B build && cmake --build build
+    brew install cmake zlib sdl2
+    cmake -S . -B build && cmake --build build -j8
     tests/test_group.sh && tests/test_cores.sh
 
-So far this builds the reconstructed Standard library, C4Group and the
-binary cores, plus two tools: `c4group` (list, extract or modify group
-files) and `c4dump` (print any binary core, such as `C4DefCore.c4b` or
-`C4Scenario.c4b`). The game itself does not exist yet. See
-`docs/CONVENTIONS.md` for how the code is reconstructed, and
-`docs/formats.md` for the file formats.
+This builds the game (`clonk4`) and two tools: `c4group` (list, extract or
+modify group files) and `c4dump` (print any binary core, such as
+`C4DefCore.c4b` or `C4Scenario.c4b`). The original game data is copied
+next to `clonk4`. See `docs/CONVENTIONS.md` for how the code is
+reconstructed, and `docs/formats.md` for the file formats.
+
+## Running
+
+As the 1998 frontend started the engine: a scenario, one to four players,
+and optionally `/Record:<file>` or `/Replay`. Paths are relative to the
+data directory and may use `\` as in 1998.
+
+    cd build
+    ./clonk4 'Missions.c4f\Frontier.c4s' Joki.c4p
+    ./clonk4 'Easy.c4f\Melee.c4s' Joki.c4p Twonky.c4p
+    ./clonk4 'Demos.c4f\Settle.c4s' /Replay
+
+The first keyboard set (QWERTZ, as in 1998): Y/C walk left/right, X
+stop/down, S jump/up, D dig, A throw, Q/W/E cursor, `<` player menu. Esc
+asks to abort the round (Y). The config goes to `CLONK4_CONFIG_DIR` (or
+the user's SDL preference directory) as `Clonk4.ini`; `CLONK4_LOG_STDOUT=1`
+also logs to stdout.
+
+## Testing
+
+`src/platform/SdlTest.cpp` is a headless test harness (Port, not 4.07):
+
+    SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy CLONK4_CONFIG_DIR=$PWD/cfg \
+    CLONK4_TEST_SCRIPT='wait:40;key:C;wait:60;shot:shots/a.bmp;quit' \
+      ./clonk4 'Missions.c4f\Frontier.c4s' Joki.c4p
+
+Commands: `wait:N` (frames), `key:NAME`, `down:NAME`/`up:NAME` (held,
+repeating), `click:X,Y`, `move:X,Y`, `shot:FILE.bmp`, `log:TEXT`, `quit`.
+`CLONK4_MAX_FRAMES=N` ends the round after N frames (or at a game over
+message), `CLONK4_FINAL_SHOT` saves the last picture. Frames run as fast as
+possible while a script or frame limit is set (`CLONK4_FAST=0` for 28 ms).
+
+    tests/test_scenarios.sh build 1000     # every scenario 1000 frames, and the demos
+    cmake -S . -B build-asan -DCMAKE_BUILD_TYPE=Debug \
+      -DCMAKE_CXX_FLAGS="-fsanitize=address,undefined" \
+      -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=address,undefined"
+    cmake --build build-asan -j8 && tests/test_scenarios.sh build-asan 1000
 
 ## Getting started with the decompile
 
