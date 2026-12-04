@@ -55,3 +55,22 @@ foreach(src ${TOOL_SOURCES})
     target_link_libraries(${name} PRIVATE c4standard)
   endif()
 endforeach()
+
+# The game: engine plus the SDL2 platform layer (src/platform).
+file(GLOB PLATFORM_SOURCES CONFIGURE_DEPENDS src/platform/*.cpp)
+if(SDL2_FOUND AND PLATFORM_SOURCES AND TARGET c4engine)
+  add_executable(clonk4 ${PLATFORM_SOURCES})
+  target_link_libraries(clonk4 PRIVATE c4engine)
+  if(TARGET SDL2::SDL2main)
+    target_link_libraries(clonk4 PRIVATE SDL2::SDL2main)
+  endif()
+  target_link_libraries(clonk4 PRIVATE SDL2::SDL2)
+  # The engine reads its data from next to the executable, as 4.07 did
+  # from its install directory.
+  file(GLOB GAME_DATA ${CMAKE_CURRENT_SOURCE_DIR}/original/*)
+  foreach(f ${GAME_DATA})
+    get_filename_component(n ${f} NAME)
+    add_custom_command(TARGET clonk4 POST_BUILD
+      COMMAND ${CMAKE_COMMAND} -E copy_if_different ${f} $<TARGET_FILE_DIR:clonk4>/${n})
+  endforeach()
+endif()
