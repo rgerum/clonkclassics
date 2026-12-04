@@ -1,0 +1,232 @@
+/* Copyright (C) 1994-2002  Matthes Bender  RedWolf Design GmbH */
+
+/* Clonk 2.0 Debakel Source Code */
+
+/* This is purely nostalgic. Use at your own risk. No support. */
+
+                       RedWolf Design präsentiert
+
+                             CLONK 2 Debakel
+                          
+                          Shareware Version 1.0
+
+
+EINLEITUNG:
+
+  Willkommen bei CLONK 2! Dies ist die Fortsetzung des legendären Taktik- und
+Geschicklichkeitsspiels. Das Spielprinzip wurde um einen Strategieteil erwei-
+tert. Nun können zwei bis vier Spieler auf einer Landkarte mit ihren Armeen
+gegeneinander antreten, um sich das Leben schwer zu machen.
+
+
+VERSION:
+
+  Dies war die Shareware-Verion von CLONK 2 Debakel. Sie darf frei kopiert
+und verbreitet werden, solange nichts an den zum Programm gehörigen Files
+verändert wird. 
+
+DAS SPIEL:
+
+  Zwei bis vier Spieler können auf einer vom Zufallsgenerator erzeugten oder
+durch ein Szenario vorgegeben Karte (Größe einstellbar) bei unterschiedlichen
+Schwierigkeitsgraden gegeneinander antreten. Am Anfang erhält jeder Spieler
+zumeist nur eine Burg und einen Captain, der eine gewisse Anzahl von Clonks
+mit sich führt. Das Spiel läuft in Zügen ab. Pro Zug stehen jedem Captain
+eines jeden Spielers Aktionspunkte zur Verfügung (Anzahl abhängig vom Rang
+des Captains). Diese können zur Bewegung, zum Angriff und für Spezialaktionen
+genutzt werden. Auf der Karte befindliche Dörfer und Städte können besetzt
+und deren Einwohner an das eigene Clonk-Volk angeschlossen werden. Darüber-
+hinaus kann Land (Ebenen, Wälder, Gebirge, Felder, etc.) in Besitz genommen
+werden. Am Ende eines Zuges werden jedem Spieler Steuereinnahmen und Lander-
+träge in Form von Talern ausgezahlt. Diese können darauf verwendet werden,
+neue Captains oder Clonks anzuwerben oder Material zu kaufen, mit dem man
+seine Armeen ausstatten kann. Ziel des Spiels ist es, alle Einheiten der
+anderen Spieler zu eliminieren.
+
+
+SPIELABLAUF UND STEUERUNG:
+
+Information und Bewegung der Landkarte:
+  Der Landkartenausschnitt kann mit den Cursor-Tasten oder durch Anklicken
+der Übersichtskarte in der rechten unteren Ecke bewegt werden. Durch An-
+klicken eines Feldes auf der Karte kann Information über das jeweilige Ge-
+lände oder eine dort befindliche Armee oder Stadt abgerufen werden. Wird bei
+niedergehaltener Maustaste der Cursor auf der Karte an den Rand bewegt, 
+scrollt diese ebenfalls in die entsprechende Richtung. Anklicken des Buttons
+"Karte" bewegt den Kartenausschnitt zur Position des gerade aktiven Captains.
+
+Auswahl und Aktivierung von Armeen:
+  Ein Spieler kann zwischen seinen Armeen hin- und herschalten, indem er mit
+der Maus die Buttons "Zurück" und "Weiter" bedient oder die Leertaste drückt. 
+Ein Captain kann außerdem aktiviert werden, indem er direkt auf der Karte 
+angeklickt wird.
+
+Bewegung und Angriff:
+  Wird ein bereits ausgewählter Captain erneut angeklickt, erscheint sein
+Bewegungsradius, der von der Anzahl seiner verbleibenden Aktionspunkte (ACP)
+und der Beschaffenheit des Geländes abhängig ist. Ein Klick auf ein nicht
+abgedunkeltes Feld (innerhalb des Bewegungsradius) bewirkt, daß der Captain
+sich mit seinen Clonks dorthin in Bewegung setzt. Trifft er dabei auf eine
+Stadt oder eine andere Armee, kann (genügend Aktionspunkte vorausgesetzt) ein
+Angriff ausgeführt oder Austausch von Clonks und Material betrieben werden.
+
+Besetzung von Städten:
+  Ein Dorf, eine Stadt oder eine Burg schließt sich einem Spieler an, nachdem 
+sie mehrere aufeinanderfolgende Züge lang von einer seiner Armeen besetzt 
+wurde. Die Anzahl der nötigen Züge ist abhängig vom eingestellten Schwierig-
+keitsgrad (zwei bis vier).
+
+Anwerben und Einkaufen:
+  Ist eine Siedlung im Besitz eines Spielers, so kann dieser dort mit einem
+seiner Captains Clonks anwerben, einen weiteren Captain anwerben oder 
+Material kaufen. Dazu muß das zur Siedlung gehörige Bild auf dem rechten
+Statusbalken angeklickt werden (also nur möglich, wenn sich ein Captain in 
+dieser Siedlung befindet). In Dörfern können nur Clonks angeworben werden.
+In Städten ebenfalls, außerdem kann hier Material verkauft werden. In Burgen
+kann man einen Captain anwerben und Material kaufen oder verkaufen.
+
+Kämpfe:
+  Versucht eine Armee ein Feld zu betreten, auf dem sich eine feindliche 
+Armee befindet, kann sie diese mit vier Aktionspunkten angreifen. Es folgt
+die Kampfsequenz (siehe unten).
+
+Weitere Information:
+  Durch Anklicken des Portraits kann zusätzliche Information über einen 
+Captain abgerufen werden. Hier können außerdem Clonks entlassen und Material
+aufgegeben werden. Mit den Buttons "Info", "Polit" und "Wetter" kann der
+Informationsgehalt der Landkarte angepaßt werden. Mit Hilfe des Buttons
+"Status" oder durch Anklicken der Titelleiste erhält ein Spieler Information
+über sein Vermögen, seine Städte und Armeen, sowie Landbesitz, etc.
+
+Spezialaktionen:
+  Spezialaktionen wie z.B. eine Ballonreise werden durch Anklicken des da-
+zugehörigen Material-Icons auf dem rechten Statusbalken ausgeführt.
+
+Beenden des Zuges:
+  Zum Beenden des Zuges "Fertig" anklicken oder Enter drücken.
+
+Boote und Heißluftballons:
+  Ein Boot trägt bis zu zehn Clonks; ein Heißluftballon trägt bis zu fünf
+Clonks. Der Captain zählt als Clonk. Führt eine Armee z.B. zwei Boote mit,
+kann sie sich mit maximal 19 Clonks auf Meer-Feldern bewegen.
+
+
+STEUERUNG DER KAMPFSEQUENZ:
+
+Wer bereits die Steuerung von CLONK beherrscht, kann gleich bei NEUERUNGEN
+GEGENÜBER CLONK weiterlesen.
+
+Hier die Standard-Tastaturbelegung der Kampfsequenz-Steuerung (diese kann mit 
+Hilfe des SETUP-Programms umdefeniert werden):
+
+               Spieler 1                      Spieler 2
+
+                Q  W  E      (Aktion)          7  8  9
+                A  S  D      (Mannschaft)      4  5  6
+                Y  X  C      (Captain)         1  2  3
+                  Esc        (Rückzug)          Minus
+
+Taste     Bedeutung (Tasten drücken und nicht festhalten.)
+
+ Y,1      Captain marschiert nach links.
+ X,2      Captain bleibt stehen.
+ C,3      Captain marschiert nach rechts.
+ A,4      Mannschaft marschiert nach links.
+ S,5      Mannschaft versammelt sich und bleibt stehen.
+ D,6      Mannschaft marschiert nach rechts.
+ Q,7      Alle Clonks springen.
+ W,8      Alle Clonks werfen einen Stein (wenn sie einen haben).
+ E,9      Captain beginnt zu graben (entsprechend hoher Rang vorausgesetzt).
+ 
+Mit der Taste E bzw. 9 läßt man seinen Captain schräg nach unten graben.
+Anschließend kann er durch die Kommandos "Captain nach links", "Captain nach
+rechts" oder "Captain anhalten" dazu gebracht werden, horizontal nach links
+bzw. rechts zu graben oder anzuhalten.
+
+Einige Hinweise und Tips:
+
+- Der Verlust des Captains bedeutet automatisch den Verlust des Kampfes.
+- Mann-zu-Mann-Kämpfe werden automatisch ausgetragen, der Stärkere gewinnnt.
+- Immer die Übersicht behalten! Häufiges Versammeln der Mannschaft wird 
+  geraten.
+- Nicht den Captain aus den Augen verlieren, er ist nicht von den anderen
+  Clonks zu unterscheiden!
+- Nicht überlange im Wasser bleiben.
+- Ein Katapult kann von jedem Clonk, der einen Stein trägt, geladen werden
+  und wird automatisch abgefeuert.
+- Clonks sind brennbar.
+- Die Energie eines jeden Clonks regeneriert sich langsam im Bereich vor
+  einer Siedlung, wenn diese vorhanden und im Besitz des jeweiligen Spielers 
+  ist.
+- Vorsicht beim Graben! Viele Clonks sind bereits in ihren Minen ertrunken,
+  oder sind aus zu tiefen Löchern nicht mehr herausgekommen.
+- Durch einen Gang zum rechten oder linken Bildrand kann ein Abfluß für
+  störende Wassermassen geschaffen werden. 
+- Wird im Gebiet einer Goldmine gekämpft, können Steine gegen neue Clonks 
+  eingetauscht werden, indem man sie einfach in die dafür vorgesehene Lore
+  wirft.
+- Ein Goldklumpen hat den Wert von fünf Steinen.
+- Alte CLONK-Weisheit: Wer im Tunnel sitzt, sollte nicht mit Flintstones
+  werfen.
+- Durch geschicktes Graben können Barrieren für Monster geschaffen werden.
+
+Mit den Tasten "F5" und "F6" kann die Geschwindigkeit der Kampfsequenz der
+Rechnerleistung und den Bedürfnissen der Spieler angepaßt werden:
+F5: Schneller  F6: Langsamer
+
+NEUERUNGEN GEGENÜBER CLONK:
+
+- Bei mittlerem oder hohem Schwierigkeitsgrad kann der Captain nur graben,
+  wenn er bereits zum Lieutenant (bzw. Hauptmann) befördert worden ist.
+  In einem leichten Spiel führen bereits bei einem Lieutenant (sonst Haupt-
+  mann bzw. Major) alle Clonks am Anfang des Kampfes bereits einen Stein mit
+  sich.
+
+- Mit der Escape- bzw. Minustaste kann ein Spieler den Rückzug seiner Mann-
+  schaft ausrufen. Erreichen Clonks bei ausgerufenem Rückzug den linken bzw.
+  rechten Bildschirmrand, so bringen diese sich in Sicherheit. Der Captain
+  kann sich nicht zurückziehen, solange sich noch Clonks seiner Mannschaft
+  im Kampf befinden. Ein Rückzug kostet den Captain mehrere Erfahrungspunkte.
+  Für die angegriffene Armee ist ein Rückzug ist nur in ein angrenzendes 
+  Hexfeld möglich, wenn folgende Bedingungen erfüllt sind: Es darf sich keine 
+  Armee, Monsterhorde oder eine feindliche oder neutrale Stadt in diesem Feld 
+  befinden und das Feld darf nicht im Besitz eines anderen Spielers sein!
+- Mit der "F1"-Taste, kann jederzeit die eingestellte Tastaturbelegung ab-
+  gerufen werden.
+
+
+AUTOMATISCHE KAMPFSEQUENZ:
+
+  In der automatischen Kampfsequenz kann ebenfalls mit den Tasten Esc bzw. 
+Minus (umdefinierbar) der Rückzug ausgerufen werden, falls die Möglichkeit
+dazu gegeben ist.
+
+
+SYSTEMANFORDERUNGEN:
+
+  CLONK 2 Debakel sollte auf jedem MS-DOS PC mit Maus und VGA-Karte laufen.
+Ein schnellerer 386er ist zu empfehlen. SoundBlaster-Karten werden unter-
+stützt. Der Autor kann keine Garantie dafür übernehmen, daß CLONK 2 auf jedem
+System einwandfrei funktioniert. Weiterhin haftet er nicht für Schäden, die
+durch die Benutzung dieses Programms entstanden sein könnten.
+
+  CLONK 2 benutzt ausschließlich normalen DOS-Speicher. Tauchen während des 
+Spiels Meldungen über Speicherknappheit auf, sollte versucht werden, unter 
+DOS mehr Speicher zur Verfügung zu stellen (z.B. unnötige Treiber oder 
+speicherresidente Programme entfernen oder in den hohen Speicherbereich 
+laden).
+
+
+SOUND:
+
+  Besitzer einer SoundBlaster-Karte kommen in den Genuß von digitalisierten 
+Soundeffekten. Dazu müssen im SETUP-Programm der IRQ und die Port-Adresse der 
+Karte eingestellt und [X] SOUNDEFFEKTE AN eingeschaltet werden. CLONK 2 be-
+nötigt außerdem das Treiberprogramm CT-VOICE.DRV, das zum Lieferumfang einer 
+jeden SoundBlaster-Karte gehört. Es befindet sich normalerweise im Verzeich-
+nis C:\SB\VOXKIT bzw. C:\SBPRO\DRV. Dem SETUP-Programm muß der richtige Pfad- 
+und Dateiname mitgeteilt werden, damit CLONK 2 auf diesen Treiber zugreifen 
+kann. Beispiel: C:\SB\VOXKIT\CT-VOICE.DRV
+    
+    Unterstützt den Shareware-Markt und registriert Eure Shareware!
+                       Viel Spaß beim Clonken!

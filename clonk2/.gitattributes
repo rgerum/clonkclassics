@@ -1,0 +1,2 @@
+# The original 1994 release is kept byte-for-byte (CP437, CRLF).
+original/** -text -diff
