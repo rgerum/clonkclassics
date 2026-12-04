@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds the engine in a build directory and lists what keeps the clonk4
+# Builds the engine in a build directory and lists what keeps the clonk4-engine
 # executable from linking, grouped by work package (docs/ARCHITECTURE.md):
 #   - source files that do not compile,
 #   - symbols that are referenced but defined nowhere.
@@ -25,8 +25,8 @@ if [ -z "$MISSING_SYMBOLS_NOBUILD" ]; then
 	fi
 	if [ -f "$BUILD/build.ninja" ]; then KEEP="-k 0"; else KEEP="-k"; fi
 	TARGETS="c4engine"
-	if cmake --build "$BUILD" --target help 2>/dev/null | grep -q clonk4; then
-		TARGETS="$TARGETS clonk4"
+	if cmake --build "$BUILD" --target help 2>/dev/null | grep -q clonk4-engine; then
+		TARGETS="$TARGETS clonk4-engine"
 	fi
 	for t in $TARGETS; do
 		cmake --build "$BUILD" --target $t -- $KEEP >>"$OUT/build.log" 2>&1
@@ -37,7 +37,7 @@ fi
 OBJS="$OUT/objects.txt"
 STALE="$OUT/stale.txt"
 : >"$OBJS"; : >"$STALE"
-for dir in c4engine.dir clonk4.dir; do
+for dir in c4engine.dir clonk4-engine.dir; do
 	[ -d "$BUILD/CMakeFiles/$dir" ] || continue
 	find "$BUILD/CMakeFiles/$dir" -name '*.o' | while read -r o; do
 		src="$ROOT/${o#"$BUILD/CMakeFiles/$dir/"}"; src="${src%.o}"
@@ -54,7 +54,7 @@ done
 
 LIBS="$(sdl2-config --libs 2>/dev/null || echo -L/opt/homebrew/lib -lSDL2) -lz"
 # shellcheck disable=SC2046
-c++ -o "$OUT/clonk4-linktest" $(cat "$OBJS") $LIBS >"$OUT/link.log" 2>&1
+c++ -o "$OUT/clonk4-engine-linktest" $(cat "$OBJS") $LIBS >"$OUT/link.log" 2>&1
 LINKED=$?
 
 # 3. Group by package
@@ -177,7 +177,7 @@ for f, p in cpp_pkg.items():
         failed.setdefault(p, []).append(f + ' (missing)')
 
 total = sum(len(v) for v in groups.values())
-print('clonk4 link test: %s' % ('OK, links' if linked == 0 and total == 0 else
+print('clonk4-engine link test: %s' % ('OK, links' if linked == 0 and total == 0 else
       '%d undefined symbols, %d sources missing or not compiled' % (total, sum(len(v) for v in failed.values()))))
 for p in sorted(set(groups) | set(failed)):
     print('\n== %s: %s' % ('package %d' % p if p > 0 else 'no package', pkg_name.get(p, '?')))

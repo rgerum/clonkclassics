@@ -26,8 +26,8 @@ FRAMES=${2:-1000}
 shift 2 2>/dev/null
 FOLDERS=${*:-Missions Easy Tutorial Worlds Maps Demos}
 
-if [ ! -x "$BUILD/clonk4" ]; then
-	echo "clonk4 not found in $BUILD (cmake --build $BUILD)" >&2
+if [ ! -x "$BUILD/clonk4-engine" ]; then
+	echo "clonk4-engine not found in $BUILD (cmake --build $BUILD)" >&2
 	exit 2
 fi
 cd "$BUILD"
@@ -53,7 +53,7 @@ for folder in $FOLDERS; do
 		if [ "$folder" = Demos ]; then players="/Replay"; frames=100000; fi
 		log="scn-logs/$name.log"
 		CLONK4_FINAL_SHOT="shots/scn/$name.bmp" CLONK4_MAX_FRAMES=$frames \
-			timeout 600 ./clonk4 "$folder.c4f\\$scn" $players >"$log" 2>&1
+			timeout 600 ./clonk4-engine "$folder.c4f\\$scn" $players >"$log" 2>&1
 		code=$?
 		result=$(grep -E '^\[test\] (quit|game over) at frame' "$log" | head -1)
 		if [ $code -eq 0 ] && [ -n "$result" ] && ! grep -qE 'runtime error|ERROR: AddressSanitizer' "$log"; then

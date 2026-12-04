@@ -74,7 +74,7 @@ smaller project from the engine.
    Mark each function with its original address (`// 4.07: 0x403900`).
    Reconstruct the Standard library (DDrawX, DInputX, DSound, Midi) as an
    SDL2 back end instead.
-4. **Make it run** *(done: all 32 scenarios play and all 4 demos replay to their original end frames; `tests/test_scenarios.sh`)*: start `clonk4 <scenario> <players>` straight from the
+4. **Make it run** *(done: all 32 scenarios play and all 4 demos replay to their original end frames; `tests/test_scenarios.sh`)*: start `clonk4-engine <scenario> <players>` (named `clonk4` until the frontend took that name) straight from the
    command line, the way the frontend started `Clonk.c4x`.
 5. **Frontend**: rebuild the menus in SDL, faithful in function and look,
    using the decompiled `Clonk4.exe` and the frontend bitmaps from

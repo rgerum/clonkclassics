@@ -25,22 +25,26 @@ goal is a historically faithful 4.07 that compiles and runs on modern systems
     cmake -S . -B build && cmake --build build -j8
     tests/test_group.sh && tests/test_cores.sh
 
-This builds the game (`clonk4`) and two tools: `c4group` (list, extract or
-modify group files) and `c4dump` (print any binary core, such as
-`C4DefCore.c4b` or `C4Scenario.c4b`). The original game data is copied
-next to `clonk4`. See `docs/CONVENTIONS.md` for how the code is
+This builds the engine (`clonk4-engine`, 1998's `Clonk.c4x`) and two
+tools: `c4group` (list, extract or modify group files) and `c4dump` (print
+any binary core, such as `C4DefCore.c4b` or `C4Scenario.c4b`). The original
+game data is copied next to `clonk4-engine`. The frontend (`clonk4`,
+1998's `Clonk4.exe`, which starts the engine) is being reconstructed in
+`src/frontend` (see `docs/frontend/PORT.md` and `docs/frontend/PACKAGES.md`);
+until its sources exist, only its header check (`clonk4fe-headers`) is
+built. See `docs/CONVENTIONS.md` for how the code is
 reconstructed, and `docs/formats.md` for the file formats.
 
 ## Running
 
-As the 1998 frontend started the engine: a scenario, one to four players,
+The engine runs on its own, started as the 1998 frontend started it: a scenario, one to four players,
 and optionally `/Record:<file>` or `/Replay`. Paths are relative to the
 data directory and may use `\` as in 1998.
 
     cd build
-    ./clonk4 'Missions.c4f\Frontier.c4s' Joki.c4p
-    ./clonk4 'Easy.c4f\Melee.c4s' Joki.c4p Twonky.c4p
-    ./clonk4 'Demos.c4f\Settle.c4s' /Replay
+    ./clonk4-engine 'Missions.c4f\Frontier.c4s' Joki.c4p
+    ./clonk4-engine 'Easy.c4f\Melee.c4s' Joki.c4p Twonky.c4p
+    ./clonk4-engine 'Demos.c4f\Settle.c4s' /Replay
 
 The first keyboard set (QWERTZ, as in 1998): Y/C walk left/right, X
 stop/down, S jump/up, D dig, A throw, Q/W/E cursor, `<` player menu. Esc
@@ -54,7 +58,7 @@ also logs to stdout.
 
     SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy CLONK4_CONFIG_DIR=$PWD/cfg \
     CLONK4_TEST_SCRIPT='wait:40;key:C;wait:60;shot:shots/a.bmp;quit' \
-      ./clonk4 'Missions.c4f\Frontier.c4s' Joki.c4p
+      ./clonk4-engine 'Missions.c4f\Frontier.c4s' Joki.c4p
 
 Commands: `wait:N` (frames), `key:NAME`, `down:NAME`/`up:NAME` (held,
 repeating), `click:X,Y`, `move:X,Y`, `shot:FILE.bmp`, `log:TEXT`, `quit`.

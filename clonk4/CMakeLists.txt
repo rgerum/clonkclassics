@@ -54,20 +54,70 @@ foreach(src ${TOOL_SOURCES})
   target_link_libraries(${name} PRIVATE c4engine)
 endforeach()
 
-# The game: main.cpp replaces WinMain.
+# The engine (Clonk.c4x in 1998): main.cpp replaces WinMain. The frontend
+# starts it as a child process.
 if(TRUE)
-  add_executable(clonk4 src/platform/main.cpp)
-  target_link_libraries(clonk4 PRIVATE c4engine)
+  add_executable(clonk4-engine src/platform/main.cpp)
+  target_link_libraries(clonk4-engine PRIVATE c4engine)
   if(TARGET SDL2::SDL2main)
-    target_link_libraries(clonk4 PRIVATE SDL2::SDL2main)
+    target_link_libraries(clonk4-engine PRIVATE SDL2::SDL2main)
   endif()
-  target_link_libraries(clonk4 PRIVATE SDL2::SDL2)
+  target_link_libraries(clonk4-engine PRIVATE SDL2::SDL2)
   # The engine reads its data from next to the executable, as 4.07 did
   # from its install directory.
   file(GLOB GAME_DATA ${CMAKE_CURRENT_SOURCE_DIR}/original/*)
   foreach(f ${GAME_DATA})
     get_filename_component(n ${f} NAME)
-    add_custom_command(TARGET clonk4 POST_BUILD
-      COMMAND ${CMAKE_COMMAND} -E copy_if_different ${f} $<TARGET_FILE_DIR:clonk4>/${n})
+    add_custom_command(TARGET clonk4-engine POST_BUILD
+      COMMAND ${CMAKE_COMMAND} -E copy_if_different ${f} $<TARGET_FILE_DIR:clonk4-engine>/${n})
   endforeach()
 endif()
+
+# The frontend (Clonk4.exe in 1998, docs/frontend/PORT.md): the app code in
+# src/frontend and the mini MFC in src/frontend/afx (docs/frontend/AFX.md).
+# MFC code compares `this` with NULL (GetSafeHwnd on a NULL CWnd*), so
+# the compiler must not drop those checks.
+set(FRONTEND_INCLUDES src/frontend src/frontend/afx)
+if(MSVC)
+  set(FRONTEND_OPTIONS)
+else()
+  set(FRONTEND_OPTIONS -fno-delete-null-pointer-checks
+    -Wno-tautological-undefined-compare -Wno-undefined-bool-conversion
+    -Wno-inconsistent-missing-override -Wno-nonnull-compare)
+endif()
+# The frontend's sources compile in every build (clonk4fe, so that broken
+# code shows at once). The executable links them; while the six work
+# packages (docs/frontend/PACKAGES.md) are not all in, it does not link yet
+# and is built only on request (cmake --build <dir> --target clonk4) unless
+# CLONK4_FRONTEND_IN_ALL is ON.
+option(CLONK4_FRONTEND_IN_ALL "Build the clonk4 frontend executable by default" OFF)
+file(GLOB_RECURSE FRONTEND_SOURCES CONFIGURE_DEPENDS src/frontend/*.cpp)
+if(FRONTEND_SOURCES)
+  add_library(clonk4fe OBJECT ${FRONTEND_SOURCES})
+  target_include_directories(clonk4fe PRIVATE ${FRONTEND_INCLUDES}
+    src/platform src/standard src/engine)
+  target_compile_options(clonk4fe PRIVATE ${FRONTEND_OPTIONS})
+  target_link_libraries(clonk4fe PRIVATE SDL2::SDL2)
+  if(CLONK4_FRONTEND_IN_ALL)
+    add_executable(clonk4 $<TARGET_OBJECTS:clonk4fe>)
+  else()
+    add_executable(clonk4 EXCLUDE_FROM_ALL $<TARGET_OBJECTS:clonk4fe>)
+  endif()
+  target_link_libraries(clonk4 PRIVATE c4engine)
+  if(TARGET SDL2::SDL2main)
+    target_link_libraries(clonk4 PRIVATE SDL2::SDL2main)
+  endif()
+  target_link_libraries(clonk4 PRIVATE SDL2::SDL2)
+  # The frontend starts clonk4-engine from its own directory
+  add_dependencies(clonk4 clonk4-engine)
+else()
+  message(STATUS "No frontend sources yet (src/frontend/**/*.cpp): clonk4 is not built")
+endif()
+
+# Header check for the frontend: stdafx.h and every app header must
+# compile together (an object library, nothing is linked).
+add_library(clonk4fe-headers OBJECT tests/frontend_headers_compile.cpp)
+target_include_directories(clonk4fe-headers PRIVATE ${FRONTEND_INCLUDES}
+  src/platform src/standard src/engine)
+target_compile_options(clonk4fe-headers PRIVATE ${FRONTEND_OPTIONS})
+target_link_libraries(clonk4fe-headers PRIVATE SDL2::SDL2)
