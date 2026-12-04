@@ -118,20 +118,23 @@ BOOL C4PXSSystem::Initialized;                   // 4.07: 0x49b718
 
 int SolidMaskPutCount=0;                     // 4.07: 0x44c98c (also shown as a debug statistic; dedupe with F6 if it declares it)
 
-// 4.07?: values from Planet's C4Movement.cpp; the 4.07 initializer was not recovered
-FIXED FRedirect=ftofix(0.5);                 // 4.07: 0x494360
-FIXED FloatAccel=ftofix(0.1);                // 4.07: 0x494364
-FIXED SwimAccel=ftofix(0.2);                 // 4.07: 0x494368
-FIXED WalkAccel=ftofix(0.5);                 // 4.07: 0x49436c
-FIXED HitSpeed4=ftofix(8.0);                 // 4.07: 0x494370
-FIXED HitSpeed1=ftofix(1.5);                 // 4.07: 0x494374
-FIXED HitSpeed2=ftofix(2.0);                 // 4.07: 0x494378
-FIXED HitSpeed3=ftofix(6.0);                 // 4.07: 0x49437c
-FIXED GravAccel=ftofix(0.2);                 // 4.07: 0x494380
-FIXED FFriction=ftofix(0.3);                 // 4.07: 0x494384
-FIXED FloatFriction=ftofix(0.02);            // 4.07: 0x494388
-FIXED FixFullCircle=ftofix(360.0);           // 4.07: 0x49438c
-FIXED FixHalfCircle=ftofix(180.0);           // 4.07: 0x494390
+// 4.07: the values the static initializers 0x41ea30..0x41eb90 store.
+// Plain constants: FloatAccel was computed as GravAccel/2 at run time
+// (0x1999, not ftofix(0.1)=0x199a), and the order of static
+// initialization across files is not defined.
+FIXED FRedirect=0x8000;                      // 4.07: 0x494360 (0.5)
+FIXED FloatAccel=0x1999;                     // 4.07: 0x494364 (GravAccel/2)
+FIXED SwimAccel=0x3333;                      // 4.07: 0x494368 (0.2)
+FIXED WalkAccel=0x8000;                      // 4.07: 0x49436c (0.5)
+FIXED HitSpeed4=0x80000;                     // 4.07: 0x494370 (8.0)
+FIXED HitSpeed1=0x18000;                     // 4.07: 0x494374 (1.5)
+FIXED HitSpeed2=0x20000;                     // 4.07: 0x494378 (2.0)
+FIXED HitSpeed3=0x60000;                     // 4.07: 0x49437c (6.0)
+FIXED GravAccel=0x3333;                      // 4.07: 0x494380 (0.2)
+FIXED FFriction=0x4ccd;                      // 4.07: 0x494384 (0.3)
+FIXED FloatFriction=0x51f;                   // 4.07: 0x494388 (0.02)
+FIXED FixFullCircle=0x1680000;               // 4.07: 0x49438c (360)
+FIXED FixHalfCircle=0xb40000;                // 4.07: 0x494390 (180)
 
 C4ID ListIDBuffer[C4ObjectList_MaxListID];   // 4.07: 0x4960d8
 

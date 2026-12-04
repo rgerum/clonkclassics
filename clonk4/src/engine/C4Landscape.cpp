@@ -610,7 +610,8 @@ void C4Landscape::ShakeFree(int tx, int ty, int rad)
 
 // 4.07: 0x4131b0
 // 4.07: no digging object and no material cast; counts into DigMatCount.
-void C4Landscape::DigFreeRect(int tx, int ty, int wdt, int hgt)
+// The callers pass a fifth argument (Planet's fRequest), which is unused.
+void C4Landscape::DigFreeRect(int tx, int ty, int wdt, int hgt, BOOL fRequest)
 	{
 	// Dig free pixels
 	int cx,cy,iMaterial;

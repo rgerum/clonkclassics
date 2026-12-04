@@ -29,7 +29,7 @@ int Com2MenuCom(int iCom);
 
 // Planet's C4Player::ObjectCom/ObjectCommand; in 4.07 cdecl functions on the player index.
 // 4.07: 0x40d7c0 (TSV: C4Player::ObjectCom)
-BOOL PlayerObjectCom(int iPlr, BYTE byCom);
+BOOL PlayerObjectCom(int iPlr, BYTE byCom, int iData); // iData goes to C4Object::DirectCom (C4Player::DirectCom passes -1)
 // Throw and Jump go (as AddCommand) to all selected crew near the cursor, the others (SetCommand) to all selected crew but pTarget.
 // 4.07: 0x40d850 (TSV: C4Player::ObjectCommand)
 BOOL PlayerObjectCommand(int iPlr, int iCommand, C4Object *pTarget, int iTx, int iTy);
@@ -39,9 +39,9 @@ BOOL ObjectActionWalk(C4Object *cObj);
 // 4.07: 0x423210
 BOOL ObjectActionStand(C4Object *cObj);
 // 4.07: 0x423230 (4.07: no return value)
-void ObjectActionJump(C4Object *cObj, FIXED xdir, FIXED ydir);
+BOOL ObjectActionJump(C4Object *cObj, FIXED xdir, FIXED ydir); // returns SetActionByName's result (eax)
 // 4.07: 0x423270 (4.07: no return value)
-void ObjectActionDive(C4Object *cObj, FIXED xdir, FIXED ydir);
+BOOL ObjectActionDive(C4Object *cObj, FIXED xdir, FIXED ydir); // returns SetActionByName's result (eax)
 // 4.07: 0x4232b0
 BOOL ObjectActionTumble(C4Object *cObj, int dir, FIXED xdir, FIXED ydir);
 // 4.07: 0x4232f0
@@ -84,7 +84,7 @@ BOOL ObjectComGrab(C4Object *cObj, C4Object *pTarget);
 // 4.07: 0x423860
 BOOL ObjectComUnGrab(C4Object *cObj);
 // 4.07: 0x4238e0
-void ObjectComJump(C4Object *cObj);
+BOOL ObjectComJump(C4Object *cObj); // the result of ObjectActionJump/ObjectActionDive
 // 4.07: 0x423a20
 void ObjectComLetGo(C4Object *cObj, int xdirf);
 // 4.07: 0x423a40

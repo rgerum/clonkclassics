@@ -11,21 +11,6 @@
 // 4.07: the categories of the get, sell and activate menus (GetListID)
 const DWORD C4D_ListCategory = C4D_StaticBack | C4D_Structure | C4D_Vehicle | C4D_Object | C4D_TradeLiving; // 0x10017
 
-// Line types (C4Def::Line) and line connections (C4Def::LineConnect)
-const int C4D_Line_Power  = 1,
-          C4D_Line_Source = 2,
-          C4D_Line_Drain  = 3;
-
-const DWORD C4D_Power_Input    =  1,
-            C4D_Power_Output   =  2,
-            C4D_Liquid_Input   =  4,
-            C4D_Liquid_Output  =  8,
-            C4D_Power_Consumer = 32,
-            C4D_Liquid_Pump    = 64;
-
-const DWORD C4D_Grab_Put = 1,
-            C4D_Grab_Get = 2;
-
 const int CornerRange = 7;
 
 //--------------------------------- Actions ---------------------------------------------
@@ -47,19 +32,21 @@ BOOL ObjectActionStand(C4Object *cObj)
   }
 
 // 4.07: 0x423230
-void ObjectActionJump(C4Object *cObj, FIXED xdir, FIXED ydir)
+BOOL ObjectActionJump(C4Object *cObj, FIXED xdir, FIXED ydir)
   {
-  if (!cObj->SetActionByName("Jump")) return;
+  if (!cObj->SetActionByName("Jump")) return FALSE;
   cObj->xdir=xdir; cObj->ydir=ydir;
   cObj->Mobile=1;
+  return TRUE;
   }
 
 // 4.07: 0x423270
-void ObjectActionDive(C4Object *cObj, FIXED xdir, FIXED ydir)
+BOOL ObjectActionDive(C4Object *cObj, FIXED xdir, FIXED ydir)
   {
-  if (!cObj->SetActionByName("Dive")) return;
+  if (!cObj->SetActionByName("Dive")) return FALSE;
   cObj->xdir=xdir; cObj->ydir=ydir;
   cObj->Mobile=1;
+  return TRUE;
   }
 
 // 4.07: 0x4232b0
@@ -283,7 +270,7 @@ BOOL ObjectComUnGrab(C4Object *cObj)
   }
 
 // 4.07: 0x4238e0
-void ObjectComJump(C4Object *cObj) // by ObjectComUp, C4Command::Exit, C4Command::Jump
+BOOL ObjectComJump(C4Object *cObj) // by ObjectComUp, C4Command::Exit, C4Command::Jump
   {
   // 4.07: no DFA_WALK check
   // Calculate direction & forces
@@ -300,9 +287,9 @@ void ObjectComJump(C4Object *cObj) // by ObjectComUp, C4Command::Exit, C4Command
     }
   // Try dive
   if (SimFlightHitsLiquid(cObj->fix_x,cObj->fix_y,TXDir,-iPhysicalJump))
-    { ObjectActionDive(cObj,TXDir,-iPhysicalJump); return; }
+    return ObjectActionDive(cObj,TXDir,-iPhysicalJump);
   // Regular jump
-  ObjectActionJump(cObj,TXDir,-iPhysicalJump);
+  return ObjectActionJump(cObj,TXDir,-iPhysicalJump);
   }
 
 // 4.07: 0x423a20
@@ -970,30 +957,23 @@ int Com2MenuCom(int iCom)
 //------------------------------- Object control ----------------------------------------
 
 // 4.07: 0x40c260
-int C4Object::CallControl(C4Object *cObj, BYTE byCom, int iData)
+C4Value C4Object::CallControl(C4Object *cObj, BYTE byCom, C4Value iData)
   {
   if (!cObj) return 0;
   sprintf(OSTR,"Control%s",ComName(byCom));
-  return (int) cObj->Call(OSTR,iData);
+  return cObj->Call(OSTR,iData);
   }
 
 // 4.07: 0x40c2b0
-int C4Object::ContainedControl(C4Object *cObj, BYTE byCom, int iData)
+C4Value C4Object::ContainedControl(C4Object *cObj, BYTE byCom, C4Value iData)
   {
   if (!cObj) return 0;
   sprintf(OSTR,"Contained%s",ComName(byCom));
-  return (int) cObj->Call(OSTR,iData);
-  }
-
-// Port: DirectCom passes the controlling object as the call's iData
-// parameter (an int in C4Object.h); see the report about widening it.
-static inline int ObjParam(C4Object *pObj)
-  {
-  return (int)(intptr_t)pObj; // Port: 4.07 passes the pointer as a 32-bit int
+  return cObj->Call(OSTR,iData);
   }
 
 // 4.07: 0x40ccf0
-void C4Object::DirectCom(C4Object *cObj, BYTE byCom)
+void C4Object::DirectCom(C4Object *cObj, BYTE byCom, int iData)
   {
   // Experience every fifth control
   if (cObj->Info)
@@ -1120,7 +1100,7 @@ void C4Object::DirectCom(C4Object *cObj, BYTE byCom)
             cObj->ActivateMenu(C4MN_Sell);
         break;
       }
-    ContainedControl(cObj->Contained,byCom,ObjParam(cObj));
+    ContainedControl(cObj->Contained,byCom,(C4Value)cObj);
     return;
     }
 
@@ -1224,7 +1204,7 @@ void C4Object::DirectCom(C4Object *cObj, BYTE byCom)
         case COM_Down_D: PlayerObjectCommand(cObj->Owner,C4CMD_UnGrab,NULL,0,0); break;
         }
       // Control by pushed object
-      CallControl(cObj->Action.Target,byCom,ObjParam(cObj));
+      CallControl(cObj->Action.Target,byCom,(C4Value)cObj);
       break;
     case DFA_CHOP:
       if (byCom==COM_Down) ObjectComStop(cObj);
@@ -1243,7 +1223,7 @@ void C4Object::DirectCom(C4Object *cObj, BYTE byCom)
 //------------------------------- Player control ----------------------------------------
 
 // 4.07: 0x40d7c0 (TSV: C4Player::ObjectCom)
-BOOL PlayerObjectCom(int iPlr, BYTE byCom)
+BOOL PlayerObjectCom(int iPlr, BYTE byCom, int iData)
   {
   if (!ValidPlr(iPlr)) return FALSE;
   C4Player *pPlr=&Game.Players[iPlr];
@@ -1256,7 +1236,7 @@ BOOL PlayerObjectCom(int iPlr, BYTE byCom)
   if (!(byCom & (COM_Single | COM_Double)))
     C4Player::UpdateSelectionToggleStatus(iPlr);
   // Cursor object com
-  if (pPlr->Cursor) C4Object::DirectCom(pPlr->Cursor,byCom);
+  if (pPlr->Cursor) C4Object::DirectCom(pPlr->Cursor,byCom,iData);
   return TRUE;
   }
 

@@ -13,9 +13,6 @@
 
 #include <C4Include.h>
 
-// Planet's C4D_Power_Consumer line connect flag (C4DefCore::LineConnect)
-static const int C4D_Power_Consumer = 32;
-
 // Script value helpers. Port: C4Value is intptr_t; int results are stored
 // sign-extended, so int and C4ID values compare as they did in 32 bit.
 #define VALUE(x)   ((C4Value)(x))
@@ -160,11 +157,7 @@ C4Value FnPunch(C4FNPARS)
 C4Value FnJump(C4FNPARS)
 	{
 	if (!cthr->cObj) return FALSE;
-	ObjectComJump(cthr->cObj);
-	// 4.07?: returns what ObjectComJump returns (the result of
-	// ObjectActionJump/ObjectActionDive); C4ObjectCom.h declares it void.
-	// The original scripts only use Jump() as a statement.
-	return TRUE;
+	return ObjectComJump(cthr->cObj);
 	}
 
 // 4.07: 0x4296f0
@@ -1127,7 +1120,7 @@ C4Value FnDigFree(C4FNPARS)
 C4Value FnDigFreeRect(C4FNPARS)
 	{
 	// 4.07?: passes a fifth argument 0 (C4Landscape.h declares four)
-	C4Landscape::DigFreeRect((int)par0,(int)par1,(int)par2,(int)par3);
+	C4Landscape::DigFreeRect((int)par0,(int)par1,(int)par2,(int)par3,FALSE);
 	return TRUE;
 	}
 

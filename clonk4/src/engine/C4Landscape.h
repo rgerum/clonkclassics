@@ -96,7 +96,7 @@ class C4Landscape
     // 4.07: 0x413130
     static void ShakeFree(int tx, int ty, int rad);
     // 4.07: 0x4131b0
-    static void DigFreeRect(int tx, int ty, int wdt, int hgt);
+    static void DigFreeRect(int tx, int ty, int wdt, int hgt, BOOL fRequest); // fRequest: Planet's dig request (Action.Data); passed, but 4.07 never reads it
     // 4.07: 0x413210
     static void DigFreeMat(int tx, int ty, int wdt, int hgt, int mat);
     // 4.07: 0x413440

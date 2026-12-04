@@ -137,11 +137,12 @@ class C4Object
     static void SetCommand(C4Object *cObj, int iCommand, C4Object *pTarget=NULL, int iTx=0, int iTy=0);
     // Control (C4ObjectCom.cpp)
     // 4.07: 0x40c260 (cdecl; "Control%s" call, returns the call result)
-    static int CallControl(C4Object *cObj, BYTE byCom, int iData=0);
+    static C4Value CallControl(C4Object *cObj, BYTE byCom, C4Value iData=0); // Port: C4Value (4.07: int), DirectCom passes an object
     // 4.07: 0x40c2b0 (cdecl; "Contained%s" call on cObj)
-    static int ContainedControl(C4Object *cObj, BYTE byCom, int iData=0);
-    // 4.07: 0x40ccf0 (cdecl; menu handling for menu types 1..11, then contained/regular coms)
-    static void DirectCom(C4Object *cObj, BYTE byCom);
+    static C4Value ContainedControl(C4Object *cObj, BYTE byCom, C4Value iData=0); // Port: C4Value (4.07: int), DirectCom passes an object
+    // 4.07: 0x40ccf0 (cdecl; menu handling for menu types 1..11, then contained/regular coms;
+    // iData is passed by PlayerObjectCom, but 4.07 never reads it)
+    static void DirectCom(C4Object *cObj, BYTE byCom, int iData);
     // Drawing (C4Object.cpp; draws into the current viewport, see C4Viewport.h)
     // 4.07: 0x41ab80 (cdecl)
     static void DrawLine(C4Object *cObj);

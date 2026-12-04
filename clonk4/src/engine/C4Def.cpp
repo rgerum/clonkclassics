@@ -227,9 +227,7 @@ BOOL C4Def::Load(C4Group &hGroup, const char *szName, DWORD dwLoadWhat, const ch
 			}
 
 	// Name in the language ("DE:Name" lines)
-	// Port: 4.07 LoadEntry's buffer has no terminating zero (SSearch reads
-	// on into the heap); loaded with one here.
-	if (hDef.AccessEntry("Names.txt",&iSize,NULL) && (pBuf=new char[iSize+1]) && (hDef.Read(pBuf,iSize) || (delete [] pBuf,FALSE)) && ((pBuf[iSize]=0),TRUE))
+	if (hDef.LoadEntry("Names.txt",(BYTE**)&pBuf,NULL))
 		{
 		SCopyL(szLanguage,szBuf,2);
 		SAppend(":",szBuf);

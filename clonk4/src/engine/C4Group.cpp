@@ -1120,7 +1120,11 @@ BOOL C4Group::LoadEntry(const char *szEntryName, BYTE **lpbpBuf, int *ipSize)
   // Access entry, allocate buffer, read data
   (*lpbpBuf)=NULL; if (ipSize) *ipSize=0;
   if (!AccessEntry(szEntryName,&size)) return Error("LoadEntry: Not found");
-  if (!(*lpbpBuf = new BYTE [size])) return Error("LoadEntry: Insufficient memory");
+  // Port: one zero byte more. 4.07 gave the buffer without a terminating
+  // zero, and several callers parse it as a string (heap luck in 1998).
+  // The size and the data are unchanged.
+  if (!(*lpbpBuf = new BYTE [size+1])) return Error("LoadEntry: Insufficient memory");
+  (*lpbpBuf)[size]=0;
   if (!Read(*lpbpBuf,size)) return Error("LoadEntry: Reading error"); // 4.07 bug: keeps the buffer
 
   if (ipSize) *ipSize=size;

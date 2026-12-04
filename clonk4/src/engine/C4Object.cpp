@@ -51,17 +51,6 @@ static inline BOOL ObjGBackLiquid(int x, int y)
   return (dens>=C4M_Liquid) && (dens<C4M_Solid);
   }
 
-// Port: ObjectActionJump (C4ObjectCom.h, package 6) is declared void, but
-// 4.07 returns SetActionByName's result in eax and NoAttachAction tests it.
-// Until that header returns BOOL, this is the same code with the result.
-static BOOL ObjectActionJumpResult(C4Object *cObj, FIXED xdir, FIXED ydir)
-  {
-  if (!cObj->SetActionByName("Jump")) return FALSE;
-  cObj->xdir=xdir; cObj->ydir=ydir;
-  cObj->Mobile=1;
-  return TRUE;
-  }
-
 // 4.07: file-static globals at 0x44b5a4 (iPushDistance) and 0x44b5a0
 // (iPushRange), set by the PUSH procedure. Planet has them as locals of
 // ExecAction.
@@ -215,9 +204,9 @@ void NoAttachAction(C4Object *cObj)
       if (cObj->Action.ComDir==COMD_Stop)
         {
         if (cObj->Action.Dir==DIR_Left)
-          { if (ObjectActionJumpResult(cObj,itofix(1),0)) return; }
+          { if (ObjectActionJump(cObj,itofix(1),0)) return; }
         else
-          { if (ObjectActionJumpResult(cObj,itofix(-1),0)) return; }
+          { if (ObjectActionJump(cObj,itofix(-1),0)) return; }
         }
       }
     // Else jump (4.07: no GrabLost for DFA_PUSH)

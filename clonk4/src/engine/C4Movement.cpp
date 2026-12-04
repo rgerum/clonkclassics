@@ -10,14 +10,6 @@
 
 #include <C4LandscapeInline.h>
 
-// 4.07: Planet's C4Def.h values of BorderBound (not in the 4.07 headers yet)
-namespace
-{
-const int C4D_Border_Sides  = 1,
-          C4D_Border_Top    = 2,
-          C4D_Border_Bottom = 4;
-}
-
 /* Some helper functions */
 
 // 4.07: 0x41ebb0
@@ -168,7 +160,7 @@ void C4Object::DoMovement()
 			if (Def->ActMap[Action.Act].DigFree==1)
 				{
         ctcox=fixtoi(fix_x+xdir); ctcoy=fixtoi(fix_y+ydir);
-        C4Landscape::DigFreeRect(ctcox+Shape.x,ctcoy+Shape.y,Shape.Wdt,Shape.Hgt);
+        C4Landscape::DigFreeRect(ctcox+Shape.x,ctcoy+Shape.y,Shape.Wdt,Shape.Hgt,Action.Data);
 				}
 			// Free size round (variable size)
 			// 4.07: no Con scaling of the radius

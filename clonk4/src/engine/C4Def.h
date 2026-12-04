@@ -55,6 +55,28 @@ const DWORD C4D_None           =    0,
 						C4D_TradeLiving			 =	1<<16,
 						C4D_Magic            =	1<<17;
 
+// Grab (C4DefCore::GrabPutGet), border (BorderBound), line types (Line)
+// and line connections (LineConnect): Planet's values, which the 4.07
+// code and data use.
+const DWORD C4D_Grab_Put = 1,
+            C4D_Grab_Get = 2,
+
+            C4D_Border_Sides  = 1,
+            C4D_Border_Top    = 2,
+            C4D_Border_Bottom = 4,
+
+            C4D_Line_Power  = 1,
+            C4D_Line_Source = 2,
+            C4D_Line_Drain  = 3,
+
+            C4D_Power_Input     =  1,
+            C4D_Power_Output    =  2,
+            C4D_Liquid_Input    =  4,
+            C4D_Liquid_Output   =  8,
+            C4D_Power_Generator = 16,
+            C4D_Power_Consumer  = 32,
+            C4D_Liquid_Pump     = 64;
+
 const int ActIdle=-1;
 const int ActHold=-2;
 

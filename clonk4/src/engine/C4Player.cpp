@@ -10,10 +10,6 @@
 
 #include <time.h>
 
-// Planet's C4D_Power_* line connect flags (C4DefCore::LineConnect)
-static const int C4D_Power_Generator = 16,
-                 C4D_Power_Consumer  = 32;
-
 // 4.07 inlines Random as rand()%iRange.
 static inline int Random(int iRange)
 	{
@@ -776,8 +772,7 @@ void C4Player::DirectCom(int iPlr, BYTE byCom)
 		case COM_CursorRight: CursorRight(iPlr); break;
 		case COM_CursorToggle: CursorToggle(iPlr); break;
 		case COM_CursorToggle_D: SelectAllCrew(iPlr); break;
-		// 4.07: also passes a third argument -1 (C4ObjectCom.h declares two)
-		default: PlayerObjectCom(iPlr,byCom); break;
+		default: PlayerObjectCom(iPlr,byCom,-1); break;
 		}
 	}
 

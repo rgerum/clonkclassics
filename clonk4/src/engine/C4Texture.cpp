@@ -65,11 +65,6 @@ int C4TextureMap::LoadMap(C4Group &hGroup, const char *szEntryName)
   int iSize;
   // Load text file into memory
   if (!hGroup.LoadEntry(szEntryName,&bpMap,&iSize)) return 0;
-  // Port: 4.07's LoadEntry does not terminate the text and SCopySegment
-  // reads past the buffer's end; copy it into a terminated buffer.
-  BYTE *bpText=new BYTE [iSize+1];
-  memcpy(bpText,bpMap,iSize); bpText[iSize]=0;
-  delete [] bpMap; bpMap=bpText;
   // Scan text buffer lines
   for (cnt=0; SCopySegment((char*)bpMap,cnt,szLine,0x0A,100); cnt++)
     if ( (szLine[0]!='#') && (SCharCount('=',szLine)==1) )

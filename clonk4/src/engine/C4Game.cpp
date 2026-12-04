@@ -32,20 +32,6 @@ static inline int MatDensity(int mat)
 	return Game.Material.Map[mat].Density;
 	}
 
-// Port: C4Group::LoadEntry gives a buffer without terminating zero (as in
-// 4.07, where the text functions read on into the heap). Text entries are
-// loaded with a zero here. The buffer is new[] like LoadEntry's.
-static BOOL LoadEntryString(C4Group &hGroup, const char *szEntryName, char **lpbpBuf)
-	{
-	int iSize;
-	*lpbpBuf=NULL;
-	if (!hGroup.AccessEntry(szEntryName,&iSize)) return FALSE;
-	if (!(*lpbpBuf=new char[iSize+1])) return FALSE;
-	if (!hGroup.Read(*lpbpBuf,iSize)) { delete [] *lpbpBuf; *lpbpBuf=NULL; return FALSE; }
-	(*lpbpBuf)[iSize]=0;
-	return TRUE;
-	}
-
 //------------------------------------ Keyboard --------------------------------------------
 
 // 4.07: 0x40dcf0
@@ -234,7 +220,7 @@ BOOL C4Game::OpenScenario(const char *szFilename)
 
 	// Title: the core's, or the language line ("DE:Title") of Title.txt
 	SCopy(C4S.Head.Title,ScenarioTitle);
-	if (LoadEntryString(ScenarioFile,"Title.txt",&pBuf))
+	if (ScenarioFile.LoadEntry("Title.txt",(BYTE**)&pBuf,NULL))
 		{
 		char szLang[3+1];
 		const char *cpTitle;
@@ -249,15 +235,15 @@ BOOL C4Game::OpenScenario(const char *szFilename)
 	if (!Script)
 		{
 		sprintf(OSTR,"C4Script%s.c",Config.Language);
-		if (!LoadEntryString(ScenarioFile,OSTR,&Script))
-			LoadEntryString(ScenarioFile,"C4Script*.c",&Script);
+		if (!ScenarioFile.LoadEntry(OSTR,(BYTE**)&Script,NULL))
+			ScenarioFile.LoadEntry("C4Script*.c",(BYTE**)&Script,NULL);
 		}
 	// Recording: append to the record script
 	else
 		{
 		sprintf(OSTR,"C4Script%s.c",Config.Language);
-		if (!LoadEntryString(ScenarioFile,OSTR,&pBuf))
-			LoadEntryString(ScenarioFile,"C4Script*.c",&pBuf);
+		if (!ScenarioFile.LoadEntry(OSTR,(BYTE**)&pBuf,NULL))
+			ScenarioFile.LoadEntry("C4Script*.c",(BYTE**)&pBuf,NULL);
 		// 4.07 bug: no check against RecordScriptSize
 		SAppend(pBuf,Script);
 		if (pBuf) delete [] pBuf;
@@ -703,7 +689,7 @@ C4Object* C4Game::CreateObjectConstruction(C4ID id, int iOwner, int iX, int iBY,
 	if (fTerrain)
 		{
 		// Clear site background
-		C4Landscape::DigFreeRect(dx,dy,dwdt,dhgt);
+		C4Landscape::DigFreeRect(dx,dy,dwdt,dhgt,FALSE);
 		// Raise Terrain
 		C4Landscape::RaiseTerrain(dx,dy+dhgt,dwdt);
 		// Basement
