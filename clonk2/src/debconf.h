@@ -60,8 +60,14 @@ BYTE SaveConfig(void)
   return 1;
   }
 
+// Port: the game is free now and starts registered. With --shareware it
+// behaves like the 1994 shareware version (time limit, no saving, only the
+// "Debakel" scenarios until the password is entered).
+BYTE Shareware=0;
+
 BYTE Regd(void)
   {
+  if (!Shareware) return 1;
   if (conf.regd==3222987523) return 1;
   return 0;
   }

@@ -53,12 +53,13 @@ for data in, in this order:
   menu. `debakel-setup` redefines the keys.
 * F11 or Alt+Enter toggles full screen.
 
-The game is the original shareware version 1.0. Unregistered, it limits the
-playing time, saving games, and the scenarios other than the three "Debakel"
-ones. Each of those places offers to enter the password (for example
-*Optionen* → *Spielstand speichern* on the map). The password,
-`HERRDESDEBAKELS`, is in the published source. The registration is stored
-in `DEBAKEL.CFG`.
+The game is the shareware version 1.0, but it starts registered: it is free
+now. `./build/debakel --shareware` plays the historic shareware version,
+with the notice at start, nag messages, limited playing time, no saving and
+only the three "Debakel" scenarios. The game offers to enter the password at
+the locked features; it is `HERRDESDEBAKELS` (in the published source).
+Entering it stores the registration in `DEBAKEL.CFG`, so later
+`--shareware` runs count as registered too.
 
 ## Files
 

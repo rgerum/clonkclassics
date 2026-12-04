@@ -2357,8 +2357,12 @@ void MainPrg(void)
 
 static void QuitSave(void) { SaveConfig(); } // Port: closing the window keeps the configuration
 
-int main(int, char **) // Port: int main
+int main(int argc, char **argv) // Port: int main
   {
+  for (int cnt=1; cnt<argc; cnt++) // Port: command line
+    if (DLSEqual(argv[cnt],"--shareware") && !argv[cnt][11]) Shareware=1;
+    else if (DLSEqual(argv[cnt],"-psn")) ; // macOS Finder process serial number
+    else { printf("Usage: debakel [--shareware]\n  --shareware  play the original shareware version\n"); return 1; }
   if (!LoadConfig()) DefConfig(1);
   DLSetQuitHook(QuitSave); // Port
   if (InitSVI(1))
