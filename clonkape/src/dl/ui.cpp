@@ -1134,7 +1134,7 @@ void Help(void)
     {
     clink=flink=nullptr;
     Capitalize(cindex);
-    DLBoxF(21,38,299,159,0); // BGC
+    DLBoxF(21,38,299,159,WB1);
     SOut(cindex+1,22,39,WT1,-1,0);
     DLFrameF(21,45,299,45,WB2);
     if (!SearchFile(HelpFile,cindex))
