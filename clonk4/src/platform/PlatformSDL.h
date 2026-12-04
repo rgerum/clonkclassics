@@ -19,6 +19,11 @@
 // display mode; InitDirectDraw sets the resolution). Returns NULL on failure.
 HWND PlatformCreateMainWindow(const char *szTitle);
 void PlatformDestroyMainWindow();
+
+// Graphics package: sets the window icon (and on macOS the Dock icon) from
+// icon group iIconId in the resources of hInst (LoadResourceModule), as
+// 4.07's RegisterClassEx did with LoadIcon(hInst,MAKEINTRESOURCE(iIconId)).
+void PlatformSetMainWindowIcon(HINSTANCE hInst, int iIconId);
 // Graphics package: shows changes to the primary surface that are still
 // waiting (drawing into the visible primary outside PageFlip is shown at
 // most once per frame). The event pump calls it when it is idle, and with

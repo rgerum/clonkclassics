@@ -17,6 +17,7 @@
 #include <StdDDrawPort.h>
 
 #include <SDL.h>
+#include <StdResStr.h>
 
 static SDL_Window *VideoWindow=NULL;
 static SDL_Renderer *VideoRenderer=NULL;
@@ -155,4 +156,55 @@ void PlatformVideoRefresh(BOOL fRedraw)
   {
   if (VideoPending) VideoPresent(VideoPending);
   else if (fRedraw && VideoLastPrimary) VideoPresent(VideoLastPrimary);
+  }
+
+// Port: LoadIcon for the window class. A group icon (RT_GROUP_ICON 14) lists
+// its images (RT_ICON 3); the largest is decoded (1/4/8-bit DIB with the
+// AND mask) and enlarged 4x without smoothing, so the 1998 pixel art stays
+// crisp as the macOS Dock icon.
+void PlatformSetMainWindowIcon(HINSTANCE hInst, int iIconId)
+  {
+  if (!VideoWindow || !hInst) return;
+  DWORD dwSize=0;
+  const BYTE *pGroup=StdFindResource(hInst,(const char*)(uintptr_t)iIconId,(const char*)(uintptr_t)14,&dwSize);
+  if (!pGroup || dwSize<6) return;
+  int iCount=pGroup[4]|(pGroup[5]<<8), iBest=-1, iBestWdt=0;
+  for (int i=0; i<iCount && 6+14*(i+1)<=(int)dwSize; i++)
+    {
+    const BYTE *pEntry=pGroup+6+14*i;
+    int iWdt=pEntry[0] ? pEntry[0] : 256;
+    if (iWdt>iBestWdt) { iBestWdt=iWdt; iBest=pEntry[12]|(pEntry[13]<<8); }
+    }
+  if (iBest<0) return;
+  const BYTE *pDib=StdFindResource(hInst,(const char*)(uintptr_t)iBest,(const char*)(uintptr_t)3,&dwSize);
+  if (!pDib || dwSize<40) return;
+  int32_t iHdr,iWdt,iHgt2; uint16_t wBpp; uint32_t dwColors;
+  memcpy(&iHdr,pDib,4); memcpy(&iWdt,pDib+4,4); memcpy(&iHgt2,pDib+8,4);
+  memcpy(&wBpp,pDib+14,2); memcpy(&dwColors,pDib+32,4);
+  int iHgt=iHgt2/2;
+  if (iWdt<=0 || iHgt<=0 || iWdt>256 || iHgt>256 || (wBpp!=1 && wBpp!=4 && wBpp!=8)) return;
+  if (!dwColors) dwColors=1u<<wBpp;
+  const BYTE *pPal=pDib+iHdr;
+  const BYTE *pXor=pPal+4*dwColors;
+  int iXorStride=((iWdt*wBpp+31)/32)*4, iAndStride=((iWdt+31)/32)*4;
+  const BYTE *pAnd=pXor+iXorStride*iHgt;
+  if (pAnd+iAndStride*iHgt>pDib+dwSize) return;
+  const int iZoom=4;
+  SDL_Surface *pSfc=SDL_CreateRGBSurfaceWithFormat(0,iWdt*iZoom,iHgt*iZoom,32,SDL_PIXELFORMAT_ARGB8888);
+  if (!pSfc) return;
+  for (int y=0; y<pSfc->h; y++)
+    {
+    Uint32 *pRow=(Uint32*)((Uint8*)pSfc->pixels+y*pSfc->pitch);
+    int sy=iHgt-1-y/iZoom; // DIBs are stored bottom-up
+    for (int x=0; x<pSfc->w; x++)
+      {
+      int sx=x/iZoom, iBit=sx*wBpp;
+      int iIndex=(pXor[sy*iXorStride+iBit/8]>>(8-wBpp-iBit%8))&((1<<wBpp)-1);
+      BOOL fTransparent=(pAnd[sy*iAndStride+sx/8]>>(7-sx%8))&1;
+      const BYTE *pCol=pPal+4*iIndex;
+      pRow[x]=fTransparent ? 0 : (0xFF000000u|(pCol[2]<<16)|(pCol[1]<<8)|pCol[0]);
+      }
+    }
+  SDL_SetWindowIcon(VideoWindow,pSfc);
+  SDL_FreeSurface(pSfc);
   }

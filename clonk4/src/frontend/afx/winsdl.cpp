@@ -82,6 +82,32 @@ void AfxDeinitVideo()
   SDL_Quit();
   }
 
+// Port: the icon the main window got with WM_SETICON (CMainDlg sets icon 155,
+// the "C4" logo) becomes the SDL window icon, which on macOS is also the Dock
+// icon. The 32x32 16-colour icon is enlarged 4x without smoothing, so the
+// Dock shows crisp pixels instead of a blurred picture.
+static void ApplyWindowIcon(HICON hIcon)
+  {
+  static HICON hApplied = NULL;
+  if (!hIcon || hIcon == hApplied || !hIcon->pImage) return;
+  hApplied = hIcon;
+  const int iZoom = 4;
+  const AfxSurface *pImg = hIcon->pImage;
+  SDL_Surface *pSfc = SDL_CreateRGBSurfaceWithFormat(0, pImg->Wdt * iZoom, pImg->Hgt * iZoom, 32, SDL_PIXELFORMAT_ARGB8888);
+  if (!pSfc) return;
+  for (int y = 0; y < pSfc->h; y++)
+    {
+    Uint32 *pRow = (Uint32 *)((Uint8 *)pSfc->pixels + y * pSfc->pitch);
+    for (int x = 0; x < pSfc->w; x++)
+      {
+      DWORD px = pImg->Pixels[(y / iZoom) * pImg->Pitch + x / iZoom];
+      pRow[x] = (px & AFX_PIXEL_TRANSPARENT) ? 0 : (0xFF000000 | (px & 0xFFFFFF));
+      }
+    }
+  SDL_SetWindowIcon(g_pWindow, pSfc);
+  SDL_FreeSurface(pSfc);
+  }
+
 void AfxUpdateMainWindow()
   {
   if (!g_pWindow) return;
@@ -101,6 +127,7 @@ void AfxUpdateMainWindow()
     SDL_SetWindowSize(g_pWindow, iWdt * g_iScale, iHgt * g_iScale);
     if (!g_fWindowShown) SDL_SetWindowPosition(g_pWindow, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
     }
+  ApplyWindowIcon(hDesktop->hIcon[1] ? hDesktop->hIcon[1] : hDesktop->hIcon[0]);
   std::string strTitle = AfxAnsiToUtf8(hDesktop->strText.c_str());
   if (strTitle != SDL_GetWindowTitle(g_pWindow)) SDL_SetWindowTitle(g_pWindow, strTitle.c_str());
   if (!g_fWindowShown)

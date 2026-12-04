@@ -195,6 +195,7 @@ BOOL InitApplication(HINSTANCE hInst, int iCmdShow, const char *szCmdLine)
   HWND hWnd=PlatformCreateMainWindow("Clonk 4 Engine");
   hMainWindow=hWnd;
   if (!hWnd) return FALSE;
+  PlatformSetMainWindowIcon(hInst,0x65);
   SetStringResource(hInst);
   // Port: ShowWindow(hWnd,iCmdShow), UpdateWindow, SetFocus
   PlatformShowCursor(FALSE);
