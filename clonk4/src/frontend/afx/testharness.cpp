@@ -18,6 +18,7 @@
                      started in (PWD)
      log:TEXT   prints "[test] TEXT"
      dump       prints the tree of visible windows
+     close      an SDL_QUIT event, as the window's close button or Cmd+Q
      quit       WM_CLOSE to every top-level window (top first), then exit(0)
    The commands run whenever the frontend waits for messages (also inside
    modal loops). Every command is logged as "[test] ..." on stdout.
@@ -376,6 +377,15 @@ BOOL AfxTestStep()
         TestLog("shot %s", cmd.strArg.c_str());
       else
         TestLog("shot %s failed", cmd.strArg.c_str());
+      }
+    else if (cmd.strName == "close")
+      {
+      TestLog("close");
+      SDL_Event ev;
+      memset(&ev, 0, sizeof(ev));
+      ev.type = SDL_QUIT;
+      SDL_PushEvent(&ev);
+      fInjected = TRUE;
       }
     else if (cmd.strName == "dump")
       {
