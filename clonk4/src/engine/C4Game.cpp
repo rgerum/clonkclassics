@@ -1182,13 +1182,15 @@ BOOL C4Game::CloseRecord()
 		}
 	else
 		fSuccess=FALSE;
-	delete pC4S;
 	// Record script
 	if (Script && (SLen(Script)>0))
 		if (!RecordFile.Add("C4Script.c",Script,SLen(Script),FALSE))
 			fSuccess=FALSE;
 	// Close
 	if (!RecordFile.Close()) fSuccess=FALSE;
+	// Port: Add keeps the core's buffer until Close writes it (4.07's
+	// stack copy lived until the end of this function)
+	delete pC4S;
 	return fSuccess;
 	}
 
