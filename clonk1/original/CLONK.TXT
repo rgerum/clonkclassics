@@ -1,0 +1,117 @@
+/* Copyright (C) 1994-2002  Matthes Bender  RedWolf Design GmbH */
+
+/* This is purely nostalgic. Use at your own risk. No support. */
+
+
+
+                        DynaLogic/298! präsentiert:
+                                    
+                                    CLONK
+
+                      Das ultimative Zwei-Spieler-Spiel
+
+                            Shareware-Version 1.0
+
+
+Allgemeines:
+
+Hallo Welt! Dies war die Shareware-Version von CLONK. Sie darf frei kopiert
+und verbreitet werden, so lange keine Änderungen an den zum Spiel gehörigen 
+Dateien oder deren Zusammenstellung vorgenommen werden. 
+
+Zum Spiel:
+
+CLONK ist ein aktionsreiches Taktik- und Geschicklichkeitsspiel für zwei oder
+mehr Spieler. Jeder Spieler steuert getrennt seinen Clonk-Captain und den 
+Rest seiner Clonk-Mannschaft. Ziel des Spiels ist es, als erster den Captain 
+des Gegners unschädlich zu machen.
+
+
+Steuerung:
+
+Hier die Standard-Tastaturbelegung (diese kann mit Hilfe des SETUP-Programms
+umdefeniert werden):
+
+               Spieler 1                      Spieler 2
+
+                Q  W  E      (Aktion)          7  8  9
+                A  S  D      (Mannschaft)      4  5  6
+                Y  X  C      (Captain)         1  2  3
+
+Taste     Bedeutung (Tasten drücken und nicht festhalten.)
+
+ Y,1      Captain marschiert nach links.
+ X,2      Captain bleibt stehen.
+ C,3      Captain marschiert nach rechts.
+ A,4      Mannschaft marschiert nach links.
+ S,5      Mannschaft versammelt sich und bleibt stehen.
+ D,6      Mannschaft marschiert nach rechts.
+ Q,7      Alle Clonks springen (in Runden, in denen gegraben werden kann).
+ W,8      Alle Clonks werfen einen Stein (wenn sie einen haben).
+ E,9      Captain beginnt zu graben (in Runden, in denen es möglich ist).
+ 
+Mit der Taste E bzw. 9 läßt man seinen Captain schräg nach unten graben.
+Anschließend kann er durch die Kommandos "Captain nach links", "Captain nach
+rechts" oder "Captain anhalten" dazu gebracht werden, horizontal nach links
+bzw. rechts zu graben oder anzuhalten.
+
+
+Einige Hinweise und Tips:
+
+- Mann-zu-Mann-Kämpfe werden automatisch ausgetragen, der Stärkere gewinnnt.
+- Immer die Übersicht behalten! Häufiges Versammeln der Mannschaft wird 
+  geraten.
+- Nicht den Captain aus den Augen verlieren, er ist nicht von den anderen
+  Clonks zu unterscheiden!
+- Nicht überlange im Wasser bleiben.
+- Das Katapult kann von jedem Clonk, der einen Stein trägt, geladen werden
+  und wird automatisch abgefeuert.
+- Clonks sind brennbar.
+- Die Energie eines jeden Clonks regeneriert sich langsam im Bereich vor
+  der Burg des jeweiligen Spielers.
+- Vorsicht beim Graben! Viele Clonks sind bereits in ihren Minen ertrunken,
+  oder sind aus zu tiefen Löchern nicht mehr herausgekommen.
+- Durch einen Gang zum rechten oder linken Bildrand kann ein Abfluß für
+  störende Wassermassen geschaffen werden. 
+- Um Steine gegen neue Clonks einzutauschen, muß man sie einfach in die dafür
+  vorgesehenen Loren werfen.
+- Ein Goldklumpen hat den Wert von vier Steinen.
+- Alte CLONK-Weisheit: Wer im Tunnel sitzt, sollte nicht mit Flintstones
+  werfen.
+- Durch geschicktes Graben können Barrieren für Monster geschaffen werden.
+
+
+Systemanforderungen:
+
+CLONK sollte auf jedem MS-DOS PC (mindestens schneller 386er) mit VGA-Karte
+laufen. Mouse und SoundBlaster (oder 100% kompatible Karten) werden unter-
+stützt.
+
+Ich kann leider keine Garantie dafür übernehmen, daß CLONK auf jedem System
+läuft. Weiterhin übernehme ich keinerlei Haftung für etwaige Schäden, die 
+durch die Benutzung des Programms entstanden sein könnten.
+
+
+Sound:
+
+Besitzer einer SoundBlaster oder einer kompatiblen Soundkarte kommen in den 
+Genuß von digitalisierten Soundeffekten. Dazu müssen im SETUP-Programm der 
+IRQ und die Port-Adresse der Karte eingestellt und mit dem Button SOUND 
+EFFECTS ON der Sound initialisiert werden. CLONK benötigt außerdem das 
+Treiberprogramm CT-VOICE.DRV, das zum Lieferumfang einer jeden SoundBlaster
+oder kompatiblen Soundkarte gehört. Es befindet sich normalerweise im 
+C:\SB\VOXKIT bzw. im C:\SBPRO\DRV Verzeichnis. Dem SETUP-Programm muß der 
+richtige Pfad- und Dateiname mitgeteilt werden, damit CLONK auf diesen 
+Treiber zugreifen kann.
+
+
+    Bitte unterstützt den Shareware-Markt und laßt CLONK registrieren!
+
+
+          
+                                Viel Spaß!
+
+
+                              DynaLogic/298!
+
+                           Bremen, im April 1994
