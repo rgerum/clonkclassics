@@ -1133,6 +1133,7 @@ int main(int argc, char **argv) // Port: int main, command line
   randomize();
   if (InitSVI("RedWolf Design CLONK A.P.E.","CLONK.HLP",0))
     {
+    DLSetWindowIcon("TITLE.AGC","CLONK-APE-SCRAM",100,52,56); // Port: the blue Clonk from the title picture
     IMsgOut("Configuration check...");
     if (!LoadConfig()) DefConfig(0);
     DLSetQuitHook(QuitSave); // Port

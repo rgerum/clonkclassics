@@ -194,6 +194,31 @@ void CloseVGA(void)
   SDL_QuitSubSystem(SDL_INIT_VIDEO);
   }
 
+// Port: DOS programs had no icon. The picture is enlarged 4 times without
+// smoothing so the desktop gets a large, sharp icon to scale down.
+void DLSetWindowIcon(const char *fname, const char *scram, int x, int y, int size)
+  {
+  std::vector<BYTE> pix;
+  BYTE pal[768];
+  WORD wdt,hgt;
+  if (!Win || LoadAGCImage(fname,pix,&wdt,&hgt,pal,scram)) return;
+  if ((x<0) || (y<0) || (size<=0) || (x+size>wdt) || (y+size>hgt)) return;
+  const int zoom=4;
+  SDL_Surface *sfc=SDL_CreateRGBSurfaceWithFormat(0,size*zoom,size*zoom,32,SDL_PIXELFORMAT_ARGB8888);
+  if (!sfc) return;
+  for (int ty=0; ty<sfc->h; ty++)
+    {
+    Uint32 *row=(Uint32*)((Uint8*)sfc->pixels+ty*sfc->pitch);
+    for (int tx=0; tx<sfc->w; tx++)
+      {
+      const BYTE *col=pal+3*pix[(y+ty/zoom)*wdt+x+tx/zoom];
+      row[tx]=0xFF000000u | ((col[0]*255/63)<<16) | ((col[1]*255/63)<<8) | (col[2]*255/63);
+      }
+    }
+  SDL_SetWindowIcon(Win,sfc);
+  SDL_FreeSurface(sfc);
+  }
+
 //--------------------------------- DAC --------------------------------------
 
 void GetDAC(int first, int num, void *bufptr)
