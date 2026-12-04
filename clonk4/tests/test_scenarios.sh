@@ -6,7 +6,7 @@
 #
 #   build dir  default build (use build-asan for the address sanitizer)
 #   frames     default 1000
-#   folders    default Missions Easy Tutorial Worlds Maps
+#   folders    default Missions Easy Tutorial Worlds Maps Demos
 #
 # Each scenario runs with Joki.c4p (and Twonky.c4p for the melees: Melee, Lake, Castle) under
 # SDL's dummy video and audio drivers, as fast as it can, with the test
@@ -15,12 +15,16 @@
 # normally, and the sanitizers (if any) report nothing. The last picture of
 # each run is saved in <build dir>/shots/scn/, the log in
 # <build dir>/scn-logs/.
+#
+# The demos (Demos.c4f) are replayed with /Replay. Their record scripts end
+# with GameOver() at the recorded frame (Settle 3229, Melee 2805, Rattle
+# 3046, Pearls 765), so a replay should end there.
 
 cd "$(dirname "$0")/.."
 BUILD=${1:-build}
 FRAMES=${2:-1000}
 shift 2 2>/dev/null
-FOLDERS=${*:-Missions Easy Tutorial Worlds Maps}
+FOLDERS=${*:-Missions Easy Tutorial Worlds Maps Demos}
 
 if [ ! -x "$BUILD/clonk4" ]; then
 	echo "clonk4 not found in $BUILD (cmake --build $BUILD)" >&2
@@ -44,8 +48,11 @@ for folder in $FOLDERS; do
 		players="Joki.c4p"
 		# The melees (Game.Mode 1) end at once with only one player
 		case "$folder/$scn" in Easy/Melee.c4s|Easy/Lake.c4s|Easy/Castle.c4s) players="Joki.c4p Twonky.c4p" ;; esac
+		# The demos bring their players
+		frames=$FRAMES
+		if [ "$folder" = Demos ]; then players="/Replay"; frames=100000; fi
 		log="scn-logs/$name.log"
-		CLONK4_FINAL_SHOT="shots/scn/$name.bmp" \
+		CLONK4_FINAL_SHOT="shots/scn/$name.bmp" CLONK4_MAX_FRAMES=$frames \
 			timeout 600 ./clonk4 "$folder.c4f\\$scn" $players >"$log" 2>&1
 		code=$?
 		result=$(grep -E '^\[test\] (quit|game over) at frame' "$log" | head -1)
