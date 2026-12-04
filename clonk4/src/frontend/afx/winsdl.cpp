@@ -901,9 +901,13 @@ int AfxPortMain(int argc, char **argv)
   HINSTANCE hInstance = (HINSTANCE)LoadLibrary("Clonk4.exe");
   std::vector<char> szCmdLine(strCmdLine.begin(), strCmdLine.end());
   szCmdLine.push_back(0);
-  int iResult = AfxWinMain(hInstance, NULL, szCmdLine.data(), SW_SHOWNORMAL);
+  // Port: 4.07's exit code was ExitInstance's m_msgCur.wParam, the wParam
+  // of the last message the modal loops retrieved (a timer ID, a key ...),
+  // because InitInstance returns FALSE. It means nothing: the port exits
+  // with 0.
+  AfxWinMain(hInstance, NULL, szCmdLine.data(), SW_SHOWNORMAL);
   AfxDeinitVideo();
-  return iResult;
+  return 0;
   }
 
 #ifndef AFX_PORT_NO_MAIN
