@@ -35,6 +35,7 @@ long Min(long val1, long val2);
 long Abs(long val);
 int  Sign(int val);
 void Toggle(BYTE &tbyte);
+void Capitalize(char *str);
 void FillMem(BYTE *bptr, DWRD cnt, BYTE val);
 void ZeroMem(BYTE *bptr, DWRD cnt);
 void MemCopy(const BYTE *fptr, BYTE *tptr, DWRD cnt);
@@ -94,6 +95,7 @@ BYTE LoadDAC(const char *fname);
 BYTE LoadPalette(const char *fname, DACARRAY *tpal, int num);
 void SetColor(BYTE col, BYTE red, BYTE green, BYTE blue);
 void FadeDAC(const DACREG *fpal, const DACREG *tpal, int wait);
+BYTE FadeDAC(const DACREG *tpal, int wait); // A.P.E.: from the current DAC, 1 if a key was hit
 
 //------------------------- VGA (4 page "mode X") ----------------------------
 
@@ -161,6 +163,7 @@ void DLSOutSF(const char *sptr, int sox, int soy, BYTE col, BYTE scol, BYTE form
 // color changes the color, form 0 left 1 center 2 right.
 BYTE COut(BYTE chr, int tx, int ty, BYTE fcol, int bcol);
 void SOut(const char *sptr, int tx, int ty, BYTE fcol, int bcol=-1, BYTE form=0);
+void SOutS(const char *sptr, int tx, int ty, BYTE fcol, BYTE scol, BYTE form=0); // with shadow
 
 //--------------------------------- SPRITE -----------------------------------
 
@@ -236,6 +239,13 @@ void IMsgOut(const char *msgt);
 BYTE InitSVI(BYTE lang=0);
 void CloseSVI(void);
 
+// SVI HyperHelp (A.P.E.): F1 in any dialog shows the help file topic named
+// by HelpIndex ("#TOPIC"); dialogs then return -4 and redraw themselves.
+extern const char *HelpIndex;
+extern BYTE HelpRunning;
+void Help(void);
+BYTE InitSVI(const char *prgname, const char *helpfile, BYTE lang=0);
+
 //--------------------------------- SOUND ------------------------------------
 
 typedef struct { void *start; DWRD size; } VOCTYPE; // raw VOC data blocks
@@ -249,6 +259,7 @@ BYTE InitSound(const char *dfname, WORD irq, WORD prt);
 void CloseSound(void);
 BYTE LoadMultiVOC(const char *fname, VOCTYPE *vptr, int vnum, const int *flens);
 void DestroyVOC(VOCTYPE *vptr);
+BYTE LoadVOC(const char *fname, VOCTYPE *vptr); // one VOC file, 0 on success
 void DoSound(VOCTYPE voc);
 
 //-------------------------------- Programs ----------------------------------

@@ -245,6 +245,25 @@ void FadeDAC(const DACREG *fpal, const DACREG *tpal, int wait)
     }
   }
 
+// The A.P.E. version (STDVGA.CPP): fades from the current DAC to tpal in 30
+// steps and stops when a key is pressed. Returns 1 if a key was pressed.
+BYTE FadeDAC(const DACREG *tpal, int wait)
+  {
+  DACARRAY fpal,crpal;
+  int cnt,cnt2,cnt3;
+  GetDAC(0,256,fpal);
+  for (cnt=0; cnt<30; cnt++)
+    {
+    for (cnt2=0; cnt2<256; cnt2++)
+      for (cnt3=0; cnt3<3; cnt3++)
+        crpal[cnt2].RGB[cnt3]=fpal[cnt2].RGB[cnt3]+((tpal[cnt2].RGB[cnt3]-fpal[cnt2].RGB[cnt3])*cnt)/30;
+    SetDAC(0,256,&crpal);
+    if (kbhit()) return 1;
+    delay(wait);
+    }
+  return 0;
+  }
+
 //------------------------------ Keyboard ------------------------------------
 
 // getch() codes as delivered by the DOS BIOS: plain characters, or 0
@@ -413,7 +432,7 @@ BYTE Mousebut(void) // a click is reported at least once even if released alread
 
 //----------------------------- Test Script ----------------------------------
 
-// CLONK2_TEST_SCRIPT holds space separated commands that are fed in as if
+// CLONKAPE_TEST_SCRIPT holds space separated commands that are fed in as if
 // typed or clicked, for automated smoke tests (works with
 // SDL_VIDEODRIVER=dummy):
 //   wait:MS  key:TEXT  enter  esc  f1 .. f10  click:X,Y  rclick:X,Y
@@ -437,7 +456,7 @@ static void SaveShot(const char *fname)
 
 static void RunTestScript(void)
   {
-  static const char *script=getenv("CLONK2_TEST_SCRIPT");
+  static const char *script=getenv("CLONKAPE_TEST_SCRIPT");
   static double resume=0;
   static BYTE release=0;
   if (release && NowMs()>=resume) { MouseBtn&=~release; release=0; }
@@ -466,7 +485,7 @@ static void RunTestScript(void)
     }
   else if (!cmd.compare(0,5,"shot:")) SaveShot(arg.c_str());
   else if (cmd=="quit") { SDL_Event ev; ev.type=SDL_QUIT; SDL_PushEvent(&ev); }
-  else if (!cmd.empty()) fprintf(stderr,"CLONK2_TEST_SCRIPT: unknown command %s\n",cmd.c_str());
+  else if (!cmd.empty()) fprintf(stderr,"CLONKAPE_TEST_SCRIPT: unknown command %s\n",cmd.c_str());
   }
 
 //-------------------------------- Events ------------------------------------

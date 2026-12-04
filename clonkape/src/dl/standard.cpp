@@ -90,6 +90,12 @@ BYTE DLSEqual(const char *str1, const char *str2) // str2 is a prefix of str1
   return 1;
   }
 
+void Capitalize(char *str)
+  {
+  for (; str && *str; str++)
+    if (Inside(*str,'a','z')) *str-=32;
+  }
+
 //--------------------------------- Clock ------------------------------------
 
 BYTE RTCTime(BYTE address)
@@ -151,7 +157,7 @@ static std::vector<std::string> SearchDirs(void)
   {
   std::vector<std::string> dirs;
   dirs.push_back(DLPrefDir());
-  if (const char *env=getenv("CLONK2_DATA"))
+  if (const char *env=getenv("CLONKAPE_DATA"))
     {
     std::string dir=env;
     if (!dir.empty() && (dir.back()!='/') && (dir.back()!='\\')) dir+='/';
@@ -271,6 +277,12 @@ BYTE DOSCreate(const char *fname, int *fhnd)
 void DOSClose(int fhnd)
   {
   if (Inside(fhnd,0,MaxFiles-1) && Files[fhnd]) { fclose(Files[fhnd]); Files[fhnd]=nullptr; }
+  }
+
+FILE *DLFileOf(int fhnd)
+  {
+  if (!Inside(fhnd,0,MaxFiles-1)) return nullptr;
+  return Files[fhnd];
   }
 
 unsigned DOSReadMax(int fhnd, void *fbuf, unsigned fbtr)

@@ -470,3 +470,10 @@ void ASprite(ASPRITE *asptr, BYTE tpage, int tx, int ty) // Port: floor division
   {
   BSprite(&(asptr->shift[tx & 3]),tpage,tx & ~3,ty);
   }
+
+// SOut with a shadow one pixel down right (A.P.E. STDVGA.CPP).
+void SOutS(const char *sptr, int tx, int ty, BYTE fcol, BYTE scol, BYTE form)
+  {
+  SOut(sptr,tx+1,ty+1,scol,-1,form);
+  SOut(sptr,tx,ty,fcol,-1,form);
+  }

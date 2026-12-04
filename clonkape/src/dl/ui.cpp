@@ -66,6 +66,9 @@ static VALBTYPE ValB[MaxValB];
 static LSTBTYPE LstB[MaxLstB];
 static TXTBTYPE TxtB[MaxTxtB];
 
+BYTE HelpRunning=0;
+const char *HelpIndex="#CONTENTS";
+
 static BYTE CBA[8];
 static BYTE CBAX,CBAY;
 
@@ -663,7 +666,8 @@ static int IcIncom(int *cicn, char *ccn, char *xxn)
       { UnmarkIcon(*cicn); NextIcDwn(cicn); MarkIcon(*cicn); rval=-2; }
     if ((iinc.xn==CRSDN) && (*cicn!=-1))
       { UnmarkIcon(*cicn); NextIcUp(cicn);  MarkIcon(*cicn); rval=-2; }
-    // Port: F1 opened the SVI help, which Debakel shipped without.
+    if ((iinc.xn==59) && !HelpRunning) // F1
+      { Help(); rval=-4; }
     if (rval==-2) while (Mousebut()) {}
     }
   while (rval==-2);
@@ -1053,6 +1057,161 @@ BYTE FileSelect(const char *msg, char *pth, char *fle)
   return rval;
   }
 
+//------------------------- SVI HyperHelp -----------------------------------
+
+// From the A.P.E. SVI.CPP ("SVI Help 1.0"). The help file is a text file
+// with every byte stored as (byte+111)%255. A topic starts with a line
+// "#TOPIC" and runs to the next '#'. Links are written between two 0xE2
+// characters and lead to the topic of the same name.
+
+static FILE *HelpFile=nullptr;
+static BYTE HelpOK=0;
+static const char *HPrgName="";
+
+typedef struct HLINK { int start,end; char name[31]; HLINK *next; } HLINK;
+
+static void Decode(int &chr)
+  {
+  if (chr!=-1) { chr-=111; if (chr<0) chr+=255; }
+  }
+
+// Positions the help file behind the line with the index. The search wraps
+// around to the beginning of the file once.
+static BYTE SearchFile(FILE *fhnd, const char *index)
+  {
+  int chr,mcnt=0,icnt=0,ilen=SLen(index),wraps=0;
+  BYTE found=0;
+  do
+    {
+    chr=fgetc(fhnd); Decode(chr);
+    if (chr==-1)
+      {
+      rewind(fhnd);
+      chr=fgetc(fhnd); Decode(chr);
+      wraps++; if (wraps>=2) found=2;
+      }
+    if (index[icnt]==chr)
+      { mcnt++; icnt++; if (mcnt==ilen) found=1; }
+    else
+      icnt=mcnt=0;
+    }
+  while (!found);
+  if (found==1)
+    { // Skip the line end
+    if (fgetc(fhnd)==-1) rewind(fhnd);
+    if (fgetc(fhnd)==-1) rewind(fhnd);
+    return 1;
+    }
+  return 0;
+  }
+
+static HLINK *NewHLink(HLINK *next)
+  {
+  HLINK *nlnk=new HLINK;
+  nlnk->next=next;
+  return nlnk;
+  }
+
+static void ClearHLinks(HLINK *lnk)
+  {
+  while (lnk) { HLINK *next=lnk->next; delete lnk; lnk=next; }
+  }
+
+void Help(void)
+  {
+  char cindex[30],pindex[30],tindex[30];
+  int chr,hcx,hcy,lnkpos=0,icn=0;
+  BYTE exit;
+  HLINK *flink,*clink;
+  HelpRunning=1;
+  if (!HelpOK) { Message("Help not available|due to errors"); return; }
+  SCopy(HelpIndex,cindex,29); SCopy("#NO INDEX",pindex,29); // Port: room for the terminator
+  DrawWindow(15,26,305,174);
+  SOut("SVI Help 1.0",20,30,WT1,-1,0);
+  SOut(HPrgName,300,30,WT1,-1,2);
+  DLFrameF(20,37,300,160,WB2);
+  do
+    {
+    clink=flink=nullptr;
+    Capitalize(cindex);
+    DLBoxF(21,38,299,159,0); // BGC
+    SOut(cindex+1,22,39,WT1,-1,0);
+    DLFrameF(21,45,299,45,WB2);
+    if (!SearchFile(HelpFile,cindex))
+      SOut("Index not found in help file.",22,47,WT1,-1,0);
+    else
+      {
+      hcx=hcy=0;
+      while (1)
+        {
+        chr=fgetc(HelpFile); Decode(chr);
+        if ((chr==-1) || (chr=='#') || (hcy*69+hcx>=1242)) break;
+        switch (chr)
+          {
+          case 10: hcx=0; hcy++; break;
+          case 0xE2:
+            if (clink)
+              { clink->end=hcy*69+hcx-1; clink->name[lnkpos]=0; clink=nullptr; }
+            else
+              {
+              clink=NewHLink(flink); flink=clink;
+              clink->start=hcy*69+hcx; clink->name[0]='#'; lnkpos=1;
+              }
+            break;
+          default:
+            COut((BYTE) chr,hcx*4+22,hcy*6+47,clink ? CRD : WT1,-1);
+            if (clink && (lnkpos<30)) { clink->name[lnkpos]=chr; lnkpos++; }
+            hcx++;
+            break;
+          }
+        }
+      if (chr==-1) rewind(HelpFile);
+      if (clink) { clink->end=hcy*69+hcx-1; clink->name[lnkpos]=0; clink=nullptr; }
+      }
+    ClearIcons();
+    CreateIcon(0,240,164,59,"Exit");
+    CreateZone(1,22,47,274,106,0);
+    CreateIcon(2,20,164,60,"Previous");
+    CreateIcon(3,83,164,60,"Contents");
+    do
+      {
+      exit=2;
+      switch (EIcIncom(&icn))
+        {
+        case -1: case 0: exit=1; break;
+        case 1:
+          {
+          int pos=BoundBy((MouseY()-47)/6,0,17)*69+BoundBy((MouseX()-22)/4,0,68);
+          for (clink=flink; clink; clink=clink->next)
+            if (Inside(pos,clink->start,clink->end))
+              { SCopy(cindex,pindex,29); SCopy(clink->name,cindex,29); exit=0; }
+          break;
+          }
+        case 2:
+          SCopy(cindex,tindex,29); SCopy(pindex,cindex,29); SCopy(tindex,pindex,29);
+          exit=0; break;
+        case 3:
+          SCopy(cindex,pindex,29); SCopy("#CONTENTS",cindex,29);
+          exit=0; break;
+        }
+      }
+    while (exit==2);
+    ClearHLinks(flink);
+    }
+  while (!exit);
+  HelpRunning=0;
+  }
+
+static BYTE InitHelp(const char *prgname, const char *helpfile)
+  {
+  int fhnd;
+  if (!DOSOpen(helpfile,&fhnd)) return 0;
+  HelpFile=DLFileOf(fhnd); // Port: the handle stays open for the whole run
+  HelpOK=1;
+  HPrgName=prgname;
+  return 1;
+  }
+
 //--------------------- Initialization Functions ----------------------------
 
 static BYTE imsgl=0;
@@ -1075,6 +1234,24 @@ BYTE InitSVI(BYTE lang)
   SolidCol=WG1;
   InitIcons();
   IMsgOut("SVI 1.7");
+  if (!InitMouse()) IMsgOut("Mouse not available");
+  return 1;
+  }
+
+// A.P.E. SVI: InitSVI(char *prgname, char *helpfile, BYTE lang).
+BYTE InitSVI(const char *prgname, const char *helpfile, BYTE lang)
+  {
+  if (!IsVGA()) return 0;
+  InitVGA();
+  DLLPage(0); DLPPage(0); DLClPage();
+  DefColors();
+  DefCBA(1);
+  SetLanguage(lang);
+  SolidCol=WG1;
+  InitIcons();
+  IMsgOut("SVI 1.7");
+  IMsgOut(prgname);
+  if (!InitHelp(prgname,helpfile)) IMsgOut("Hyperhelp not available");
   if (!InitMouse()) IMsgOut("Mouse not available");
   return 1;
   }

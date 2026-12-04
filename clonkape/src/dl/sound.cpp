@@ -22,6 +22,7 @@ static int DeviceRate=44100;
 BYTE InitSound(const char *, WORD, WORD)
   {
   SDL_AudioSpec want,have;
+  if (SDON) return 1; // Port: A.P.E. inits the sound in the menus and in the battle sequence
   if (SDL_InitSubSystem(SDL_INIT_AUDIO)!=0) return 0;
   SDL_zero(want);
   want.freq=44100;
@@ -77,6 +78,19 @@ BYTE LoadMultiVOC(const char *fname, VOCTYPE *vptr, int vnum, const int *flens)
     }
   DOSClose(fhnd);
   return 0;
+  }
+
+// One complete VOC file (A.P.E. CT-VOICE.CPP LoadVOC, used for TEST.VOC).
+BYTE LoadVOC(const char *fname, VOCTYPE *vptr)
+  {
+  int fhnd;
+  DestroyVOC(vptr);
+  if (!DOSOpen(fname,&fhnd)) return 1;
+  FILE *file=DLFileOf(fhnd);
+  fseek(file,0,SEEK_END); long flen=ftell(file); fseek(file,0,SEEK_SET);
+  DOSClose(fhnd);
+  int ilen=(int) flen;
+  return LoadMultiVOC(fname,vptr,1,&ilen);
   }
 
 void DestroyVOC(VOCTYPE *vptr)
