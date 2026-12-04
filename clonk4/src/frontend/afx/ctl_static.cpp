@@ -85,8 +85,11 @@ static void PaintImage(HWND hWnd, HDC hDC, const RECT &rc)
   {
   StaticData *pData = Data(hWnd);
   HBRUSH hbr = AfxGetCtlColorBrush(hWnd, hDC, CTLCOLOR_STATIC);
-  if (hbr) FillRect(hDC, &rc, hbr);
   BOOL fCenter = (hWnd->dwStyle & SS_CENTERIMAGE) != 0;
+  // Win32 fills the background of an icon, but of a bitmap only around a
+  // centred one: an SS_BITMAP static without bitmap leaves what the parent
+  // drew (the roster's portrait)
+  if (hbr && (Type(hWnd) == SS_ICON || (pData->hBitmap && fCenter))) FillRect(hDC, &rc, hbr);
   if (Type(hWnd) == SS_ICON && pData->hIcon)
     {
     int x = fCenter ? (rc.left + rc.right - pData->hIcon->cx) / 2 : rc.left;
