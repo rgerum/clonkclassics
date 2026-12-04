@@ -305,7 +305,7 @@ void PlatformMouseSetRange(int x1, int y1, int x2, int y2)
 struct ScriptStep { Uint32 at; std::string cmd; int a, b; std::string arg; };
 static std::vector<ScriptStep> Script;
 static size_t ScriptPos=0;
-static int ScriptClickUp=-1; static Uint32 ScriptClickUpAt=0;
+static int ScriptClick=0; static Uint32 ScriptClickDownAt=0, ScriptClickUpAt=0;
 
 static void SaveShot(const std::string &fname)
   {
@@ -347,7 +347,10 @@ static void LoadScript(void)
 static void RunScript(void)
   {
   Uint32 now=SDL_GetTicks();
-  if ((ScriptClickUp>=0) && (now>=ScriptClickUpAt)) { MouseButtonState&=~ScriptClickUp; ScriptClickUp=-1; }
+  // A click moves the mouse first and presses the button a moment later,
+  // like a hand would; the menus only look where the mouse rests.
+  if (ScriptClick && ScriptClickDownAt && (now>=ScriptClickDownAt)) { MouseButtonState|=ScriptClick; ScriptClickDownAt=0; }
+  if (ScriptClick && !ScriptClickDownAt && (now>=ScriptClickUpAt)) { MouseButtonState&=~ScriptClick; ScriptClick=0; }
   while ((ScriptPos<Script.size()) && (Script[ScriptPos].at<=now))
     {
     const ScriptStep &st=Script[ScriptPos++];
@@ -358,8 +361,8 @@ static void RunScript(void)
       MousePX=st.a*2; MousePY=st.b;
       if (st.cmd!="move")
         {
-        ScriptClickUp=(st.cmd=="click") ? 1 : 2;
-        MouseButtonState|=ScriptClickUp; ScriptClickUpAt=now+150;
+        ScriptClick=(st.cmd=="click") ? 1 : 2;
+        ScriptClickDownAt=now+100; ScriptClickUpAt=now+250;
         }
       }
     else if (st.cmd=="shot") SaveShot(st.arg);
@@ -369,6 +372,10 @@ static void RunScript(void)
 
 //--------------------------------- Events -----------------------------------
 
+static void (*QuitHandler)(void)=nullptr;
+
+void PlatformSetQuitHandler(void (*handler)(void)) { QuitHandler=handler; }
+
 void PlatformPump(void)
   {
   SDL_Event ev;
@@ -377,6 +384,7 @@ void PlatformPump(void)
     switch (ev.type)
       {
       case SDL_QUIT:
+        if (QuitHandler) QuitHandler();
         PlatformShutdown();
         exit(0);
       case SDL_KEYDOWN:   HandleKeyDown(ev.key); break;

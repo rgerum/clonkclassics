@@ -2724,6 +2724,13 @@ void MainPrg(void)
 
 //------------------------------ void main(void) ----------------------------
 
+// Closing the window ends the program on the spot. Keep the configuration
+// and player data unless a round is running (its state would be half done).
+static void QuitByWindowClose(void)
+  {
+  if (!InRound) SaveConfigSystem();
+  }
+
 int main(int argc, char *argv[])
   {
   if (!PlatformEnterDataDir(argc>1 ? argv[1] : NULL))
@@ -2733,6 +2740,7 @@ int main(int argc, char *argv[])
     return 1;
     }
   PlatformInit();
+  PlatformSetQuitHandler(&QuitByWindowClose);
   if (InitSVI(MainPage,"CLONK3.HLP"))
     {
     InitMsg(PrgInfoLine,CRed); InitMsg("");

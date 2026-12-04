@@ -1197,7 +1197,7 @@ void StBarRedrawCheck(BYTE plr)
   static BYTE lmenu[3],lmenud[3];
 
   if (lcursor[plr]!=Crew[plr].Cursor) { Crew[plr].RedrStB=1; lcursor[plr]=Crew[plr].Cursor; }
-  else if (Crew[plr].Cursor);
+  else if (Crew[plr].Cursor)
     { // Personals only if Cursor is active and stayed the same
     if (lrank[plr]!=Crew[plr].Cursor->mi->rank) { Crew[plr].RedrStB=1; lrank[plr]=Crew[plr].Cursor->mi->rank; }
     if (lcarr[plr]!=Crew[plr].Cursor->carr) { Crew[plr].RedrStB=1; lcarr[plr]=Crew[plr].Cursor->carr; }

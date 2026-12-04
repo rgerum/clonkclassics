@@ -13,6 +13,7 @@
 int  PlatformEnterDataDir(const char *hint);
 void PlatformInit(void);      // window, renderer, audio; exits on failure
 void PlatformShutdown(void);
+void PlatformSetQuitHandler(void (*handler)(void)); // called when the window is closed
 
 //-------------------------------- Events ------------------------------------
 
