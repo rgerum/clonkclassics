@@ -163,18 +163,19 @@ int IsVGA(void)
   return 1;
   }
 
-// Port: the DOS game had no icon. The window shows a captain portrait,
-// scaled up 4x so the pixels stay sharp.
+// Port: the DOS game had no icon. The window shows the C and the 2 of the
+// title lettering (see icon.h), scaled up 2x so the pixels stay sharp.
 static void SetIcon(void)
   {
-  const int scale=4, size=IconSize*scale;
+  const int scale=2, size=IconSize*scale;
   SDL_Surface *surf=SDL_CreateRGBSurfaceWithFormat(0,size,size,32,SDL_PIXELFORMAT_RGBA32);
   if (!surf) return;
   for (int y=0; y<size; y++)
     for (int x=0; x<size; x++)
       {
-      const unsigned char *col=IconPal[IconPix[(y/scale)*IconSize+x/scale]];
-      ((Uint32*) ((BYTE*) surf->pixels+y*surf->pitch))[x]=SDL_MapRGBA(surf->format,col[0],col[1],col[2],255);
+      BYTE index=IconPix[(y/scale)*IconSize+x/scale];
+      const unsigned char *col=IconPal[index];
+      ((Uint32*) ((BYTE*) surf->pixels+y*surf->pitch))[x]=SDL_MapRGBA(surf->format,col[0],col[1],col[2],index ? 255 : 0);
       }
   SDL_SetWindowIcon(Win,surf);
   SDL_FreeSurface(surf);
