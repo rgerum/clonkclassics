@@ -150,8 +150,8 @@ BYTE LoadAGC(const char *fname, BYTE tpge, int tx, int ty, WORD *iwdt, WORD *ihg
 const char *AGCErrMsg(BYTE errnum);
 // Port: decodes a whole AGC file into memory instead of a VGA page.
 BYTE LoadAGCImage(const char *fname, std::vector<BYTE> &pixels, WORD *iwdt, WORD *ihgt, BYTE *palptr, const char *scram);
-// Port: uses a square part of an AGC picture as the window icon.
-void DLSetWindowIcon(const char *fname, const char *scram, int x, int y, int size);
+// Port: sets the window icon from 0xAARRGGBB pixels.
+void DLSetWindowIcon(const uint32_t *pixels, int wdt, int hgt);
 
 //-------------------------------- VGAFONT -----------------------------------
 
