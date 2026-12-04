@@ -183,6 +183,8 @@ namespace
       // which is neither 0 nor 2, so the frontend showed nothing.
       pProcess->dwExitCode=0x80+(WIFSIGNALED(iStatus) ? WTERMSIG(iStatus) : 0);
 #endif
+    printf("CreateProcess: %ld exited with %u\n",pProcess->Pid,(unsigned)pProcess->dwExitCode);
+    fflush(stdout);
     }
 
   std::string MutexPath(const char *szName)
@@ -246,6 +248,11 @@ BOOL CreateProcess(LPCSTR lpApplicationName, LPSTR lpCommandLine,
     }
   Pid=(long)pid;
 #endif
+  // Port: the command line goes to the log (stdout)
+  printf("CreateProcess: %s\n  ->",szCmdLine);
+  for (char *szArg : argv) if (szArg) printf(" [%s]",szArg);
+  printf("\n");
+  fflush(stdout);
   AfxProcess *pProcess=new AfxProcess;
   pProcess->Pid=Pid;
   pProcess->fExited=FALSE;

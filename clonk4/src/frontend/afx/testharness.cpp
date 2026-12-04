@@ -17,6 +17,7 @@
                      names are relative to the directory the frontend was
                      started in (PWD)
      log:TEXT   prints "[test] TEXT"
+     dump       prints the tree of visible windows
      quit       WM_CLOSE to every top-level window (top first), then exit(0)
    The commands run whenever the frontend waits for messages (also inside
    modal loops). Every command is logged as "[test] ..." on stdout.
@@ -174,6 +175,18 @@ namespace
     // CPropertySheet::PreTranslateMessage asks GetAsyncKeyState(VK_CONTROL)
     // while it handles the key
     for (size_t i = Mods.size(); i-- > 0; ) Test.PendingModUps.push_back(Mods[i]);
+    }
+
+  // The window tree (dump command): class, ID, style, rect, text
+  void DumpWindow(HWND hWnd, int iDepth)
+    {
+    TestLog("%*s%p %s id=%d style=%08x%s%s (%d,%d,%d,%d) '%s'", iDepth*2, "", (void*)hWnd,
+            hWnd->pClass ? hWnd->pClass->strName.c_str() : "?", (int)hWnd->nID, (unsigned)hWnd->dwStyle,
+            (hWnd->dwStyle & WS_VISIBLE) ? "" : " hidden", (hWnd->dwStyle & WS_DISABLED) ? " disabled" : "",
+            (int)hWnd->rcWindow.left, (int)hWnd->rcWindow.top, (int)hWnd->rcWindow.right, (int)hWnd->rcWindow.bottom,
+            hWnd->strText.c_str());
+    for (HWND hChild : hWnd->Children)
+      if (hChild->dwStyle & WS_VISIBLE || iDepth < 1) DumpWindow(hChild, iDepth+1);
     }
 
   // A path relative to the start directory
@@ -363,6 +376,12 @@ BOOL AfxTestStep()
         TestLog("shot %s", cmd.strArg.c_str());
       else
         TestLog("shot %s failed", cmd.strArg.c_str());
+      }
+    else if (cmd.strName == "dump")
+      {
+      // The visible windows (and the hidden children of top-level windows)
+      for (HWND hWnd : AfxTopLevelWindows())
+        if (hWnd->dwStyle & WS_VISIBLE) DumpWindow(hWnd, 0);
       }
     else if (cmd.strName == "log")
       TestLog("%s", cmd.strArg.c_str());

@@ -131,6 +131,11 @@ void AfxPaintWindow(HWND hWnd)
     }
   if (!IsRectEmpty(&hWnd->rcUpdate))
     {
+    // The update "region" is the union of the invalidated rects, so the
+    // window paints more than was invalidated: the children in that bigger
+    // area must paint again too (Win32 keeps exact regions)
+    RECT rcUpdate = hWnd->rcUpdate;
+    AfxInvalidate(hWnd, &rcUpdate, hWnd->fEraseBkgnd);
     SendMessage(hWnd, WM_PAINT, 0, 0);
     if (!AfxIsLiveWindow(hWnd)) return;
     // A window procedure that did not validate does not get WM_PAINT forever
