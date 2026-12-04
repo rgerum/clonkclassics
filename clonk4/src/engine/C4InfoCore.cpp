@@ -37,7 +37,8 @@ const char *GetAName(const char *szNameFile)
   FILE *hNamefile;
   int iCnt,iName,iLoops;
 	if (!szNameFile) return "Clonk";
-  if (!(hNamefile=fopen(szNameFile,"r"))) return "Clonk";
+  char szOSPath[StdOSMaxPath]; // Port: the OS path
+  if (!(hNamefile=fopen(StdOSPath(szNameFile,szOSPath),"r"))) return "Clonk";
 
 	iName = Random(1000);
 

@@ -3,7 +3,8 @@
 
    CLONK4_TEST_SCRIPT  commands separated by ';' or line breaks, or
                        '@file' to read them from a file:
-       wait:N        wait N game frames
+       wait:N        wait N game frames (while the game is paused, as
+                     long as N frames would take)
        key:NAME      one key press (WM_KEYDOWN) by virtual key name
        down:NAME     hold a key: it repeats every frame, as held keys
                      repeat in Windows
@@ -43,6 +44,9 @@ static BOOL TestFast=FALSE;
 static std::vector<WPARAM> TestHeldKeys;
 static int TestLastRepeatFrame=-1;
 static int TestReleaseFrame=-1; // click: the button goes up a frame later
+// The script's clock: game frames, and passes of the pump while the game
+// does not run frames (abort query, game over message)
+static int TestClock=0, TestLastFrame=-1;
 
 static void TestLog(const std::string &s)
   {
@@ -163,6 +167,9 @@ void PlatformTestExecute()
   if (!TestInit) TestInitialize();
   if (AppState==C4AS_None || AppState==C4AS_Quit) return;
   int iFrame=Game.FrameCounter;
+  if (AppState!=C4AS_Running) { if (GameGo) { TestClock++; GameGo=FALSE; } }
+  else if (iFrame!=TestLastFrame) TestClock++;
+  TestLastFrame=iFrame;
   // Held keys repeat once per frame
   if (!TestHeldKeys.empty() && iFrame!=TestLastRepeatFrame)
     {
@@ -182,7 +189,7 @@ void PlatformTestExecute()
   // Script
   if (TestWaitUntil>=0)
     {
-    if (iFrame<TestWaitUntil) return;
+    if (TestClock<TestWaitUntil) return;
     TestWaitUntil=-1;
     }
   while (TestPos<TestCommands.size() && TestWaitUntil<0 && AppState!=C4AS_Quit)
@@ -192,7 +199,7 @@ void PlatformTestExecute()
     size_t colon=cmd.find(':');
     if (colon!=std::string::npos) { arg=cmd.substr(colon+1); cmd=cmd.substr(0,colon); }
     if (cmd=="wait")
-      TestWaitUntil=iFrame+atoi(arg.c_str());
+      TestWaitUntil=TestClock+atoi(arg.c_str());
     else if (cmd=="key" || cmd=="down" || cmd=="up")
       {
       WPARAM vk=TestKeyCode(arg);

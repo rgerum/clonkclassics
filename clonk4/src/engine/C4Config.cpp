@@ -119,8 +119,10 @@ void C4Config::Load()
 
   // Paths
   GetRegistryString(C4CFG_RegistryGeneral,"TempPath",TempPath,C4CFG_MaxPath);
+  SReplaceChar(TempPath,'/',Backslash); // Port: the engine's '\\' form
   if (TempPath[0]) AppendBackslash(TempPath);
   GetRegistryString(C4CFG_RegistryGeneral,"LogPath",LogPath,C4CFG_MaxPath);
+  SReplaceChar(LogPath,'/',Backslash); // Port: the engine's '\\' form
   if (LogPath[0]) AppendBackslash(LogPath);
   // Port: GetModuleFileName(NULL,ExePath,0x200), TruncateFilename,
   // AppendBackslash. The engine's data directory takes the place of the

@@ -14,6 +14,7 @@
 #include <StdResStr.h>
 #include <C4Log.h>
 #include <C4Engine.h>
+#include <C4Include.h>
 
 #include <SDL.h>
 #include <string>
@@ -81,6 +82,14 @@ int main(int argc, char *argv[])
   std::vector<char> szCmdLine(strCmdLine.begin(),strCmdLine.end());
   szCmdLine.push_back(0);
   int iResult=WinMain(hInst,NULL,szCmdLine.data(),1); // SW_SHOWNORMAL
+
+  // Port: the static C4Game's destructor runs after main returns, when SDL
+  // and other statics may be gone. C4Engine::Clear has normally emptied
+  // these lists already; empty them here in any case, so that the
+  // destructor only finds empty lists (each Clear is safe to repeat).
+  Game.Defs.Clear();
+  Game.TextureMap.Clear();
+  Game.Material.Clear();
 
   PlatformDestroyMainWindow();
   if (hInst) FreeResourceModule(hInst);

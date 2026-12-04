@@ -142,8 +142,10 @@ LRESULT C4WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
             {
             if (Game.Config.EnableAbort)
               {
-              // Port: 4.07 keeps the 16 bits of the returned register
-              AbortKey=(WORD)(BYTE)C4GraphicsSystem::ShowFullscreenMessage(LoadResStr(0x1770));
+              // The character after '(' ('Y' in "Abort round? (Y/N)"), sign
+              // extended to 16 bits (movsbw); it is compared with the virtual
+              // key code, which is the capital letter
+              AbortKey=(WORD)(short)C4GraphicsSystem::ShowFullscreenMessage(LoadResStr(0x1770));
               AppState=C4AS_AbortQuery;
               return 0;
               }
