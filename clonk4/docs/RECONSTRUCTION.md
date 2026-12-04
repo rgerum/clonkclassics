@@ -67,14 +67,14 @@ smaller project from the engine.
    call graph, recover class layouts (`C4Object`, `C4Def`, `C4Game`,
    `C4Landscape` ...) from field offsets, and apply them back in Ghidra so
    the decompile reads better.
-3. **Reconstruct the engine, one module at a time** *(in progress: Standard, StdFile, CStdFile, C4Group and all binary cores are done, about 190 of 893 functions)*, in this order: group,
+3. **Reconstruct the engine, one module at a time** *(done: all 897 functions, about 31,000 lines)*, in this order: group,
    files, cores, definitions, materials, landscape, objects, actions,
    commands, script, players, viewports, game loop. Start each function from
    the Planet version, then edit it until it matches the 4.07 decompile.
    Mark each function with its original address (`// 4.07: 0x403900`).
    Reconstruct the Standard library (DDrawX, DInputX, DSound, Midi) as an
    SDL2 back end instead.
-4. **Make it run**: start `clonk4 <scenario> <players>` straight from the
+4. **Make it run** *(done: all 32 scenarios play and all 4 demos replay to their original end frames; `tests/test_scenarios.sh`)*: start `clonk4 <scenario> <players>` straight from the
    command line, the way the frontend started `Clonk.c4x`.
 5. **Frontend**: rebuild the menus in SDL, faithful in function and look,
    using the decompiled `Clonk4.exe` and the frontend bitmaps from
