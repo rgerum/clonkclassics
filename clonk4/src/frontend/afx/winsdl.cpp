@@ -738,6 +738,14 @@ namespace
 
 static POINT EventPoint(int x, int y)
   {
+  // Once the renderer has a logical size (SDL_RenderSetLogicalSize when the
+  // screen is presented), SDL already converts mouse coordinates to logical
+  // pixels; dividing by the scale again would put every click at half its
+  // position with CLONK4FE_SCALE=2. Without one, the coordinates are window
+  // pixels.
+  int iLogWdt = 0, iLogHgt = 0;
+  if (g_pRenderer) SDL_RenderGetLogicalSize(g_pRenderer, &iLogWdt, &iLogHgt);
+  if (iLogWdt > 0) { POINT pt = { x, y }; return pt; }
   POINT pt = { x / g_iScale, y / g_iScale };
   return pt;
   }
