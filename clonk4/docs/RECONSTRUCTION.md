@@ -63,11 +63,11 @@ smaller project from the engine.
 ## Plan
 
 1. **Tooling**: Ghidra export, Planet matching, group extraction. *(done)*
-2. **Name the engine**: propagate names from the string anchors through the
+2. **Name the engine** *(done: all 893 game functions in `names/Clonk.c4x.tsv`, layouts in `docs/structs/`)*: propagate names from the string anchors through the
    call graph, recover class layouts (`C4Object`, `C4Def`, `C4Game`,
    `C4Landscape` ...) from field offsets, and apply them back in Ghidra so
    the decompile reads better.
-3. **Reconstruct the engine, one module at a time**, in this order: group,
+3. **Reconstruct the engine, one module at a time** *(in progress: Standard, StdFile, CStdFile, C4Group and all binary cores are done, about 190 of 893 functions)*, in this order: group,
    files, cores, definitions, materials, landscape, objects, actions,
    commands, script, players, viewports, game loop. Start each function from
    the Planet version, then edit it until it matches the 4.07 decompile.
