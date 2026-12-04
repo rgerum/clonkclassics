@@ -96,12 +96,19 @@ void PlatformTimeKillEvent(UINT uID)
   KillTimer(uID,TRUE);
   }
 
+BOOL PlatformTestFast(); // SdlTest.cpp
+void PlatformTestExecute();
+
 static void ExecuteTimers()
   {
   Uint32 now=SDL_GetTicks();
+  // Port: the test harness runs frames as fast as it can: the critical
+  // timer is due on every pass
+  BOOL fFast=PlatformTestFast();
   for (int i=0; i<PlatformMaxTimer; i++)
     {
     PlatformTimer &t=Timers[i];
+    if (fFast && t.Active && t.Proc) { t.Proc(); continue; }
     if (!t.Active || !SDL_TICKS_PASSED(now,t.Next)) continue;
     // Due: catch up on the fixed schedule
     while (SDL_TICKS_PASSED(now,t.Next)) t.Next+=t.Period;
@@ -144,6 +151,12 @@ void PlatformMouseAcquire(BOOL fAcquire)
   {
   MouseAcquired=fAcquire;
   if (!fAcquire) MouseBufferStart=MouseBufferCount=0;
+  }
+
+// Port: the test harness (SdlTest.cpp) feeds the mouse buffer
+void PlatformTestMouseEvent(DWORD dwOfs, DWORD dwData)
+  {
+  MouseBufferAdd(dwOfs,dwData);
   }
 
 BOOL PlatformMouseGetData(DWORD *pdwOfs, DWORD *pdwData)
@@ -370,5 +383,7 @@ BOOL PlatformPumpEvents()
   ExecuteTimers();
   if (fQuitPosted) return FALSE;
   PlatformMidiPoll();
+  // Port: the test harness
+  PlatformTestExecute();
   return !fQuitPosted;
   }
