@@ -25,4 +25,8 @@ class C4RankSystem
     int Init(const char *szRegister, const char *szDefRanks, int iRankBase); // 4.07: 0x429080 (returns the number of ranks)
     const char *Name(int iRank); // 4.07: 0x429130 (NULL if none)
     int Experience(int iRank);   // 4.07: 0x429190 (pow(iRank,1.5)*RankBase)
+    // 4.07 Clonk4.exe: 0x420f80 (frontend only; defined in src/frontend/FrontendEngine.cpp): if Register\Rank%03d (iRank) has no name
+    // and szDefRankName is set and shorter than 31 chars, writes it there and
+    // returns SetRegistryString's result; otherwise FALSE
+    BOOL Check(int iRank, const char *szDefRankName);
   };

@@ -297,7 +297,7 @@ const DWORD C4D_Load_None      =  0,
             C4D_Load_Desc      =  8,
             C4D_Load_ActMap    = 16,
             C4D_Load_Image     = 32,
-            C4D_Load_Flag40    = 64; // 4.07?: Planet's C4D_Load_Sounds
+            C4D_Load_Flag40    = 64; // 4.07?: Planet's C4D_Load_Sounds; the frontend uses it for temporary defs (C4DefList::RemoveTemporary)
 
 // 4.07: sizeof 0x814 (operator new in C4DefList::Load)
 class C4Def: public C4DefCore
@@ -318,7 +318,7 @@ class C4Def: public C4DefCore
   protected:
     C4Def *Next;                   // +0x80c
   public:
-    BOOL LoadFlag40;               // +0x810 4.07?: set if dwLoadWhat & 0x40; not seen read
+    BOOL LoadFlag40;               // +0x810 4.07?: set if dwLoadWhat & 0x40; the engine never reads it, the frontend's RemoveTemporary (Clonk4.exe 0x420db0) does
   public:
     void Clear(); // 4.07: 0x40de60
     // 4.07: opens szName as a child of hGroup. The parameter order is read
@@ -344,6 +344,11 @@ class C4DefList
     void Clear(); // 4.07: 0x40e760
     C4Def *ID2Def(C4ID id); // 4.07: 0x40e7a0
     C4Def *GetDef(int iIndex, DWORD dwCategory); // 4.07: 0x40e7d0
+    // 4.07 Clonk4.exe: 0x420d40 (frontend only; defined in src/frontend/FrontendEngine.cpp): list index of id, -1 if none
+    int GetIndex(C4ID id);
+    // 4.07 Clonk4.exe: 0x420db0 (frontend only; defined in src/frontend/FrontendEngine.cpp): deletes every def with LoadFlag40 set
+    // (the frontend's "temporary" defs of the round being edited); returns the count
+    int RemoveTemporary();
     int CheckEngineVersion(int ver1, int ver2, int ver3); // 4.07: 0x40e810 (removes newer defs, returns the count)
     int ColorizeByMaterial(C4MaterialMap &rMats, BYTE bGBM); // 4.07: 0x40e8b0
   };

@@ -99,6 +99,8 @@ class C4SGame
 		int32_t fbuf2[99]; // Reserve, cleared by Default
   public:
     void Default(); // 4.07: 0x41cc90
+		// 4.07 Clonk4.exe: 0x41d2f0 (frontend only; defined in src/frontend/FrontendEngine.cpp): ValueGain=0, CreateObjects, ClearObjects, ClearMaterial cleared
+		void ClearCooperativeGoals();
 		// 4.07: 0x41ccf0 (returns 0; the same COMDAT-folded stub serves as C4SLandscape::GetDifficulty)
 		int GetDifficulty();
   };
@@ -153,6 +155,9 @@ class C4SPlrStart
   public:
     void Default(); // 4.07: 0x41cd00
 		int GetDifficulty(C4DefList &rDefs); // 4.07: 0x41cd50
+		// 4.07 Clonk4.exe: 0x41d370 (frontend only; defined in src/frontend/FrontendEngine.cpp): compares copies with PositionX/Y
+		// zeroed (operator== with MemEqual over 0x758 bytes, inline)
+		bool EquipmentEqual(C4SPlrStart &rhs);
   };
 
 CHECK_OFFSET(C4SPlrStart, Crew,               0x000);

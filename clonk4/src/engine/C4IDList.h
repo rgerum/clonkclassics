@@ -41,6 +41,12 @@ class C4IDList
     BOOL Consolidate(); // 4.07: 0x41c3f0
     void ConsolidateValids(C4DefList &rDefs); // 4.07: 0x41c450
 		void SortByValue(C4DefList &rDefs); // 4.07: 0x41c490
+		// 4.07 Clonk4.exe: 0x41c880 (frontend only; defined in src/frontend/FrontendEngine.cpp)
+		BOOL SetIDCount(C4ID c_id, int iCount, BOOL fAddNewID=FALSE);
+		// 4.07 Clonk4.exe: 0x41c9a0 (frontend only; defined in src/frontend/FrontendEngine.cpp): IncreaseIDCount(id, TRUE) count times for each entry of rList
+		BOOL Add(C4IDList &rList);
+		// 4.07 Clonk4.exe: 0x41ca90 (frontend only; defined in src/frontend/FrontendEngine.cpp): SortByValue's bubble sort, by Def->Category & 0x1f (C4DefCore+0x560) instead of Value
+		void SortByCategory(C4DefList &rDefs);
 		int	 GetValue(C4DefList &rDefs); // 4.07: 0x41c520
     void Load(C4DefList &rDefs, DWORD dwCategory); // 4.07: 0x41c560
 		// 4.07: a cdecl function with the list as first parameter (not a member

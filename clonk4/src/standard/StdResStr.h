@@ -25,3 +25,13 @@ char *LoadResStr(WORD id);
 // the file cannot be read or has no resources.
 HINSTANCE LoadResourceModule(const char *szFilename);
 void FreeResourceModule(HINSTANCE hModule);
+
+// Port: FindResource/LoadResource/LockResource/SizeofResource for the
+// frontend (src/frontend/afx): the data of resource szName of type szType
+// in a module from LoadResourceModule. Each of szName and szType is an
+// integer id in the MAKEINTRESOURCE form ((const char*)(uintptr_t)id) or a
+// name compared without case ("WAVE"). The first language entry is taken.
+// NULL if there is none; *pdwSize gets the size. The data stays valid
+// until FreeResourceModule. (To be implemented with the frontend's package
+// A: LoadResourceModule then keeps every resource, not only RT_STRING.)
+const BYTE *StdFindResource(HINSTANCE hModule, const char *szName, const char *szType, DWORD *pdwSize);

@@ -131,6 +131,11 @@ void FontTextOut(HFONT hFont, SURFACE sfcTarget, int iX, int iY, const RECT *pCl
                  const char *szText, int iLen, BYTE byFCol, int iBkCol);
 // DeleteObject on a font
 void DeleteFont(HFONT hFont);
+// Port: the glyph table for the frontend's GDI (src/frontend/afx), which
+// draws the same font on 32-bit surfaces. FALSE if byChar has no glyph.
+// *piWdt is the ink width (the advance is *piWdt+1); *ppRows points to
+// the FontCellHgt (13) rows of the unscaled cell, bit x = ink in column x.
+BOOL FontGetGlyph(BYTE byChar, int *piWdt, const WORD **ppRows);
 
 // A device independent bitmap (C4Group::SubReadDDB; CreateDIBitmap),
 // kept as the 8-bit bottom-up DIB with its colour table.

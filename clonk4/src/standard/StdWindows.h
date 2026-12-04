@@ -17,7 +17,7 @@ typedef struct HWND__      *HWND;
 typedef struct HINSTANCE__ *HINSTANCE;
 typedef HINSTANCE           HMODULE;
 typedef struct HDC__       *HDC;
-typedef struct HGDIOBJ__   *HGDIOBJ;
+typedef void               *HGDIOBJ; // Port: void* as in Win32, so every GDI handle converts to it
 typedef struct HFONT__     *HFONT;
 typedef struct HBITMAP__   *HBITMAP;
 typedef void               *HANDLE;

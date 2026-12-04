@@ -154,6 +154,13 @@ class C4PlayerInfoCore
   public:
     BOOL Load(C4Group &hGroup); // 4.07: 0x41d320
 		BOOL Save(C4Group &hGroup); // 4.07: 0x41d390
+		// 4.07 Clonk4.exe: 0x41d720 (frontend only; defined in src/frontend/FrontendEngine.cpp): zeroes the core, Ver1/Ver2 0/9, Name "Neuling", Rank 0 and its name from
+		// pRanks->Name(0) (pRanks must be set; 4.07 does not check it)
+		void Default(C4RankSystem *pRanks);
+		// 4.07 Clonk4.exe: 0x41d820 (frontend only; defined in src/frontend/FrontendEngine.cpp): Rank = iRank, RankName = rRanks.Name(iRank)
+		void Promote(int iRank, C4RankSystem &rRanks);
+		// 4.07 Clonk4.exe: 0x41d850 (frontend only; defined in src/frontend/FrontendEngine.cpp): Promote(Rank+1) if Score >= rRanks.Experience(Rank+1)
+		BOOL CheckPromotion(C4RankSystem &rRanks);
 		// Port: loads the core from a memory copy of C4Player.c4b (Load's checks)
 		BOOL LoadFromBuffer(const BYTE *bpBuf, size_t iSize);
 		BOOL Valid();
