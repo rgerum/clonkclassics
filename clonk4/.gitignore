@@ -1,3 +1,4 @@
 /build*/
 /decomp/
 .DS_Store
+__pycache__/
