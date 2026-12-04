@@ -725,6 +725,8 @@ struct AFX_MSGMAP
   { WM_CREATE, 0, 0, 0, AfxSig_is, AFX_MSG_FN(int (AFX_MSG_CALL CWnd::*)(LPCREATESTRUCT), &ThisClass::OnCreate) },
 #define ON_WM_DESTROY() \
   { WM_DESTROY, 0, 0, 0, AfxSig_vv, AFX_MSG_FN(void (AFX_MSG_CALL CWnd::*)(void), &ThisClass::OnDestroy) },
+#define ON_WM_NCCREATE() \
+  { WM_NCCREATE, 0, 0, 0, AfxSig_is, AFX_MSG_FN(BOOL (AFX_MSG_CALL CWnd::*)(LPCREATESTRUCT), &ThisClass::OnNcCreate) },
 #define ON_WM_NCDESTROY() \
   { WM_NCDESTROY, 0, 0, 0, AfxSig_vv, AFX_MSG_FN(void (AFX_MSG_CALL CWnd::*)(void), &ThisClass::OnNcDestroy) },
 #define ON_WM_MOVE() \
@@ -1070,6 +1072,7 @@ class CWnd : public CCmdTarget
     // Message handlers that MFC's own classes and the defaults use
   protected:
     afx_msg int OnCreate(LPCREATESTRUCT lpCreateStruct) { return (int)Default(); }
+    afx_msg BOOL OnNcCreate(LPCREATESTRUCT) { return (BOOL)Default(); }
     afx_msg void OnDestroy() { Default(); }
     afx_msg void OnNcDestroy();
     afx_msg void OnMove(int, int) { Default(); }

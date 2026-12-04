@@ -21,10 +21,6 @@
 #include <map>
 #include <string>
 
-#ifndef ON_WM_NCCREATE
-#define ON_WM_NCCREATE() \
-  { WM_NCCREATE, 0, 0, 0, AfxSig_is, AFX_MSG_FN(BOOL (AFX_MSG_CALL CWnd::*)(LPCREATESTRUCT), &ThisClass::OnNcCreate) },
-#endif
 #ifndef WM_COMMANDHELP
 #define WM_COMMANDHELP 0x0365 // MFC afxpriv.h
 #endif
