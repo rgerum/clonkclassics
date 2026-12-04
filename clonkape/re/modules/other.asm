@@ -1,0 +1,4385 @@
+;; ==== 238d:0017 _OVRINIT
+  238d:0017  PUSH BP
+  238d:0018  MOV BP,SP
+  238d:001a  SUB SP,0x14
+  238d:001d  PUSH DS
+  238d:001e  MOV DS,word ptr CS:[0xc] ; -> LAB_1e7a_186c
+  238d:0023  PUSH SI
+  238d:0024  PUSH DI
+  238d:0025  CLD
+  238d:0026  CMP word ptr [0xa0],0x0 ; -> DAT_8000_b5a0
+  238d:002b  JNZ 0x2000:3900 ; -> LAB_238d_0030
+  238d:002d  JMP 0x2000:3a0c ; -> LAB_238d_013c
+  238d:0030  CALL 0x2000:3a98 ; -> FUN_238d_01c8
+  238d:0033  JNC 0x2000:3931 ; -> LAB_238d_0061
+  238d:0035  MOV AX,word ptr [BP + 0x6]
+  238d:0038  OR AX,word ptr [BP + 0x8]
+  238d:003b  JNZ 0x2000:3917 ; -> LAB_238d_0047
+  238d:003d  MOV word ptr [BP + 0x6],0x120
+  238d:0042  MOV word ptr [BP + 0x8],0x2703
+  238d:0047  CALL 0x2000:3a8c ; -> FUN_238d_01bc
+  238d:004a  JNC 0x2000:3931 ; -> LAB_238d_0061
+  238d:004c  CALL 0x2000:3add ; -> FUN_238d_020d
+  238d:004f  JNC 0x2000:3931 ; -> LAB_238d_0061
+  238d:0051  MOV AX,0xfffe
+  238d:0054  JMP 0x2000:3a0e ; -> LAB_238d_013e
+  238d:0057  MOV AH,0x3e
+  238d:0059  INT 0x21
+  238d:005b  MOV AX,0xffff
+  238d:005e  JMP 0x2000:3a0e ; -> LAB_238d_013e
+  238d:0061  MOV BX,AX
+  238d:0063  MOV word ptr [0xb8],BX ; -> DAT_8000_b5b8
+  238d:0067  MOV CX,0x14
+  238d:006a  CALL 0x2000:3b62 ; -> FUN_238d_0292
+  238d:006d  MOV CX,0xfffd
+  238d:0070  JC 0x2000:3927 ; -> LAB_238d_0057
+  238d:0072  XOR AX,AX
+  238d:0074  XOR DX,DX
+  238d:0076  CMP word ptr [BP + -0x14],0x5a4d
+  238d:007b  JZ 0x2000:3952 ; -> LAB_238d_0082
+  238d:007d  MOV CX,0xfffc
+  238d:0080  JMP 0x2000:3927 ; -> LAB_238d_0057
+  238d:0082  MOV AX,word ptr [BP + -0x10]
+  238d:0085  MOV CX,word ptr [BP + -0x12]
+  238d:0088  JCXZ 0x2000:395b ; -> LAB_238d_008b
+  238d:008a  DEC AX
+  238d:008b  MOV DX,0x200
+  238d:008e  MUL DX
+  238d:0090  ADD AX,CX
+  238d:0092  ADD AX,0xf
+  238d:0095  ADC DX,0x0
+  238d:0098  AND AX,0xfff0
+  238d:009b  PUSH DX
+  238d:009c  PUSH AX
+  238d:009d  MOV CX,DX
+  238d:009f  MOV DX,AX
+  238d:00a1  MOV AX,0x4200
+  238d:00a4  INT 0x21
+  238d:00a6  MOV CX,0x10
+  238d:00a9  CALL 0x2000:3b62 ; -> FUN_238d_0292
+  238d:00ac  POP AX
+  238d:00ad  POP DX
+  238d:00ae  MOV CX,0xfffd
+  238d:00b1  JC 0x2000:3927 ; -> LAB_238d_0057
+  238d:00b3  ADD AX,0x10
+  238d:00b6  ADC DX,0x0
+  238d:00b9  CMP word ptr [BP + -0x14],0x4246
+  238d:00be  MOV CX,0xfffc
+  238d:00c1  JZ 0x2000:3995 ; -> LAB_238d_00c5
+  238d:00c3  JMP 0x2000:3927 ; -> LAB_238d_0057
+  238d:00c5  CMP word ptr [BP + -0x12],0x564f
+  238d:00ca  JZ 0x2000:39a4 ; -> LAB_238d_00d4
+  238d:00cc  ADD AX,word ptr [BP + -0x10]
+  238d:00cf  ADC DX,word ptr [BP + -0xe]
+  238d:00d2  JMP 0x2000:396b ; -> LAB_238d_009b
+  238d:00d4  MOV [0xa4],AX ; -> DAT_8000_b5a4
+  238d:00d7  MOV word ptr [0xa6],DX ; -> DAT_8000_b5a6
+  238d:00db  MOV ES,word ptr CS:[0xe] ; -> LAB_1e7a_186d+1
+  238d:00e0  MOV AX,word ptr [BP + -0x10]
+  238d:00e3  MOV ES:[0x86ac],AX ; -> DAT_f000_eb0c
+  238d:00e7  MOV AX,word ptr [BP + -0xe]
+  238d:00ea  MOV ES:[0x86ae],AX ; -> DAT_f000_eb0e
+  238d:00ee  MOV AH,0x3e
+  238d:00f0  INT 0x21
+  238d:00f2  MOV word ptr [0xb8],0x0 ; -> DAT_8000_b5b8
+  238d:00f8  NOP
+  238d:00f9  PUSH CS
+  238d:00fa  CALL 0x2000:3a17 ; -> FUN_238d_0147
+  238d:00fd  MOV AX,word ptr [BP + 0xc]
+  238d:0100  INC AX
+  238d:0101  MOV [0xb4],AX ; -> DAT_8000_b5b4
+  238d:0104  MOV [0xb0],AX ; -> DAT_8000_b5b0
+  238d:0107  MOV BX,word ptr [BP + 0xa]
+  238d:010a  MOV word ptr [0xb6],BX ; -> DAT_8000_b5b6
+  238d:010e  CALL 0x2000:3b72 ; -> _InitModules
+  238d:0111  MOV BX,word ptr [0xb6] ; -> DAT_8000_b5b6
+  238d:0115  SUB BX,word ptr [0xb4] ; -> DAT_8000_b5b4
+  238d:0119  CMP BX,word ptr [0xaa] ; -> DAT_8000_b5aa
+  238d:011d  JNC 0x2000:39f5 ; -> LAB_238d_0125
+  238d:011f  MOV CX,0xfffb
+  238d:0122  JMP 0x2000:3927 ; -> LAB_238d_0057
+  238d:0125  SHR BX,0x1
+  238d:0127  SHR BX,0x1
+  238d:0129  MOV word ptr [0xa8],BX ; -> DAT_8000_b5a8
+  238d:012d  CALL 0x2000:3bf2 ; -> FUN_238d_0322
+  238d:0130  JNC 0x2000:3a0c ; -> LAB_238d_013c
+  238d:0132  MOV BX,word ptr [0xb8] ; -> DAT_8000_b5b8
+  238d:0136  MOV CX,0xffff
+  238d:0139  JMP 0x2000:3a0e ; -> LAB_238d_013e
+  238d:013c  XOR AX,AX
+  238d:013e  POP DI
+  238d:013f  POP SI
+  238d:0140  POP DS
+  238d:0141  MOV SP,BP
+  238d:0143  POP BP
+  238d:0144  RETF 0x8
+;; ==== 238d:0147 FUN_238d_0147
+  238d:0147  PUSH BP
+  238d:0148  MOV BP,SP
+  238d:014a  PUSH DS
+  238d:014b  MOV DS,word ptr CS:[0xc] ; -> LAB_1e7a_186c
+  238d:0150  MOV AL,[0xa1] ; -> DAT_8000_b5a1
+  238d:0153  MOV AH,0x35
+  238d:0155  INT 0x21
+  238d:0157  PUSH ES
+  238d:0158  PUSH BX
+  238d:0159  PUSH DS
+  238d:015a  MOV AL,[0xa1] ; -> DAT_8000_b5a1
+  238d:015d  MOV DX,word ptr [0x2] ; -> DAT_8000_b502
+  238d:0161  MOV DS,word ptr [0x4] ; -> DAT_8000_b504
+  238d:0165  MOV AH,0x25
+  238d:0167  INT 0x21
+  238d:0169  POP DS
+  238d:016a  POP word ptr [0x2]
+  238d:016e  POP word ptr [0x4]
+  238d:0172  CMP word ptr [0xb8],0x0
+  238d:0177  JZ 0x2000:3a59 ; -> LAB_238d_0189
+  238d:0179  MOV BX,word ptr [0xb8]
+  238d:017d  MOV AH,0x3e
+  238d:017f  INT 0x21
+  238d:0181  MOV word ptr [0xb8],0x0
+  238d:0187  JMP 0x2000:3a67 ; -> LAB_238d_0197
+  238d:0189  LEA DX,[0x1c]
+  238d:018d  MOV AH,0x3d
+  238d:018f  MOV AL,[0x6]
+  238d:0192  INT 0x21
+  238d:0194  MOV [0xb8],AX
+  238d:0197  POP DS
+  238d:0198  POP BP
+  238d:0199  RETF
+;; ==== 238d:019a _OVREXIT
+  238d:019a  PUSH BP
+  238d:019b  MOV BP,SP
+  238d:019d  PUSH DS
+  238d:019e  MOV DS,word ptr CS:[0xc] ; -> LAB_1e7a_186c
+  238d:01a3  CMP word ptr [0xb8],0x0 ; -> DAT_8000_b5b8
+  238d:01a8  JZ 0x2000:3a7f ; -> LAB_238d_01af
+  238d:01aa  NOP
+  238d:01ab  PUSH CS
+  238d:01ac  CALL 0x2000:3a17 ; -> FUN_238d_0147
+  238d:01af  PUSH CS
+  238d:01b0  CALL word ptr [0x14] ; -> DAT_8000_b514
+  238d:01b4  PUSH CS
+  238d:01b5  CALL word ptr [0x12] ; -> DAT_8000_b512
+  238d:01b9  POP DS
+  238d:01ba  POP BP
+  238d:01bb  RETF
+;; ==== 238d:01bc FUN_238d_01bc
+  238d:01bc  PUSH DS
+  238d:01bd  LEA DI,[0x1c]
+  238d:01c1  PUSH DS
+  238d:01c2  POP ES
+  238d:01c3  CALL 0x2000:3b3a ; -> FUN_238d_026a
+  238d:01c6  POP DS
+  238d:01c7  RET
+;; ==== 238d:01c8 FUN_238d_01c8
+  238d:01c8  MOV AH,0x30
+  238d:01ca  INT 0x21
+  238d:01cc  CMP AL,0x3
+  238d:01ce  JC 0x2000:3adc ; -> LAB_238d_020c
+  238d:01d0  MOV byte ptr [0x6],0x20 ; -> LAB_2729_0006
+  238d:01d5  PUSH DS
+  238d:01d6  MOV AX,0x2729
+  238d:01d9  MOV DS,AX
+  238d:01db  MOV DS,word ptr [0x77] ; -> _envseg
+  238d:01df  XOR SI,SI
+  238d:01e1  CLD
+  238d:01e2  LODSB SI
+  238d:01e3  OR AL,AL
+  238d:01e5  JNZ 0x2000:3ab2 ; -> LAB_238d_01e2
+  238d:01e7  LODSB SI
+  238d:01e8  OR AL,AL
+  238d:01ea  JNZ 0x2000:3ab2 ; -> LAB_238d_01e2
+  238d:01ec  LODSW SI
+  238d:01ed  LEA DI,[0x1c]
+  238d:01f1  MOV AX,0x26f7
+  238d:01f4  MOV ES,AX
+  238d:01f6  MOV BX,DI
+  238d:01f8  LODSB SI
+  238d:01f9  STOSB ES:DI ; -> _OVRFILENAME ; -> DAT_26f7_001d ; -> DAT_26f7_001e
+  238d:01fa  OR AL,AL
+  238d:01fc  JZ 0x2000:3ad6 ; -> LAB_238d_0206
+  238d:01fe  CMP AL,0x5c
+  238d:0200  JNZ 0x2000:3ac8 ; -> LAB_238d_01f8
+  238d:0202  MOV BX,DI
+  238d:0204  JMP 0x2000:3ac8 ; -> LAB_238d_01f8
+  238d:0206  MOV DI,BX
+  238d:0208  CALL 0x2000:3b3a ; -> FUN_238d_026a
+  238d:020b  POP DS
+  238d:020c  RET
+;; ==== 238d:020d FUN_238d_020d
+  238d:020d  PUSH DS
+  238d:020e  MOV AX,0x2729
+  238d:0211  MOV DS,AX
+  238d:0213  MOV DS,word ptr [0x77] ; -> _envseg
+  238d:0217  XOR SI,SI
+  238d:0219  MOV DI,0x10
+  238d:021c  PUSH CS
+  238d:021d  POP ES
+  238d:021e  MOV CX,0x5
+  238d:0221  CLD
+  238d:0222  CMPSB.REPE ES:DI,SI ; -> DAT_238d_0010 ; -> DAT_238d_0011
+  238d:0224  JZ 0x2000:3b03 ; -> LAB_238d_0233
+  238d:0226  DEC SI
+  238d:0227  LODSB SI
+  238d:0228  OR AL,AL
+  238d:022a  JNZ 0x2000:3af7 ; -> LAB_238d_0227
+  238d:022c  CMP AL,byte ptr [SI]
+  238d:022e  JNZ 0x2000:3ae9 ; -> LAB_238d_0219
+  238d:0230  POP DS
+  238d:0231  STC
+  238d:0232  RET
+  238d:0233  CMP byte ptr [SI],0x0
+  238d:0236  JZ 0x2000:3b00 ; -> LAB_238d_0230
+  238d:0238  LEA DI,[0x1c]
+  238d:023c  MOV AX,0x26f7
+  238d:023f  MOV ES,AX
+  238d:0241  XOR AL,AL
+  238d:0243  MOV AH,AL
+  238d:0245  LODSB SI
+  238d:0246  OR AL,AL
+  238d:0248  JZ 0x2000:3b21 ; -> LAB_238d_0251
+  238d:024a  CMP AL,0x3b
+  238d:024c  JZ 0x2000:3b22 ; -> LAB_238d_0252
+  238d:024e  STOSB ES:DI ; -> _OVRFILENAME ; -> DAT_26f7_001d
+  238d:024f  JMP 0x2000:3b13 ; -> LAB_238d_0243
+  238d:0251  DEC SI
+  238d:0252  CMP AH,0x3a
+  238d:0255  JZ 0x2000:3b2f ; -> LAB_238d_025f
+  238d:0257  CMP AH,0x5c
+  238d:025a  JZ 0x2000:3b2f ; -> LAB_238d_025f
+  238d:025c  MOV AL,0x5c
+  238d:025e  STOSB ES:DI ; -> DAT_26f7_001d ; -> _OVRFILENAME
+  238d:025f  PUSH DS
+  238d:0260  PUSH SI
+  238d:0261  CALL 0x2000:3b3a ; -> FUN_238d_026a
+  238d:0264  POP SI
+  238d:0265  POP DS
+  238d:0266  JC 0x2000:3b03 ; -> LAB_238d_0233
+  238d:0268  POP DS
+  238d:0269  RET
+;; ==== 238d:026a FUN_238d_026a
+  238d:026a  LDS SI,[BP + 0x6]
+  238d:026d  MOV AX,DS
+  238d:026f  OR AX,SI
+  238d:0271  JZ 0x2000:3b51 ; -> LAB_238d_0281
+  238d:0273  MOV CX,0xc
+  238d:0276  LODSB SI
+  238d:0277  STOSB ES:DI
+  238d:0278  OR AL,AL
+  238d:027a  JZ 0x2000:3b51 ; -> LAB_238d_0281
+  238d:027c  LOOP 0x2000:3b46 ; -> LAB_238d_0276
+  238d:027e  SUB AL,AL
+  238d:0280  STOSB ES:DI
+  238d:0281  LEA DX,[0x1c]
+  238d:0285  MOV AX,0x26f7
+  238d:0288  MOV DS,AX
+  238d:028a  MOV AH,0x3d
+  238d:028c  MOV AL,[0x6] ; -> DAT_26f7_0006
+  238d:028f  INT 0x21
+  238d:0291  RET
+;; ==== 238d:0292 FUN_238d_0292
+  238d:0292  PUSH DS
+  238d:0293  LEA DX,[BP + -0x14]
+  238d:0296  PUSH SS
+  238d:0297  POP DS
+  238d:0298  MOV AH,0x3f
+  238d:029a  INT 0x21
+  238d:029c  POP DS
+  238d:029d  JC 0x2000:3b71 ; -> LAB_238d_02a1
+  238d:029f  CMP AX,CX
+  238d:02a1  RET
+;; ==== 238d:02a2 _InitModules
+  238d:02a2  MOV AX,0x2729
+  238d:02a5  MOV ES,AX
+  238d:02a7  MOV AX,ES:[0x7b] ; -> _psp
+  238d:02ab  ADD AX,0x10
+  238d:02ae  MOV CS:[0x15],AX ; -> LAB_1e7a_1873+2
+  238d:02b2  MOV AX,0x2701
+  238d:02b5  MOV ES,AX
+  238d:02b7  XOR BX,BX
+  238d:02b9  XOR DI,DI
+  238d:02bb  LEA SI,[0xc0]
+  238d:02bf  TEST word ptr [SI + 0x4],0x2 ; -> LAB_2729_00c2+2 ; -> LAB_2729_00cb+1
+  238d:02c4  JZ 0x2000:3b9c ; -> LAB_238d_02cc
+  238d:02c6  CMP word ptr [SI + 0x2],0x0 ; -> LAB_2729_00c2 ; -> LAB_2729_00c8+2
+  238d:02ca  JNZ 0x2000:3b9f ; -> LAB_238d_02cf
+  238d:02cc  JMP 0x2000:3bdd ; -> LAB_238d_030d
+  238d:02cf  MOV AX,word ptr [SI] ; -> LAB_2729_00c0
+  238d:02d1  PUSH ES
+  238d:02d2  MOV ES:[0x12],AX ; -> _OvrCodeList
+  238d:02d6  MOV ES,AX
+  238d:02d8  CMP byte ptr ES:[0x1a],0xff ; -> DAT_5000_444a
+  238d:02de  JNZ 0x2000:3bbb ; -> LAB_238d_02eb
+  238d:02e0  POP ES
+  238d:02e1  MOV word ptr ES:[0x12],0x0 ; -> _OvrCodeList
+  238d:02e8  JMP 0x2000:3bdd ; -> LAB_238d_030d
+  238d:02eb  POP AX
+  238d:02ec  MOV word ptr ES:[0x18],0x4cd ; -> DAT_5000_4448
+  238d:02f3  MOV AX,[0xa4] ; -> LAB_2729_00a4
+  238d:02f6  MOV DX,word ptr [0xa6] ; -> LAB_2729_00a6
+  238d:02fa  ADD word ptr ES:[0x4],AX ; -> DAT_5000_4434
+  238d:02ff  ADC word ptr ES:[0x6],DX ; -> DAT_5000_4436
+  238d:0304  CALL 0x2000:4084 ; -> FUN_238d_07b4
+  238d:0307  CMP BX,DX
+  238d:0309  JNC 0x2000:3bdd ; -> LAB_238d_030d
+  238d:030b  XCHG DX,BX
+  238d:030d  ADD SI,0x8
+  238d:0310  CMP SI,0x1e0
+  238d:0314  JNC 0x2000:3be8 ; -> LAB_238d_0318
+  238d:0316  JMP 0x2000:3b8f ; -> LAB_238d_02bf
+  238d:0318  XOR AX,AX
+  238d:031a  ADD BX,0x2
+  238d:031d  MOV word ptr [0xaa],BX ; -> LAB_2729_00a8+2
+  238d:0321  RET
+;; ==== 238d:0322 FUN_238d_0322
+  238d:0322  MOV CX,word ptr [0xb2] ; -> LAB_2729_00b2
+  238d:0326  MOV word ptr [0xbc],CX ; -> LAB_2729_00bc
+  238d:032a  MOV BX,CX
+  238d:032c  MOV SI,word ptr [0xb4] ; -> LAB_2729_00b4
+  238d:0330  MOV DI,word ptr [0xb6] ; -> LAB_2729_00b5+1
+  238d:0334  PUSH DS
+  238d:0335  MOV DS,CX
+  238d:0337  MOV CX,word ptr [0x12] ; -> LAB_2729_0010+2 ; -> DAT_6000_f442
+  238d:033b  JCXZ 0x2000:3c3b ; -> LAB_238d_036b
+  238d:033d  MOV ES,CX
+  238d:033f  MOV AX,ES:[0x4] ; -> DAT_6000_f434
+  238d:0343  MOV DX,word ptr ES:[0x6] ; -> DAT_6000_f436
+  238d:0348  SUB AX,word ptr [0x4] ; -> LAB_2729_0004 ; -> DAT_6000_f434
+  238d:034c  SBB DX,word ptr [0x6] ; -> LAB_2729_0006 ; -> DAT_6000_f436
+  238d:0350  MOV CX,0x10
+  238d:0353  DIV CX
+  238d:0355  ADD AX,SI
+  238d:0357  CMP AX,DI
+  238d:0359  JA 0x2000:3c3b ; -> LAB_238d_036b
+  238d:035b  MOV word ptr [0x10],SI ; -> LAB_2729_0010 ; -> DAT_6000_f440
+  238d:035f  MOV SI,AX
+  238d:0361  MOV CX,ES
+  238d:0363  MOV word ptr [0x1c],CX ; -> LAB_2729_001c ; -> DAT_6000_f44c
+  238d:0367  MOV BX,DS
+  238d:0369  JMP 0x2000:3c05 ; -> LAB_238d_0335
+  238d:036b  MOV DS,BX
+  238d:036d  MOV word ptr [0x1c],0x0 ; -> LAB_2729_001c
+  238d:0373  POP DS
+  238d:0374  MOV word ptr [0xb0],SI ; -> LAB_2729_00b0
+  238d:0378  MOV AX,[0xb4] ; -> LAB_2729_00b4
+  238d:037b  SUB SI,AX
+  238d:037d  JNZ 0x2000:3c52 ; -> LAB_238d_0382
+  238d:037f  JMP 0x2000:3cb0 ; -> LAB_238d_03e0
+  238d:0382  MOV CL,0x4
+  238d:0384  ROL SI,CL
+  238d:0386  MOV DI,SI
+  238d:0388  AND DI,0xf
+  238d:038b  AND SI,0xfff0
+  238d:038e  MOV ES,word ptr [0xbc] ; -> LAB_2729_00bc
+  238d:0392  MOV DX,word ptr ES:[0x4] ; -> LAB_2729_0004
+  238d:0397  MOV CX,word ptr ES:[0x6] ; -> LAB_2729_0006
+  238d:039c  CALL 0x2000:3cbf ; -> FUN_238d_03ef
+  238d:039f  JC 0x2000:3cb1 ; -> LAB_238d_03e1
+  238d:03a1  MOV AX,[0xbc] ; -> LAB_2729_00bc
+  238d:03a4  PUSH DS
+  238d:03a5  MOV ES,AX
+  238d:03a7  MOV CX,word ptr ES:[0xa] ; -> DAT_2729_000a
+  238d:03ac  JCXZ 0x2000:3c81 ; -> LAB_238d_03b1
+  238d:03ae  CALL 0x2000:3cf8 ; -> FUN_238d_0428
+  238d:03b1  CMP word ptr ES:[0xc],0x0 ; -> LAB_2729_000b+1
+  238d:03b7  JZ 0x2000:3c8c ; -> LAB_238d_03bc
+  238d:03b9  CALL 0x2000:3f6a ; -> FUN_238d_069a
+  238d:03bc  MOV AX,ES:[0x10] ; -> LAB_2729_0010
+  238d:03c0  DEC AX
+  238d:03c1  MOV DS,AX
+  238d:03c3  MOV word ptr [0xe],ES ; -> DAT_0000_126e
+  238d:03c7  PUSH ES
+  238d:03c8  MOV AX,0xffff
+  238d:03cb  MOV BX,AX
+  238d:03cd  MOV DS,word ptr CS:[0xc] ; -> LAB_1e7a_186c
+  238d:03d2  CALLF [0x16] ; -> DAT_8000_b518 ; -> DAT_8000_b516
+  238d:03d6  POP ES
+  238d:03d7  MOV AX,ES:[0x1c]
+  238d:03db  OR AX,AX
+  238d:03dd  JNZ 0x2000:3c75 ; -> LAB_238d_03a5
+  238d:03df  POP DS
+  238d:03e0  CLC
+  238d:03e1  RET
+;; ==== 238d:03ef FUN_238d_03ef
+  238d:03ef  PUSH AX
+  238d:03f0  MOV BX,word ptr [0xb8] ; -> LAB_2729_00b8
+  238d:03f4  MOV AX,0x4200
+  238d:03f7  INT 0x21
+  238d:03f9  POP AX
+  238d:03fa  PUSH DS
+  238d:03fb  MOV DS,AX
+  238d:03fd  JMP 0x2000:3cd6 ; -> LAB_238d_0406
+  238d:03ff  MOV AX,DS
+  238d:0401  ADD AX,0xfff
+  238d:0404  MOV DS,AX
+  238d:0406  MOV CX,0xfff0
+  238d:0409  OR DI,DI
+  238d:040b  JNZ 0x2000:3cdf ; -> LAB_238d_040f
+  238d:040d  MOV CX,SI
+  238d:040f  XOR DX,DX
+  238d:0411  MOV AH,0x3f
+  238d:0413  INT 0x21
+  238d:0415  JC 0x2000:3cf6 ; -> LAB_238d_0426
+  238d:0417  CMP AX,CX
+  238d:0419  JC 0x2000:3cf6 ; -> LAB_238d_0426
+  238d:041b  SUB SI,AX
+  238d:041d  SBB DI,0x0
+  238d:0420  MOV AX,SI
+  238d:0422  OR AX,DI
+  238d:0424  JNZ 0x2000:3ccf ; -> LAB_238d_03ff
+  238d:0426  POP DS
+  238d:0427  RET
+;; ==== 238d:0428 FUN_238d_0428
+  238d:0428  PUSH DS
+  238d:0429  PUSH ES
+  238d:042a  MOV AX,ES:[0x8]
+  238d:042e  MOV SI,AX
+  238d:0430  AND SI,0xf
+  238d:0433  SHR AX,0x1
+  238d:0435  SHR AX,0x1
+  238d:0437  SHR AX,0x1
+  238d:0439  SHR AX,0x1
+  238d:043b  MOV DX,word ptr ES:[0x10]
+  238d:0440  ADD AX,DX
+  238d:0442  MOV DS,AX
+  238d:0444  MOV ES,DX
+  238d:0446  SHR CX,0x1
+  238d:0448  CLD
+  238d:0449  LODSW SI
+  238d:044a  MOV BX,AX
+  238d:044c  MOV DI,word ptr ES:[BX]
+  238d:044f  PUSH DS
+  238d:0450  MOV AX,0x2703
+  238d:0453  MOV DS,AX
+  238d:0455  MOV AX,DI
+  238d:0457  AND DI,0xfff8
+  238d:045a  MOV DX,word ptr [DI]
+  238d:045c  MOV word ptr ES:[BX],DX
+  238d:045f  TEST AX,0x1
+  238d:0462  JZ 0x2000:3d37 ; -> LAB_238d_0467
+  238d:0464  CALL 0x2000:3d3d ; -> FUN_238d_046d
+  238d:0467  POP DS
+  238d:0468  LOOP 0x2000:3d19 ; -> LAB_238d_0449
+  238d:046a  POP ES
+  238d:046b  POP DS
+  238d:046c  RET
+;; ==== 238d:046d FUN_238d_046d
+  238d:046d  PUSH CX
+  238d:046e  MOV DS,DX
+  238d:0470  MOV AH,byte ptr ES:[BX + -0x1]
+  238d:0474  MOV AL,AH
+  238d:0476  AND AX,0xf807
+  238d:0479  CMP AH,0xb8
+  238d:047c  JNZ 0x2000:3d99 ; -> LAB_238d_04c9
+  238d:047e  MOV CX,AX
+  238d:0480  MOV AH,byte ptr ES:[BX + 0x2]
+  238d:0484  MOV AL,AH
+  238d:0486  AND AX,0xf807
+  238d:0489  CMP AH,0x50
+  238d:048c  JNZ 0x2000:3d99 ; -> LAB_238d_04c9
+  238d:048e  CMP AL,CL
+  238d:0490  JNZ 0x2000:3d99 ; -> LAB_238d_04c9
+  238d:0492  MOV DX,AX
+  238d:0494  MOV AH,byte ptr ES:[BX + 0x3]
+  238d:0498  MOV AL,AH
+  238d:049a  AND AX,0xf807
+  238d:049d  CMP CX,AX
+  238d:049f  JNZ 0x2000:3d99 ; -> LAB_238d_04c9
+  238d:04a1  MOV AH,byte ptr ES:[BX + 0x6]
+  238d:04a5  MOV AL,AH
+  238d:04a7  AND AX,0xf807
+  238d:04aa  CMP AX,DX
+  238d:04ac  JNZ 0x2000:3d99 ; -> LAB_238d_04c9
+  238d:04ae  MOV DI,0x20
+  238d:04b1  MOV CX,word ptr [0xc]
+  238d:04b5  MOV AX,word ptr ES:[BX + 0x4]
+  238d:04b9  CMP AX,word ptr [DI + 0x2]
+  238d:04bc  JZ 0x2000:3d95 ; -> LAB_238d_04c5
+  238d:04be  ADD DI,0x5
+  238d:04c1  LOOP 0x2000:3d89 ; -> LAB_238d_04b9
+  238d:04c3  JMP 0x2000:3d9b ; -> LAB_238d_04cb
+  238d:04c5  MOV word ptr ES:[BX + 0x4],DI
+  238d:04c9  POP CX
+  238d:04ca  RET
+  238d:04cb  POP CX
+  238d:04cc  RET
+;; ==== 238d:04fb FUN_238d_04fb
+  238d:04fb  PUSH BP
+  238d:04fc  MOV BP,SP
+  238d:04fe  TEST BP,0x1
+  238d:0502  JZ 0x2000:3dd9 ; -> LAB_238d_0509
+  238d:0504  JMPF 0x1000:0520 ; -> _OverlayHalt
+  238d:0509  PUSH AX
+  238d:050a  PUSH BX
+  238d:050b  PUSH CX
+  238d:050c  PUSH DX
+  238d:050d  PUSH SI
+  238d:050e  PUSH DI
+  238d:050f  PUSH DS
+  238d:0510  PUSH ES
+  238d:0511  MOV AX,0x26f7
+  238d:0514  MOV DS,AX
+  238d:0516  STI
+  238d:0517  LES BX,[BP + 0x2]
+  238d:051a  PUSH word ptr ES:[BX]
+  238d:051d  SUB word ptr [BP + 0x2],0x2
+  238d:0521  JNZ 0x2000:3df8 ; -> LAB_238d_0528
+  238d:0523  CALL 0x2000:3e7b ; -> FUN_238d_05ab
+  238d:0526  JMP 0x2000:3e10 ; -> LAB_238d_0540
+  238d:0528  ADD BP,0x6
+  238d:052b  MOV AX,word ptr [BP + 0x0]
+  238d:052e  XCHG word ptr [BP + -0x6],AX
+  238d:0531  MOV word ptr [BP + 0x0],AX
+  238d:0534  CALL 0x2000:3e7b ; -> FUN_238d_05ab
+  238d:0537  MOV AX,word ptr [BP + 0x0]
+  238d:053a  XCHG word ptr [BP + -0x6],AX
+  238d:053d  MOV word ptr [BP + 0x0],AX
+  238d:0540  POP BX
+  238d:0541  MOV AL,ES:[0x1a]
+  238d:0545  AND AL,0x8
+  238d:0547  AND byte ptr ES:[0x1a],0xf7
+  238d:054d  CBW
+  238d:054e  MOV DS,word ptr CS:[0xc] ; -> LAB_1e7a_186c
+  238d:0553  CALLF [0x16] ; -> DAT_8000_b518 ; -> DAT_8000_b516
+  238d:0557  POP ES
+  238d:0558  POP DS
+  238d:0559  POP DI
+  238d:055a  POP SI
+  238d:055b  POP DX
+  238d:055c  POP CX
+  238d:055d  POP BX
+  238d:055e  POP AX
+  238d:055f  POP BP
+  238d:0560  IRET
+;; ==== 238d:0561 FUN_238d_0561
+  238d:0561  PUSH ES
+  238d:0562  INC word ptr [0xba] ; -> LAB_2729_00b9+1
+  238d:0566  CALL 0x2000:4084 ; -> FUN_238d_07b4
+  238d:0569  JMP 0x2000:3e69 ; -> LAB_238d_0599
+  238d:056b  POPF
+  238d:056c  PUSH DX
+  238d:056d  JNC 0x2000:3e42 ; -> LAB_238d_0572
+  238d:056f  CALL 0x2000:3f0e ; -> FUN_238d_063e
+  238d:0572  MOV ES,word ptr [0xbc] ; -> LAB_2729_00bc
+  238d:0576  MOV AX,ES:[0x1c] ; -> DAT_0000_15bc
+  238d:057a  MOV [0xbc],AX ; -> LAB_2729_00bc
+  238d:057d  CMP byte ptr ES:[0x1b],0x0 ; -> DAT_0000_15bb
+  238d:0583  JNZ 0x2000:3e5d ; -> LAB_238d_058d
+  238d:0585  CALL 0x2000:3ef6 ; -> FUN_238d_0626
+  238d:0588  CALL 0x2000:4078 ; -> FUN_238d_07a8
+  238d:058b  JMP 0x2000:3e68 ; -> LAB_238d_0598
+  238d:058d  DEC byte ptr ES:[0x1b] ; -> DAT_0000_15bb
+  238d:0592  CALL 0x2000:3fbb ; -> FUN_238d_06eb
+  238d:0595  CALL 0x2000:400c ; -> FUN_238d_073c
+  238d:0598  POP DX
+  238d:0599  CALL 0x2000:405c ; -> FUN_238d_078c
+  238d:059c  PUSHF
+  238d:059d  CMP DX,AX
+  238d:059f  JA 0x2000:3e3b ; -> LAB_238d_056b
+  238d:05a1  POPF
+  238d:05a2  POP ES
+  238d:05a3  MOV AX,[0xb0] ; -> LAB_2729_00b0
+  238d:05a6  MOV ES:[0x10],AX
+  238d:05aa  RET
+;; ==== 238d:05ab FUN_238d_05ab
+  238d:05ab  INC word ptr [0xac] ; -> LAB_2729_00a8+4
+  238d:05af  CMP word ptr ES:[0x10],0x0
+  238d:05b5  JZ 0x2000:3e96 ; -> LAB_238d_05c6
+  238d:05b7  MOV byte ptr ES:[0x1b],0x1
+  238d:05bd  OR byte ptr ES:[0x1a],0x4
+  238d:05c3  JMP 0x2000:3eb2 ; -> LAB_238d_05e2
+  238d:05c6  OR byte ptr ES:[0x1a],0x8
+  238d:05cc  CALL 0x2000:3e31 ; -> FUN_238d_0561
+  238d:05cf  PUSH DS
+  238d:05d0  DEC AX
+  238d:05d1  MOV DS,AX
+  238d:05d3  MOV word ptr [0xe],ES
+  238d:05d7  POP DS
+  238d:05d8  CALL word ptr ES:[0x18]
+  238d:05dd  JC 0x2000:3ef1 ; -> LAB_238d_0621
+  238d:05df  CALL 0x2000:400c ; -> FUN_238d_073c
+  238d:05e2  CALL 0x2000:3f49 ; -> FUN_238d_0679
+  238d:05e5  MOV AL,ES:[0x1a]
+  238d:05e9  AND AL,0x3
+  238d:05eb  ADD byte ptr ES:[0x1b],AL
+  238d:05f0  PUSH ES
+  238d:05f1  CALL 0x2000:405c ; -> FUN_238d_078c
+  238d:05f4  MOV ES,word ptr [0xbc] ; -> LAB_2729_00bc
+  238d:05f8  MOV CX,word ptr ES:[0x1c] ; -> DAT_0000_15bc
+  238d:05fd  JCXZ 0x2000:3eef ; -> LAB_238d_061f
+  238d:05ff  CMP AX,word ptr [0xa8] ; -> LAB_2729_00a8
+  238d:0603  JNC 0x2000:3eef ; -> LAB_238d_061f
+  238d:0605  PUSH CX
+  238d:0606  PUSH AX
+  238d:0607  CMP byte ptr ES:[0x1b],0x0 ; -> DAT_0000_15bb
+  238d:060d  JZ 0x2000:3ee3 ; -> LAB_238d_0613
+  238d:060f  XOR AX,AX
+  238d:0611  JMP 0x2000:3ee9 ; -> LAB_238d_0619
+  238d:0613  CALL 0x2000:3f88 ; -> FUN_238d_06b8
+  238d:0616  CALL 0x2000:4078 ; -> FUN_238d_07a8
+  238d:0619  POP CX
+  238d:061a  POP ES
+  238d:061b  ADD AX,CX
+  238d:061d  JMP 0x2000:3ec8 ; -> LAB_238d_05f8
+  238d:061f  POP ES
+  238d:0620  RET
+  238d:0621  JMPF 0x1000:0520 ; -> _OverlayHalt
+;; ==== 238d:0626 FUN_238d_0626
+  238d:0626  CALL 0x2000:3f88 ; -> FUN_238d_06b8
+  238d:0629  CMP word ptr ES:[0x18],0x4cd
+  238d:0630  JNZ 0x2000:3f06 ; -> LAB_238d_0636
+  238d:0632  CALL word ptr [0x10] ; -> LAB_2729_0010 ; -> FUN_1e7a_388d
+  238d:0636  MOV word ptr ES:[0x10],0x0
+  238d:063d  RET
+;; ==== 238d:063e FUN_238d_063e
+  238d:063e  MOV AX,[0xbc] ; -> LAB_2729_00bc
+  238d:0641  XOR CX,CX
+  238d:0643  INC CX
+  238d:0644  PUSH AX
+  238d:0645  MOV ES,AX
+  238d:0647  MOV AX,ES:[0x1c] ; -> DAT_0000_15bc
+  238d:064b  OR AX,AX
+  238d:064d  JNZ 0x2000:3f13 ; -> LAB_238d_0643
+  238d:064f  MOV [0xbc],AX ; -> LAB_2729_00bc
+  238d:0652  MOV AX,[0xb6] ; -> LAB_2729_00b5+1
+  238d:0655  MOV [0xb0],AX ; -> LAB_2729_00b0
+  238d:0658  POP ES
+  238d:0659  PUSH CX
+  238d:065a  MOV AX,[0xbc] ; -> LAB_2729_00bc
+  238d:065d  MOV ES:[0x1c],AX ; -> DAT_0000_15bc
+  238d:0661  MOV word ptr [0xbc],ES ; -> LAB_2729_00bc
+  238d:0665  CALL 0x2000:4078 ; -> FUN_238d_07a8
+  238d:0668  SUB word ptr [0xb0],AX ; -> LAB_2729_00b0
+  238d:066c  CALL 0x2000:3fbb ; -> FUN_238d_06eb
+  238d:066f  POP CX
+  238d:0670  LOOP 0x2000:3f28 ; -> LAB_238d_0658
+  238d:0672  MOV AX,[0xb4] ; -> LAB_2729_00b4
+  238d:0675  MOV [0xb0],AX ; -> LAB_2729_00b0
+  238d:0678  RET
+;; ==== 238d:0679 FUN_238d_0679
+  238d:0679  CMP word ptr ES:[0xc],0x0
+  238d:067f  JNZ 0x2000:3f52 ; -> LAB_238d_0682
+  238d:0681  RET
+  238d:0682  CMP byte ptr ES:[0x20],0xea
+  238d:0688  JZ 0x2000:3f87 ; -> LAB_238d_06b7
+  238d:068a  MOV CX,word ptr ES:[0x2]
+  238d:068f  JCXZ 0x2000:3f6a ; -> FUN_238d_069a
+  238d:0691  MOV AX,ES:[0x10]
+  238d:0695  MOV DX,ES
+  238d:0697  CALL 0x2000:402a ; -> FUN_238d_075a
+;; ==== 238d:069a FUN_238d_069a
+  238d:069a  MOV BX,word ptr ES:[0x10]
+  238d:069f  MOV CX,word ptr ES:[0xc]
+  238d:06a4  MOV DI,0x20
+  238d:06a7  CLD
+  238d:06a8  MOV DX,word ptr ES:[DI + 0x2]
+  238d:06ac  MOV AL,0xea
+  238d:06ae  STOSB ES:DI
+  238d:06af  MOV AX,DX
+  238d:06b1  STOSW ES:DI
+  238d:06b2  MOV AX,BX
+  238d:06b4  STOSW ES:DI
+  238d:06b5  LOOP 0x2000:3f78 ; -> LAB_238d_06a8
+  238d:06b7  RET
+;; ==== 238d:06b8 FUN_238d_06b8
+  238d:06b8  CMP byte ptr ES:[0x20],0xcd
+  238d:06be  JZ 0x2000:3fba ; -> LAB_238d_06ea
+  238d:06c0  MOV AX,ES
+  238d:06c2  MOV DX,word ptr ES:[0x10]
+  238d:06c7  XOR CX,CX
+  238d:06c9  CALL 0x2000:402a ; -> FUN_238d_075a
+  238d:06cc  MOV word ptr ES:[0x2],CX
+  238d:06d1  MOV CX,word ptr ES:[0xc]
+  238d:06d6  MOV DI,0x20
+  238d:06d9  CLD
+  238d:06da  MOV DX,word ptr ES:[DI + 0x1]
+  238d:06de  MOV AX,[0xa0] ; -> CTVErrMsg
+  238d:06e1  STOSW ES:DI
+  238d:06e2  MOV AX,DX
+  238d:06e4  STOSW ES:DI
+  238d:06e5  XOR AL,AL
+  238d:06e7  STOSB ES:DI
+  238d:06e8  LOOP 0x2000:3faa ; -> LAB_238d_06da
+  238d:06ea  RET
+;; ==== 238d:06eb FUN_238d_06eb
+  238d:06eb  MOV AX,[0xb0] ; -> LAB_2729_00b0
+  238d:06ee  MOV DX,word ptr ES:[0x10]
+  238d:06f3  MOV ES:[0x10],AX
+  238d:06f7  MOV CX,word ptr ES:[0x8]
+  238d:06fc  INC CX
+  238d:06fd  SHR CX,0x1
+  238d:06ff  XOR SI,SI
+  238d:0701  CLD
+  238d:0702  CMP AX,DX
+  238d:0704  JC 0x2000:3fdc ; -> LAB_238d_070c
+  238d:0706  MOV SI,CX
+  238d:0708  DEC SI
+  238d:0709  SHL SI,0x1
+  238d:070b  STD
+  238d:070c  MOV DI,SI
+  238d:070e  PUSH DS
+  238d:070f  PUSH ES
+  238d:0710  MOV DS,DX
+  238d:0712  MOV ES,AX
+  238d:0714  MOVSW.REP ES:DI,SI
+  238d:0716  CLD
+  238d:0717  DEC AX
+  238d:0718  MOV DS,AX
+  238d:071a  POP ES
+  238d:071b  MOV word ptr [0xe],ES ; -> DAT_0000_110e
+  238d:071f  INC AX
+  238d:0720  POP DS
+  238d:0721  CMP byte ptr ES:[0x20],0xcd
+  238d:0727  JZ 0x2000:400b ; -> LAB_238d_073b
+  238d:0729  CALL 0x2000:4036 ; -> FUN_238d_0766
+  238d:072c  MOV CX,word ptr ES:[0xc]
+  238d:0731  MOV DI,0x23
+  238d:0734  CLD
+  238d:0735  STOSW ES:DI
+  238d:0736  ADD DI,0x3
+  238d:0739  LOOP 0x2000:4005 ; -> LAB_238d_0735
+  238d:073b  RET
+;; ==== 238d:073c FUN_238d_073c
+  238d:073c  CALL 0x2000:4078 ; -> FUN_238d_07a8
+  238d:073f  ADD word ptr [0xb0],AX ; -> LAB_2729_00b0
+  238d:0743  PUSH DS
+  238d:0744  MOV AX,0x2701
+  238d:0747  MOV DS,AX
+  238d:0749  MOV AX,[0x1c] ; -> _OvrLoadList
+  238d:074c  OR AX,AX
+  238d:074e  JNZ 0x2000:4017 ; -> LAB_238d_0747
+  238d:0750  MOV word ptr [0x1c],ES ; -> _OvrLoadList
+  238d:0754  MOV ES:[0x1c],AX
+  238d:0758  POP DS
+  238d:0759  RET
+;; ==== 238d:075a FUN_238d_075a
+  238d:075a  CALL 0x2000:4036 ; -> FUN_238d_0766
+  238d:075d  OR BX,BX
+  238d:075f  JZ 0x2000:4035 ; -> LAB_238d_0765
+  238d:0761  XCHG word ptr SS:[BX + 0x2],CX
+  238d:0765  RET
+;; ==== 238d:0766 FUN_238d_0766
+  238d:0766  XOR BX,BX
+  238d:0768  PUSH CX
+  238d:0769  PUSH BP
+  238d:076a  JMP 0x2000:4040 ; -> LAB_238d_0770
+  238d:076c  SHL CX,0x1
+  238d:076e  MOV BP,CX
+  238d:0770  MOV CX,word ptr [BP + 0x0]
+  238d:0773  SHR CX,0x1
+  238d:0775  JZ 0x2000:4059 ; -> LAB_238d_0789
+  238d:0777  JC 0x2000:403c ; -> LAB_238d_076c
+  238d:0779  CMP DX,word ptr [BP + 0x4]
+  238d:077c  JNZ 0x2000:403c ; -> LAB_238d_076c
+  238d:077e  MOV word ptr [BP + 0x4],AX
+  238d:0781  OR BX,BX
+  238d:0783  JNZ 0x2000:403c ; -> LAB_238d_076c
+  238d:0785  MOV BX,BP
+  238d:0787  JMP 0x2000:403c ; -> LAB_238d_076c
+  238d:0789  POP BP
+  238d:078a  POP CX
+  238d:078b  RET
+;; ==== 238d:078c FUN_238d_078c
+  238d:078c  MOV AX,[0xbc] ; -> LAB_2729_00bc
+  238d:078f  OR AX,AX
+  238d:0791  JZ 0x2000:406f ; -> LAB_238d_079f
+  238d:0793  MOV ES,AX
+  238d:0795  MOV AX,ES:[0x10] ; -> DAT_0000_15b0
+  238d:0799  SUB AX,word ptr [0xb0] ; -> LAB_2729_00b0
+  238d:079d  JNC 0x2000:4077 ; -> LAB_238d_07a7
+  238d:079f  MOV AX,[0xb6] ; -> LAB_2729_00b5+1
+  238d:07a2  SUB AX,word ptr [0xb0] ; -> LAB_2729_00b0
+  238d:07a6  STC
+  238d:07a7  RET
+;; ==== 238d:07a8 FUN_238d_07a8
+  238d:07a8  MOV AX,ES:[0x8]
+  238d:07ac  ADD AX,0x11
+  238d:07af  MOV CL,0x4
+  238d:07b1  SHR AX,CL
+  238d:07b3  RET
+;; ==== 238d:07b4 FUN_238d_07b4
+  238d:07b4  MOV CL,0x4
+  238d:07b6  MOV AX,ES:[0x8]
+  238d:07ba  ADD AX,0x11
+  238d:07bd  SHR AX,CL
+  238d:07bf  MOV DX,word ptr ES:[0xa]
+  238d:07c4  ADD DX,0xf
+  238d:07c7  SHR DX,CL
+  238d:07c9  ADD DX,AX
+  238d:07cb  RET
+;; ==== 238d:0802 _CHECKSTACK
+  238d:0802  PUSH BP
+  238d:0803  MOV BP,SP
+  238d:0805  SUB SP,0x2
+  238d:0808  MOV byte ptr [BP + -0x2],0x0
+  238d:080c  PUSH DS
+  238d:080d  MOV DS,word ptr CS:[0xc] ; -> LAB_1e7a_186c
+  238d:0812  PUSH SI
+  238d:0813  PUSH DI
+  238d:0814  MOV BX,BP
+  238d:0816  MOV AX,[0xa0] ; -> DAT_8000_b5a0
+  238d:0819  MOV DX,word ptr [0xb4] ; -> DAT_8000_b5b4
+  238d:081d  JMP 0x2000:40f3 ; -> LAB_238d_0823
+  238d:081f  SHL SI,0x1
+  238d:0821  MOV BX,SI
+  238d:0823  CMP BX,CX
+  238d:0825  JNC 0x2000:4121 ; -> LAB_238d_0851
+  238d:0827  MOV SI,word ptr SS:[BX]
+  238d:082a  SHR SI,0x1
+  238d:082c  JZ 0x2000:4121 ; -> LAB_238d_0851
+  238d:082e  JC 0x2000:40ef ; -> LAB_238d_081f
+  238d:0830  MOV DI,word ptr SS:[BX + 0x4]
+  238d:0834  CMP DI,DX
+  238d:0836  JNC 0x2000:40ef ; -> LAB_238d_081f
+  238d:0838  MOV ES,DI
+  238d:083a  MOV DI,word ptr SS:[BX + 0x2]
+  238d:083e  OR DI,DI
+  238d:0840  JNZ 0x2000:40ef ; -> LAB_238d_081f
+  238d:0842  CMP word ptr ES:[DI],AX
+  238d:0845  JNZ 0x2000:40ef ; -> LAB_238d_081f
+  238d:0847  MOV byte ptr [BP + -0x2],0x1
+  238d:084b  MOV word ptr ES:[DI + 0x2],DI
+  238d:084f  JMP 0x2000:40ef ; -> LAB_238d_081f
+  238d:0851  CMP byte ptr [BP + -0x2],0x1
+  238d:0855  JZ 0x2000:412e ; -> LAB_238d_085e
+  238d:0857  JMP 0x2000:4163 ; -> LAB_238d_0893
+  238d:085a  SHL SI,0x1
+  238d:085c  MOV BX,SI
+  238d:085e  MOV SI,word ptr SS:[BX]
+  238d:0861  SHR SI,0x1
+  238d:0863  JZ 0x2000:4163 ; -> LAB_238d_0893
+  238d:0865  JC 0x2000:412a ; -> LAB_238d_085a
+  238d:0867  MOV DI,word ptr SS:[BX + 0x4]
+  238d:086b  CMP DI,DX
+  238d:086d  JNC 0x2000:412a ; -> LAB_238d_085a
+  238d:086f  MOV ES,DI
+  238d:0871  MOV DI,word ptr SS:[BX + 0x2]
+  238d:0875  OR DI,DI
+  238d:0877  JZ 0x2000:412a ; -> LAB_238d_085a
+  238d:0879  CMP word ptr ES:[0x0],AX
+  238d:087e  JNZ 0x2000:412a ; -> LAB_238d_085a
+  238d:0880  CMP word ptr ES:[0x2],0x0
+  238d:0886  JNZ 0x2000:412a ; -> LAB_238d_085a
+  238d:0888  XCHG word ptr ES:[0x2],DI
+  238d:088d  MOV word ptr SS:[BX + 0x2],DI
+  238d:0891  JMP 0x2000:412a ; -> LAB_238d_085a
+  238d:0893  POP DI
+  238d:0894  POP SI
+  238d:0895  POP DS
+  238d:0896  MOV SP,BP
+  238d:0898  POP BP
+  238d:0899  RETF
+;; ==== 238d:089a _CHECKOVERLAY
+  238d:089a  PUSH BP
+  238d:089b  MOV BP,SP
+  238d:089d  PUSH DS
+  238d:089e  MOV DS,word ptr CS:[0xc] ; -> LAB_1e7a_186c
+  238d:08a3  MOV ES,word ptr [BP + 0x8]
+  238d:08a6  MOV CX,word ptr [0xa0] ; -> DAT_8000_b5a0
+  238d:08aa  CMP CX,word ptr ES:[0x0]
+  238d:08af  JNZ 0x2000:41bf ; -> LAB_238d_08ef
+  238d:08b1  CMP word ptr ES:[0x10],0x0
+  238d:08b7  JZ 0x2000:4191 ; -> LAB_238d_08c1
+  238d:08b9  CMP byte ptr ES:[0x20],0xcd
+  238d:08bf  JNZ 0x2000:41b8 ; -> LAB_238d_08e8
+  238d:08c1  MOV word ptr [BP + 0x8],0x0
+  238d:08c6  PUSH SI
+  238d:08c7  PUSH DI
+  238d:08c8  CALL 0x2000:3e7b ; -> FUN_238d_05ab
+  238d:08cb  POP DI
+  238d:08cc  POP SI
+  238d:08cd  MOV BX,word ptr [BP + 0x6]
+  238d:08d0  PUSH ES
+  238d:08d1  MOV AL,ES:[0x1a]
+  238d:08d5  AND AL,0x8
+  238d:08d7  AND byte ptr ES:[0x1a],0xf7
+  238d:08dd  CBW
+  238d:08de  MOV DS,word ptr CS:[0xc] ; -> LAB_1e7a_186c
+  238d:08e3  CALLF [0x16] ; -> DAT_8000_b518 ; -> DAT_8000_b516
+  238d:08e7  POP ES
+  238d:08e8  MOV AX,ES:[0x10]
+  238d:08ec  MOV word ptr [BP + 0x8],AX
+  238d:08ef  POP DS
+  238d:08f0  POP BP
+  238d:08f1  RETF
+;; ==== 2422:0012 FUN_2422_0012
+  2422:0012  PUSH DX
+  2422:0013  PUSH SI
+  2422:0014  MOV DX,word ptr [SI + 0x6]
+  2422:0017  AND DH,0x7f
+  2422:001a  OR DX,word ptr [SI]
+  2422:001c  OR DX,word ptr [SI + 0x2]
+  2422:001f  OR DX,word ptr [SI + 0x4]
+  2422:0022  JNZ 0x2000:4264 ; -> LAB_2422_0044
+  2422:0024  CMP BX,-0x1
+  2422:0027  JZ 0x2000:4260 ; -> LAB_2422_0040
+  2422:0029  CMP word ptr [BX + 0x8],0x4001
+  2422:002e  JL 0x2000:4260 ; -> LAB_2422_0040
+  2422:0030  MOV DX,word ptr [BX + 0x6]
+  2422:0033  AND DH,0x7f
+  2422:0036  OR DX,word ptr [BX]
+  2422:0038  OR DX,word ptr [BX + 0x2]
+  2422:003b  OR DX,word ptr [BX + 0x4]
+  2422:003e  JNZ 0x2000:42a4 ; -> LAB_2422_0084
+  2422:0040  CLC
+  2422:0041  POP SI
+  2422:0042  POP DX
+  2422:0043  RET
+  2422:0044  CMP BX,-0x1
+  2422:0047  JZ 0x2000:42a6 ; -> LAB_2422_0086
+  2422:0049  CMP word ptr [BX + 0x8],0x4001
+  2422:004e  JL 0x2000:42a6 ; -> LAB_2422_0086
+  2422:0050  MOV DX,word ptr [BX + 0x6]
+  2422:0053  AND DH,0x7f
+  2422:0056  OR DX,word ptr [BX]
+  2422:0058  OR DX,word ptr [BX + 0x2]
+  2422:005b  OR DX,word ptr [BX + 0x4]
+  2422:005e  JZ 0x2000:42a6 ; -> LAB_2422_0086
+  2422:0060  MOV DX,word ptr [SI + 0x6]
+  2422:0063  CMP DX,word ptr [BX + 0x6]
+  2422:0066  JA 0x2000:42a6 ; -> LAB_2422_0086
+  2422:0068  JC 0x2000:42a4 ; -> LAB_2422_0084
+  2422:006a  MOV DX,word ptr [SI + 0x4]
+  2422:006d  CMP DX,word ptr [BX + 0x4]
+  2422:0070  JA 0x2000:42a6 ; -> LAB_2422_0086
+  2422:0072  JC 0x2000:42a4 ; -> LAB_2422_0084
+  2422:0074  MOV DX,word ptr [SI + 0x2]
+  2422:0077  CMP DX,word ptr [BX + 0x2]
+  2422:007a  JA 0x2000:42a6 ; -> LAB_2422_0086
+  2422:007c  JC 0x2000:42a4 ; -> LAB_2422_0084
+  2422:007e  MOV DX,word ptr [SI]
+  2422:0080  CMP DX,word ptr [BX]
+  2422:0082  JA 0x2000:42a6 ; -> LAB_2422_0086
+  2422:0084  MOV SI,BX
+  2422:0086  PUSH DI
+  2422:0087  MOV CH,0x1
+  2422:0089  CALL 0x2000:6934 ; -> FUN_2422_2714
+  2422:008c  MOV CX,0x6
+  2422:008f  CLD
+  2422:0090  MOVSW.REP ES:DI,SI
+  2422:0092  STC
+  2422:0093  POP DI
+  2422:0094  JMP 0x2000:4261 ; -> LAB_2422_0041
+;; ==== 2422:00f3 FUN_2422_00f3
+  2422:0096  MOV AL,byte ptr [SI + 0xa]
+  2422:0099  MOV byte ptr [BP + -0x5],AL
+  2422:009c  MOV word ptr [BP + -0x4],0x4001
+  2422:00a1  NOP
+  2422:00a2  JMP 0x2000:4301 ; -> LAB_2422_00e1
+  2422:00a4  MOV DI,word ptr [BP + 0x4]
+  2422:00a7  NOP
+  2422:00a8  CALL 0x2000:5073 ; -> FUN_2422_0e53
+  2422:00ab  JMP 0x2000:4461 ; -> LAB_2422_0241
+  2422:00ae  PUSH BX
+  2422:00af  PUSH DI
+  2422:00b0  MOV BX,DI
+  2422:00b2  MOV DI,word ptr [BP + 0x4]
+  2422:00b5  NOP
+  2422:00b6  CALL 0x2000:4232 ; -> FUN_2422_0012
+  2422:00b9  POP DI
+  2422:00ba  POP BX
+  2422:00bb  JC 0x2000:42cb ; -> LAB_2422_00ab
+  2422:00bd  CMP BX,0x4001
+  2422:00c1  JL 0x2000:42b6 ; -> LAB_2422_0096
+  2422:00c3  MOV AL,byte ptr [BP + -0x6]
+  2422:00c6  OR AL,AL
+  2422:00c8  JNZ 0x2000:42c4 ; -> LAB_2422_00a4
+  2422:00ca  JMP 0x2000:42b6 ; -> LAB_2422_0096
+  2422:00cc  MOV BX,0xffff
+  2422:00cf  MOV AL,byte ptr [DI + 0xa]
+  2422:00d2  XOR AL,CL
+  2422:00d4  MOV SI,DI
+  2422:00d6  MOV DI,word ptr [BP + 0x4]
+  2422:00d9  NOP
+  2422:00da  CALL 0x2000:4232 ; -> FUN_2422_0012
+  2422:00dd  JC 0x2000:42cb ; -> LAB_2422_00ab
+  2422:00df  JMP 0x2000:42b9 ; -> LAB_2422_0099
+  2422:00e1  MOV AX,word ptr [SI]
+  2422:00e3  MOV BX,word ptr [SI + 0x2]
+  2422:00e6  MOV CX,word ptr [SI + 0x4]
+  2422:00e9  MOV DX,word ptr [SI + 0x6]
+  2422:00ec  JMP 0x2000:444e ; -> LAB_2422_022e
+  2422:00f3  MOV CL,0x0
+  2422:00f5  PUSH BP
+  2422:00f6  MOV BP,SP
+  2422:00f8  LEA SP,[BP + -0x6]
+  2422:00fb  PUSH SI
+  2422:00fc  PUSH DI
+  2422:00fd  MOV SI,word ptr [BP + 0x8]
+  2422:0100  MOV DI,word ptr [BP + 0x6]
+  2422:0103  MOV AL,CL
+  2422:0105  XOR AL,byte ptr [DI + 0xa]
+  2422:0108  XOR AL,byte ptr [SI + 0xa]
+  2422:010b  MOV byte ptr [BP + -0x6],AL
+  2422:010e  MOV AX,word ptr [SI + 0x8]
+  2422:0111  MOV BX,word ptr [DI + 0x8]
+  2422:0114  CMP AX,0x4001
+  2422:0117  JGE 0x2000:42ce ; -> LAB_2422_00ae
+  2422:0119  CMP BX,0x4001
+  2422:011d  JGE 0x2000:42ec ; -> LAB_2422_00cc
+  2422:011f  CMP AX,BX
+  2422:0121  JGE 0x2000:434b ; -> LAB_2422_012b
+  2422:0123  XOR CL,byte ptr [DI + 0xa]
+  2422:0126  XCHG AX,BX
+  2422:0127  XCHG DI,SI
+  2422:0129  JMP 0x2000:434e ; -> LAB_2422_012e
+  2422:012b  MOV CL,byte ptr [SI + 0xa]
+  2422:012e  MOV byte ptr [BP + -0x5],CL
+  2422:0131  MOV CX,word ptr [SI + 0x8]
+  2422:0134  MOV word ptr [BP + -0x4],CX
+  2422:0137  CMP BX,0xc001
+  2422:013b  JLE 0x2000:4301 ; -> LAB_2422_00e1
+  2422:013d  SUB AX,BX
+  2422:013f  CMP AX,0x41
+  2422:0142  JG 0x2000:4301 ; -> LAB_2422_00e1
+  2422:0144  MOV BX,word ptr [DI + 0x2]
+  2422:0147  MOV CX,word ptr [DI + 0x4]
+  2422:014a  MOV DX,word ptr [DI + 0x6]
+  2422:014d  MOV DI,word ptr [DI]
+  2422:014f  XCHG AX,DI
+  2422:0150  MOV byte ptr [BP + -0x2],0x0
+  2422:0154  SUB DI,0x8
+  2422:0157  JL 0x2000:4391 ; -> LAB_2422_0171
+  2422:0159  MOV byte ptr [BP + -0x2],AL
+  2422:015c  MOV AL,AH
+  2422:015e  MOV AH,BL
+  2422:0160  MOV BL,BH
+  2422:0162  MOV BH,CL
+  2422:0164  MOV CL,CH
+  2422:0166  MOV CH,DL
+  2422:0168  MOV DL,DH
+  2422:016a  MOV DH,0x0
+  2422:016c  SUB DI,0x8
+  2422:016f  JGE 0x2000:4379 ; -> LAB_2422_0159
+  2422:0171  AND DI,0x7
+  2422:0174  JZ 0x2000:43a4 ; -> LAB_2422_0184
+  2422:0176  SHR DX,0x1
+  2422:0178  RCR CX,0x1
+  2422:017a  RCR BX,0x1
+  2422:017c  RCR AX,0x1
+  2422:017e  RCR byte ptr [BP + -0x2],0x1
+  2422:0181  DEC DI
+  2422:0182  JNZ 0x2000:4396 ; -> LAB_2422_0176
+  2422:0184  CMP byte ptr [BP + -0x6],0x0
+  2422:0188  JNZ 0x2000:43c7 ; -> LAB_2422_01a7
+  2422:018a  ADD AX,word ptr [SI]
+  2422:018c  ADC BX,word ptr [SI + 0x2]
+  2422:018f  ADC CX,word ptr [SI + 0x4]
+  2422:0192  ADC DX,word ptr [SI + 0x6]
+  2422:0195  JNC 0x2000:442e ; -> LAB_2422_020e
+  2422:0197  RCR DX,0x1
+  2422:0199  RCR CX,0x1
+  2422:019b  RCR BX,0x1
+  2422:019d  RCR AX,0x1
+  2422:019f  RCR byte ptr [BP + -0x2],0x1
+  2422:01a2  INC word ptr [BP + -0x4]
+  2422:01a5  JMP 0x2000:442e ; -> LAB_2422_020e
+  2422:01a7  XOR byte ptr [BP + -0x5],0x1
+  2422:01ab  SUB AX,word ptr [SI]
+  2422:01ad  SBB BX,word ptr [SI + 0x2]
+  2422:01b0  SBB CX,word ptr [SI + 0x4]
+  2422:01b3  SBB DX,word ptr [SI + 0x6]
+  2422:01b6  JNC 0x2000:43f0 ; -> LAB_2422_01d0
+  2422:01b8  XOR byte ptr [BP + -0x5],0x1
+  2422:01bc  NOT DX
+  2422:01be  NOT CX
+  2422:01c0  NOT BX
+  2422:01c2  NOT AX
+  2422:01c4  NEG byte ptr [BP + -0x2]
+  2422:01c7  CMC
+  2422:01c8  ADC AX,DI
+  2422:01ca  ADC BX,DI
+  2422:01cc  ADC CX,DI
+  2422:01ce  ADC DX,DI
+  2422:01d0  MOV SI,0x8
+  2422:01d3  OR DH,DH
+  2422:01d5  JNZ 0x2000:442c ; -> LAB_2422_020c
+  2422:01d7  MOV DH,DL
+  2422:01d9  MOV DL,CH
+  2422:01db  MOV CH,CL
+  2422:01dd  MOV CL,BH
+  2422:01df  MOV BH,BL
+  2422:01e1  MOV BL,AH
+  2422:01e3  MOV AH,AL
+  2422:01e5  MOV AL,byte ptr [BP + -0x2]
+  2422:01e8  MOV byte ptr [BP + -0x2],0x0
+  2422:01ec  SUB word ptr [BP + -0x4],0x8
+  2422:01f0  DEC SI
+  2422:01f1  JGE 0x2000:43f3 ; -> LAB_2422_01d3
+  2422:01f3  MOV word ptr [BP + -0x4],0xc001
+  2422:01f8  MOV byte ptr [BP + -0x5],0x0
+  2422:01fc  JMP 0x2000:444e ; -> LAB_2422_022e
+  2422:01fe  DEC word ptr [BP + -0x4]
+  2422:0201  SHL byte ptr [BP + -0x2],0x1
+  2422:0204  RCL AX,0x1
+  2422:0206  RCL BX,0x1
+  2422:0208  RCL CX,0x1
+  2422:020a  ADC DX,DX
+  2422:020c  JNS 0x2000:441e ; -> LAB_2422_01fe
+  2422:020e  SHL byte ptr [BP + -0x2],0x1
+  2422:0211  ADC AX,DI
+  2422:0213  ADC BX,DI
+  2422:0215  ADC CX,DI
+  2422:0217  ADC DX,DI
+  2422:0219  JNC 0x2000:4440 ; -> LAB_2422_0220
+  2422:021b  RCR DX,0x1
+  2422:021d  INC word ptr [BP + -0x4]
+  2422:0220  CMP word ptr [BP + -0x4],0x4001
+  2422:0225  JGE 0x2000:4469 ; -> LAB_2422_0249
+  2422:0227  CMP word ptr [BP + -0x4],0xc001
+  2422:022c  JLE 0x2000:4472 ; -> LAB_2422_0252
+  2422:022e  CLD
+  2422:022f  MOV DI,word ptr [BP + 0x4]
+  2422:0232  STOSW ES:DI
+  2422:0233  XCHG AX,BX
+  2422:0234  STOSW ES:DI
+  2422:0235  XCHG AX,CX
+  2422:0236  STOSW ES:DI
+  2422:0237  XCHG AX,DX
+  2422:0238  STOSW ES:DI
+  2422:0239  MOV AX,word ptr [BP + -0x4]
+  2422:023c  STOSW ES:DI
+  2422:023d  MOV AL,byte ptr [BP + -0x5]
+  2422:0240  STOSB ES:DI
+  2422:0241  POP DI
+  2422:0242  POP SI
+  2422:0243  MOV SP,BP
+  2422:0245  POP BP
+  2422:0246  RET 0x6
+  2422:0249  MOV CH,0x8
+  2422:024b  MOV word ptr [BP + -0x4],0x4001
+  2422:0250  JMP 0x2000:4479 ; -> LAB_2422_0259
+  2422:0252  MOV CH,0x10
+  2422:0254  MOV word ptr [BP + -0x4],0xc001
+  2422:0259  CALL 0x2000:6934 ; -> FUN_2422_2714
+  2422:025c  MOV byte ptr [BP + -0x5],0x0
+  2422:0260  SUB AX,AX
+  2422:0262  MOV BX,AX
+  2422:0264  MOV CX,AX
+  2422:0266  CWD
+  2422:0267  JMP 0x2000:444e ; -> LAB_2422_022e
+;; ==== 2422:02bd FUN_2422_02bd
+  2422:0269  MOV AX,0x4001
+  2422:026c  MOV DI,word ptr [BP + 0x4]
+  2422:026f  MOV CL,byte ptr [BP + -0x6]
+  2422:0272  CALL 0x2000:505d ; -> FUN_2422_0e3d
+  2422:0275  POP AX
+  2422:0276  JMP 0x2000:456d ; -> LAB_2422_034d
+  2422:0279  PUSH DI
+  2422:027a  MOV BX,DI
+  2422:027c  MOV DI,word ptr [BP + 0x4]
+  2422:027f  CALL 0x2000:4232 ; -> FUN_2422_0012
+  2422:0282  POP DI
+  2422:0283  JC 0x2000:4495 ; -> LAB_2422_0275
+  2422:0285  CMP word ptr [DI + 0x8],0xc001
+  2422:028a  JLE 0x2000:44c4 ; -> LAB_2422_02a4
+  2422:028c  JMP 0x2000:4489 ; -> LAB_2422_0269
+  2422:028e  PUSH SI
+  2422:028f  MOV BX,0xffff
+  2422:0292  MOV SI,DI
+  2422:0294  MOV DI,word ptr [BP + 0x4]
+  2422:0297  CALL 0x2000:4232 ; -> FUN_2422_0012
+  2422:029a  POP SI
+  2422:029b  JC 0x2000:4495 ; -> LAB_2422_0275
+  2422:029d  CMP word ptr [SI + 0x8],0xc001
+  2422:02a2  JG 0x2000:4489 ; -> LAB_2422_0269
+  2422:02a4  MOV DI,word ptr [BP + 0x4]
+  2422:02a7  CALL 0x2000:5073 ; -> FUN_2422_0e53
+  2422:02aa  JMP 0x2000:4495 ; -> LAB_2422_0275
+  2422:02ac  MOV CH,0x8
+  2422:02ae  CALL 0x2000:6934 ; -> FUN_2422_2714
+  2422:02b1  JMP 0x2000:4489 ; -> LAB_2422_0269
+  2422:02b3  MOV CH,0x10
+  2422:02b5  CALL 0x2000:6934 ; -> FUN_2422_2714
+  2422:02b8  MOV AX,0xc001
+  2422:02bb  JMP 0x2000:448c ; -> LAB_2422_026c
+  2422:02bd  PUSH BP
+  2422:02be  MOV BP,SP
+  2422:02c0  PUSH SI
+  2422:02c1  PUSH DI
+  2422:02c2  CLD
+  2422:02c3  MOV SI,word ptr [BP + 0x8]
+  2422:02c6  MOV DI,word ptr [BP + 0x6]
+  2422:02c9  MOV CL,byte ptr [SI + 0xa]
+  2422:02cc  XOR CL,byte ptr [DI + 0xa]
+  2422:02cf  PUSH CX
+  2422:02d0  MOV DX,0x4001
+  2422:02d3  MOV BX,word ptr [DI + 0x8]
+  2422:02d6  MOV CX,0xc001
+  2422:02d9  MOV AX,word ptr [SI + 0x8]
+  2422:02dc  CMP AX,DX
+  2422:02de  JGE 0x2000:4499 ; -> LAB_2422_0279
+  2422:02e0  CMP BX,DX
+  2422:02e2  JGE 0x2000:44ae ; -> LAB_2422_028e
+  2422:02e4  CMP AX,CX
+  2422:02e6  JLE 0x2000:44d8 ; -> LAB_2422_02b8
+  2422:02e8  CMP BX,CX
+  2422:02ea  JLE 0x2000:44d8 ; -> LAB_2422_02b8
+  2422:02ec  ADD AX,BX
+  2422:02ee  DEC AX
+  2422:02ef  CMP AX,0x4001
+  2422:02f2  JGE 0x2000:44cc ; -> LAB_2422_02ac
+  2422:02f4  INC AX
+  2422:02f5  CMP AX,0xc001
+  2422:02f8  JLE 0x2000:44d3 ; -> LAB_2422_02b3
+  2422:02fa  PUSH word ptr [SI + 0x6]
+  2422:02fd  PUSH word ptr [SI + 0x4]
+  2422:0300  PUSH word ptr [SI + 0x2]
+  2422:0303  PUSH word ptr [SI]
+  2422:0305  SUB SP,0x4
+  2422:0308  PUSH word ptr [DI + 0x6]
+  2422:030b  PUSH word ptr [DI + 0x4]
+  2422:030e  PUSH word ptr [DI + 0x2]
+  2422:0311  PUSH word ptr [DI]
+  2422:0313  XCHG AX,DI
+  2422:0314  MOV BP,SP
+  2422:0316  CALL 0x2000:4573 ; -> FUN_2422_0353
+  2422:0319  ADD SP,0x14
+  2422:031c  OR DX,DX
+  2422:031e  JS 0x2000:454b ; -> LAB_2422_032b
+  2422:0320  DEC DI
+  2422:0321  SHL SI,0x1
+  2422:0323  RCL AX,0x1
+  2422:0325  RCL BX,0x1
+  2422:0327  RCL CX,0x1
+  2422:0329  RCL DX,0x1
+  2422:032b  SHL SI,0x1
+  2422:032d  ADC AX,0x0
+  2422:0330  JNC 0x2000:455d ; -> LAB_2422_033d
+  2422:0332  ADC BX,AX
+  2422:0334  ADC CX,AX
+  2422:0336  ADC DX,AX
+  2422:0338  JNC 0x2000:455d ; -> LAB_2422_033d
+  2422:033a  RCR DX,0x1
+  2422:033c  INC DI
+  2422:033d  MOV SI,DI
+  2422:033f  MOV DI,word ptr [BP + 0x1e]
+  2422:0342  STOSW ES:DI
+  2422:0343  XCHG AX,BX
+  2422:0344  STOSW ES:DI
+  2422:0345  XCHG AX,CX
+  2422:0346  STOSW ES:DI
+  2422:0347  XCHG AX,DX
+  2422:0348  STOSW ES:DI
+  2422:0349  XCHG AX,SI
+  2422:034a  STOSW ES:DI
+  2422:034b  POP AX
+  2422:034c  STOSB ES:DI
+  2422:034d  POP DI
+  2422:034e  POP SI
+  2422:034f  POP BP
+  2422:0350  RET 0x6
+;; ==== 2422:0353 FUN_2422_0353
+  2422:0353  PUSH DI
+  2422:0354  SUB DI,DI
+  2422:0356  MOV CX,DI
+  2422:0358  MOV SI,DI
+  2422:035a  TEST byte ptr [BP + 0xf],0x80
+  2422:035e  JZ 0x2000:4586 ; -> LAB_2422_0366
+  2422:0360  MOV CX,word ptr [BP + 0x0]
+  2422:0363  MOV SI,word ptr [BP + 0x2]
+  2422:0366  TEST byte ptr [BP + 0x3],0x80
+  2422:036a  JZ 0x2000:459b ; -> LAB_2422_037b
+  2422:036c  ADD CX,word ptr [BP + 0xc]
+  2422:036f  ADC SI,word ptr [BP + 0xe]
+  2422:0372  ADC DI,DI
+  2422:0374  TEST byte ptr [BP + 0xf],0x80
+  2422:0378  JZ 0x2000:459b ; -> LAB_2422_037b
+  2422:037a  DEC DI
+  2422:037b  SUB BX,BX
+  2422:037d  MOV AX,word ptr [BP + 0xc]
+  2422:0380  MUL word ptr [BP + 0x4]
+  2422:0383  ADD CX,AX
+  2422:0385  ADC SI,DX
+  2422:0387  ADC DI,0x0
+  2422:038a  MOV AX,word ptr [BP + 0x10]
+  2422:038d  OR AX,AX
+  2422:038f  JZ 0x2000:45c8 ; -> LAB_2422_03a8
+  2422:0391  MUL word ptr [BP + 0x0]
+  2422:0394  ADD CX,AX
+  2422:0396  ADC SI,DX
+  2422:0398  ADC DI,0x0
+  2422:039b  MOV AX,word ptr [BP + 0x10]
+  2422:039e  MUL word ptr [BP + 0x2]
+  2422:03a1  ADD SI,AX
+  2422:03a3  ADC DI,DX
+  2422:03a5  ADC BX,0x0
+  2422:03a8  MOV AX,word ptr [BP + 0xc]
+  2422:03ab  MUL word ptr [BP + 0x6]
+  2422:03ae  ADD SI,AX
+  2422:03b0  ADC DI,DX
+  2422:03b2  ADC BX,0x0
+  2422:03b5  MOV AX,word ptr [BP + 0xe]
+  2422:03b8  MUL word ptr [BP + 0x4]
+  2422:03bb  ADD SI,AX
+  2422:03bd  ADC DI,DX
+  2422:03bf  ADC BX,0x0
+  2422:03c2  MOV AX,word ptr [BP + 0x12]
+  2422:03c5  OR AX,AX
+  2422:03c7  JZ 0x2000:45f3 ; -> LAB_2422_03d3
+  2422:03c9  MUL word ptr [BP + 0x0]
+  2422:03cc  ADD SI,AX
+  2422:03ce  ADC DI,DX
+  2422:03d0  ADC BX,0x0
+  2422:03d3  SUB CX,CX
+  2422:03d5  PUSH SI
+  2422:03d6  MOV SI,CX
+  2422:03d8  MOV AX,word ptr [BP + 0xe]
+  2422:03db  MUL word ptr [BP + 0x6]
+  2422:03de  ADD DI,AX
+  2422:03e0  ADC BX,DX
+  2422:03e2  ADC CX,0x0
+  2422:03e5  MOV AX,word ptr [BP + 0x10]
+  2422:03e8  OR AX,AX
+  2422:03ea  JZ 0x2000:4623 ; -> LAB_2422_0403
+  2422:03ec  MUL word ptr [BP + 0x4]
+  2422:03ef  ADD DI,AX
+  2422:03f1  ADC BX,DX
+  2422:03f3  ADC CX,0x0
+  2422:03f6  MOV AX,word ptr [BP + 0x10]
+  2422:03f9  MUL word ptr [BP + 0x6]
+  2422:03fc  ADD BX,AX
+  2422:03fe  ADC CX,DX
+  2422:0400  ADC SI,0x0
+  2422:0403  MOV AX,word ptr [BP + 0x12]
+  2422:0406  OR AX,AX
+  2422:0408  JZ 0x2000:464e ; -> LAB_2422_042e
+  2422:040a  MUL word ptr [BP + 0x2]
+  2422:040d  ADD DI,AX
+  2422:040f  ADC BX,DX
+  2422:0411  ADC CX,0x0
+  2422:0414  ADC SI,0x0
+  2422:0417  MOV AX,word ptr [BP + 0x12]
+  2422:041a  MUL word ptr [BP + 0x4]
+  2422:041d  ADD BX,AX
+  2422:041f  ADC CX,DX
+  2422:0421  ADC SI,0x0
+  2422:0424  MOV AX,word ptr [BP + 0x12]
+  2422:0427  MUL word ptr [BP + 0x6]
+  2422:042a  ADD CX,AX
+  2422:042c  ADC SI,DX
+  2422:042e  MOV DX,SI
+  2422:0430  XCHG AX,DI
+  2422:0431  POP SI
+  2422:0432  POP DI
+  2422:0433  RET
+;; ==== 2422:048a FUN_2422_048a
+  2422:0434  MOV SI,DI
+  2422:0436  MOV DI,word ptr [BP + 0x4]
+  2422:0439  NOP
+  2422:043a  CALL 0x2000:4232 ; -> FUN_2422_0012
+  2422:043d  JC 0x2000:468e ; -> LAB_2422_046e
+  2422:043f  CMP word ptr [BX + 0x8],0x4001
+  2422:0444  JL 0x2000:4696 ; -> LAB_2422_0476
+  2422:0446  CALL 0x2000:5073 ; -> FUN_2422_0e53
+  2422:0449  JMP 0x2000:468e ; -> LAB_2422_046e
+  2422:044b  MOV SI,BX
+  2422:044d  MOV BX,0xffff
+  2422:0450  MOV DI,word ptr [BP + 0x4]
+  2422:0453  NOP
+  2422:0454  CALL 0x2000:4232 ; -> FUN_2422_0012
+  2422:0457  JC 0x2000:468e ; -> LAB_2422_046e
+  2422:0459  JMP 0x2000:4680 ; -> LAB_2422_0460
+  2422:045b  MOV CH,0x4
+  2422:045d  CALL 0x2000:6934 ; -> FUN_2422_2714
+  2422:0460  MOV AX,0x4001
+  2422:0463  MOV CL,byte ptr [BP + -0x7]
+  2422:0466  NOP
+  2422:0467  MOV DI,word ptr [BP + 0x4]
+  2422:046a  NOP
+  2422:046b  CALL 0x2000:505d ; -> FUN_2422_0e3d
+  2422:046e  JMP 0x2000:49f2 ; -> LAB_2422_07d2
+  2422:0471  MOV CH,0x10
+  2422:0473  CALL 0x2000:6934 ; -> FUN_2422_2714
+  2422:0476  MOV AX,0xc001
+  2422:0479  JMP 0x2000:4683 ; -> LAB_2422_0463
+  2422:047b  MOV CH,0x8
+  2422:047d  JMP 0x2000:467d ; -> LAB_2422_045d
+  2422:047f  MOV AX,word ptr [BP + -0x12]
+  2422:0482  OR AX,word ptr [BP + -0x14]
+  2422:0485  JNZ 0x2000:4706 ; -> LAB_2422_04e6
+  2422:0487  JMP 0x2000:49fe ; -> LAB_2422_07de
+  2422:048a  PUSH BP
+  2422:048b  MOV BP,SP
+  2422:048d  PUSH SI
+  2422:048e  PUSH DI
+  2422:048f  LEA SP,[BP + -0xc]
+  2422:0492  MOV DI,word ptr [BP + 0x6]
+  2422:0495  MOV BX,word ptr [BP + 0x8]
+  2422:0498  CLD
+  2422:0499  MOV AL,byte ptr [BX + 0xa]
+  2422:049c  XOR AL,byte ptr [DI + 0xa]
+  2422:049f  MOV byte ptr [BP + -0x7],AL
+  2422:04a2  MOV SI,word ptr [DI + 0x8]
+  2422:04a5  MOV AX,word ptr [BX + 0x8]
+  2422:04a8  CMP SI,0x4001
+  2422:04ac  JGE 0x2000:4654 ; -> LAB_2422_0434
+  2422:04ae  CMP AX,0x4001
+  2422:04b1  JGE 0x2000:466b ; -> LAB_2422_044b
+  2422:04b3  CMP SI,0xc001
+  2422:04b7  JLE 0x2000:467b ; -> LAB_2422_045b
+  2422:04b9  CMP AX,0xc001
+  2422:04bc  JLE 0x2000:4696 ; -> LAB_2422_0476
+  2422:04be  SUB AX,SI
+  2422:04c0  CMP AX,0x4001
+  2422:04c3  JGE 0x2000:469b ; -> LAB_2422_047b
+  2422:04c5  CMP AX,0xc001
+  2422:04c8  JLE 0x2000:4691 ; -> LAB_2422_0471
+  2422:04ca  MOV DX,word ptr [DI + 0x6]
+  2422:04cd  PUSH DX
+  2422:04ce  MOV CX,word ptr [DI + 0x4]
+  2422:04d1  PUSH CX
+  2422:04d2  PUSH word ptr [DI + 0x2]
+  2422:04d5  PUSH word ptr [DI]
+  2422:04d7  MOV word ptr [BP + -0x6],AX
+  2422:04da  MOV byte ptr [BP + -0x8],0x0
+  2422:04de  MOV DI,word ptr [BX + 0x6]
+  2422:04e1  MOV SI,word ptr [BX + 0x4]
+  2422:04e4  JCXZ 0x2000:469f ; -> LAB_2422_047f
+  2422:04e6  XCHG AX,CX
+  2422:04e7  MOV CX,word ptr [BX + 0x2]
+  2422:04ea  MOV BX,word ptr [BX]
+  2422:04ec  CMP DI,DX
+  2422:04ee  JC 0x2000:478a ; -> LAB_2422_056a
+  2422:04f0  MOV byte ptr [BP + -0x8],0x1
+  2422:04f4  SUB BX,word ptr [BP + -0x14]
+  2422:04f7  SBB CX,word ptr [BP + -0x12]
+  2422:04fa  SBB SI,AX
+  2422:04fc  SBB DI,DX
+  2422:04fe  JNC 0x2000:478a ; -> LAB_2422_056a
+  2422:0500  SUB AX,AX
+  2422:0502  CWD
+  2422:0503  SUB AX,SI
+  2422:0505  SBB DX,DI
+  2422:0507  DIV word ptr [BP + -0xe]
+  2422:050a  MOV word ptr [BP + -0xa],AX
+  2422:050d  MUL word ptr [BP + -0xe]
+  2422:0510  ADD SI,AX
+  2422:0512  ADC DI,DX
+  2422:0514  MOV AX,word ptr [BP + -0x10]
+  2422:0517  MUL word ptr [BP + -0xa]
+  2422:051a  ADD CX,AX
+  2422:051c  ADC SI,DX
+  2422:051e  ADC DI,0x0
+  2422:0521  MOV AX,word ptr [BP + -0x12]
+  2422:0524  MUL word ptr [BP + -0xa]
+  2422:0527  ADD BX,AX
+  2422:0529  ADC CX,DX
+  2422:052b  ADC SI,0x0
+  2422:052e  ADC DI,0x0
+  2422:0531  MOV AX,word ptr [BP + -0x14]
+  2422:0534  MUL word ptr [BP + -0xa]
+  2422:0537  NEG word ptr [BP + -0xa]
+  2422:053a  SBB byte ptr [BP + -0x8],0x0
+  2422:053e  ADD BX,DX
+  2422:0540  ADC CX,0x0
+  2422:0543  ADC SI,0x0
+  2422:0546  ADC DI,0x0
+  2422:0549  XCHG AX,DI
+  2422:054a  JL 0x2000:4785 ; -> LAB_2422_0565
+  2422:054c  CMP SI,word ptr [BP + -0xe]
+  2422:054f  JC 0x2000:4787 ; -> LAB_2422_0567
+  2422:0551  ADD word ptr [BP + -0xa],0x1
+  2422:0555  ADC byte ptr [BP + -0x8],0x0
+  2422:0559  SUB DI,word ptr [BP + -0x14]
+  2422:055c  SBB BX,word ptr [BP + -0x12]
+  2422:055f  SBB CX,word ptr [BP + -0x10]
+  2422:0562  SBB SI,word ptr [BP + -0xe]
+  2422:0565  JL 0x2000:47ed ; -> LAB_2422_05cd
+  2422:0567  JMP 0x2000:4856 ; -> LAB_2422_0636
+  2422:056a  MOV AX,SI
+  2422:056c  MOV DX,DI
+  2422:056e  DIV word ptr [BP + -0xe]
+  2422:0571  MOV word ptr [BP + -0xa],AX
+  2422:0574  MUL word ptr [BP + -0xe]
+  2422:0577  SUB SI,AX
+  2422:0579  SBB DI,DX
+  2422:057b  MOV AX,word ptr [BP + -0x10]
+  2422:057e  MUL word ptr [BP + -0xa]
+  2422:0581  SUB CX,AX
+  2422:0583  SBB SI,DX
+  2422:0585  SBB DI,0x0
+  2422:0588  MOV AX,word ptr [BP + -0x12]
+  2422:058b  MUL word ptr [BP + -0xa]
+  2422:058e  SUB BX,AX
+  2422:0590  SBB CX,DX
+  2422:0592  SBB SI,0x0
+  2422:0595  SBB DI,0x0
+  2422:0598  MOV AX,word ptr [BP + -0x14]
+  2422:059b  MUL word ptr [BP + -0xa]
+  2422:059e  NEG AX
+  2422:05a0  SBB BX,DX
+  2422:05a2  SBB CX,0x0
+  2422:05a5  SBB SI,0x0
+  2422:05a8  SBB DI,0x0
+  2422:05ab  XCHG AX,DI
+  2422:05ac  JGE 0x2000:4787 ; -> LAB_2422_0567
+  2422:05ae  MOV DX,SI
+  2422:05b0  NEG DX
+  2422:05b2  CMP DX,word ptr [BP + -0xe]
+  2422:05b5  JC 0x2000:47ed ; -> LAB_2422_05cd
+  2422:05b7  SUB word ptr [BP + -0xa],0x1
+  2422:05bb  SBB byte ptr [BP + -0x8],0x0
+  2422:05bf  ADD DI,word ptr [BP + -0x14]
+  2422:05c2  ADC BX,word ptr [BP + -0x12]
+  2422:05c5  ADC CX,word ptr [BP + -0x10]
+  2422:05c8  ADC SI,word ptr [BP + -0xe]
+  2422:05cb  JGE 0x2000:4856 ; -> LAB_2422_0636
+  2422:05cd  SUB AX,AX
+  2422:05cf  CWD
+  2422:05d0  SUB AX,CX
+  2422:05d2  SBB DX,SI
+  2422:05d4  DIV word ptr [BP + -0xe]
+  2422:05d7  MOV word ptr [BP + -0xc],AX
+  2422:05da  MUL word ptr [BP + -0xe]
+  2422:05dd  ADD CX,AX
+  2422:05df  ADC SI,DX
+  2422:05e1  MOV AX,word ptr [BP + -0x10]
+  2422:05e4  MUL word ptr [BP + -0xc]
+  2422:05e7  ADD BX,AX
+  2422:05e9  ADC CX,DX
+  2422:05eb  ADC SI,0x0
+  2422:05ee  MOV AX,word ptr [BP + -0x12]
+  2422:05f1  MUL word ptr [BP + -0xc]
+  2422:05f4  ADD DI,AX
+  2422:05f6  ADC BX,DX
+  2422:05f8  ADC CX,0x0
+  2422:05fb  ADC SI,0x0
+  2422:05fe  MOV AX,word ptr [BP + -0x14]
+  2422:0601  MUL word ptr [BP + -0xc]
+  2422:0604  SUB AX,AX
+  2422:0606  NEG word ptr [BP + -0xc]
+  2422:0609  SBB word ptr [BP + -0xa],AX
+  2422:060c  SBB byte ptr [BP + -0x8],AL
+  2422:060f  ADD DI,DX
+  2422:0611  ADC BX,AX
+  2422:0613  ADC CX,AX
+  2422:0615  ADC SI,AX
+  2422:0617  JL 0x2000:48b4 ; -> LAB_2422_0694
+  2422:0619  CMP CX,word ptr [BP + -0xe]
+  2422:061c  JC 0x2000:4853 ; -> LAB_2422_0633
+  2422:061e  ADD word ptr [BP + -0xc],0x1
+  2422:0622  ADC word ptr [BP + -0xa],AX
+  2422:0625  ADC byte ptr [BP + -0x8],AL
+  2422:0628  SUB DI,word ptr [BP + -0x12]
+  2422:062b  SBB BX,word ptr [BP + -0x10]
+  2422:062e  SBB CX,word ptr [BP + -0xe]
+  2422:0631  JL 0x2000:48b4 ; -> LAB_2422_0694
+  2422:0633  JMP 0x2000:4909 ; -> LAB_2422_06e9
+  2422:0636  MOV AX,CX
+  2422:0638  MOV DX,SI
+  2422:063a  DIV word ptr [BP + -0xe]
+  2422:063d  MOV word ptr [BP + -0xc],AX
+  2422:0640  MUL word ptr [BP + -0xe]
+  2422:0643  SUB CX,AX
+  2422:0645  SBB SI,DX
+  2422:0647  MOV AX,word ptr [BP + -0x10]
+  2422:064a  MUL word ptr [BP + -0xc]
+  2422:064d  SUB BX,AX
+  2422:064f  SBB CX,DX
+  2422:0651  SBB SI,0x0
+  2422:0654  MOV AX,word ptr [BP + -0x12]
+  2422:0657  MUL word ptr [BP + -0xc]
+  2422:065a  SUB DI,AX
+  2422:065c  SBB BX,DX
+  2422:065e  SBB CX,0x0
+  2422:0661  SBB SI,0x0
+  2422:0664  MOV AX,word ptr [BP + -0x14]
+  2422:0667  MUL word ptr [BP + -0xc]
+  2422:066a  SUB AX,AX
+  2422:066c  SUB DI,DX
+  2422:066e  SBB BX,AX
+  2422:0670  SBB CX,AX
+  2422:0672  SBB SI,AX
+  2422:0674  JGE 0x2000:4909 ; -> LAB_2422_06e9
+  2422:0676  MOV DX,CX
+  2422:0678  NEG DX
+  2422:067a  CMP DX,word ptr [BP + -0xe]
+  2422:067d  JC 0x2000:48b4 ; -> LAB_2422_0694
+  2422:067f  SUB word ptr [BP + -0xc],0x1
+  2422:0683  SBB word ptr [BP + -0xa],AX
+  2422:0686  SBB byte ptr [BP + -0x8],AL
+  2422:0689  ADD DI,word ptr [BP + -0x12]
+  2422:068c  ADC BX,word ptr [BP + -0x10]
+  2422:068f  ADC CX,word ptr [BP + -0xe]
+  2422:0692  JGE 0x2000:4909 ; -> LAB_2422_06e9
+  2422:0694  SUB AX,AX
+  2422:0696  CWD
+  2422:0697  SUB AX,BX
+  2422:0699  SBB DX,CX
+  2422:069b  DIV word ptr [BP + -0xe]
+  2422:069e  MOV SI,AX
+  2422:06a0  MUL word ptr [BP + -0xe]
+  2422:06a3  ADD BX,AX
+  2422:06a5  ADC CX,DX
+  2422:06a7  MOV AX,word ptr [BP + -0x10]
+  2422:06aa  MUL SI
+  2422:06ac  ADD DI,AX
+  2422:06ae  ADC BX,DX
+  2422:06b0  ADC CX,0x0
+  2422:06b3  MOV AX,word ptr [BP + -0x12]
+  2422:06b6  MUL SI
+  2422:06b8  SUB AX,AX
+  2422:06ba  NEG SI
+  2422:06bc  SBB word ptr [BP + -0xc],AX
+  2422:06bf  SBB word ptr [BP + -0xa],AX
+  2422:06c2  SBB byte ptr [BP + -0x8],AL
+  2422:06c5  ADD DI,DX
+  2422:06c7  ADC BX,AX
+  2422:06c9  ADC CX,AX
+  2422:06cb  JL 0x2000:4951 ; -> LAB_2422_0731
+  2422:06cd  CMP BX,word ptr [BP + -0xe]
+  2422:06d0  JC 0x2000:4906 ; -> LAB_2422_06e6
+  2422:06d2  ADD SI,0x1
+  2422:06d5  ADC word ptr [BP + -0xc],AX
+  2422:06d8  ADC word ptr [BP + -0xa],AX
+  2422:06db  ADC byte ptr [BP + -0x8],AL
+  2422:06de  SUB DI,word ptr [BP + -0x10]
+  2422:06e1  SBB BX,word ptr [BP + -0xe]
+  2422:06e4  JL 0x2000:4951 ; -> LAB_2422_0731
+  2422:06e6  JMP 0x2000:4993 ; -> LAB_2422_0773
+  2422:06e9  MOV AX,BX
+  2422:06eb  MOV DX,CX
+  2422:06ed  DIV word ptr [BP + -0xe]
+  2422:06f0  MOV SI,AX
+  2422:06f2  MUL word ptr [BP + -0xe]
+  2422:06f5  SUB BX,AX
+  2422:06f7  SBB CX,DX
+  2422:06f9  MOV AX,word ptr [BP + -0x10]
+  2422:06fc  MUL SI
+  2422:06fe  SUB DI,AX
+  2422:0700  SBB BX,DX
+  2422:0702  SBB CX,0x0
+  2422:0705  MOV AX,word ptr [BP + -0x12]
+  2422:0708  MUL SI
+  2422:070a  SUB AX,AX
+  2422:070c  SUB DI,DX
+  2422:070e  SBB BX,AX
+  2422:0710  SBB CX,AX
+  2422:0712  JGE 0x2000:4993 ; -> LAB_2422_0773
+  2422:0714  MOV DX,BX
+  2422:0716  NEG DX
+  2422:0718  CMP DX,word ptr [BP + -0xe]
+  2422:071b  JC 0x2000:4951 ; -> LAB_2422_0731
+  2422:071d  SUB SI,0x1
+  2422:0720  SBB word ptr [BP + -0xc],AX
+  2422:0723  SBB word ptr [BP + -0xa],AX
+  2422:0726  SBB byte ptr [BP + -0x8],AL
+  2422:0729  ADD DI,word ptr [BP + -0x10]
+  2422:072c  ADC BX,word ptr [BP + -0xe]
+  2422:072f  JGE 0x2000:4993 ; -> LAB_2422_0773
+  2422:0731  MOV AX,word ptr [BP + -0x10]
+  2422:0734  SHR AX,0x1
+  2422:0736  NEG AX
+  2422:0738  MOV CX,word ptr [BP + -0xe]
+  2422:073b  ADD AX,CX
+  2422:073d  SUB DX,DX
+  2422:073f  SUB AX,DI
+  2422:0741  SBB DX,BX
+  2422:0743  MOV BX,word ptr [BP + -0xc]
+  2422:0746  MOV DI,word ptr [BP + -0xa]
+  2422:0749  CMP DX,CX
+  2422:074b  JNC 0x2000:4988 ; -> LAB_2422_0768
+  2422:074d  DIV CX
+  2422:074f  SUB DX,CX
+  2422:0751  NEG DX
+  2422:0753  NEG AX
+  2422:0755  MOV DL,byte ptr [BP + -0x8]
+  2422:0758  SBB SI,0x0
+  2422:075b  JNC 0x2000:49b1 ; -> LAB_2422_0791
+  2422:075d  SBB BX,0x0
+  2422:0760  SBB DI,0x0
+  2422:0763  SBB DL,0x0
+  2422:0766  JMP 0x2000:49b1 ; -> LAB_2422_0791
+  2422:0768  SUB AX,AX
+  2422:076a  CWD
+  2422:076b  STC
+  2422:076c  JMP 0x2000:4975 ; -> LAB_2422_0755
+  2422:076e  SUB AX,AX
+  2422:0770  CWD
+  2422:0771  JMP 0x2000:49ae ; -> LAB_2422_078e
+  2422:0773  MOV AX,word ptr [BP + -0x10]
+  2422:0776  SHR AX,0x1
+  2422:0778  NEG AX
+  2422:077a  CWD
+  2422:077b  ADD AX,DI
+  2422:077d  ADC DX,BX
+  2422:077f  MOV BX,word ptr [BP + -0xc]
+  2422:0782  MOV DI,word ptr [BP + -0xa]
+  2422:0785  MOV CX,word ptr [BP + -0xe]
+  2422:0788  CMP DX,CX
+  2422:078a  JNC 0x2000:498e ; -> LAB_2422_076e
+  2422:078c  DIV CX
+  2422:078e  MOV DL,byte ptr [BP + -0x8]
+  2422:0791  SHR DL,0x1
+  2422:0793  JNC 0x2000:49c2 ; -> LAB_2422_07a2
+  2422:0795  RCR DI,0x1
+  2422:0797  RCR BX,0x1
+  2422:0799  RCR SI,0x1
+  2422:079b  RCR AX,0x1
+  2422:079d  RCR DH,0x1
+  2422:079f  INC word ptr [BP + -0x6]
+  2422:07a2  SHR CX,0x1
+  2422:07a4  SUB CH,DH
+  2422:07a6  MOV CX,word ptr [BP + -0x6]
+  2422:07a9  ADC AX,0x0
+  2422:07ac  JNC 0x2000:49d9 ; -> LAB_2422_07b9
+  2422:07ae  ADC SI,AX
+  2422:07b0  ADC BX,AX
+  2422:07b2  ADC DI,AX
+  2422:07b4  JNC 0x2000:49d9 ; -> LAB_2422_07b9
+  2422:07b6  RCR DI,0x1
+  2422:07b8  INC CX
+  2422:07b9  CMP CX,0x4001
+  2422:07bd  JGE 0x2000:49fb ; -> LAB_2422_07db
+  2422:07bf  MOV DX,DI
+  2422:07c1  MOV DI,word ptr [BP + 0x4]
+  2422:07c4  CLD
+  2422:07c5  STOSW ES:DI
+  2422:07c6  XCHG AX,SI
+  2422:07c7  STOSW ES:DI
+  2422:07c8  XCHG AX,BX
+  2422:07c9  STOSW ES:DI
+  2422:07ca  XCHG AX,DX
+  2422:07cb  STOSW ES:DI
+  2422:07cc  XCHG AX,CX
+  2422:07cd  STOSW ES:DI
+  2422:07ce  MOV AL,byte ptr [BP + -0x7]
+  2422:07d1  STOSB ES:DI
+  2422:07d2  LEA SP,[BP + -0x4]
+  2422:07d5  POP DI
+  2422:07d6  POP SI
+  2422:07d7  POP BP
+  2422:07d8  RET 0x6
+  2422:07db  JMP 0x2000:4680 ; -> LAB_2422_0460
+  2422:07de  MOV CX,DX
+  2422:07e0  MOV DX,DI
+  2422:07e2  XCHG AX,SI
+  2422:07e3  CMP DX,CX
+  2422:07e5  JC 0x2000:4a0d ; -> LAB_2422_07ed
+  2422:07e7  SUB DX,CX
+  2422:07e9  MOV byte ptr [BP + -0x8],0x1
+  2422:07ed  DIV CX
+  2422:07ef  XCHG AX,DI
+  2422:07f0  MOV AX,word ptr [BX + 0x2]
+  2422:07f3  DIV CX
+  2422:07f5  MOV BX,word ptr [BX]
+  2422:07f7  XCHG AX,BX
+  2422:07f8  DIV CX
+  2422:07fa  XCHG AX,SI
+  2422:07fb  SUB AX,AX
+  2422:07fd  DIV CX
+  2422:07ff  JMP 0x2000:49ae ; -> LAB_2422_078e
+;; ==== 2422:0dc1 FUN_2422_0dc1
+  2422:0dc1  MOV AX,0xdb5
+  2422:0dc4  JMP 0x2000:504a ; -> LAB_2422_0e2a
+  2422:0e2a  PUSH DS
+  2422:0e2b  MOV CX,CS
+  2422:0e2d  MOV DS,CX
+  2422:0e2f  XCHG AX,SI
+  2422:0e30  CLD
+  2422:0e31  MOV CX,0x5
+  2422:0e34  MOVSW.REP ES:DI,SI ; -> DAT_2422_0db5 ; -> DAT_2422_0db7
+  2422:0e36  MOVSB ES:DI,SI ; -> DAT_2422_0db7
+  2422:0e37  SUB DI,0xb
+  2422:0e3a  XCHG AX,SI
+  2422:0e3b  POP DS
+  2422:0e3c  RET
+;; ==== 2422:0e3d FUN_2422_0e3d
+  2422:0e3d  CLD
+  2422:0e3e  PUSH DI
+  2422:0e3f  PUSH AX
+  2422:0e40  CMP AX,0xc001
+  2422:0e43  MOV AX,0x0
+  2422:0e46  STOSW ES:DI
+  2422:0e47  STOSW ES:DI
+  2422:0e48  STOSW ES:DI
+  2422:0e49  RCR AX,0x1
+  2422:0e4b  STOSW ES:DI
+  2422:0e4c  POP AX
+  2422:0e4d  STOSW ES:DI
+  2422:0e4e  MOV AL,CL
+  2422:0e50  STOSB ES:DI
+  2422:0e51  POP DI
+  2422:0e52  RET
+;; ==== 2422:0e53 FUN_2422_0e53
+  2422:0e53  MOV CH,0x1
+  2422:0e55  CALL 0x2000:6934 ; -> FUN_2422_2714
+  2422:0e58  PUSH DI
+  2422:0e59  SUB AX,AX
+  2422:0e5b  CLD
+  2422:0e5c  STOSW ES:DI
+  2422:0e5d  STOSW ES:DI
+  2422:0e5e  STOSW ES:DI
+  2422:0e5f  MOV AH,0xc0
+  2422:0e61  STOSW ES:DI
+  2422:0e62  MOV AX,0x4001
+  2422:0e65  STOSW ES:DI
+  2422:0e66  MOV AL,0x1
+  2422:0e68  STOSB ES:DI
+  2422:0e69  POP DI
+  2422:0e6a  RET
+;; ==== 2422:0e6b FUN_2422_0e6b
+  2422:0e6b  PUSH DI
+  2422:0e6c  PUSH ES
+  2422:0e6d  MOV DI,SS
+  2422:0e6f  MOV ES,DI
+  2422:0e71  SUB word ptr [0xc],0xc ; -> LAB_2729_000b+1
+  2422:0e76  MOV DI,word ptr [0xc] ; -> LAB_2729_000b+1
+  2422:0e7a  CLD
+  2422:0e7b  MOV CX,0x5
+  2422:0e7e  MOVSW.REP ES:DI,SI
+  2422:0e80  MOVSB ES:DI,SI
+  2422:0e81  POP ES
+  2422:0e82  POP DI
+  2422:0e83  SUB SI,0xb
+  2422:0e86  RET
+;; ==== 2422:0e87 FUN_2422_0e87
+  2422:0e87  PUSH SI
+  2422:0e88  PUSH DI
+  2422:0e89  SUB word ptr [0xc],0xc ; -> LAB_2729_000b+1
+  2422:0e8e  MOV DI,word ptr [0xc] ; -> LAB_2729_000b+1
+  2422:0e92  PUSH DS
+  2422:0e93  PUSH ES
+  2422:0e94  PUSH DS
+  2422:0e95  POP ES
+  2422:0e96  PUSH CS
+  2422:0e97  POP DS
+  2422:0e98  CLD
+  2422:0e99  MOV CX,0x5
+  2422:0e9c  MOVSW.REP ES:DI,SI ; -> DAT_2729_2b37 ; -> DAT_2729_2b39
+  2422:0e9e  MOVSB ES:DI,SI ; -> DAT_2729_2b39
+  2422:0e9f  POP ES
+  2422:0ea0  POP DS
+  2422:0ea1  POP DI
+  2422:0ea2  POP SI
+  2422:0ea3  RET
+;; ==== 2422:0eba FUN_2422_0eba
+  2422:0eba  PUSH SI
+  2422:0ebb  PUSH DI
+  2422:0ebc  PUSH ES
+  2422:0ebd  MOV SI,word ptr [0xc] ; -> LAB_2729_000b+1
+  2422:0ec1  LEA DI,[SI + -0xc]
+  2422:0ec4  MOV word ptr [0xc],DI ; -> LAB_2729_000b+1
+  2422:0ec8  CLD
+  2422:0ec9  MOV CX,SS
+  2422:0ecb  MOV ES,CX
+  2422:0ecd  MOV CX,0x5
+  2422:0ed0  MOVSW.REP ES:DI,SI ; -> DAT_2729_2b43 ; -> DAT_2729_2b45
+  2422:0ed2  MOVSB ES:DI,SI ; -> DAT_2729_2b45
+  2422:0ed3  POP ES
+  2422:0ed4  POP DI
+  2422:0ed5  POP SI
+  2422:0ed6  RET
+;; ==== 2422:1446 FUN_2422_1446
+  2422:1446  PUSH BP
+  2422:1447  PUSH SI
+  2422:1448  PUSH DI
+  2422:1449  MOV BP,word ptr [0xc] ; -> LAB_2729_000b+1
+  2422:144d  MOV AX,word ptr [BP + 0x0]
+  2422:1450  MOV BX,word ptr [BP + 0x2]
+  2422:1453  MOV CX,word ptr [BP + 0x4]
+  2422:1456  MOV DX,word ptr [BP + 0x6]
+  2422:1459  SUB DI,DI
+  2422:145b  MOV SI,word ptr [BP + 0x8]
+  2422:145e  CMP SI,0xc001
+  2422:1462  JZ 0x2000:56a5 ; -> LAB_2422_1485
+  2422:1464  CMP SI,-0x10
+  2422:1467  JG 0x2000:5696 ; -> LAB_2422_1476
+  2422:1469  MOV DI,AX
+  2422:146b  MOV AX,BX
+  2422:146d  MOV BX,CX
+  2422:146f  MOV CX,DX
+  2422:1471  SUB DX,DX
+  2422:1473  ADD SI,0x10
+  2422:1476  INC SI
+  2422:1477  JG 0x2000:56a5 ; -> LAB_2422_1485
+  2422:1479  SHR DX,0x1
+  2422:147b  RCR CX,0x1
+  2422:147d  RCR BX,0x1
+  2422:147f  RCR AX,0x1
+  2422:1481  RCR DI,0x1
+  2422:1483  JMP 0x2000:5696 ; -> LAB_2422_1476
+  2422:1485  SHL DI,0x1
+  2422:1487  MOV DI,0x0
+  2422:148a  ADC AX,DI
+  2422:148c  ADC BX,DI
+  2422:148e  ADC CX,DI
+  2422:1490  ADC DX,DI
+  2422:1492  MOV word ptr [BP + 0x0],AX
+  2422:1495  MOV word ptr [BP + 0x2],BX
+  2422:1498  MOV word ptr [BP + 0x4],CX
+  2422:149b  MOV word ptr [BP + 0x6],DX
+  2422:149e  MOV BX,DI
+  2422:14a0  MOV CX,DI
+  2422:14a2  MOV SI,DI
+  2422:14a4  TEST byte ptr [BP + 0x3],0x80
+  2422:14a8  JZ 0x2000:56d4 ; -> LAB_2422_14b4
+  2422:14aa  MOV BX,word ptr [BP + 0x0]
+  2422:14ad  MOV CX,word ptr [BP + 0x2]
+  2422:14b0  SHL BX,0x1
+  2422:14b2  RCL CX,0x1
+  2422:14b4  MOV AX,word ptr [BP + 0x0]
+  2422:14b7  MUL word ptr [BP + 0x4]
+  2422:14ba  ADD BX,AX
+  2422:14bc  ADC CX,DX
+  2422:14be  ADC SI,DI
+  2422:14c0  ADD BX,AX
+  2422:14c2  ADC CX,DX
+  2422:14c4  ADC SI,DI
+  2422:14c6  MOV BX,CX
+  2422:14c8  MOV CX,SI
+  2422:14ca  SUB SI,SI
+  2422:14cc  MOV AX,word ptr [BP + 0x2]
+  2422:14cf  MUL word ptr [BP + 0x4]
+  2422:14d2  ADD BX,AX
+  2422:14d4  ADC CX,DX
+  2422:14d6  ADC SI,DI
+  2422:14d8  ADD BX,AX
+  2422:14da  ADC CX,DX
+  2422:14dc  ADC SI,DI
+  2422:14de  MOV AX,word ptr [BP + 0x0]
+  2422:14e1  MUL word ptr [BP + 0x6]
+  2422:14e4  ADD BX,AX
+  2422:14e6  ADC CX,DX
+  2422:14e8  ADC SI,DI
+  2422:14ea  ADD BX,AX
+  2422:14ec  ADC CX,DX
+  2422:14ee  ADC SI,DI
+  2422:14f0  SHL BX,0x1
+  2422:14f2  ADC CX,DI
+  2422:14f4  ADC SI,DI
+  2422:14f6  MOV BX,CX
+  2422:14f8  MOV CX,SI
+  2422:14fa  SUB SI,SI
+  2422:14fc  MOV AX,word ptr [BP + 0x4]
+  2422:14ff  MUL AX
+  2422:1501  ADD BX,AX
+  2422:1503  ADC CX,DX
+  2422:1505  ADC SI,DI
+  2422:1507  MOV AX,word ptr [BP + 0x6]
+  2422:150a  MUL word ptr [BP + 0x2]
+  2422:150d  ADD BX,AX
+  2422:150f  ADC CX,DX
+  2422:1511  ADC SI,DI
+  2422:1513  ADD BX,AX
+  2422:1515  ADC CX,DX
+  2422:1517  ADC SI,DI
+  2422:1519  MOV AX,word ptr [BP + 0x6]
+  2422:151c  MUL word ptr [BP + 0x4]
+  2422:151f  ADD CX,AX
+  2422:1521  ADC SI,DX
+  2422:1523  ADC DI,DI
+  2422:1525  ADD CX,AX
+  2422:1527  ADC SI,DX
+  2422:1529  ADC DI,0x0
+  2422:152c  MOV AX,word ptr [BP + 0x6]
+  2422:152f  MUL AX
+  2422:1531  ADD SI,AX
+  2422:1533  ADC DI,DX
+  2422:1535  MOV word ptr [BP + 0x0],BX
+  2422:1538  MOV word ptr [BP + 0x2],CX
+  2422:153b  MOV word ptr [BP + 0x4],SI
+  2422:153e  MOV word ptr [BP + 0x6],DI
+  2422:1541  MOV byte ptr [BP + 0xa],0x0
+  2422:1545  MOV word ptr [BP + 0x8],0x0
+  2422:154a  POP DI
+  2422:154b  POP SI
+  2422:154c  POP BP
+  2422:154d  RET
+;; ==== 2422:154e FUN_2422_154e
+  2422:154e  PUSH BP
+  2422:154f  MOV BP,SP
+  2422:1551  PUSH SI
+  2422:1552  PUSH DI
+  2422:1553  PUSH DS
+  2422:1554  PUSH ES
+  2422:1555  MOV AL,0xc
+  2422:1557  MUL byte ptr [BP + 0x6]
+  2422:155a  SUB AX,0xc
+  2422:155d  XCHG AX,SI
+  2422:155e  ADD SI,word ptr [BP + 0x4]
+  2422:1561  CALL 0x2000:50a7 ; -> FUN_2422_0e87
+  2422:1564  MOV DI,SI
+  2422:1566  DEC byte ptr [BP + 0x6]
+  2422:1569  JLE 0x2000:5803 ; -> LAB_2422_15e3
+  2422:156b  PUSH BP
+  2422:156c  MOV BP,word ptr [0xc] ; -> LAB_2729_000b+1
+  2422:1570  MOV AL,byte ptr [BP + 0x16]
+  2422:1573  XOR byte ptr [BP + 0xa],AL
+  2422:1576  CALL 0x2000:4573 ; -> FUN_2422_0353
+  2422:1579  MOV word ptr [BP + 0x0],AX
+  2422:157c  MOV word ptr [BP + 0x2],BX
+  2422:157f  MOV word ptr [BP + 0x4],CX
+  2422:1582  MOV word ptr [BP + 0x6],DX
+  2422:1585  SUB DI,0xc
+  2422:1588  MOV BX,word ptr CS:[DI]
+  2422:158b  MOV CX,word ptr CS:[DI + 0x2]
+  2422:158f  MOV DX,word ptr CS:[DI + 0x4]
+  2422:1593  MOV SI,word ptr CS:[DI + 0x6]
+  2422:1597  MOV AL,byte ptr CS:[DI + 0xa]
+  2422:159b  CMP AL,byte ptr [BP + 0xa]
+  2422:159e  JZ 0x2000:57f4 ; -> LAB_2422_15d4
+  2422:15a0  SUB BX,word ptr [BP + 0x0]
+  2422:15a3  SBB CX,word ptr [BP + 0x2]
+  2422:15a6  SBB DX,word ptr [BP + 0x4]
+  2422:15a9  SBB SI,word ptr [BP + 0x6]
+  2422:15ac  JNC 0x2000:57e2 ; -> LAB_2422_15c2
+  2422:15ae  NOT SI
+  2422:15b0  NOT DX
+  2422:15b2  NOT CX
+  2422:15b4  NEG BX
+  2422:15b6  CMC
+  2422:15b7  ADC CX,0x0
+  2422:15ba  ADC DX,0x0
+  2422:15bd  ADC SI,0x0
+  2422:15c0  XOR AL,0x1
+  2422:15c2  MOV word ptr [BP + 0x0],BX
+  2422:15c5  MOV word ptr [BP + 0x2],CX
+  2422:15c8  MOV word ptr [BP + 0x4],DX
+  2422:15cb  MOV word ptr [BP + 0x6],SI
+  2422:15ce  MOV byte ptr [BP + 0xa],AL
+  2422:15d1  POP BP
+  2422:15d2  JMP 0x2000:5786 ; -> LAB_2422_1566
+  2422:15d4  ADD word ptr [BP + 0x0],BX
+  2422:15d7  ADC word ptr [BP + 0x2],CX
+  2422:15da  ADC word ptr [BP + 0x4],DX
+  2422:15dd  ADC word ptr [BP + 0x6],SI
+  2422:15e0  POP BP
+  2422:15e1  JMP 0x2000:5786 ; -> LAB_2422_1566
+  2422:15e3  MOV SI,word ptr [0xc] ; -> LAB_2729_000b+1
+  2422:15e7  CLD
+  2422:15e8  LODSW SI ; -> DAT_2729_2b43
+  2422:15e9  XCHG AX,BX
+  2422:15ea  LODSW SI ; -> DAT_2729_2b45
+  2422:15eb  XCHG AX,CX
+  2422:15ec  LODSW SI ; -> DAT_2729_2b47
+  2422:15ed  XCHG AX,DX
+  2422:15ee  LODSW SI ; -> DAT_2729_2b49
+  2422:15ef  XCHG AX,DI
+  2422:15f0  LODSW SI ; -> DAT_2729_2b4b
+  2422:15f1  LODSB SI ; -> DAT_2729_2b4d
+  2422:15f2  INC SI
+  2422:15f3  MOV word ptr [0xc],SI ; -> LAB_2729_000b+1
+  2422:15f7  XCHG DI,SI
+  2422:15f9  SUB DI,DI
+  2422:15fb  CMP AL,0x1
+  2422:15fd  JNZ 0x2000:5830 ; -> LAB_2422_1610
+  2422:15ff  NOT SI
+  2422:1601  NOT DX
+  2422:1603  NOT CX
+  2422:1605  NEG BX
+  2422:1607  CMC
+  2422:1608  ADC CX,DI
+  2422:160a  ADC DX,DI
+  2422:160c  ADC SI,DI
+  2422:160e  JMP 0x2000:5842 ; -> LAB_2422_1622
+  2422:1610  STC
+  2422:1611  RCR SI,0x1
+  2422:1613  RCR DX,0x1
+  2422:1615  RCR CX,0x1
+  2422:1617  RCR BX,0x1
+  2422:1619  ADC BX,DI
+  2422:161b  ADC CX,DI
+  2422:161d  ADC DX,DI
+  2422:161f  ADC SI,DI
+  2422:1621  INC DI
+  2422:1622  MOV AX,[0xc] ; -> LAB_2729_000b+1
+  2422:1625  XCHG AX,DI
+  2422:1626  XCHG AX,BX
+  2422:1627  STOSW ES:DI
+  2422:1628  XCHG AX,CX
+  2422:1629  STOSW ES:DI
+  2422:162a  XCHG AX,DX
+  2422:162b  STOSW ES:DI
+  2422:162c  XCHG AX,SI
+  2422:162d  STOSW ES:DI
+  2422:162e  XCHG AX,BX
+  2422:162f  STOSW ES:DI
+  2422:1630  MOV AL,0x0
+  2422:1632  STOSB ES:DI
+  2422:1633  POP ES
+  2422:1634  POP DS
+  2422:1635  POP DI
+  2422:1636  POP SI
+  2422:1637  POP BP
+  2422:1638  RET 0x4
+;; ==== 2422:1b5d FUN_2422_1b5d
+  2422:1b5d  PUSH BP
+  2422:1b5e  MOV BP,SP
+  2422:1b60  PUSH SI
+  2422:1b61  PUSH DI
+  2422:1b62  MOV SI,DI
+  2422:1b64  CALL 0x2000:508b ; -> FUN_2422_0e6b
+  2422:1b67  MOV SI,word ptr [0xc] ; -> LAB_2729_000b+1
+  2422:1b6b  CALL 0x2000:5db6 ; -> FUN_2422_1b96
+  2422:1b6e  MOV SI,0x1a2c
+  2422:1b71  CALL 0x2000:50a7 ; -> FUN_2422_0e87
+  2422:1b74  MOV SI,word ptr [0xc] ; -> LAB_2729_000b+1
+  2422:1b78  PUSH SI
+  2422:1b79  LEA SI,[SI + 0xc]
+  2422:1b7c  PUSH SI
+  2422:1b7d  PUSH SI
+  2422:1b7e  CALL 0x2000:44dd ; -> FUN_2422_02bd
+  2422:1b81  PUSH SI
+  2422:1b82  PUSH word ptr [BP + -0x2]
+  2422:1b85  PUSH word ptr [BP + -0x2]
+  2422:1b88  CALL 0x2000:44dd ; -> FUN_2422_02bd
+  2422:1b8b  ADD word ptr [0xc],0x18 ; -> LAB_2729_000b+1
+  2422:1b90  POP DI
+  2422:1b91  POP SI
+  2422:1b92  MOV SP,BP
+  2422:1b94  POP BP
+  2422:1b95  RET
+;; ==== 2422:1b96 FUN_2422_1b96
+  2422:1b96  PUSH BP
+  2422:1b97  MOV BP,SP
+  2422:1b99  PUSH SI
+  2422:1b9a  PUSH DI
+  2422:1b9b  CMP word ptr [SI + 0x8],-0x40
+  2422:1b9f  JLE 0x2000:5e07 ; -> LAB_2422_1be7
+  2422:1ba1  SUB word ptr [0xc],0xc ; -> LAB_2729_000b+1
+  2422:1ba6  MOV DI,word ptr [0xc] ; -> LAB_2729_000b+1
+  2422:1baa  CALL 0x2000:4fe1 ; -> FUN_2422_0dc1
+  2422:1bad  INC word ptr [DI + 0x8] ; -> DAT_2729_2b3f
+  2422:1bb0  PUSH SI
+  2422:1bb1  PUSH DI
+  2422:1bb2  PUSH DI
+  2422:1bb3  CALL 0x2000:4313 ; -> FUN_2422_00f3
+  2422:1bb6  PUSH SI
+  2422:1bb7  PUSH DI
+  2422:1bb8  PUSH DI
+  2422:1bb9  CALL 0x2000:46aa ; -> FUN_2422_048a
+  2422:1bbc  CALL 0x2000:50da ; -> FUN_2422_0eba
+  2422:1bbf  MOV BX,word ptr [0xc] ; -> LAB_2729_000b+1
+  2422:1bc3  ADD word ptr [BX + 0x8],0x2 ; -> DAT_2729_2b3f
+  2422:1bc7  CALL 0x2000:5666 ; -> FUN_2422_1446
+  2422:1bca  PUSH word ptr CS:[0x1a38] ; -> LAB_1e7a_3298
+  2422:1bcf  MOV AX,0x1a3a
+  2422:1bd2  PUSH AX
+  2422:1bd3  CALL 0x2000:576e ; -> FUN_2422_154e
+  2422:1bd6  PUSH word ptr [0xc] ; -> LAB_2729_000b+1
+  2422:1bda  PUSH DI
+  2422:1bdb  PUSH SI
+  2422:1bdc  CALL 0x2000:44dd ; -> FUN_2422_02bd
+  2422:1bdf  INC word ptr [SI + 0x8]
+  2422:1be2  ADD word ptr [0xc],0x18 ; -> LAB_2729_000b+1
+  2422:1be7  POP DI
+  2422:1be8  POP SI
+  2422:1be9  MOV SP,BP
+  2422:1beb  POP BP
+  2422:1bec  RET
+;; ==== 2422:1eb8 FUN_2422_1eb8
+  2422:1eb8  PUSH BX
+  2422:1eb9  PUSH CX
+  2422:1eba  PUSH DX
+  2422:1ebb  MOV CL,0x4
+  2422:1ebd  MOV CH,0xa
+  2422:1ebf  MOV BX,word ptr ES:[SI]
+  2422:1ec2  MOV AL,BH
+  2422:1ec4  SHR AL,CL
+  2422:1ec6  MUL CH
+  2422:1ec8  MOV DL,0xf
+  2422:1eca  AND DL,BH
+  2422:1ecc  ADD AL,DL
+  2422:1ece  MUL CH
+  2422:1ed0  MOV DX,0xf0
+  2422:1ed3  AND DL,BL
+  2422:1ed5  SHR DX,CL
+  2422:1ed7  ADD AX,DX
+  2422:1ed9  MOV CX,0xa
+  2422:1edc  MUL CX
+  2422:1ede  AND BX,0xf
+  2422:1ee1  ADD AX,BX
+  2422:1ee3  POP DX
+  2422:1ee4  POP CX
+  2422:1ee5  POP BX
+  2422:1ee6  RET
+;; ==== 2422:1ee7 FUN_2422_1ee7
+  2422:1ee7  PUSH BP
+  2422:1ee8  MOV BP,SP
+  2422:1eea  PUSH SI
+  2422:1eeb  PUSH DI
+  2422:1eec  MOV AL,byte ptr ES:[SI + 0x9]
+  2422:1ef0  AND AX,0x80
+  2422:1ef3  ROL AL,0x1
+  2422:1ef5  MOV byte ptr [DI + 0xa],AL
+  2422:1ef8  MOV CL,0x4
+  2422:1efa  MOV AL,byte ptr ES:[SI + 0x8]
+  2422:1efe  SHL AX,CL
+  2422:1f00  SHR AL,CL
+  2422:1f02  AAD 0xa
+  2422:1f04  MOV DI,0x2710
+  2422:1f07  MUL DI
+  2422:1f09  XCHG AX,BX
+  2422:1f0a  LEA SI,[SI + 0x6]
+  2422:1f0d  CALL 0x2000:60d8 ; -> FUN_2422_1eb8
+  2422:1f10  ADD AX,BX
+  2422:1f12  ADC DL,DH
+  2422:1f14  MOV BX,DX
+  2422:1f16  MUL DI
+  2422:1f18  XCHG AX,BX
+  2422:1f19  MOV CX,DX
+  2422:1f1b  MUL DI
+  2422:1f1d  ADD CX,AX
+  2422:1f1f  ADC DL,DH
+  2422:1f21  SUB SI,0x2
+  2422:1f24  CALL 0x2000:60d8 ; -> FUN_2422_1eb8
+  2422:1f27  ADD AX,BX
+  2422:1f29  ADC CX,0x0
+  2422:1f2c  ADC DL,DH
+  2422:1f2e  PUSH SI
+  2422:1f2f  MOV BX,DX
+  2422:1f31  MUL DI
+  2422:1f33  XCHG AX,CX
+  2422:1f34  MOV SI,DX
+  2422:1f36  MUL DI
+  2422:1f38  XCHG AX,BX
+  2422:1f39  XCHG DX,DI
+  2422:1f3b  MUL DX
+  2422:1f3d  ADD BX,SI
+  2422:1f3f  ADC DI,AX
+  2422:1f41  POP SI
+  2422:1f42  SUB SI,0x2
+  2422:1f45  CALL 0x2000:60d8 ; -> FUN_2422_1eb8
+  2422:1f48  ADD AX,CX
+  2422:1f4a  ADC BX,DX
+  2422:1f4c  ADC DI,DX
+  2422:1f4e  MOV SI,0x2710
+  2422:1f51  MUL SI
+  2422:1f53  XCHG AX,BX
+  2422:1f54  MOV CX,DX
+  2422:1f56  MUL SI
+  2422:1f58  XCHG AX,SI
+  2422:1f59  XCHG DX,DI
+  2422:1f5b  MUL DX
+  2422:1f5d  ADD CX,SI
+  2422:1f5f  ADC DI,AX
+  2422:1f61  ADC DX,0x0
+  2422:1f64  MOV SI,word ptr [BP + -0x2]
+  2422:1f67  CALL 0x2000:60d8 ; -> FUN_2422_1eb8
+  2422:1f6a  ADD BX,AX
+  2422:1f6c  ADC CX,0x0
+  2422:1f6f  ADC DI,0x0
+  2422:1f72  ADC DX,0x0
+  2422:1f75  MOV AX,0x40
+  2422:1f78  OR DX,DX
+  2422:1f7a  JNZ 0x2000:61a9 ; -> LAB_2422_1f89
+  2422:1f7c  SUB AX,0x10
+  2422:1f7f  JZ 0x2000:61cd ; -> LAB_2422_1fad
+  2422:1f81  XCHG DI,DX
+  2422:1f83  XCHG CX,DI
+  2422:1f85  XCHG BX,CX
+  2422:1f87  JMP 0x2000:6198 ; -> LAB_2422_1f78
+  2422:1f89  JS 0x2000:61b6 ; -> LAB_2422_1f96
+  2422:1f8b  DEC AX
+  2422:1f8c  SHL BX,0x1
+  2422:1f8e  RCL CX,0x1
+  2422:1f90  RCL DI,0x1
+  2422:1f92  ADC DX,DX
+  2422:1f94  JNS 0x2000:61ab ; -> LAB_2422_1f8b
+  2422:1f96  MOV SI,word ptr [BP + -0x4]
+  2422:1f99  MOV word ptr [SI],BX
+  2422:1f9b  MOV word ptr [SI + 0x2],CX
+  2422:1f9e  MOV word ptr [SI + 0x4],DI
+  2422:1fa1  MOV word ptr [SI + 0x6],DX
+  2422:1fa4  MOV word ptr [SI + 0x8],AX
+  2422:1fa7  POP DI
+  2422:1fa8  POP SI
+  2422:1fa9  MOV SP,BP
+  2422:1fab  POP BP
+  2422:1fac  RET
+  2422:1fad  MOV AX,0xc001
+  2422:1fb0  JMP 0x2000:61b6 ; -> LAB_2422_1f96
+;; ==== 2422:1fb2 FUN_2422_1fb2
+  2422:1fb2  PUSH AX
+  2422:1fb3  PUSH CX
+  2422:1fb4  MOV AL,0x64
+  2422:1fb6  MOV CL,0x4
+  2422:1fb8  XCHG AX,DX
+  2422:1fb9  DIV DL
+  2422:1fbb  MOV DL,AH
+  2422:1fbd  AAM 0xa
+  2422:1fbf  SHL AH,CL
+  2422:1fc1  OR AH,AL
+  2422:1fc3  XCHG AX,DX
+  2422:1fc4  AAM 0xa
+  2422:1fc6  SHL AH,CL
+  2422:1fc8  OR AL,AH
+  2422:1fca  MOV AH,DH
+  2422:1fcc  STOSW ES:DI
+  2422:1fcd  POP CX
+  2422:1fce  POP AX
+  2422:1fcf  RET
+;; ==== 2422:1fd0 FUN_2422_1fd0
+  2422:1fd0  PUSH BP
+  2422:1fd1  MOV BP,SP
+  2422:1fd3  PUSH SI
+  2422:1fd4  PUSH DI
+  2422:1fd5  CLD
+  2422:1fd6  MOV AX,word ptr [SI + 0x8]
+  2422:1fd9  MOV BX,word ptr [SI]
+  2422:1fdb  MOV CX,word ptr [SI + 0x2]
+  2422:1fde  MOV DX,word ptr [SI + 0x6]
+  2422:1fe1  MOV SI,word ptr [SI + 0x4]
+  2422:1fe4  CMP AX,0x0
+  2422:1fe7  JL 0x2000:6241 ; -> LAB_2422_2021
+  2422:1fe9  SUB AX,0x3c
+  2422:1fec  JL 0x2000:622d ; -> LAB_2422_200d
+  2422:1fee  JG 0x2000:6243 ; -> LAB_2422_2023
+  2422:1ff0  CMP DX,0xde0b
+  2422:1ff4  JC 0x2000:622d ; -> LAB_2422_200d
+  2422:1ff6  JA 0x2000:6243 ; -> LAB_2422_2023
+  2422:1ff8  CMP SI,0x6b3a
+  2422:1ffc  JC 0x2000:622d ; -> LAB_2422_200d
+  2422:1ffe  JA 0x2000:6243 ; -> LAB_2422_2023
+  2422:2000  CMP CX,0x763f
+  2422:2004  JC 0x2000:622d ; -> LAB_2422_200d
+  2422:2006  JA 0x2000:6243 ; -> LAB_2422_2023
+  2422:2008  CMP BX,-0x10
+  2422:200b  JA 0x2000:6243 ; -> LAB_2422_2023
+  2422:200d  MOV AH,0x0
+  2422:200f  SUB AL,0x4
+  2422:2011  ADD AL,0x10
+  2422:2013  JG 0x2000:6245 ; -> LAB_2422_2025
+  2422:2015  MOV AH,BH
+  2422:2017  MOV BX,CX
+  2422:2019  MOV CX,SI
+  2422:201b  MOV SI,DX
+  2422:201d  SUB DX,DX
+  2422:201f  JMP 0x2000:6231 ; -> LAB_2422_2011
+  2422:2021  JMP 0x2000:62aa ; -> LAB_2422_208a
+  2422:2023  JMP 0x2000:62b3 ; -> LAB_2422_2093
+  2422:2025  SUB AL,0x10
+  2422:2027  JGE 0x2000:6257 ; -> LAB_2422_2037
+  2422:2029  SHR DX,0x1
+  2422:202b  RCR SI,0x1
+  2422:202d  RCR CX,0x1
+  2422:202f  RCR BX,0x1
+  2422:2031  RCR AH,0x1
+  2422:2033  INC AL
+  2422:2035  JL 0x2000:6249 ; -> LAB_2422_2029
+  2422:2037  ADD AH,AH
+  2422:2039  ADC BX,0x0
+  2422:203c  ADC CX,0x0
+  2422:203f  ADC SI,0x0
+  2422:2042  ADC DX,0x0
+  2422:2045  XCHG AX,SI
+  2422:2046  MOV SI,0x2710
+  2422:2049  DIV SI
+  2422:204b  XCHG AX,CX
+  2422:204c  DIV SI
+  2422:204e  XCHG AX,BX
+  2422:204f  DIV SI
+  2422:2051  CALL 0x2000:61d2 ; -> FUN_2422_1fb2
+  2422:2054  SUB DX,DX
+  2422:2056  XCHG AX,CX
+  2422:2057  DIV SI
+  2422:2059  XCHG AX,BX
+  2422:205a  DIV SI
+  2422:205c  XCHG AX,CX
+  2422:205d  DIV SI
+  2422:205f  CALL 0x2000:61d2 ; -> FUN_2422_1fb2
+  2422:2062  MOV DX,BX
+  2422:2064  XCHG AX,CX
+  2422:2065  DIV SI
+  2422:2067  XCHG AX,CX
+  2422:2068  DIV SI
+  2422:206a  CALL 0x2000:61d2 ; -> FUN_2422_1fb2
+  2422:206d  MOV DX,CX
+  2422:206f  DIV SI
+  2422:2071  CALL 0x2000:61d2 ; -> FUN_2422_1fb2
+  2422:2074  AAM 0xa
+  2422:2076  MOV CL,0x4
+  2422:2078  SHL AH,CL
+  2422:207a  OR AL,AH
+  2422:207c  STOSB ES:DI
+  2422:207d  MOV SI,word ptr [BP + -0x2]
+  2422:2080  MOV AL,byte ptr [SI + 0xa]
+  2422:2083  ROR AL,0x1
+  2422:2085  STOSB ES:DI
+  2422:2086  POP DI
+  2422:2087  POP SI
+  2422:2088  POP BP
+  2422:2089  RET
+  2422:208a  MOV AL,0x0
+  2422:208c  MOV CX,0x9
+  2422:208f  STOSB.REP ES:DI
+  2422:2091  JMP 0x2000:629d ; -> LAB_2422_207d
+  2422:2093  MOV CH,0x8
+  2422:2095  CALL 0x2000:6934 ; -> FUN_2422_2714
+  2422:2098  MOV AL,0x99
+  2422:209a  JMP 0x2000:62ac ; -> LAB_2422_208c
+;; ==== 2422:2714 FUN_2422_2714
+  2422:2714  PUSH AX
+  2422:2715  PUSH CX
+  2422:2716  PUSH DS
+  2422:2717  PUSH SS
+  2422:2718  POP DS
+  2422:2719  MOV AL,[0x0]
+  2422:271c  MOV CL,byte ptr [0x2]
+  2422:2720  AND CL,0x7f
+  2422:2723  XOR CL,0x7f
+  2422:2726  OR AL,CH
+  2422:2728  MOV AH,AL
+  2422:272a  AND AH,CL
+  2422:272c  XOR AH,AL
+  2422:272e  TEST AH,0x8
+  2422:2731  JZ 0x2000:6955 ; -> LAB_2422_2735
+  2422:2733  OR AL,0x20
+  2422:2735  TEST CL,AL
+  2422:2737  JZ 0x2000:6968 ; -> LAB_2422_2748
+  2422:2739  OR AL,0x80
+  2422:273b  MOV [0x0],AL
+  2422:273e  AND AL,CL
+  2422:2740  CMP AL,0x20
+  2422:2742  JNZ 0x2000:6971 ; -> LAB_2422_2751
+  2422:2744  POP DS
+  2422:2745  POP CX
+  2422:2746  POP AX
+  2422:2747  RET
+  2422:2748  AND AL,0x7f
+  2422:274a  MOV [0x0],AL
+  2422:274d  POP DS
+  2422:274e  POP CX
+  2422:274f  POP AX
+  2422:2750  RET
+  2422:2751  CALLF 0x1000:0792 ; -> _fpuint
+  2422:2756  MOV AH,0x35
+  2422:2758  INT 0x21
+  2422:275a  MOV word ptr SS:[0x40],BX
+  2422:275f  MOV word ptr SS:[0x42],ES
+  2422:2764  MOV SP,word ptr SS:[0x32]
+  2422:2769  POP ES
+  2422:276a  POP DI
+  2422:276b  POP SI
+  2422:276c  POP BP
+  2422:276d  POP DS
+  2422:276e  POP BX
+  2422:276f  POP DX
+  2422:2770  POP CX
+  2422:2771  POP AX
+  2422:2772  JMPF SS:[0x40]
+;; ==== 269a:02f0 FUN_269a_02f0
+  269a:02f0  PUSH BX
+  269a:02f1  MOV AL,SS:[0x7]
+  269a:02f5  MOV BX,DS
+  269a:02f7  AND BL,0xf8
+  269a:02fa  PUSH DS
+  269a:02fb  MOV DS,word ptr SS:[0xa]
+  269a:0300  XOR byte ptr [BX + 0x5],AL
+  269a:0303  POP DS
+  269a:0304  POP BX
+  269a:0305  RET
+;; ==== 269a:0306 e087_Entry
+  269a:0306  PUSH BP
+  269a:0307  MOV BP,SP
+  269a:0309  PUSH AX
+  269a:030a  PUSH SI
+  269a:030b  PUSH DS
+  269a:030c  TEST byte ptr [BP + 0x7],0x2
+  269a:0310  JZ 0x2000:6cb3 ; -> LAB_269a_0313
+  269a:0312  STI
+  269a:0313  LDS SI,[BP + 0x2]
+  269a:0316  CALL 0x2000:6c90 ; -> FUN_269a_02f0
+  269a:0319  MOV AX,word ptr [SI + -0x1]
+  269a:031c  SUB AL,0x34
+  269a:031e  CMP AL,0x8
+  269a:0320  JNC 0x2000:6d17 ; -> LAB_269a_0377
+  269a:0322  CMP AX,0xe303
+  269a:0325  JZ 0x2000:6cec ; -> LAB_269a_034c
+  269a:0327  CMP AX,0xe007
+  269a:032a  JNZ 0x2000:6cdd ; -> LAB_269a_033d
+  269a:032c  CMP byte ptr SS:[0x6],0x2
+  269a:0332  JGE 0x2000:6cdd ; -> LAB_269a_033d
+  269a:0334  FSTSW word ptr [BP + -0x2]
+  269a:0338  INC word ptr [BP + 0x2]
+  269a:033b  JMP 0x2000:6d3a ; -> LAB_269a_039a
+  269a:033d  SUB SI,0x2
+  269a:0340  MOV byte ptr [SI],0x9b
+  269a:0343  ADD byte ptr [SI + 0x1],0xa4
+  269a:0347  MOV word ptr [BP + 0x2],SI
+  269a:034a  JMP 0x2000:6d3a ; -> LAB_269a_039a
+  269a:034c  FNINIT
+  269a:034e  INC word ptr [BP + 0x2]
+  269a:0351  MOV word ptr SS:[0x0],0x4100
+  269a:0358  MOV word ptr SS:[0x2],0x3f
+  269a:035f  MOV word ptr SS:[0x24],0x0
+  269a:0366  MOV AX,SS:[0x10]
+  269a:036a  MOV SS:[0xc],AX
+  269a:036e  MOV word ptr SS:[0x4],0x0
+  269a:0375  JMP 0x2000:6d3a ; -> LAB_269a_039a
+  269a:0377  JA 0x2000:6d42 ; -> LAB_269a_03a2
+  269a:0379  TEST AH,0x20
+  269a:037c  JNZ 0x2000:6d4f ; -> LAB_269a_03af
+  269a:037e  SUB SI,0x2
+  269a:0381  MOV word ptr [BP + 0x2],SI
+  269a:0384  MOV byte ptr [SI],0x9b
+  269a:0387  INC SI
+  269a:0388  MOV AL,AH
+  269a:038a  AND AX,0x7c0
+  269a:038d  SHR AL,0x1
+  269a:038f  SHR AL,0x1
+  269a:0391  SHR AL,0x1
+  269a:0393  XOR AL,0x18
+  269a:0395  ADD AX,0xd826
+  269a:0398  MOV word ptr [SI],AX
+  269a:039a  CALL 0x2000:6c90 ; -> FUN_269a_02f0
+  269a:039d  POP DS
+  269a:039e  POP SI
+  269a:039f  POP AX
+  269a:03a0  POP BP
+  269a:03a1  IRET
+  269a:03a2  CMP AL,0x9
+  269a:03a4  JA 0x2000:6d4f ; -> LAB_269a_03af
+  269a:03a6  SUB SI,0x2
+  269a:03a9  MOV word ptr [SI],0x9b90
+  269a:03ad  JMP 0x2000:6ce7 ; -> LAB_269a_0347
+  269a:03af  INT3
+;; ==== 2716:0020 stub_FlashOutline  ; FlashOutline()
+  2716:0020  INT 0x3f
+  2716:0022  ADD byte ptr [BX + SI],AL
+  2716:0024  ADD CH,CL
+  2716:0026  AAS
+  2716:0027  MOV SP,0x1
+;; ==== 2716:002a stub_Wait  ; Wait(unsigned long)
+  2716:002a  INT 0x3f
+  2716:002c  PUSH DS
+  2716:002d  ADD AL,byte ptr [BX + SI]
+;; ==== 2716:002f stub_RWDLogo  ; RWDLogo()
+  2716:002f  INT 0x3f
+  2716:0031  PUSH SP
+  2716:0032  ADD AL,byte ptr [BX + SI]
+;; ==== 2716:0034 stub_TitleCross  ; TitleCross()
+  2716:0034  INT 0x3f
+  2716:0036  POP SI
+  2716:0037  ADD AX,word ptr [BX + SI]
+;; ==== 2716:0039 stub_APEIntro  ; APEIntro()
+  2716:0039  INT 0x3f
+  2716:003b  MOV [0x4],AL ; -> LAB_2729_0004
+;; ==== 2716:003e stub_Intro  ; Intro()
+  2716:003e  INT 0x3f
+  2716:0040  XOR AX,word ptr [DI]
+  2716:0042  ADD byte ptr [BX + SI],AL
+  2716:0044  ADD byte ptr [BX + SI],AL
+  2716:0046  ADD byte ptr [BX + SI],AL
+  2716:0048  ADD byte ptr [BX + SI],AL
+  2716:004a  ADD byte ptr [BX + SI],AL
+  2716:004c  ADD byte ptr [BX + SI],AL
+  2716:004e  ADD byte ptr [BX + SI],AL
+  271b:0000  INT 0x3f
+  271b:0002  ADD byte ptr [BX + SI],AL
+  271b:0004  ROL byte ptr [DI],0x1
+  271b:0006  ADD byte ptr [BX + SI],AL
+  271b:0008  CMPSB ES:DI,SI
+  271b:0009  XCHG byte ptr SS:[BP + DI],AL
+  271b:000c  AND AL,0x0
+  271b:000e  ADD byte ptr [BX + SI],AL
+  271b:0010  ADD byte ptr [BX + SI],AL
+  271b:0012  ADD byte ptr [BX + SI],AL
+  271b:0014  ADD byte ptr [BX + SI],AL
+  271b:0016  ADD byte ptr [BX + SI],AL
+  271b:0018  ADD byte ptr [BX + SI],AL
+  271b:001a  ADD byte ptr [BX + SI],AL
+  271b:001c  ADD byte ptr [BX + SI],AL
+  271b:001e  ADD byte ptr [BX + SI],AL
+;; ==== 271b:0020 stub_randomize  ; randomize()
+  271b:0020  INT 0x3f
+;; ==== 271b:0025 stub_DefConfig  ; DefConfig(unsigned char)
+  271b:0025  INT 0x3f
+  271b:0027  ADD byte ptr [BX + SI],AL
+  271b:0029  ADD CH,CL
+  271b:002b  AAS
+  271b:002c  CALL 0x2000:71df ; -> stub_SaveConfig
+;; ==== 271b:002f stub_SaveConfig  ; SaveConfig()
+  271b:002f  INT 0x3f
+  271b:0031  INT3
+;; ==== 271b:0034 stub_SetCon  ; SetCon(unsigned char)
+  271b:0034  INT 0x3f
+  271b:0036  XCHG AX,SI
+  271b:0037  ADD AL,byte ptr [BX + SI]
+;; ==== 271b:0039 stub_RedefKeys  ; RedefKeys()
+  271b:0039  INT 0x3f
+  271b:003b  CMPSB ES:DI,SI
+  271b:003c  ADD AL,0x0
+;; ==== 271b:003e stub_Registered  ; Registered()
+  271b:003e  INT 0x3f
+  271b:0040  FLD double ptr [0xcd00] ; -> LAB_3300_0f8f+1
+  271b:0044  AAS
+  271b:0045  CLC
+  271b:0046  PUSH ES
+  271b:0047  ADD CH,CL
+  271b:0049  AAS
+  271b:004a  SCASB ES:DI
+  271b:004b  POP ES
+  271b:004c  ADD CH,CL
+  271b:004e  AAS
+  271b:004f  PUSH SS
+  271b:0050  OR byte ptr [BX + SI],AL
+;; ==== 271b:0052 stub_NewPlayer  ; NewPlayer(PLAYERTYPE*)
+  271b:0052  INT 0x3f
+  271b:0054  STOSW ES:DI
+  271b:0055  OR byte ptr [BX + SI],AL
+;; ==== 271b:0057 stub_DeletePlayer  ; DeletePlayer(PLAYERTYPE*, int)
+  271b:0057  INT 0x3f
+  271b:0059  CWD
+  271b:005a  OR word ptr [BX + SI],AX
+;; ==== 271b:005c stub_EditPlayer  ; EditPlayer(PLAYERTYPE*, int)
+  271b:005c  INT 0x3f
+  271b:005e  POP SS
+  271b:005f  OR AL,byte ptr [BX + SI]
+;; ==== 271b:0061 stub_InitPLog  ; InitPLog(PLAYERTYPE*)
+  271b:0061  INT 0x3f
+  271b:0063  JNS 0x2000:721f ; -> LAB_271b_006e+1
+  271b:0065  ADD CH,CL
+  271b:0067  AAS
+  271b:0068  MOV AH,0xa
+  271b:006a  ADD CH,CL
+  271b:006c  AAS
+  271b:006d  IN AX,DX
+  271b:006e  OR AX,word ptr [BX + SI]
+;; ==== 271b:0070 stub_Difficulty  ; Difficulty(BSSTATUS&)
+  271b:0070  INT 0x3f
+  271b:0072  ADC AL,0xd
+  271b:0074  ADD CH,CL
+  271b:0076  AAS
+  271b:0077  SBB AX,0xe
+;; ==== 271b:007a stub_RoundEval  ; RoundEval(PLAYERTYPE*, int, int, BSSTATUS)
+  271b:007a  INT 0x3f
+  271b:007c  FMUL double ptr [BX]
+  271b:007e  ADD CH,CL
+  271b:0080  AAS
+  271b:0081  OR AL,0x16
+  271b:0083  ADD CH,CL
+  271b:0085  AAS
+  271b:0086  POP CX
+  271b:0087  POP SS
+  271b:0088  ADD CH,CL
+  271b:008a  AAS
+  271b:008b  MOV [0x17],AL ; -> LAB_2729_0016+1
+;; ==== 271b:008e stub_RandomRoundSetting  ; RandomRoundSetting(int, int)
+  271b:008e  INT 0x3f
+  271b:0090  NOP word ptr [BX + SI]
+;; ==== 271b:0093 stub_TutorialRoundSetting  ; TutorialRoundSetting()
+  271b:0093  INT 0x3f
+  271b:0095  PUSHA
+  271b:0096  AND byte ptr [BX + SI],AL
+;; ==== 271b:0098 stub_PlayRound  ; PlayRound(unsigned char, PLAYERTYPE*, int, int)
+  271b:0098  INT 0x3f
+  271b:009a  FISUB dword ptr [BP + SI]
+  271b:009c  ADD CH,CL
+  271b:009e  AAS
+  271b:009f  PUSH SI
+  271b:00a0  AND AX,0xcd00
+  271b:00a3  AAS
+  271b:00a4  MOV CX,0x25
+;; ==== 271b:00a7 stub_PlaySession  ; PlaySession(PLAYERTYPE*, unsigned char*)
+  271b:00a7  INT 0x3f
+  271b:00a9  SHL word ptr [0xcd00],0x1 ; -> LAB_3300_0f8f+1
+  271b:00ad  AAS
+  271b:00ae  OUTSW DX,SI
+  271b:00af  SUB AL,byte ptr [BX + SI]
+;; ==== 271b:00b1 stub_GameInfo  ; GameInfo()
+  271b:00b1  INT 0x3f
+  271b:00b3  MOV AX,[0x2b] ; -> LAB_2729_002b
+;; ==== 271b:00b6 stub_InitTestDSPMethod  ; InitTestDSPMethod()
+  271b:00b6  INT 0x3f
+  271b:00b8  FILD qword ptr [BP + DI]
+  271b:00ba  ADD CH,CL
+  271b:00bc  AAS
+  271b:00bd  LOOPNZ 0x2000:729b ; -> LAB_2729_000b
+  271b:00bf  ADD CH,CL
+  271b:00c1  AAS
+  271b:00c2  INC SI
+  271b:00c3  ADD CH,CL
+  271b:00c6  AAS
+  271b:00c7  CWD
+  271b:00c8  XOR byte ptr [BX + SI],AL
+  2729:0081  ADD byte ptr [BX + SI],AL
+  2729:0083  ADD byte ptr [BX + SI],AL
+  2729:0085  AAM 0x8d
+  2729:0087  ADD byte ptr [BX + SI],AL
+  2729:0089  ADD byte ptr [BX + SI],AL
+  2729:008b  ADD byte ptr [BX + SI],AL
+  2729:008d  ADD byte ptr [BX + SI],AL
+  2729:008f  ADD byte ptr [BX + SI],AL
+  2729:0091  ADD byte ptr [BX + SI],AL
+  2729:0093  ADD byte ptr [BX + SI],AL
+  2729:0095  MOV AL,[0x0]
+  2729:0098  ADD byte ptr [BX + SI],AL
+  2729:009a  ADD byte ptr [BX + SI],AL
+  2729:009c  ADD byte ptr [BX + SI],AL
+  2729:009e  ADD byte ptr [BX + SI],AL
+  2729:00a0  ROL byte ptr [BX + SI],CL
+  2729:00a2  SUB word ptr [BX],SP
+  2729:00a4  FILD dword ptr [BX + SI]
+  2729:00a6  SUB word ptr [BX],SP
+  2729:00a8  JMPF 0xffff:0b80 ; -> LAB_ffff_0b80
+  2729:00ad  ADD byte ptr [BX + DI],CH
+  2729:00af  DAA
+  2729:00b0  ADC word ptr [BX + DI],AX
+  2729:00b2  SUB word ptr [BX],SP
+  2729:00b4  DAA
+  2729:00b5  ADD word ptr [BX + DI],BP
+  2729:00b7  DAA
+  2729:00b8  DEC CX
+  2729:00b9  ADD word ptr [BX + DI],BP
+  2729:00bb  DAA
+  2729:00bc  POP DX
+  2729:00bd  ADD word ptr [BX + DI],BP
+  2729:00bf  DAA
+  2729:00c0  INC BX
+  2729:00c1  PUSH SP
+  2729:00c2  SUB AX,0x4f56
+  2729:00c5  DEC CX
+  2729:00c6  INC BX
+  2729:00c7  INC BP
+  2729:00c8  ADD byte ptr [BP + DI + 0x72],AL
+  2729:00cb  POPA
+  2729:00cd  JZ 0x2000:73c8 ; -> LAB_2729_0138
+  2729:00cf  JBE 0x2000:73c6 ; -> LAB_2729_0136
+  2729:00d1  ADD byte ptr [BP + 0x6f],CL
+  2729:00d4  AND byte ptr [DI + 0x72],AH
+  2729:00d7  JC 0x2000:73d8 ; -> LAB_2729_0145+3
+  2729:00d9  JC 0x2000:736b ; -> LAB_2729_00db
+  2729:00db  INC SI
+  2729:00dc  IMUL BP,word ptr [SI + 0x65],0x6e20
+  2729:00e1  OUTSW DX,SI
+  2729:00e2  JZ 0x2000:7394 ; -> LAB_2729_0101+3
+  2729:00e4  OUTSD DX,SI
+  2729:00e6  JNZ 0x2000:73e6 ; -> LAB_2729_0156
+  2729:00e8  ADD byte ptr FS:[BX + DI + 0x6e],CL
+  2729:00ec  JNC 0x2000:73f3 ; -> LAB_2729_0163
+  2729:00ee  IMUL SP,word ptr [BP + DI + 0x69],0x6e65
+  2729:00f5  JZ 0x2000:73a7 ; -> LAB_2729_0116+1
+  2729:00f7  INSW ES:DI,DX
+  2729:00f8  INSW ES:DI,DX
+  2729:00fa  OUTSW DX,SI
+  2729:00fb  JC 0x2000:7406 ; -> LAB_2729_0176
+  2729:00fd  ADD byte ptr [BP + 0x69],AL
+  2729:0100  INSB ES:DI,DX
+  2729:0101  AND byte ptr GS:[BP + SI + 0x65],DH
+  2729:0105  POPA
+  2729:0106  IMUL BP,word ptr FS:[BP + 0x67],0x6520
+  2729:010c  JC 0x2000:7410 ; -> LAB_2729_017f+1
+  2729:010e  OUTSW DX,SI
+  2729:010f  JC 0x2000:73a1 ; -> LAB_2729_0111
+  2729:0111  DEC SI
+  2729:0112  OUTSW DX,SI
+  2729:0113  JZ 0x2000:73c5 ; -> LAB_2729_0133+2
+  2729:0115  POPA
+  2729:0116  AND byte ptr [BP + DI + 0x54],AL
+  2729:0119  SUB AX,0x4f56
+  2729:011c  DEC CX
+  2729:011d  INC BX
+  2729:011e  INC BP
+  2729:011f  AND byte ptr [SI + 0x72],AH
+  2729:0122  IMUL SI,word ptr [BP + 0x65],0x72
+  2729:0127  DEC CX
+  2729:0128  OUTSB DX,SI
+  2729:0129  ARPL word ptr [BX + 0x72],BP
+  2729:012c  JC 0x2000:7423 ; -> LAB_2729_0193
+  2729:012e  ARPL word ptr [SI + 0x20],SI
+  2729:0131  INC BX
+  2729:0132  PUSH SP
+  2729:0133  SUB AX,0x4f56
+  2729:0136  DEC CX
+  2729:0137  INC BX
+  2729:0138  INC BP
+  2729:0139  AND byte ptr [SI + 0x72],AH
+  2729:013c  IMUL SI,word ptr [BP + 0x65],0x2072
+  2729:0141  JBE 0x2000:7438 ; -> LAB_2729_01a7+1
+  2729:0143  JC 0x2000:7448 ; -> LAB_2729_01b8
+  2729:0145  IMUL BP,word ptr [BX + 0x6e],0x4400
+  2729:014a  JC 0x2000:7445 ; -> LAB_2729_01b5
+  2729:014c  JBE 0x2000:7443 ; -> LAB_2729_01b1+2
+  2729:014e  JC 0x2000:7400 ; -> LAB_2729_0170
+  2729:0150  DEC CX
+  2729:0151  DAS
+  2729:0152  DEC DI
+  2729:0153  AND byte ptr [DI + 0x72],AH
+  2729:0156  JC 0x2000:7457 ; -> LAB_2729_01c6+1
+  2729:0158  JC 0x2000:73ea ; -> LAB_2729_015a
+  2729:015a  INC SP
+  2729:015b  JC 0x2000:7456 ; -> LAB_2729_01c6
+  2729:015d  JBE 0x2000:7454 ; -> LAB_2729_01c4
+  2729:015f  JC 0x2000:7411 ; -> LAB_2729_0181
+  2729:0161  INC SP
+  2729:0162  DEC BP
+  2729:0163  INC CX
+  2729:0164  AND byte ptr [BX + DI + 0x6e],CH
+  2729:0167  IMUL SI,word ptr [SI + 0x20],0x7265
+  2729:016c  JC 0x2000:746d ; -> LAB_2729_01dd
+  2729:016e  JC 0x2000:7400 ; -> LAB_2729_0170
+  2729:0170  AND AX,0x5c73
+  2729:0173  INC SP
+  2729:0174  PUSH DX
+  2729:0175  PUSH SI
+  2729:0176  POP SP
+  2729:0177  INC BX
+  2729:0178  PUSH SP
+  2729:0179  SUB AX,0x4f56
+  2729:017c  DEC CX
+  2729:017d  INC BX
+  2729:017e  INC BP
+  2729:017f  INC SP
+  2729:0181  PUSH DX
+  2729:0182  PUSH SI
+  2729:0183  ADD byte ptr [BP + 0x4f],CL
+  2729:0186  DEC SI
+  2729:0187  INC BP
+  2729:0188  ADD byte ptr [BP + SI + 0x4c],AL
+  2729:018b  INC CX
+  2729:018c  PUSH BX
+  2729:018d  PUSH SP
+  2729:018e  INC BP
+  2729:018f  PUSH DX
+  2729:0190  ADD byte ptr [BP + DI + 0x4f],DL
+  2729:0193  PUSH BP
+  2729:0194  DEC SI
+  2729:0195  INC SP
+  2729:0196  ADD byte ptr [BX + SI],AL
+  2729:0198  INC CX
+  2729:0199  INC DI
+  2729:019a  INC BX
+  2729:019b  ADD byte ptr [BX + SI],AL
+  2729:019d  ADD byte ptr [BX + SI],AL
+  2729:019f  ADD byte ptr [BX + SI],AL
+  2729:01a1  ADD byte ptr [BX + SI],AL
+  2729:01a3  ADD byte ptr [BX + SI],AL
+  2729:01a5  ADD byte ptr [BX + SI],AL
+  2729:01a7  ADD byte ptr [BX + SI],AL
+  2729:01a9  ADD byte ptr [BX + SI],AL
+  2729:01ab  ADD byte ptr [BX + SI],AL
+  2729:01ad  ADD byte ptr [BX + SI],AL
+  2729:01af  ADD word ptr [BX + SI],BX
+  2729:01b1  SUB AX,0x5444
+  2729:01b4  STI
+  2729:01b5  AND word ptr [BX + DI],CX
+  2729:01b7  INC AX
+  2729:01b8  ADD byte ptr [BX + SI],AL
+  2729:01ba  PUSH SS
+  2729:01bb  INC BX
+  2729:01bc  ADD byte ptr [BX + SI],AL
+  2729:01be  ADC byte ptr [BP + SI + 0x0],AL
+  2729:01c1  ADD AH,AL
+  2729:01c3  INC DX
+  2729:01c4  ADD byte ptr [BX + SI],AL
+  2729:01c6  AND byte ptr [BP + SI + 0x0],AL
+  2729:01c9  ADD byte ptr [BX + SI + 0x5242],AH
+  2729:01cd  INC BP
+  2729:01ce  INC SP
+  2729:01cf  PUSH DI
+  2729:01d0  DEC DI
+  2729:01d1  DEC SP
+  2729:01d2  INC SI
+  2729:01d3  INC CX
+  2729:01d5  INC DI
+  2729:01d6  INC BX
+  2729:01d7  ADD byte ptr [BP + DI + 0x4c],AL
+  2729:01da  DEC DI
+  2729:01db  DEC SI
+  2729:01dc  DEC BX
+  2729:01dd  SUB AX,0x5041
+  2729:01e0  INC BP
+  2729:01e1  SUB AX,0x4353
+  2729:01e4  PUSH DX
+  2729:01e5  INC CX
+  2729:01e6  DEC BP
+  2729:01e7  ADD byte ptr [SI + 0x49],DL
+  2729:01ea  PUSH SP
+  2729:01eb  DEC SP
+  2729:01ec  INC BP
+  2729:01ed  INC CX
+  2729:01ef  INC DI
+  2729:01f0  INC BX
+  2729:01f1  ADD byte ptr [BP + DI + 0x4c],AL
+  2729:01f4  DEC DI
+  2729:01f5  DEC SI
+  2729:01f6  DEC BX
+  2729:01f7  SUB AX,0x5041
+  2729:01fa  INC BP
+  2729:01fb  SUB AX,0x4353
+  2729:01fe  PUSH DX
+  2729:01ff  INC CX
+  2729:0200  DEC BP
+  2729:0201  ADD byte ptr [BX + SI],AL
+  2729:0203  ADD byte ptr [BX + SI],AL
+  2729:0205  ADD byte ptr [BX + SI],AL
+  2729:0207  ADD byte ptr [BX + SI],AL
+  2729:0209  ADD byte ptr [BX + SI],AL
+  2729:020b  ADD byte ptr [BX + SI],AL
+  2729:020d  ADD byte ptr [BX + SI],AL
+  2729:020f  ADD byte ptr [BX + SI],AL
+  2729:0211  ADD byte ptr [BX + SI],AL
+  2729:0213  ADD byte ptr [BX + SI],AL
+  2729:0215  ADD byte ptr [BX + SI],AL
+  2729:0217  ADD byte ptr [BX + SI],AL
+  2729:0219  ADD byte ptr [BX + SI],AL
+  2729:021b  ADD byte ptr [BX + SI],AL
+  2729:021d  ADD byte ptr [BX + SI],AL
+  2729:021f  ADD byte ptr [BX + SI],AL
+  2729:0221  ADD byte ptr [BX + SI],AL
+;; ==== 271b:00ca stub_MainPrg  ; MainPrg()
+  271b:00ca  INT 0x3f
+  271b:00cc  SBB DH,byte ptr [BX + DI]
+  271b:00ce  ADD CH,CL
+  271b:00d0  AAS
+  271b:00d1  MOV CX,0x35
+  271b:00d4  ADD byte ptr [BX + SI],AL
+  271b:00d6  ADD byte ptr [BX + SI],AL
+  271b:00d8  ADD byte ptr [BX + SI],AL
+  271b:00da  ADD byte ptr [BX + SI],AL
+  271b:00dc  ADD byte ptr [BX + SI],AL
+  271b:00de  ADD byte ptr [BX + SI],AL
+  2729:0000  ADD byte ptr [BX + SI],AL
+  2729:0002  ADD byte ptr [BX + SI],AL
+  2729:0004  INC DX
+  2729:0005  OUTSW DX,SI
+  2729:0006  JC 0x2000:7304 ; -> LAB_2729_0074
+  2729:0008  POPA
+  2729:0009  OUTSB DX,SI
+  2729:0074  ADD byte ptr [BX + SI],AL
+  2729:0076  ADD byte ptr [BX + SI],AL
+  2729:0078  ADD byte ptr [BX + SI],AL
+  2729:007a  ADD byte ptr [BX + SI],AL
+  2729:007c  ADD byte ptr [BX + SI],AL
+;; ==== 2729:751d FUN_2729_751d
+  2729:751d  ADD byte ptr [BX + SI],AL
+  2729:751f  ADD byte ptr [BX + SI],AL
+  2729:7521  ADD byte ptr [BX + SI],AL
+  2729:7523  ADD byte ptr [BX + SI],AL
+  2729:7525  ADD byte ptr [BX + SI],AL
+  2729:7527  ADD byte ptr [BX + SI],AL
+  2729:7529  ADD byte ptr [BX + SI],AL
+  2729:752b  ADD byte ptr [BX + SI],AL
+  2729:752d  ADD byte ptr [BX + SI],AL
+  2729:752f  ADD byte ptr [BX + SI],AL
+  2729:7531  ADD byte ptr [BX + SI],AL
+  2729:7533  ADD byte ptr [BX + SI],AL
+  2729:7535  ADD byte ptr [BX + SI],AL
+  2729:7537  ADD byte ptr [BX + SI],AL
+  2729:7539  ADD byte ptr [BX + SI],AL
+  2729:753b  ADD byte ptr [BX + SI],AL
+  2729:753d  ADD byte ptr [BX + SI],AL
+;; ==== 2729:7555 FUN_2729_7555
+  2729:7555  ADD byte ptr [BX + SI],AL
+  2729:7557  ADD byte ptr [BX + SI],AL
+  2729:7559  ADD byte ptr [BX + SI],AL
+  2729:755b  ADD byte ptr [BX + SI],AL
+  2729:755d  ADD byte ptr [BX + SI],AL
+  2729:755f  ADD byte ptr [BX + SI],AL
+  2729:7561  ADD byte ptr [BX + SI],AL
+  2729:7563  ADD byte ptr [BX + SI],AL
+  2729:7565  ADD byte ptr [BX + SI],AL
+  2729:7567  ADD byte ptr [BX + SI],AL
+  2729:7569  ADD byte ptr [BX + SI],AL
+  2729:756b  ADD byte ptr [BX + SI],AL
+  2729:756d  ADD byte ptr [BX + SI],AL
+  2729:756f  ADD byte ptr [BX + SI],AL
+  2729:7571  ADD byte ptr [BX + SI],AL
+  2729:7573  ADD byte ptr [BX + SI],AL
+  2729:7575  ADD byte ptr [BX + SI],AL
+;; ==== 2729:7584 FUN_2729_7584
+  2729:7584  ADD byte ptr [BX + SI],AL
+  2729:7586  ADD byte ptr [BX + SI],AL
+  2729:7588  ADD byte ptr [BX + SI],AL
+  2729:758a  ADD byte ptr [BX + SI],AL
+  2729:758c  ADD byte ptr [BX + SI],AL
+  2729:758e  ADD byte ptr [BX + SI],AL
+  2729:7590  ADD byte ptr [BX + SI],AL
+  2729:7592  ADD byte ptr [BX + SI],AL
+  2729:7594  ADD byte ptr [BX + SI],AL
+  2729:7596  ADD byte ptr [BX + SI],AL
+  2729:7598  ADD byte ptr [BX + SI],AL
+  2729:759a  ADD byte ptr [BX + SI],AL
+  2729:759c  ADD byte ptr [BX + SI],AL
+  2729:759e  ADD byte ptr [BX + SI],AL
+  2729:75a0  ADD byte ptr [BX + SI],AL
+  2729:75a2  ADD byte ptr [BX + SI],AL
+  2729:75a4  ADD byte ptr [BX + SI],AL
+;; ==== 2729:75b5 FUN_2729_75b5
+  2729:75b5  ADD byte ptr [BX + SI],AL
+  2729:75b7  ADD byte ptr [BX + SI],AL
+  2729:75b9  ADD byte ptr [BX + SI],AL
+  2729:75bb  ADD byte ptr [BX + SI],AL
+  2729:75bd  ADD byte ptr [BX + SI],AL
+  2729:75bf  ADD byte ptr [BX + SI],AL
+  2729:75c1  ADD byte ptr [BX + SI],AL
+  2729:75c3  ADD byte ptr [BX + SI],AL
+  2729:75c5  ADD byte ptr [BX + SI],AL
+  2729:75c7  ADD byte ptr [BX + SI],AL
+  2729:75c9  ADD byte ptr [BX + SI],AL
+  2729:75cb  ADD byte ptr [BX + SI],AL
+  2729:75cd  ADD byte ptr [BX + SI],AL
+  2729:75cf  ADD byte ptr [BX + SI],AL
+  2729:75d1  ADD byte ptr [BX + SI],AL
+  2729:75d3  ADD byte ptr [BX + SI],AL
+  2729:75d5  ADD byte ptr [BX + SI],AL
+;; ==== 2729:75e4 FUN_2729_75e4
+  2729:75e4  ADD byte ptr [BX + SI],AL
+  2729:75e6  ADD byte ptr [BX + SI],AL
+  2729:75e8  ADD byte ptr [BX + SI],AL
+  2729:75ea  ADD byte ptr [BX + SI],AL
+  2729:75ec  ADD byte ptr [BX + SI],AL
+  2729:75ee  ADD byte ptr [BX + SI],AL
+  2729:75f0  ADD byte ptr [BX + SI],AL
+  2729:75f2  ADD byte ptr [BX + SI],AL
+  2729:75f4  ADD byte ptr [BX + SI],AL
+  2729:75f6  ADD byte ptr [BX + SI],AL
+  2729:75f8  ADD byte ptr [BX + SI],AL
+  2729:75fa  ADD byte ptr [BX + SI],AL
+  2729:75fc  ADD byte ptr [BX + SI],AL
+  2729:75fe  ADD byte ptr [BX + SI],AL
+  2729:7600  ADD byte ptr [BX + SI],AL
+  2729:7602  ADD byte ptr [BX + SI],AL
+  2729:7604  ADD byte ptr [BX + SI],AL
+;; ==== 2729:769f FUN_2729_769f
+  2729:769f  ADD byte ptr [BX + SI],AL
+  2729:76a1  ADD byte ptr [BX + SI],AL
+  2729:76a3  ADD byte ptr [BX + SI],AL
+  2729:76a5  ADD byte ptr [BX + SI],AL
+  2729:76a7  ADD byte ptr [BX + SI],AL
+  2729:76a9  ADD byte ptr [BX + SI],AL
+  2729:76ab  ADD byte ptr [BX + SI],AL
+  2729:76ad  ADD byte ptr [BX + SI],AL
+  2729:76af  ADD byte ptr [BX + SI],AL
+  2729:76b1  ADD byte ptr [BX + SI],AL
+  2729:76b3  ADD byte ptr [BX + SI],AL
+  2729:76b5  ADD byte ptr [BX + SI],AL
+  2729:76b7  ADD byte ptr [BX + SI],AL
+  2729:76b9  ADD byte ptr [BX + SI],AL
+  2729:76bb  ADD byte ptr [BX + SI],AL
+  2729:76bd  ADD byte ptr [BX + SI],AL
+  2729:76bf  ADD byte ptr [BX + SI],AL
+;; ==== 2729:7c41 FUN_2729_7c41
+  2729:7b01  ADD byte ptr [BX + SI],AL
+  2729:7b03  ADD byte ptr [BX + SI],AL
+  2729:7b05  ADD byte ptr [BX + SI],AL
+  2729:7b07  ADD byte ptr [BX + SI],AL
+  2729:7b09  ADD byte ptr [BX + SI],AL
+  2729:7b0b  ADD byte ptr [BX + SI],AL
+  2729:7b0d  ADD byte ptr [BX + SI],AL
+  2729:7b0f  ADD byte ptr [BX + SI],AL
+  2729:7b11  ADD byte ptr [BX + SI],AL
+  2729:7b13  ADD byte ptr [BX + SI],AL
+  2729:7b15  ADD byte ptr [BX + SI],AL
+  2729:7b17  ADD byte ptr [BX + SI],AL
+  2729:7b19  ADD byte ptr [BX + SI],AL
+  2729:7b1b  ADD byte ptr [BX + SI],AL
+  2729:7b1d  ADD byte ptr [BX + SI],AL
+  2729:7b1f  ADD byte ptr [BX + SI],AL
+  2729:7b21  ADD byte ptr [BX + SI],AL
+  2729:7b72  ADD byte ptr [BX + SI],AL
+  2729:7b74  ADD byte ptr [BX + SI],AL
+  2729:7b76  IMUL AX,word ptr [BX + DI + 0x2729],-0x7e8e
+  2729:7b7c  SUB word ptr [BX],SP
+  2729:7b7e  JNP 0x2000:ed91 ; -> LAB_2729_7b01
+  2729:7b80  SUB word ptr [BX],SP
+  2729:7b82  TEST byte ptr [BX + DI + 0x2729],AL
+  2729:7b86  LEA AX,[BX + DI + 0x2729]
+  2729:7b8a  XCHG AX,SI
+  2729:7b8b  SUB word ptr [BX + DI],0x9f27
+  2729:7b8f  SUB word ptr [BX + DI],0xa827
+  2729:7b93  SUB word ptr [BX + DI],0xb127
+  2729:7b97  SUB word ptr [BX + DI],0xba27
+  2729:7b9b  SUB word ptr [BX + DI],0xc327
+  2729:7b9f  SUB word ptr [BX + DI],0xcc27
+  2729:7ba3  SUB word ptr [BX + DI],0xd527
+  2729:7ba7  SUB word ptr [BX + DI],0xde27
+  2729:7bab  SUB word ptr [BX + DI],0xe727
+  2729:7baf  SUB word ptr [BX + DI],0xf027
+  2729:7bb3  SUB word ptr [BX + DI],0xf927
+  2729:7bb7  SUB word ptr [BX + DI],0x227
+  2729:7bbb  SUB byte ptr [BX + DI],0x27
+  2729:7bbe  OR AX,word ptr [BP + SI + 0x2729]
+  2729:7bc2  ADC AL,0x82
+  2729:7bc4  SUB word ptr [BX],SP
+  2729:7bc6  SBB AX,0x2982
+  2729:7bc9  DAA
+  2729:7bca  SUB byte ptr ES:[BX + DI],0x27
+  2729:7bce  DAS
+  2729:7bcf  SUB byte ptr [BX + DI],0x27
+  2729:7bd2  CMP byte ptr [BP + SI + 0x2729],AL
+  2729:7bd6  INC CX
+  2729:7bd7  SUB byte ptr [BX + DI],0x27
+  2729:7bda  DEC DX
+  2729:7bdb  SUB byte ptr [BX + DI],0x27
+  2729:7bde  PUSH BX
+  2729:7bdf  SUB byte ptr [BX + DI],0x27
+  2729:7be2  POP SP
+  2729:7be3  SUB byte ptr [BX + DI],0x27
+  2729:7be6  SUB byte ptr GS:[BX + DI],0x27
+  2729:7bea  OUTSB DX,SI
+  2729:7beb  SUB byte ptr [BX + DI],0x27
+  2729:7bee  JA 0x2000:ee02 ; -> CBAX
+  2729:7bf0  SUB word ptr [BX],SP
+  2729:7bf2  ADD byte ptr [BP + SI + 0x2729],0x89
+  2729:7bf7  SUB byte ptr [BX + DI],0x27
+  2729:7bfa  XCHG AX,DX
+  2729:7bfb  SUB byte ptr [BX + DI],0x27
+  2729:7bfe  WAIT
+  2729:7bff  SUB byte ptr [BX + DI],0x27
+  2729:7c02  MOVSB ES:DI,SI
+  2729:7c03  SUB byte ptr [BX + DI],0x27
+  2729:7c06  LODSW SI
+  2729:7c07  SUB byte ptr [BX + DI],0x27
+  2729:7c0a  MOV DH,0x82
+  2729:7c0c  SUB word ptr [BX],SP
+  2729:7c0e  MOV DI,0x2982
+  2729:7c11  DAA
+  2729:7c12  ENTER 0x2982,0x7
+  2729:7c16  ROL word ptr [BP + SI + 0x2729],0x1
+  2729:7c1a  FIADD dword ptr [BP + SI + 0x2729]
+  2729:7c1e  JCXZ 0x2000:ee32 ; -> LAB_2729_7b9f+3
+  2729:7c20  SUB word ptr [BX],SP
+  2729:7c22  IN AL,DX
+  2729:7c23  SUB byte ptr [BX + DI],0x27
+  2729:7c26  CMC
+  2729:7c27  SUB byte ptr [BX + DI],0x27
+  2729:7c2a  INC byte ptr [BP + SI + 0x2729]
+  2729:7c2e  POP ES
+  2729:7c2f  SUB word ptr [BX + DI],0x27
+  2729:7c32  ADC byte ptr [BP + DI + 0x2729],AL
+  2729:7c36  SBB word ptr [BP + DI + 0x2729],AX
+  2729:7c3a  AND AL,byte ptr [BP + DI + 0x2729]
+  2729:7c41  DAA
+  2729:7c42  XOR AL,0x83
+  2729:7c44  SUB word ptr [BX],SP
+  2729:7c46  CMP AX,0x2983
+  2729:7c49  DAA
+  2729:7c4a  INC SI
+  2729:7c4b  SUB word ptr [BX + DI],0x27
+  2729:7c4e  DEC DI
+  2729:7c4f  SUB word ptr [BX + DI],0x27
+  2729:7c52  POP AX
+  2729:7c53  SUB word ptr [BX + DI],0x27
+  2729:7c56  POPA
+  2729:7c57  SUB word ptr [BX + DI],0x27
+  2729:7c5a  PUSH -0x7d
+  2729:7c5c  SUB word ptr [BX],SP
+  2729:7c5e  JNC 0x2000:ee73 ; -> LAB_2729_7be3
+  2729:7c60  SUB word ptr [BX],SP
+  2729:7c62  JL 0x2000:ee77 ; -> LAB_2729_7be6+1
+  2729:7c64  SUB word ptr [BX],SP
+  2729:7c66  TEST word ptr [BP + DI + 0x2729],AX
+  2729:7c6a  MOV ES,word ptr [BP + DI + 0x2729]
+  2729:7c6e  XCHG AX,DI
+  2729:7c6f  SUB word ptr [BX + DI],0x27
+  2729:7c72  MOV AL,[0x2983] ; -> DAT_2729_2983
+  2729:7c75  DAA
+  2729:7c76  TEST AX,0x2983
+  2729:7c79  DAA
+  2729:7c7a  MOV DL,0x83
+  2729:7c7c  SUB word ptr [BX],SP
+  2729:7c7e  MOV BX,0x2983
+  2729:7c81  DAA
+  2729:7c82  LES AX,[BP + DI + 0x2729]
+  2729:7c86  INT 0x83
+  2729:7c88  SUB word ptr [BX],SP ; -> DAT_2729_2983
+  2729:7c8a  SALC
+  2729:7c8b  SUB word ptr [BX + DI],0x27
+  2729:7c8e  FILD word ptr [BP + DI + 0x2729]
+  2729:7c92  CALL 0x2000:18a8 ; -> FUN_1e7a_3108
+  2729:7c95  DAA
+  2729:7c96  ADD byte ptr [BX + SI],AL
+  2729:7c98  ADD byte ptr [BX + SI],AL
+  2729:7c9a  ADD byte ptr [BX + SI],AL
+  2729:7c9c  ADD byte ptr [BX + SI],AL
+  2729:7c9e  ADD byte ptr [BX + SI],AL
+  2729:7ca0  ADD byte ptr [BX + SI],AL
+  2729:7ca2  ADD byte ptr [BX + SI],AL
+  2729:7ca4  ADD byte ptr [BX + SI],AL
+  2729:7ca6  ADD byte ptr [BX + SI],AL
+  2729:7ca8  ADD byte ptr [BX + SI],AL
+  2729:7caa  ADD byte ptr [BX + SI],AL
+  2729:7cac  ADD byte ptr [BX + SI],AL
+  2729:7cae  ADD byte ptr [BX + SI],AL
+  2729:7cb0  ADD byte ptr [BX + SI],AL
+  2729:7cb2  ADD byte ptr [BX + SI],AL
+  2729:7cb4  ADD byte ptr [BX + SI],AL
+  2729:7cb6  ADD byte ptr [BX + SI],AL
+;; ==== 2729:7cf2 FUN_2729_7cf2
+  2729:7cf2  ADD byte ptr [BX + SI],AL
+  2729:7cf4  ADD byte ptr [BX + SI],AL
+  2729:7cf6  ADD byte ptr [BX + SI],AL
+  2729:7cf8  ADD byte ptr [BX + SI],AL
+  2729:7cfa  ADD byte ptr [BX + SI],AL
+  2729:7cfc  ADD byte ptr [BX + SI],AL
+  2729:7cfe  ADD byte ptr [BX + SI],AL
+  2729:7d00  ADD byte ptr [BX + SI],AL
+  2729:7d02  ADD byte ptr [BX + SI],AL
+  2729:7d04  ADD byte ptr [BX + SI],AL
+  2729:7d06  ADD byte ptr [BX + SI],AL
+  2729:7d08  ADD byte ptr [BX + SI],AL
+  2729:7d0a  ADD byte ptr [BX + SI],AL
+  2729:7d0c  ADD byte ptr [BX + SI],AL
+  2729:7d0e  ADD byte ptr [BX + SI],AL
+  2729:7d10  ADD byte ptr [BX + SI],AL
+  2729:7d12  ADD byte ptr [BX + SI],AL
+;; ==== 2729:8097 FUN_2729_8097
+  2729:8097  ADD byte ptr [BX + SI],AL
+  2729:8099  ADD byte ptr [BX + SI],AL
+  2729:809b  ADD byte ptr [BX + SI],AL
+  2729:809d  ADD byte ptr [BX + SI],AL
+  2729:809f  ADD byte ptr [BX + SI],AL
+  2729:80a1  ADD byte ptr [BX + SI],AL
+  2729:80a3  ADD byte ptr [BX + SI],AL
+  2729:80a5  ADD byte ptr [BX + SI],AL
+  2729:80a7  ADD byte ptr [BX + SI],AL
+  2729:80a9  ADD byte ptr [BX + SI],AL
+  2729:80ab  ADD byte ptr [BX + SI],AL
+  2729:80ad  ADD byte ptr [BX + SI],AL
+  2729:80af  ADD byte ptr [BX + SI],AL
+  2729:80b1  ADD byte ptr [BX + SI],AL
+  2729:80b3  ADD byte ptr [BX + SI],AL
+  2729:80b5  ADD byte ptr [BX + SI],AL
+  2729:80b7  ADD byte ptr [BX + SI],AL
+;; ==== 2729:80cc FUN_2729_80cc
+  2729:80cc  ADD byte ptr [BX + SI],AL
+  2729:80ce  ADD byte ptr [BX + SI],AL
+  2729:80d0  ADD byte ptr [BX + SI],AL
+  2729:80d2  ADD byte ptr [BX + SI],AL
+  2729:80d4  ADD byte ptr [BX + SI],AL
+  2729:80d6  ADD byte ptr [BX + SI],AL
+  2729:80d8  ADD byte ptr [BX + SI],AL
+  2729:80da  ADD byte ptr [BX + SI],AL
+  2729:80dc  ADD byte ptr [BX + SI],AL
+  2729:80de  ADD byte ptr [BX + SI],AL
+  2729:80e0  ADD byte ptr [BX + SI],AL
+  2729:80e2  ADD byte ptr [BX + SI],AL
+  2729:80e4  ADD byte ptr [BX + SI],AL
+  2729:80e6  ADD byte ptr [BX + SI],AL
+  2729:80e8  ADD byte ptr [BX + SI],AL
+  2729:80ea  ADD byte ptr [BX + SI],AL
+  2729:80ec  ADD byte ptr [BX + SI],AL
+;; ==== 2729:80fe FUN_2729_80fe
+  2729:80fe  SUB byte ptr [BX + SI],CH
+  2729:8100  SUB byte ptr [SI],AL
+  2729:8102  ADD AL,0x4
+  2729:8104  PUSH DS
+  2729:8105  ADD byte ptr [BX + SI],AL
+  2729:8107  AAS
+  2729:8108  AAS
+  2729:8109  AAS
+  2729:810a  OR AL,0xc
+  2729:810c  OR AL,0xc
+  2729:810e  OR AL,0xc
+  2729:8110  AAS
+  2729:8111  ADD byte ptr [BX + SI],AL
+  2729:8113  ADD byte ptr [DI],CH
+  2729:8115  ADD byte ptr [BX + SI],AL
+  2729:8117  ADD byte ptr [SI],AH
+  2729:8119  XOR CH,byte ptr [DI]
+  2729:811b  OR AL,byte ptr [BX + SI]
+  2729:811d  AND DI,word ptr [BX]
+  2729:811f  AAS
+  2729:8120  AAS
+  2729:8121  AAS
+  2729:8122  MOV word ptr [DI + 0x2729],0x0
+  2729:8128  ADD byte ptr [BX + SI],AL
+  2729:812a  ADD byte ptr [BX + SI],AL
+  2729:812c  ADD byte ptr [BX + SI],AL
+  2729:812e  ADD byte ptr [BX + SI],AL
+  2729:8130  DEC DI
+  2729:8131  DEC BX
+  2729:8132  ADD byte ptr [BX + 0x4b],CL
+  2729:8135  JL 0x2000:f40a ; -> LAB_2729_8179+1
+  2729:8137  POPA
+  2729:8138  OUTSB DX,SI
+  2729:8139  ARPL word ptr [DI + 0x6c],SP ; -> DAT_2729_2795
+  2729:813c  ADD byte ptr [BX + DI + 0x65],BL
+  2729:813f  JNC 0x2000:f44d ; -> LAB_2729_81bc+1
+  2729:8141  DEC SI
+  2729:8142  OUTSW DX,SI
+  2729:8143  ADD byte ptr [BP + DI + 0x61],AL
+;; ==== 2729:8146 FUN_2729_8146
+  2729:8146  OUTSB DX,SI
+  2729:8147  ARPL word ptr [DI + 0x6c],SP
+  2729:814a  ADD byte ptr [BX + 0x4b],CL
+  2729:814d  ADD byte ptr [BX + 0x4b],CL
+  2729:8150  JL 0x2000:f423 ; -> LAB_2729_8192+1
+  2729:8152  BOUND SP,word ptr [BP + SI + 0x72]
+  2729:8155  JNZ 0x2000:f44a ; -> LAB_2729_81b9+1
+  2729:8157  PUSH 0x4a00
+  2729:815a  POPA
+  2729:815b  JL 0x2000:f43b ; -> LAB_2729_81aa+1
+  2729:815d  IMUL BP,word ptr GS:[BP + 0x0],0x6241
+  2729:8163  BOUND SI,word ptr [BP + SI + 0x75]
+  2729:8166  ARPL word ptr [BX + SI + 0x0],BP
+  2729:8169  AND byte ptr [BX + SI],AH
+  2729:816b  AND byte ptr [BX + SI + 0x20],BH
+  2729:816e  AND byte ptr [BX + SI],AH
+  2729:8170  AND byte ptr [BX + SI],AL
+  2729:8172  AND byte ptr [BX + SI],AH
+  2729:8174  AND byte ptr [BX + SI + 0x20],BH
+  2729:8177  AND byte ptr [BX + SI],AH
+  2729:8179  AND byte ptr [BX + SI],AL
+  2729:817b  AND byte ptr [BX + SI],AH
+  2729:817d  AND byte ptr [BX + SI + 0x20],BH
+  2729:8180  AND byte ptr [BX + SI],AH
+  2729:8182  AND byte ptr [BX + SI],AL
+  2729:8184  JS 0x2000:f48e ; -> LAB_2729_81fd+1
+  2729:8186  JS 0x2000:f438 ; -> LAB_2729_81a8
+  2729:8188  JS 0x2000:f492 ; -> LAB_2729_8201+1
+  2729:818a  JS 0x2000:f43c ; -> LAB_2729_81ac
+  2729:818c  ADD byte ptr [BX + SI],AH
+  2729:818e  AND byte ptr [BX + SI],AH
+  2729:8190  JS 0x2000:f442 ; -> LAB_2729_81b0+2
+  2729:8192  AND byte ptr [BX + SI],AH
+  2729:8194  AND byte ptr [BX + SI],AL
+  2729:8196  AND byte ptr [BX + SI],AH
+  2729:8198  AND byte ptr [BX + SI + 0x20],BH
+  2729:819b  AND byte ptr [BX + SI],AH
+  2729:819d  AND byte ptr [BX + SI],AL
+  2729:819f  AND byte ptr [BX + SI],AH
+  2729:81a1  AND byte ptr [BX + SI + 0x20],BH
+  2729:81a4  AND byte ptr [BX + SI],AH
+  2729:81a6  AND byte ptr [BX + SI],AL
+  2729:81a8  AND byte ptr [BX + SI],AH
+  2729:81aa  AND byte ptr [BX + SI],AH
+  2729:81ac  AND byte ptr [BX + SI],AH
+  2729:81ae  AND byte ptr [BX + SI],AH
+  2729:81b0  ADD byte ptr [BX + SI + 0x78],BH
+  2729:81b3  JS 0x2000:f4bd ; -> LAB_2729_822d
+  2729:81b5  AND byte ptr [BX + SI],AH
+  2729:81b7  AND byte ptr [BX + SI],AH
+  2729:81b9  ADD byte ptr [BX + SI + 0x78],BH
+  2729:81bc  AND byte ptr [BX + SI],AH
+  2729:81be  AND byte ptr [BX + SI],AH
+  2729:81c0  AND byte ptr [BX + SI],AH
+  2729:81c2  ADD byte ptr [BX + SI + 0x20],BH
+  2729:81c5  JS 0x2000:f477 ; -> LAB_2729_81e7
+  2729:81c7  AND byte ptr [BX + SI],AH
+  2729:81c9  AND byte ptr [BX + SI],AH
+  2729:81cb  ADD byte ptr [BX + SI + 0x20],BH
+  2729:81ce  AND byte ptr [BX + SI + 0x20],BH
+  2729:81d1  AND byte ptr [BX + SI],AH
+  2729:81d3  AND byte ptr [BX + SI],AL
+  2729:81d5  AND byte ptr [BX + SI],AH
+  2729:81d7  AND byte ptr [BX + SI],AH
+  2729:81d9  JS 0x2000:f48b ; -> LAB_2729_81fb
+  2729:81db  AND byte ptr [BX + SI],AH
+  2729:81dd  ADD byte ptr [BX + SI],AH
+  2729:81df  AND byte ptr [BX + SI],AH
+  2729:81e1  AND byte ptr [BX + SI],AH
+  2729:81e3  AND byte ptr [BX + SI],AH
+  2729:81e5  AND byte ptr [BX + SI],AL
+  2729:81e7  AND byte ptr [BX + SI],AH
+  2729:81e9  AND byte ptr [BX + SI],AH
+  2729:81eb  AND byte ptr [BX + SI],AH
+  2729:81ed  AND byte ptr [BX + SI],AH
+  2729:81ef  ADD byte ptr [BX + SI],AH
+  2729:81f1  AND byte ptr [BX + SI],AH
+  2729:81f3  AND byte ptr [BX + SI],AH
+  2729:81f5  AND byte ptr [BX + SI],AH
+  2729:81f7  AND byte ptr [BX + SI],AL
+  2729:81f9  JS 0x2000:f503 ; -> LAB_2729_8273
+  2729:81fb  JS 0x2000:f505 ; -> LAB_2729_8275
+  2729:81fd  JS 0x2000:f4af ; -> LAB_2729_821f
+  2729:81ff  AND byte ptr [BX + SI],AH
+  2729:8201  ADD byte ptr [BX + SI + 0x20],BH
+  2729:8204  AND byte ptr [BX + SI],AH
+  2729:8206  JS 0x2000:f4b8 ; -> LAB_2729_8227+1
+  2729:8208  AND byte ptr [BX + SI],AH
+  2729:820a  ADD byte ptr [BX + SI + 0x20],BH
+  2729:820d  AND byte ptr [BX + SI],AH
+  2729:820f  JS 0x2000:f4c1 ; -> LAB_2729_8231
+  2729:8211  AND byte ptr [BX + SI],AH
+  2729:8213  ADD byte ptr [BX + SI + 0x20],BH
+  2729:8216  AND byte ptr [BX + SI],AH
+  2729:8218  JS 0x2000:f4ca ; -> LAB_2729_8239+1
+  2729:821a  AND byte ptr [BX + SI],AH
+  2729:821c  ADD byte ptr [BX + SI + 0x78],BH
+  2729:821f  JS 0x2000:f529 ; -> LAB_2729_8299
+  2729:8221  JS 0x2000:f4d3 ; -> LAB_2729_8243
+  2729:8223  AND byte ptr [BX + SI],AH
+  2729:8225  ADD byte ptr [BX + SI],AH
+  2729:8227  AND byte ptr [BX + SI],AH
+  2729:8229  AND byte ptr [BX + SI],AH
+  2729:822b  AND byte ptr [BX + SI],AH
+  2729:822d  AND byte ptr [BX + SI],AL
+  2729:822f  AND byte ptr [BX + SI],AH
+  2729:8231  AND byte ptr [BX + SI],AH
+  2729:8233  AND byte ptr [BX + SI],AH
+  2729:8235  AND byte ptr [BX + SI],AH
+  2729:8237  ADD byte ptr [BX + SI],AH
+  2729:8239  AND byte ptr [BX + SI],AH
+  2729:823b  AND byte ptr [BX + SI],AH
+  2729:823d  AND byte ptr [BX + SI],AH
+  2729:823f  AND byte ptr [BX + SI],AL
+  2729:8241  JS 0x2000:f4f3 ; -> LAB_2729_8263
+  2729:8243  AND byte ptr [BX + SI],AH
+  2729:8245  AND byte ptr [BX + SI],AH
+  2729:8247  JS 0x2000:f4f9 ; -> LAB_2729_8269
+  2729:8249  ADD byte ptr [BX + SI],AH
+  2729:824b  JS 0x2000:f4fd ; -> LAB_2729_826d
+  2729:824d  AND byte ptr [BX + SI],AH
+  2729:824f  JS 0x2000:f501 ; -> LAB_2729_8271
+  2729:8251  AND byte ptr [BX + SI],AL
+  2729:8253  AND byte ptr [BX + SI],AH
+  2729:8255  JS 0x2000:f507 ; -> LAB_2729_8277
+  2729:8257  JS 0x2000:f509 ; -> LAB_2729_8279
+  2729:8259  AND byte ptr [BX + SI],AH
+  2729:825b  ADD byte ptr [BX + SI],AH
+  2729:825d  AND byte ptr [BX + SI],AH
+  2729:825f  JS 0x2000:f511 ; -> LAB_2729_8281
+  2729:8261  AND byte ptr [BX + SI],AH
+  2729:8263  AND byte ptr [BX + SI],AL
+  2729:8265  AND byte ptr [BX + SI],AH
+  2729:8267  JS 0x2000:f519 ; -> LAB_2729_8289
+  2729:8269  JS 0x2000:f51b ; -> LAB_2729_828b
+  2729:826b  AND byte ptr [BX + SI],AH
+  2729:826d  ADD byte ptr [BX + SI],AH
+  2729:826f  JS 0x2000:f521 ; -> LAB_2729_8291
+  2729:8271  AND byte ptr [BX + SI],AH
+  2729:8273  JS 0x2000:f525 ; -> LAB_2729_8295
+  2729:8275  AND byte ptr [BX + SI],AL
+  2729:8277  JS 0x2000:f529 ; -> LAB_2729_8299
+  2729:8279  AND byte ptr [BX + SI],AH
+  2729:827b  AND byte ptr [BX + SI],AH
+  2729:827d  JS 0x2000:f52f ; -> LAB_2729_829e+1
+  2729:827f  ADD byte ptr [BX + SI],AH
+  2729:8281  AND byte ptr [BX + SI],AH
+  2729:8283  AND byte ptr [BX + SI],AH
+  2729:8285  AND byte ptr [BX + SI],AH
+  2729:8287  AND byte ptr [BX + SI],AL
+  2729:8289  AND byte ptr [BX + SI],AH
+  2729:828b  AND byte ptr [BX + SI],AH
+  2729:828d  AND byte ptr [BX + SI],AH
+  2729:828f  AND byte ptr [BX + SI],AH
+  2729:8291  ADD byte ptr [BX + SI],AH
+  2729:8293  JS 0x2000:f59d ; -> LAB_2729_830c+1
+  2729:8295  JS 0x2000:f59f ; -> LAB_2729_830e+1
+  2729:8297  JS 0x2000:f549 ; -> LAB_2729_82b9
+  2729:8299  AND byte ptr [BX + SI],AL
+  2729:829b  AND byte ptr [BX + SI + 0x20],BH
+  2729:829e  AND byte ptr [BX + SI + 0x78],BH
+  2729:82a1  AND byte ptr [BX + SI],AH
+  2729:82a3  ADD byte ptr [BX + SI],AH
+  2729:82a5  JS 0x2000:f557 ; -> LAB_2729_82c7
+  2729:82a7  AND byte ptr [BX + SI],AH
+  2729:82a9  JS 0x2000:f55b ; -> LAB_2729_82cb
+  2729:82ab  AND byte ptr [BX + SI],AL
+  2729:82ad  AND byte ptr [BX + SI + 0x78],BH
+  2729:82b0  AND byte ptr [BX + SI],AH
+  2729:82b2  JS 0x2000:f564 ; -> LAB_2729_82d3+1
+  2729:82b4  AND byte ptr [BX + SI],AL
+  2729:82b6  AND byte ptr [BX + SI + 0x78],BH
+  2729:82b9  JS 0x2000:f5c3 ; -> LAB_2729_8333
+  2729:82bb  JS 0x2000:f56d ; -> LAB_2729_82dc+1
+  2729:82bd  AND byte ptr [BX + SI],AL
+  2729:82bf  AND byte ptr [BX + SI],AH
+  2729:82c1  AND byte ptr [BX + SI],AH
+  2729:82c3  AND byte ptr [BX + SI],AH
+  2729:82c5  AND byte ptr [BX + SI],AH
+  2729:82c7  ADD byte ptr [BX + SI],AH
+  2729:82c9  AND byte ptr [BX + SI],AH
+  2729:82cb  AND byte ptr [BX + SI],AH
+  2729:82cd  AND byte ptr [BX + SI],AH
+  2729:82cf  AND byte ptr [BX + SI],AL
+  2729:82d1  JS 0x2000:f5db ; -> LAB_2729_834b
+  2729:82d3  JS 0x2000:f5dd ; -> LAB_2729_834d
+  2729:82d5  JS 0x2000:f5df ; -> LAB_2729_834f
+  2729:82d7  AND byte ptr [BX + SI],AH
+  2729:82d9  ADD byte ptr [BX + SI + 0x20],BH
+  2729:82dc  AND byte ptr [BX + SI],AH
+  2729:82de  AND byte ptr [BX + SI],AH
+  2729:82e0  AND byte ptr [BX + SI],AH
+  2729:82e2  ADD byte ptr [BX + SI + 0x20],BH
+  2729:82e5  AND byte ptr [BX + SI],AH
+  2729:82e7  AND byte ptr [BX + SI],AH
+  2729:82e9  AND byte ptr [BX + SI],AH
+  2729:82eb  ADD byte ptr [BX + SI + 0x20],BH
+  2729:82ee  AND byte ptr [BX + SI],AH
+  2729:82f0  AND byte ptr [BX + SI],AH
+  2729:82f2  AND byte ptr [BX + SI],AH
+  2729:82f4  ADD byte ptr [BX + SI + 0x20],BH
+  2729:82f7  AND byte ptr [BX + SI],AH
+  2729:82f9  AND byte ptr [BX + SI],AH
+  2729:82fb  AND byte ptr [BX + SI],AH
+  2729:82fd  ADD byte ptr [BX + SI + 0x20],BH
+  2729:8300  AND byte ptr [BX + SI],AH
+  2729:8302  AND byte ptr [BX + SI],AH
+  2729:8304  AND byte ptr [BX + SI],AH
+  2729:8306  ADD byte ptr [BX + SI],AH
+  2729:8308  AND byte ptr [BX + SI],AH
+  2729:830a  AND byte ptr [BX + SI],AH
+  2729:830c  AND byte ptr [BX + SI],AH
+  2729:830e  AND byte ptr [BX + SI],AL
+  2729:8310  AND byte ptr [BX + SI],AH
+  2729:8312  AND byte ptr [BX + SI],AH
+  2729:8314  AND byte ptr [BX + SI],AH
+  2729:8316  AND byte ptr [BX + SI],AH
+  2729:8318  ADD byte ptr [BX + SI + 0x78],BH
+  2729:831b  JS 0x2000:f625 ; -> LAB_2729_8395
+  2729:831d  JS 0x2000:f5cf ; -> LAB_2729_833f
+  2729:831f  AND byte ptr [BX + SI],AH
+  2729:8321  ADD byte ptr [BX + SI + 0x20],BH
+  2729:8324  AND byte ptr [BX + SI],AH
+  2729:8326  AND byte ptr [BX + SI],AH
+  2729:8328  AND byte ptr [BX + SI],AH
+  2729:832a  ADD byte ptr [BX + SI + 0x20],BH
+  2729:832d  AND byte ptr [BX + SI],AH
+  2729:832f  AND byte ptr [BX + SI],AH
+  2729:8331  AND byte ptr [BX + SI],AH
+  2729:8333  ADD byte ptr [BX + SI + 0x20],BH
+  2729:8336  AND byte ptr [BX + SI],AH
+  2729:8338  AND byte ptr [BX + SI],AH
+  2729:833a  AND byte ptr [BX + SI],AH
+  2729:833c  ADD byte ptr [BX + SI + 0x78],BH
+  2729:833f  JS 0x2000:f649 ; -> LAB_2729_83b9
+  2729:8341  JS 0x2000:f5f3 ; -> LAB_2729_8363
+  2729:8343  AND byte ptr [BX + SI],AH
+  2729:8345  ADD byte ptr [BX + SI],AH
+  2729:8347  AND byte ptr [BX + SI],AH
+  2729:8349  AND byte ptr [BX + SI],AH
+  2729:834b  AND byte ptr [BX + SI],AH
+  2729:834d  AND byte ptr [BX + SI],AL
+  2729:834f  AND byte ptr [BX + SI],AH
+  2729:8351  AND byte ptr [BX + SI],AH
+  2729:8353  AND byte ptr [BX + SI],AH
+  2729:8355  AND byte ptr [BX + SI],AH
+  2729:8357  ADD byte ptr [BX + SI],AH
+  2729:8359  AND byte ptr [BX + SI],AH
+  2729:835b  AND byte ptr [BX + SI],AH
+  2729:835d  AND byte ptr [BX + SI],AH
+  2729:835f  AND byte ptr [BX + SI],AL
+  2729:8361  JS 0x2000:f66b ; -> LAB_2729_83db
+  2729:8363  JS 0x2000:f66d ; -> LAB_2729_83dd
+  2729:8365  JS 0x2000:f617 ; -> LAB_2729_8387
+  2729:8367  AND byte ptr [BX + SI],AH
+  2729:8369  ADD byte ptr [BX + SI],AH
+  2729:836b  AND byte ptr [BX + SI],AH
+  2729:836d  AND byte ptr [BX + SI + 0x20],BH
+  2729:8370  AND byte ptr [BX + SI],AH
+  2729:8372  ADD byte ptr [BX + SI],AH
+  2729:8374  AND byte ptr [BX + SI],AH
+  2729:8376  AND byte ptr [BX + SI + 0x20],BH
+  2729:8379  AND byte ptr [BX + SI],AH
+  2729:837b  ADD byte ptr [BX + SI],AH
+  2729:837d  AND byte ptr [BX + SI],AH
+  2729:837f  AND byte ptr [BX + SI + 0x20],BH
+  2729:8382  AND byte ptr [BX + SI],AH
+  2729:8384  ADD byte ptr [BX + SI + 0x78],BH
+  2729:8387  JS 0x2000:f691 ; -> LAB_2729_83ff+2
+  2729:8389  JS 0x2000:f63b ; -> LAB_2729_83ab
+  2729:838b  AND byte ptr [BX + SI],AH
+  2729:838d  ADD byte ptr [BX + SI],AH
+  2729:838f  AND byte ptr [BX + SI],AH
+  2729:8391  AND byte ptr [BX + SI],AH
+  2729:8393  AND byte ptr [BX + SI],AH
+  2729:8395  AND byte ptr [BX + SI],AL
+  2729:8397  AND byte ptr [BX + SI],AH
+  2729:8399  AND byte ptr [BX + SI],AH
+  2729:839b  AND byte ptr [BX + SI],AH
+  2729:839d  AND byte ptr [BX + SI],AH
+  2729:839f  ADD byte ptr [BX + SI],AH
+  2729:83a1  AND byte ptr [BX + SI],AH
+  2729:83a3  AND byte ptr [BX + SI],AH
+  2729:83a5  AND byte ptr [BX + SI],AH
+  2729:83a7  AND byte ptr [BX + SI],AL
+  2729:83a9  AND byte ptr [BX + SI],AH
+  2729:83ab  JS 0x2000:f6b5 ; -> LAB_2729_8423+2
+  2729:83ad  JS 0x2000:f65f ; -> LAB_2729_83cf
+  2729:83af  AND byte ptr [BX + SI],AH
+  2729:83b1  ADD byte ptr [BX + SI],AH
+  2729:83b3  JS 0x2000:f665 ; -> LAB_2729_83d5
+  2729:83b5  AND byte ptr [BX + SI],AH
+  2729:83b7  JS 0x2000:f669 ; -> LAB_2729_83d9
+  2729:83b9  AND byte ptr [BX + SI],AL
+  2729:83bb  JS 0x2000:f66d ; -> LAB_2729_83dd
+  2729:83bd  AND byte ptr [BX + SI],AH
+  2729:83bf  AND byte ptr [BX + SI],AH
+  2729:83c1  JS 0x2000:f673 ; -> LAB_2729_83e3
+  2729:83c3  ADD byte ptr [BX + SI + 0x20],BH
+  2729:83c6  AND byte ptr [BX + SI],AH
+  2729:83c8  AND byte ptr [BX + SI],AH
+;; ==== 2729:83ca FUN_2729_83ca
+  2729:83ca  JS 0x2000:f67c ; -> LAB_2729_83eb+1
+  2729:83cc  ADD byte ptr [BX + SI + 0x20],BH
+  2729:83cf  AND byte ptr [BX + SI],AH
+  2729:83d1  AND byte ptr [BX + SI],AH
+  2729:83d3  JS 0x2000:f685 ; -> LAB_2729_83f3+2
+  2729:83d5  ADD byte ptr [BX + SI],AH
+  2729:83d7  JS 0x2000:f689 ; -> LAB_2729_83f8+1
+  2729:83d9  AND byte ptr [BX + SI],AH
+  2729:83db  JS 0x2000:f68d ; -> LAB_2729_83fc+1
+  2729:83dd  AND byte ptr [BX + SI],AL
+  2729:83df  AND byte ptr [BX + SI],AH
+  2729:83e1  JS 0x2000:f6eb ; -> LAB_2729_845a+1
+  2729:83e3  JS 0x2000:f695 ; -> LAB_2729_8404+1
+  2729:83e5  AND byte ptr [BX + SI],AH
+  2729:83e7  ADD byte ptr [BX + SI],AH
+  2729:83e9  AND byte ptr [BX + SI],AH
+  2729:83eb  AND byte ptr [BX + SI],AH
+  2729:83ed  AND byte ptr [BX + SI],AH
+  2729:83ef  AND byte ptr [BX + SI],AL
+  2729:83f1  ADD byte ptr [BX + SI],AL
+  2729:83f3  AND byte ptr [BX + DI + 0x0],AL
+  2729:83f6  ADD byte ptr [BP + DI],AH
+  2729:83f8  ADD byte ptr [SI],AH
+  2729:83fa  ADD byte ptr [DI],AH
+  2729:83fc  ADD byte ptr FS:[DI],AH
+  2729:83ff  ADD byte ptr FS:[BP + DI],AH
+  2729:8402  ADD byte ptr [SI],AH
+  2729:8404  ADD byte ptr [DI],AH
+  2729:8406  XOR SP,word ptr [SI + 0x25]
+  2729:8409  AND AX,0x2a00
+  2729:840c  SUB AL,byte ptr CS:[BX + SI]
+  2729:840f  SUB CH,byte ptr [0x2a] ; -> LAB_2729_0027+3
+  2729:8413  AND AX,0x2573
+  2729:8416  JNC 0x2000:f704 ; -> LAB_2729_8474
+  2729:8418  ADD byte ptr [DI],AH
+  2729:841a  JNC 0x2000:f6d1 ; -> LAB_2729_843f+2
+  2729:841c  JNC 0x2000:f6ae ; -> LAB_2729_841e
+  2729:841e  AND AX,0x2573
+  2729:8421  JNC 0x2000:f6b3 ; -> LAB_2729_8423
+  2729:8423  AND AX,0x73
+  2729:8426  DEC SI
+  2729:8427  IMUL SP,word ptr [BP + DI + 0x68],0x2074
+  2729:842c  OUTSB DX,GS:ESI
+  2729:842f  JNZ 0x2000:f728 ; -> LAB_2729_8497+1
+  2729:8431  AND byte ptr [BP + DI + 0x70],DL
+  2729:8434  IMUL SP,word ptr GS:[BP + DI + 0x68],0x7265
+  2729:843a  ADD byte ptr [BX + DI + 0x6e],CL
+  2729:843d  JNC 0x2000:f744 ; -> LAB_2729_84b2+2
+  2729:843f  IMUL SP,word ptr [BP + DI + 0x69],0x6e65
+  2729:8446  JZ 0x2000:f6f8 ; -> LAB_2729_8468
+  2729:8448  INSW ES:DI,DX
+  2729:8449  INSW ES:DI,DX
+  2729:844b  OUTSW DX,SI
+  2729:844c  JC 0x2000:f757 ; -> LAB_2729_84c6+1
+  2729:844e  ADD byte ptr [BP + 0x69],CL
+  2729:8451  ARPL word ptr [BX + SI + 0x74],BP
+  2729:8454  AND byte ptr [BX + 0x65],AH
+  2729:8457  OUTSB DX,SI
+  2729:8458  JNZ 0x2000:f751 ; -> LAB_2729_84c1
+  2729:845a  AND byte ptr [BP + DI + 0x70],DL
+  2729:845d  IMUL SP,word ptr GS:[BP + DI + 0x68],0x7265
+  2729:8463  ADD byte ptr [BX + DI + 0x6e],CL
+  2729:8466  JNC 0x2000:f76d ; -> LAB_2729_84dc+1
+  2729:8468  IMUL SP,word ptr [BP + DI + 0x69],0x6e65
+  2729:846f  JZ 0x2000:f721 ; -> LAB_2729_848f+2
+  2729:8471  INSW ES:DI,DX
+  2729:8472  INSW ES:DI,DX
+  2729:8474  OUTSW DX,SI
+  2729:8475  JC 0x2000:f780 ; -> LAB_2729_84f0
+  2729:8477  ADD byte ptr [SI + 0x72],AL
+  2729:847a  IMUL SI,word ptr [BP + 0x65],0x6520
+  2729:847f  JC 0x2000:f783 ; -> LAB_2729_84f3
+  2729:8481  OUTSW DX,SI
+  2729:8482  JC 0x2000:f742 ; -> LAB_2729_84b2
+  2729:8484  AND byte ptr [BX + SI + 0x61],DL
+  2729:8487  JZ 0x2000:f781 ; -> LAB_2729_84f0+1
+  2729:8489  AND byte ptr [BX + DI + 0x6e],CH
+  2729:848c  JBE 0x2000:f77f ; -> LAB_2729_84ee+1
+  2729:848e  INSB ES:DI,DX
+  2729:848f  IMUL SP,word ptr [SI + 0x2e],0x4520
+  2729:8494  OUTSB DX,SI
+  2729:8495  JZ 0x2000:f78c ; -> LAB_2729_84fc
+  2729:8497  JC 0x2000:f749 ; -> LAB_2729_84b9
+  2729:8499  OUTSB DX,SI
+  2729:849a  JA 0x2000:f74d ; -> LAB_2729_84bb+2
+  2729:849d  JO 0x2000:f790 ; -> LAB_2729_84fe+2
+  2729:849f  JZ 0x2000:f799 ; -> LAB_2729_8508+1
+  2729:84a1  CMP AL,byte ptr [BX + SI]
+  2729:84a3  PUSH BX
+  2729:84a4  PUSH SI
+  2729:84a5  DEC CX
+  2729:84a6  AND byte ptr [BP + 0x53],AL
+  2729:84a9  XOR word ptr [BX + SI],SP
+  2729:84ab  XOR CH,byte ptr [0x31] ; -> LAB_2729_0031
+  2729:84af  PUSH BX
+  2729:84b0  JNZ 0x2000:f7a5 ; -> LAB_2729_8513+2
+  2729:84b2  PUSH 0x6e65
+  2729:84b5  ADD byte ptr [BP + DI + 0x65],DL
+  2729:84b8  POPA
+  2729:84b9  JC 0x2000:f7ae ; -> LAB_2729_851c+2
+  2729:84bb  PUSH 0x5020
+  2729:84be  POPA
+  2729:84bf  JZ 0x2000:f7b9 ; -> LAB_2729_8527+2
+  2729:84c1  ADD byte ptr [DI],AH ; -> s_t's_a_wipf?_2729_501d+3
+  2729:84c3  AND byte ptr FS:[DI],AH
+  2729:84c6  JNC 0x2000:f758 ; -> LAB_2729_84c8
+  2729:84c8  INC SP
+  2729:84c9  POPA
+  2729:84ca  JZ 0x2000:f7c1 ; -> LAB_2729_8531
+  2729:84cc  IMUL SP,word ptr [DI + 0x6e],0x6720
+  2729:84d1  JNZ 0x2000:f7d3 ; -> LAB_2729_8543
+  2729:84d5  OUTSB DX,GS:SI
+  2729:84d8  ADD byte ptr [BP + 0x69],AH
+  2729:84db  INSB ES:DI,DX
+  2729:84dc  JNC 0x2000:f78f ; -> LAB_2729_84fe+1
+  2729:84df  OUTSD DX,SI
+  2729:84e1  JNZ 0x2000:f7e1 ; -> LAB_2729_854e+3
+  2729:84e3  ADD byte ptr FS:[BP + 0x69],CL
+  2729:84e7  ARPL word ptr [BX + SI + 0x74],BP
+  2729:84ea  AND byte ptr [BX + 0x65],AH
+  2729:84ed  OUTSB DX,SI
+  2729:84ee  JNZ 0x2000:f7e7 ; -> LAB_2729_8556+1
+  2729:84f0  AND byte ptr [BP + DI + 0x70],DL
+  2729:84f3  IMUL SP,word ptr GS:[BP + DI + 0x68],0x7265
+  2729:84f9  ADD byte ptr [BX + DI + 0x6e],CL
+  2729:84fc  JNC 0x2000:f803 ; -> LAB_2729_8571+2
+  2729:84fe  IMUL SP,word ptr [BP + DI + 0x69],0x6e65
+  2729:8505  JZ 0x2000:f7b7 ; -> LAB_2729_8527
+  2729:8507  INSW ES:DI,DX
+  2729:8508  INSW ES:DI,DX
+  2729:850a  OUTSW DX,SI
+  2729:850b  JC 0x2000:f816 ; -> LAB_2729_8585+1
+  2729:850d  ADD byte ptr [BP + 0x69],CL
+  2729:8510  ARPL word ptr [BX + SI + 0x74],BP
+  2729:8513  AND byte ptr [BX + 0x65],AH
+  2729:8516  OUTSB DX,SI
+  2729:8517  JNZ 0x2000:f810 ; -> LAB_2729_8580
+  2729:8519  AND byte ptr [BP + DI + 0x70],DL
+  2729:851c  IMUL SP,word ptr GS:[BP + DI + 0x68],0x7265
+  2729:8522  ADD byte ptr [BX + DI + 0x6e],CL
+  2729:8525  JNC 0x2000:f82c ; -> LAB_2729_859b+1
+  2729:8527  IMUL SP,word ptr [BP + DI + 0x69],0x6e65
+  2729:852e  JZ 0x2000:f7e0 ; -> LAB_2729_854e+2
+  2729:8530  INSW ES:DI,DX
+  2729:8531  INSW ES:DI,DX
+  2729:8533  OUTSW DX,SI
+  2729:8534  JC 0x2000:f83f ; -> LAB_2729_85ae+1
+  2729:8536  ADD byte ptr [SI + 0x72],AL
+  2729:8539  IMUL SI,word ptr [BP + 0x65],0x6520
+  2729:853e  JC 0x2000:f842 ; -> LAB_2729_85b1+1
+  2729:8540  OUTSW DX,SI
+  2729:8541  JC 0x2000:f801 ; -> LAB_2729_8571
+  2729:8543  AND byte ptr [BX + SI + 0x61],DL
+  2729:8546  JZ 0x2000:f840 ; -> LAB_2729_85b0
+  2729:8548  AND byte ptr [BX + DI + 0x6e],CH
+  2729:854b  JBE 0x2000:f83e ; -> LAB_2729_85ae
+  2729:854d  INSB ES:DI,DX
+  2729:854e  IMUL SP,word ptr [SI + 0x2e],0x4520
+  2729:8553  OUTSB DX,SI
+  2729:8554  JZ 0x2000:f84b ; -> LAB_2729_85ba+1
+  2729:8556  JC 0x2000:f808 ; -> LAB_2729_8578
+  2729:8558  OUTSB DX,SI
+  2729:8559  JA 0x2000:f80c ; -> LAB_2729_857a+2
+  2729:855c  JO 0x2000:f84f ; -> LAB_2729_85bf
+  2729:855e  JZ 0x2000:f858 ; -> LAB_2729_85c8
+  2729:8560  CMP AL,byte ptr [BX + SI]
+  2729:8562  PUSH BX
+  2729:8563  PUSH SI
+  2729:8564  DEC CX
+  2729:8565  AND byte ptr [BP + 0x53],AL
+  2729:8568  XOR AH,byte ptr [BX + SI]
+  2729:856a  XOR word ptr [0x31],BP ; -> LAB_2729_0031
+  2729:856e  PUSH BX
+  2729:856f  JNZ 0x2000:f864 ; -> LAB_2729_85d4
+  2729:8571  PUSH 0x6e65
+  2729:8574  ADD byte ptr [BP + DI + 0x65],DL
+  2729:8577  POPA
+  2729:8578  JC 0x2000:f86d ; -> LAB_2729_85dd
+  2729:857a  PUSH 0x5020
+  2729:857d  POPA
+  2729:857e  JZ 0x2000:f878 ; -> LAB_2729_85e7+1
+  2729:8580  ADD byte ptr [DI],AH ; -> s_t's_a_wipf?_2729_501d+3
+  2729:8582  AND byte ptr FS:[DI],AH
+  2729:8585  JNC 0x2000:f817 ; -> LAB_2729_8587
+  2729:8587  INC SP
+  2729:8588  POPA
+  2729:8589  JZ 0x2000:f880 ; -> LAB_2729_85ef+1
+  2729:858b  IMUL SP,word ptr [DI + 0x6e],0x6720
+  2729:8590  JNZ 0x2000:f892 ; -> LAB_2729_8602
+  2729:8594  OUTSB DX,GS:SI
+  2729:8597  ADD byte ptr [BP + 0x69],AH
+  2729:859a  INSB ES:DI,DX
+  2729:859b  JNC 0x2000:f84e ; -> LAB_2729_85bc+2
+  2729:859e  OUTSD DX,SI
+  2729:85a0  JNZ 0x2000:f8a0 ; -> LAB_2729_8610
+  2729:85a2  ADD byte ptr FS:[SI + 0x61],AL
+  2729:85a6  JZ 0x2000:f89d ; -> LAB_2729_860b+2
+  2729:85a8  IMUL SP,word ptr [BP + 0x6f],0x6d72
+  2729:85ad  POPA
+  2729:85ae  JZ 0x2000:f840 ; -> LAB_2729_85b0
+  2729:85b0  INC SI
+  2729:85b1  IMUL BP,word ptr [SI + 0x65],0x4620
+  2729:85b6  OUTSW DX,SI
+  2729:85b7  JC 0x2000:f8b6 ; -> LAB_2729_8621+5
+  2729:85b9  POPA
+  2729:85ba  JZ 0x2000:f84c ; -> LAB_2729_85bc
+  2729:85bc  AND AX,0x3a63
+  2729:85bf  POP SP
+  2729:85c0  AND AX,0x73
+  2729:85c3  AND AX,0x3a63
+  2729:85c6  ADD byte ptr [BP + DI],AH
+  2729:85c8  DEC SI
+  2729:85c9  DEC DI
+  2729:85ca  AND byte ptr [BX + DI + 0x4e],CL
+  2729:85cd  INC SP
+  2729:85ce  INC BP
+  2729:85cf  POP AX
+  2729:85d0  ADD byte ptr [BX + SI + 0x65],CL
+  2729:85d3  INSB ES:DI,DX
+  2729:85d4  JO 0x2000:f886 ; -> LAB_2729_85f5+1
+  2729:85d6  OUTSB DX,SI
+  2729:85d7  OUTSW DX,SI
+  2729:85d8  JZ 0x2000:f88a ; -> LAB_2729_85fa
+  2729:85da  POPA
+  2729:85db  JBE 0x2000:f8ce ; -> LAB_2729_863d+1
+  2729:85dd  IMUL BP,word ptr [SI + 0x61],0x6c62
+  2729:85e2  JL 0x2000:f8d9 ; -> LAB_2729_8649
+  2729:85e5  JNZ 0x2000:f8dc ; -> LAB_2729_864c
+  2729:85e7  AND byte ptr [SI + 0x6f],DH
+  2729:85ea  AND byte ptr [DI + 0x72],AH ; -> DAT_2729_6ed7
+  2729:85ed  JC 0x2000:f8ee ; -> LAB_2729_865e
+  2729:85ef  JC 0x2000:f8f4 ; -> LAB_2729_8664
+  2729:85f1  ADD byte ptr [BP + DI],AH
+  2729:85f3  DEC SI
+  2729:85f4  DEC DI
+  2729:85f5  AND byte ptr [BX + DI + 0x4e],CL
+  2729:85f8  INC SP
+  2729:85f9  INC BP
+  2729:85fa  POP AX
+  2729:85fb  ADD byte ptr [BP + DI + 0x56],DL
+  2729:85fe  DEC CX
+  2729:85ff  AND byte ptr [BX + SI + 0x65],CL
+  2729:8602  INSB ES:DI,DX
+  2729:8603  JO 0x2000:f8b5 ; -> LAB_2729_8621+4
+  2729:8605  XOR word ptr [0x30],BP ; -> LAB_2729_002d+3
+  2729:8609  DEC CX
+  2729:860a  OUTSB DX,SI
+  2729:860b  JS 0x2000:f8bf ; -> LAB_2729_862b+4
+  2729:860f  OUTSB DX,SI
+  2729:8610  OUTSW DX,SI
+  2729:8611  JZ 0x2000:f8c3 ; -> LAB_2729_8632+1
+  2729:8613  OUTSD DX,SI
+  2729:8615  JNZ 0x2000:f915 ; -> LAB_2729_8684+1
+  2729:8617  AND byte ptr FS:[BX + DI + 0x6e],CH
+  2729:861b  AND byte ptr [BX + SI + 0x65],CH
+  2729:861e  INSB ES:DI,DX
+  2729:861f  JO 0x2000:f8d1 ; -> LAB_2729_8641
+  2729:8621  IMUL EBP,dword ptr [SI + 0x65],0x6e49002e
+  2729:8629  JNC 0x2000:f930 ; -> LAB_2729_86a0
+  2729:862b  IMUL SP,word ptr [BP + DI + 0x69],0x6e65
+  2729:8632  JZ 0x2000:f8e4 ; -> LAB_2729_8651+3
+  2729:8634  INSW ES:DI,DX
+  2729:8635  INSW ES:DI,DX
+  2729:8637  OUTSW DX,SI
+  2729:8638  JC 0x2000:f943 ; -> LAB_2729_86b3
+  2729:863a  AND byte ptr [BP + 0x6f],AH
+  2729:863d  JC 0x2000:f8ef ; -> LAB_2729_865e+1
+  2729:863f  DEC AX
+  2729:8640  DEC SP
+  2729:8641  IMUL BP,word ptr [BP + 0x6b],0x7c73
+  2729:8646  DEC AX
+  2729:8647  INSB ES:DI,DX
+  2729:8649  JO 0x2000:f8fb ; -> LAB_2729_866b
+  2729:864b  POPA
+  2729:864c  BOUND BP,word ptr [BX + 0x72]
+  2729:864f  JZ 0x2000:f946 ; -> LAB_2729_86b5+1
+  2729:8651  ADD byte ptr FS:[DI + 0x78],AL
+  2729:8655  IMUL SI,word ptr [SI + 0x0],0x7250
+  2729:865a  JBE 0x2000:f956 ; -> LAB_2729_86c5+1
+  2729:865d  OUTSW DX,SI
+  2729:865e  JNZ 0x2000:f963 ; -> LAB_2729_86d3
+  2729:8660  ADD byte ptr [BP + DI + 0x6f],AL
+  2729:8663  OUTSB DX,SI
+  2729:8664  JZ 0x2000:f95b ; -> LAB_2729_86cb
+  2729:8666  OUTSB DX,SI
+  2729:8667  JZ 0x2000:f96c ; -> LAB_2729_86dc
+  2729:8669  ADD byte ptr [BP + DI],AH
+  2729:866b  INC BX
+  2729:866c  DEC DI
+  2729:866d  DEC SI
+  2729:866e  PUSH SP
+  2729:866f  INC BP
+  2729:8670  DEC SI
+  2729:8671  PUSH SP
+  2729:8672  PUSH BX
+  2729:8673  ADD byte ptr [BP + SI + 0x2b],DH
+  2729:8676  BOUND AX,word ptr [BX + SI]
+  2729:8678  PUSH BX
+  2729:8679  PUSH SI
+  2729:867a  DEC CX
+  2729:867b  AND byte ptr [BX + DI],DH
+  2729:867d  AAA
+  2729:867f  ADD byte ptr [BX + SI + 0x79],CL
+  2729:8682  JO 0x2000:f979 ; -> LAB_2729_86e9
+  2729:8684  JC 0x2000:f97e ; -> LAB_2729_86ee
+  2729:8686  INSB ES:DI,DX
+  2729:8688  JO 0x2000:f93a ; -> LAB_2729_86aa
+  2729:868a  OUTSB DX,SI
+  2729:868b  OUTSW DX,SI
+  2729:868c  JZ 0x2000:f93e ; -> LAB_2729_86ad+1
+  2729:868e  POPA
+  2729:868f  JBE 0x2000:f982 ; -> LAB_2729_86f2
+  2729:8691  IMUL BP,word ptr [SI + 0x61],0x6c62
+  2729:8696  ADD byte ptr GS:[DI + 0x6f],CL
+  2729:869a  JNZ 0x2000:f99f ; -> LAB_2729_870f
+  2729:869c  AND byte ptr GS:[BP + 0x6f],CH
+  2729:86a0  JZ 0x2000:f952 ; -> LAB_2729_86c1+1
+  2729:86a2  POPA
+  2729:86a3  JBE 0x2000:f996 ; -> LAB_2729_8706
+  2729:86a5  IMUL BP,word ptr [SI + 0x61],0x6c62
+  2729:86aa  ADD byte ptr GS:[BX + SI],AL
+  2729:86ad  ADD byte ptr [BX + SI],AL
+  2729:86af  ADD byte ptr [BX + SI],AL
+  2729:86b1  ADD byte ptr [BX + SI],AL
+  2729:86b3  ADD byte ptr [BX + SI],AL
+  2729:86b5  ADD byte ptr [BX + SI],AL
+  2729:86b7  ADD byte ptr [BX + SI],AL
+  2729:86b9  ADD byte ptr [BX + SI],AL
+  2729:86bb  ADD byte ptr [BX + SI],AL
+  2729:86bd  ADD byte ptr [BX + SI],AL
+  2729:86bf  ADD BH,BH
+  2729:86c1  INC word ptr [BX + SI]
+  2729:86c3  ADD byte ptr [BX + SI],AL
+  2729:86c5  ADD byte ptr [BX + SI],AL
+  2729:86c7  ADD byte ptr [BX + SI],AL
+  2729:86c9  ADD byte ptr [BX + SI],AL
+  2729:86cb  ADD byte ptr [BX + SI],AL
+  2729:86cd  ADD byte ptr [BX + SI],AL
+  2729:86cf  ADD byte ptr [BX + SI],AL
+  2729:86d1  ADD byte ptr [BX + SI],AL
+  2729:86d3  ADD byte ptr [BX + SI],DH
+  2729:86d5  ADC DI,DI
+  2729:86d7  INC word ptr [BX + 0x7f]
+  2729:86ee  SAR byte ptr [BX + 0x0],0x0
+  2729:86f2  ADD byte ptr [BX + SI],AL
+  2729:86f4  ADD byte ptr [BX + SI],AL
+  2729:86f6  ADD byte ptr [BX + SI + 0x1],AL
+  2729:86fa  ADC AL,byte ptr [BX + 0x2729]
+  2729:86fe  SBB word ptr [BX + 0x2729],AX
+  2729:8702  PUSH DS
+  2729:8703  XCHG word ptr [BX + DI],BP
+  2729:8705  DAA
+  2729:8706  DAA
+  2729:8707  XCHG word ptr [BX + DI],BP
+  2729:8709  DAA
+  2729:870a  XOR word ptr [BX + 0x2729],AX
+  2729:870e  AAA
+  2729:870f  XCHG word ptr [BX + DI],BP
+  2729:8711  DAA
+  2729:8712  INC SP
+  2729:8713  DEC DI
+  2729:8714  DEC BP
+  2729:8715  INC CX
+  2729:8716  DEC CX
+  2729:8717  DEC SI
+  2729:8718  ADD byte ptr [BP + DI + 0x49],DL
+  2729:871b  DEC SI
+  2729:871c  INC DI
+  2729:871d  ADD byte ptr [BX + 0x56],CL
+  2729:8720  INC BP
+  2729:8721  PUSH DX
+  2729:8722  INC SI
+  2729:8723  DEC SP
+  2729:8724  DEC DI
+  2729:8725  PUSH DI
+  2729:8726  ADD byte ptr [DI + 0x4e],DL
+  2729:8729  INC SP
+  2729:872a  INC BP
+  2729:872b  PUSH DX
+  2729:872c  INC SI
+  2729:872d  DEC SP
+  2729:872e  DEC DI
+  2729:872f  PUSH DI
+  2729:8730  ADD byte ptr [SI + 0x4c],DL
+  2729:8733  DEC DI
+  2729:8734  PUSH BX
+  2729:8735  PUSH BX
+  2729:8736  ADD byte ptr [BX + SI + 0x4c],DL
+  2729:8739  DEC DI
+  2729:873a  PUSH BX
+  2729:873b  PUSH BX
+  2729:873c  ADD byte ptr [BX + SI],AL
+  2729:873e  ADD byte ptr [BX + SI],AL
+  2729:8740  CMP byte ptr [BX + 0x0],0x0
+  2729:8744  CMP BH,0x0
+  2729:8747  ADD AL,AL
+  2729:8749  JG 0x2000:f9db ; -> LAB_2729_874b
+  2729:874b  ADD AL,AL
+  2729:874d  INC word ptr [BX + SI]
+  2729:874f  ADD byte ptr [BX + SI],AL
+  2729:8751  ADD byte ptr [BX + SI],AL
+  2729:8753  ADD AL,DH
+  2729:8755  JG 0x2000:f968 ; -> LAB_2729_86d7+1
+  2729:8757  ADD byte ptr [BX + SI + 0x2987],AL
+  2729:875b  DAA
+  2729:875c  ADD byte ptr [BX + SI],0x87
+  2729:875f  XCHG word ptr [BX + DI],BP
+  2729:8761  DAA
+  2729:8762  ADD word ptr [BX + SI],-0x70
+  2729:8765  XCHG word ptr [BX + DI],BP
+  2729:8767  DAA
+  2729:8768  TEST byte ptr [BX + SI],AL
+  2729:876a  PUSHF
+  2729:876b  XCHG word ptr [BX + DI],BP
+  2729:876d  DAA
+  2729:876e  TEST word ptr [BX + SI],AX
+  2729:8770  MOVSW ES:DI,SI
+  2729:8771  XCHG word ptr [BX + DI],BP
+  2729:8773  DAA
+  2729:8774  XCHG byte ptr [BX + SI],AL
+  2729:8776  SCASW ES:DI
+  2729:8777  XCHG word ptr [BX + DI],BP
+  2729:8779  DAA
+  2729:877a  XCHG word ptr [BX + SI],AX
+  2729:877c  LEAVE
+  2729:877d  XCHG word ptr [BX + DI],BP
+  2729:877f  DAA
+  2729:8780  INC SP
+  2729:8781  OUTSW DX,SI
+  2729:8782  INSW ES:DI,DX
+  2729:8783  POPA
+  2729:8784  IMUL BP,word ptr [BP + 0x0],0x6544
+  2729:8789  OUTSB DX,SI
+  2729:878a  OUTSW DX,SI
+  2729:878b  JC 0x2000:fa8a ; -> LAB_2729_87fa
+  2729:878d  POPA
+  2729:878e  INSB ES:DI,DX
+  2729:878f  ADD byte ptr [SI + 0x69],AL
+  2729:8792  JBE 0x2000:fa8d ; -> LAB_2729_87fa+3
+  2729:8794  AND byte ptr GS:[BP + SI + 0x79],AH
+  2729:8799  AND byte ptr [BX + SI],DH
+  2729:879b  ADD byte ptr [BX + 0x76],CL
+  2729:879e  JC 0x2000:fa97 ; -> LAB_2729_8807
+  2729:87a1  INSB ES:DI,DX
+  2729:87a2  OUTSW DX,SI
+  2729:87a3  JA 0x2000:fa35 ; -> LAB_2729_87a5
+  2729:87a5  PUSH BP
+  2729:87a6  OUTSB DX,SI
+  2729:87a7  JC 0x2000:faa1 ; -> LAB_2729_8811
+  2729:87ab  INSB ES:DI,DX
+  2729:87ac  OUTSW DX,SI
+  2729:87ad  JA 0x2000:fa3f ; -> LAB_2729_87af
+  2729:87af  PUSH AX
+  2729:87b0  POPA
+  2729:87b1  JC 0x2000:fab7 ; -> LAB_2729_8824+3
+  2729:87b3  IMUL SP,word ptr [BX + DI + 0x6c],0x6c20
+  2729:87b8  OUTSW DX,SI
+  2729:87b9  JNC 0x2000:fabe ; -> LAB_2729_882e
+  2729:87bb  AND byte ptr [BX + 0x66],CH
+  2729:87be  AND byte ptr [BX + SI + 0x72],DH
+  2729:87c1  ARPL word ptr GS:[BX + DI + 0x73],BP
+  2729:87c5  IMUL BP,word ptr [BX + 0x6e],0x5300
+  2729:87ca  JZ 0x2000:fabd ; -> LAB_2729_882c+1
+  2729:87cc  ARPL word ptr [BP + DI + 0x20],BP
+  2729:87cf  POPAD
+  2729:87d1  JNZ 0x2000:facf ; -> LAB_2729_883f
+  2729:87d3  JZ 0x2000:fa65 ; -> LAB_2729_87d5
+  2729:87d5  INC SI
+  2729:87d6  INSB ES:DI,DX
+  2729:87d7  OUTSW DX,SI
+  2729:87d8  POPA
+  2729:87d9  JZ 0x2000:fad4 ; -> LAB_2729_8844
+  2729:87db  OUTSB DX,SI
+  2729:87dc  AND byte ptr [EAX + 0x6f],DH
+  2729:87e0  IMUL BP,word ptr [BP + 0x74],0x6520
+  2729:87e5  JC 0x2000:fae9 ; -> LAB_2729_8858+1
+  2729:87e7  OUTSW DX,SI
+  2729:87e8  JC 0x2000:fab4 ; -> LAB_2729_8824
+  2729:87ea  AND byte ptr [DI],AH
+  2729:87ec  JNC 0x2000:faac ; -> LAB_2729_881c
+  2729:87ee  OR AL,byte ptr [BX + SI]
+  2729:87f0  ADD byte ptr [BX + SI],AL
+  2729:87f2  CMP byte ptr [BX],0x0
+  2729:87f5  ADD byte ptr [BX + SI],AH
+  2729:87f7  INC CX
+  2729:87f8  ADD byte ptr [BX + SI],AL
+  2729:87fa  ENTER 0x42,0x0
+  2729:87fe  JP 0x2000:fad4 ; -> LAB_2729_8844
+  2729:8800  ADD byte ptr [BX + SI + 0x1c],AL
+  2729:8803  INC SI
+  2729:8804  ADD byte ptr [BX + SI + -0x3d],DL
+  2729:8807  INC DI
+  2729:8808  ADD byte ptr [SI],AH
+  2729:880a  JZ 0x2000:fae5 ; -> LAB_2729_8855
+  2729:880c  ADC byte ptr [BP + 0x4b18],0x20
+  2729:8811  MOV SP,0x4cbe
+  2729:8814  ADD byte ptr [BX + SI + 0x37e0],AL
+  2729:8818  JNS 0x2000:fa6d ; -> LAB_2729_87dc+1
+  2729:881a  INC CX
+  2729:881b  INC BX
+  2729:881c  SAHF
+  2729:881d  MOV CH,0x70
+  2729:881f  SUB BP,word ptr [BX + SI + 0xc5ad]
+  2729:8823  POPF
+  2729:8824  IMUL AX,word ptr [BX + SI + -0x2b],-0x305a
+  2729:8829  DEC word ptr [BX + DI + 0x1f]
+  2729:882c  JS 0x2000:fa80 ; -> LAB_2729_87f0
+  2729:882e  ROL word ptr [BX + SI + -0x20],CL
+;; ==== 2729:8831 FUN_2729_8831
+  2729:8831  MOV CX,GS
+  2729:8833  OR CL,0x47
+  2729:8836  MOV DX,0xa893
+  2729:8839  INC CX
+  2729:883a  MOV DS,SI
+  2729:883c  STC
+  2729:883d  POPF
+  2729:883e  STI
+  2729:883f  JMP 0x2000:fb4f ; -> LAB_2729_88be+1
+;; ==== 2729:886d FUN_2729_886d
+  2729:886d  ADD byte ptr [BX + SI + 0x7f],AL
+  2729:8871  ADD byte ptr [BX + SI],AL
+  2729:8873  ADD byte ptr [BX + SI],AH
+  2729:8875  ADD AL,BH
+  2729:8877  JG 0x2000:fb7c ; -> LAB_2729_88ec
+  2729:8879  JNO 0x2000:fb7d ; -> LAB_2729_88ec+1
+  2729:887b  JZ 0x2000:fb0d ; -> LAB_2729_887d
+  2729:887d  ADD byte ptr [BX + SI],AL
+  2729:887f  ADD byte ptr [BX + SI],AL
+  2729:8881  ADD byte ptr [BX + SI],AH
+  2729:8883  ADD AL,0xf8
+  2729:8885  JG 0x2000:fb8a ; -> LAB_2729_88fa
+  2729:8887  IMUL BP,word ptr [BP + 0x0],0x7325
+  2729:888c  CMP AH,byte ptr [BX + SI]
+  2729:888e  AND AX,0x2073
+  2729:8891  JC 0x2000:fb96 ; -> LAB_2729_8906
+  2729:8894  OUTSW DX,SI
+  2729:8895  JC 0x2000:fb31 ; -> LAB_2729_88a1
+  2729:8897  ADD byte ptr [BX + SI],AL
+  2729:8899  ADD byte ptr [BX + SI],AL
+  2729:889b  ADD byte ptr [BX + SI],AH
+  2729:889d  ADD AL,0xf8
+  2729:889f  JG 0x2000:fb94 ; -> LAB_2729_8904
+  2729:88a1  OUTSW DX,SI
+  2729:88a2  JNC 0x2000:fb34 ; -> _atexitcnt
+  2729:88a4  ADD byte ptr [BX + SI],AL
+  2729:88a6  ADD byte ptr [BX + SI],AH
+  2729:88a8  AND byte ptr [BX + SI],AH
+  2729:88aa  AND byte ptr [BX + SI],AH
+  2729:88ac  AND byte ptr [BX + SI],AH
+  2729:88ae  AND byte ptr [BX + SI],AH
+  2729:88b0  AND word ptr [BX + DI],SP
+  2729:88b2  AND word ptr [BX + DI],SP
+  2729:88b4  AND word ptr [BX + SI],SP
+  2729:88b6  AND byte ptr [BX + SI],AH
+  2729:88b8  AND byte ptr [BX + SI],AH
+  2729:88ba  AND byte ptr [BX + SI],AH
+  2729:88bc  AND byte ptr [BX + SI],AH
+  2729:88be  AND byte ptr [BX + SI],AH
+  2729:88c0  AND byte ptr [BX + SI],AH
+  2729:88c2  AND byte ptr [BX + SI],AH
+  2729:88c4  AND byte ptr [BX + SI],AH
+  2729:88c6  AND byte ptr [BX + DI],AL
+  2729:88c8  INC AX
+  2729:88c9  INC AX
+  2729:88ca  INC AX
+  2729:88cb  INC AX
+  2729:88cc  INC AX
+  2729:88cd  INC AX
+  2729:88ce  INC AX
+  2729:88cf  INC AX
+  2729:88d0  INC AX
+  2729:88d1  INC AX
+  2729:88d2  INC AX
+  2729:88d3  INC AX
+  2729:88d4  INC AX
+  2729:88d5  INC AX
+  2729:88d6  INC AX
+  2729:88d7  ADD AL,byte ptr [BP + SI]
+  2729:88d9  ADD AL,byte ptr [BP + SI]
+  2729:88db  ADD AL,byte ptr [BP + SI]
+  2729:88dd  ADD AL,byte ptr [BP + SI]
+  2729:88df  ADD AL,byte ptr [BP + SI]
+  2729:88e1  INC AX
+  2729:88e2  INC AX
+  2729:88e3  INC AX
+  2729:88e4  INC AX
+  2729:88e5  INC AX
+  2729:88e6  INC AX
+  2729:88e7  INC AX
+  2729:88e8  ADC AL,0x14
+  2729:88ea  ADC AL,0x14
+  2729:88ec  ADC AL,0x14
+  2729:88ee  ADD AL,0x4
+  2729:88f0  ADD AL,0x4
+  2729:88f2  ADD AL,0x4
+  2729:88f4  ADD AL,0x4
+  2729:88f6  ADD AL,0x4
+  2729:88f8  ADD AL,0x4
+  2729:88fa  ADD AL,0x4
+  2729:88fc  ADD AL,0x4
+  2729:88fe  ADD AL,0x4
+  2729:8900  ADD AL,0x4
+  2729:8902  INC AX
+  2729:8903  INC AX
+  2729:8904  INC AX
+  2729:8905  INC AX
+  2729:8906  INC AX
+  2729:8907  INC AX
+  2729:8908  SBB byte ptr [BX + SI],BL
+  2729:890a  SBB byte ptr [BX + SI],BL
+  2729:890c  SBB byte ptr [BX + SI],BL
+  2729:890e  OR byte ptr [BX + SI],CL
+  2729:8910  OR byte ptr [BX + SI],CL
+  2729:8912  OR byte ptr [BX + SI],CL
+  2729:8914  OR byte ptr [BX + SI],CL
+  2729:8916  OR byte ptr [BX + SI],CL
+  2729:8918  OR byte ptr [BX + SI],CL
+  2729:891a  OR byte ptr [BX + SI],CL
+  2729:891c  OR byte ptr [BX + SI],CL
+  2729:891e  OR byte ptr [BX + SI],CL
+  2729:8920  OR byte ptr [BX + SI],CL
+  2729:8922  INC AX
+  2729:8923  INC AX
+  2729:8924  INC AX
+  2729:8925  INC AX
+  2729:8926  AND byte ptr [BX + SI],AL
+  2729:8928  ADD byte ptr [BX + SI],AL
+  2729:892a  ADD byte ptr [BX + SI],AL
+  2729:892c  ADD byte ptr [BX + SI],AL
+  2729:892e  ADD byte ptr [BX + SI],AL
+  2729:8930  ADD byte ptr [BX + SI],AL
+  2729:8932  ADD byte ptr [BX + SI],AL
+  2729:8934  ADD byte ptr [BX + SI],AL
+  2729:8936  ADD byte ptr [BX + SI],AL
+  2729:8938  ADD byte ptr [BX + SI],AL
+  2729:893a  ADD byte ptr [BX + SI],AL
+  2729:893c  ADD byte ptr [BX + SI],AL
+  2729:893e  ADD byte ptr [BX + SI],AL
+  2729:8940  ADD byte ptr [BX + SI],AL
+  2729:8942  ADD byte ptr [BX + SI],AL
+  2729:8944  ADD byte ptr [BX + SI],AL
+  2729:8946  ADD byte ptr [BX + SI],AL
+  2729:8948  ADD byte ptr [BX + SI],AL
+;; ==== 2729:8aa9 FUN_2729_8aa9
+  2729:8aa9  ADD byte ptr [BX + SI],AL
+  2729:8aab  ADD byte ptr [BX + SI],AL
+  2729:8aad  ADD byte ptr [BX + SI],AL
+  2729:8aaf  ADD byte ptr [BX + SI],AL
+  2729:8ab1  ADD byte ptr [BX + SI],AL
+  2729:8ab3  ADD byte ptr [BX + SI],AL
+  2729:8ab5  ADD byte ptr [BX + SI],AL
+  2729:8ab7  ADD byte ptr [BX + SI],AL
+  2729:8ab9  ADD byte ptr [BX + SI],AL
+  2729:8abb  ADD byte ptr [BX + SI],AL
+  2729:8abd  ADD byte ptr [BX + SI],AL
+  2729:8abf  ADD byte ptr [BX + SI],AL
+  2729:8ac1  ADD byte ptr [BX + SI],AL
+  2729:8ac3  ADD byte ptr [BX + SI],AL
+  2729:8ac5  ADD byte ptr [BX + SI],AL
+  2729:8ac7  ADD byte ptr [BX + SI],AL
+  2729:8ac9  ADD byte ptr [BX + SI],AL
+;; ==== 2729:8c4d FUN_2729_8c4d
+  2729:8c4d  ADD byte ptr [BX + SI],AL
+  2729:8c4f  ADD byte ptr [BX + SI],AL
+  2729:8c51  ADD byte ptr [BX + SI],AL
+  2729:8c53  ADD byte ptr [BX + SI],AL
+  2729:8c55  ADD byte ptr [BX + SI],AL
+  2729:8c57  ADD byte ptr [BX + SI],AL
+  2729:8c59  ADD byte ptr [BX + SI],AL
+  2729:8c5b  ADD byte ptr [BX + SI],AL
+  2729:8c5d  ADD word ptr [BX + SI],AX
+  2729:8c5f  INC BX
+  2729:8c60  DEC DI
+  2729:8c61  DEC BP
+  2729:8c62  PUSH AX
+  2729:8c63  INC CX
+  2729:8c64  PUSH CX
+  2729:8c65  ADD byte ptr [BX + SI + 0x72],DH
+  2729:8c68  IMUL BP,word ptr [BP + 0x74],0x7320
+  2729:8c6d  ARPL word ptr [BX + DI + 0x6e],SP
+  2729:8c70  AND byte ptr [BP + SI],BH
+  2729:8c73  AND byte ptr [BP + 0x6c],AH
+  2729:8c76  OUTSW DX,SI
+  2729:8c77  POPA
+  2729:8c78  JZ 0x2000:ff73 ; -> LAB_2ff7_0003
+  2729:8c7a  OUTSB DX,SI
+  2729:8c7b  AND byte ptr [EAX + 0x6f],DH
+  2729:8c7f  IMUL BP,word ptr [BP + 0x74],0x6620
+  2729:8c84  OUTSW DX,SI
+  2729:8c85  JC 0x2000:ff84 ; -> LAB_2ff8_0004
+  2729:8c87  POPA
+  2729:8c88  JZ 0x2000:ff8d ; -> LAB_2ff8_000b+2
+  2729:8c8a  AND byte ptr [BP + 0x6f],CH
+  2729:8c8d  JZ 0x2000:ff3f ; -> LAB_2729_8caf
+  2729:8c8f  INSB ES:DI,DX
+  2729:8c90  IMUL BP,word ptr [BP + 0x6b],0x6465
+  2729:8c95  OR AX,0xa
+  2729:8c98  PUSH DX
+  2729:8c99  OR word ptr [BX + SI],AX
+  2729:8c9b  ADD byte ptr [BX + SI],AL
+  2729:8c9d  ADD byte ptr [BX + SI],AL
+  2729:8c9f  ADD byte ptr [BX + SI],AL
+  2729:8ca1  ADD byte ptr [BX + SI],AL
+  2729:8ca3  ADD byte ptr [DI],CL
+  2729:8ca5  ADD byte ptr [BX + SI],AL
+  2729:8ca7  ADD byte ptr [BX + SI],AL
+  2729:8ca9  ADD byte ptr [BX],BL
+  2729:8cab  SBB AL,0x1f
+  2729:8cad  PUSH DS
+  2729:8cae  POP DS
+  2729:8caf  PUSH DS
+  2729:8cb0  POP DS
+  2729:8cb1  POP DS
+  2729:8cb2  PUSH DS
+  2729:8cb3  POP DS
+  2729:8cb4  PUSH DS
+  2729:8cb5  POP DS
+  2729:8cb6  ADD byte ptr [BX + SI],AL
+  2729:8cb8  POP DS
+  2729:8cb9  ADD byte ptr [BP + DI],BH
+  2729:8cbb  ADD byte ptr [BP + SI + 0x0],BL
+  2729:8cbe  JS 0x2000:ff50 ; -> LAB_2729_8cc0
+  2729:8cc0  XCHG AX,DI
+  2729:8cc1  ADD byte ptr [DI + 0xd400],DH
+  2729:8cc5  ADD BL,DH
+  2729:8cc7  ADD byte ptr [BX + DI],DL
+  2729:8cc9  ADD word ptr [BX + SI],SI
+  2729:8ccb  ADD word ptr [BP + 0x1],CX
+  2729:8cce  INSW ES:DI,DX
+  2729:8ccf  ADD AX,DX
+  2729:8cd1  LEA BP,[BX + DI]
+  2729:8cd3  DAA
+  2729:8cd4  INT3
+  2ff7:0003  PUSH SP
+  2ff7:0004  ADD byte ptr [DI + 0x44],AL
+  2ff7:0007  PUSH SP
+  2ff7:0008  ADD byte ptr [BX + SI],AL
+  2ff7:000a  PUSH BX
+  2ff7:000b  OR byte ptr [BX + SI + 0x24],CL
+  2ff7:000e  IN AX,DX
+  2ff7:000f  OR word ptr [BX + SI],AX
+  2ff8:0001  OR AX,0xcf8
+  2ff8:0004  DEC BP
+  2ff8:0005  AND AL,0x4d
+  2ff8:0007  AND AL,0x4d
+  2ff8:0009  AND AL,0x1
+  2ff8:000b  AND byte ptr [DI + 0xc],DL
+  2ff8:000e  TEST AL,0x1d
+  2ff8:0010  ADD word ptr [BX + DI],AX
+  2ff8:0012  OR byte ptr [DI + 0x23],CL
+  2ff8:0017  ADC byte ptr [BX + DI + 0x5],AH
+  2ff8:001b  ADD byte ptr [BX + SI],AL
+  2ff8:001d  ADD BL,byte ptr [0x1a] ; -> LAB_2729_0018+2
+  2ff8:0021  ADD byte ptr [BX + SI],AL
+  2ff8:0023  ADC byte ptr [BX + SI + 0x23],DL
+  2ff8:0026  ADD byte ptr [BX + SI],AL
+  2ff8:0028  ADD word ptr [BX + SI],DX
+  2ff8:002a  AND byte ptr [SI],0x0
+  2ff8:002d  ADC byte ptr [BX + SI],AL
+  2ff8:002f  ADC byte ptr [BX + SI],BH
+  2ffb:0001  XOR word ptr [BX + SI],AX
+  2ffb:0003  ADD byte ptr [BX + DI],AL
+  2ffb:0005  PUSH DS
+  2ffb:0006  POP SP
+  2ffb:0007  INC DI
+  2ffb:0008  ADD byte ptr [BX + SI],DL
+  2ffb:000a  ADD word ptr [BX + DI],AX
+  2ffb:000c  CALLF 0x0000:8f31 ; -> SUB_0000_8f31
+  2ffc:0001  ADC byte ptr [BP + DI + 0x7],BL
+  2ffc:0004  ADD byte ptr [BX + SI],AL
+  2ffc:0006  ADD byte ptr [BX + SI],AL
+  2ffc:0008  ADD byte ptr [BX + SI],AL
+  2ffc:000a  ADD byte ptr [BX + SI],AL
+  2ffc:000c  ADD byte ptr [BX + SI],AL
+  2ffc:000e  ADD byte ptr [BX + SI],AL
+  2ffc:0010  ADD byte ptr [BX + SI],AL
+  2ffc:0012  ADD byte ptr [BX + SI],AL
+  2ffc:0014  ADD byte ptr [BX + SI],AL
+  2ffc:0016  ADD byte ptr [BX + SI],AL
+  2ffc:0018  ADD byte ptr [BX + SI],AL
+  2ffc:001a  ADD byte ptr [BX + SI],AL
+  2ffc:001c  ADD byte ptr [BX + SI],AL
+  2ffc:001e  ADD byte ptr [BX + SI],AL
+  2ffc:0020  ADD byte ptr [BX + SI],AL
+  2ffc:0022  ADD byte ptr [BX + SI],AL
+  2ffc:0024  ADD byte ptr [BX + SI],AL

@@ -1,0 +1,676 @@
+;; ==== 2331:0007 RWCopy  ; RWCopy(unsigned char, int, int, unsigned char, int, int, int, int, unsigned char)
+  2331:0007  PUSH BP
+  2331:0008  MOV BP,SP
+  2331:000a  SUB SP,0x144
+  2331:000e  PUSH SI
+  2331:000f  PUSH DI
+  2331:0010  XOR DI,DI
+  2331:0012  JMP 0x2000:33ae ; -> LAB_2331_009e
+  2331:0015  MOV AL,byte ptr [BP + 0x6]
+  2331:0018  PUSH AX
+  2331:0019  CALLF 0x1000:0308 ; -> LPage
+  2331:001e  POP CX
+  2331:001f  LEA AX,[BP + 0xfebc]
+  2331:0023  MOV word ptr [BP + -0x2],SS
+  2331:0026  MOV word ptr [BP + -0x4],AX
+  2331:0029  XOR SI,SI
+  2331:002b  JMP 0x2000:3357 ; -> LAB_2331_0047
+  2331:002d  PUSH word ptr [BP + 0xa]
+  2331:0030  MOV AX,word ptr [BP + 0x8]
+  2331:0033  ADD AX,SI
+  2331:0035  PUSH AX
+  2331:0036  CALLF 0x1000:e755 ; -> GPixF
+  2331:003b  POP CX
+  2331:003c  POP CX
+  2331:003d  LES BX,[BP + -0x4]
+  2331:0040  MOV byte ptr ES:[BX],AL
+  2331:0043  INC SI
+  2331:0044  INC word ptr [BP + -0x4]
+  2331:0047  CMP SI,word ptr [BP + 0x12]
+  2331:004a  JL 0x2000:333d ; -> LAB_2331_002d
+  2331:004c  MOV AL,byte ptr [BP + 0xc]
+  2331:004f  PUSH AX
+  2331:0050  CALLF 0x1000:0308 ; -> LPage
+  2331:0055  POP CX
+  2331:0056  LEA AX,[BP + 0xfebc]
+  2331:005a  MOV word ptr [BP + -0x2],SS
+  2331:005d  MOV word ptr [BP + -0x4],AX
+  2331:0060  XOR SI,SI
+  2331:0062  JMP 0x2000:33a2 ; -> LAB_2331_0092
+  2331:0064  CMP byte ptr [BP + 0x16],0x0
+  2331:0068  JZ 0x2000:3386 ; -> LAB_2331_0076
+  2331:006a  LES BX,[BP + -0x4]
+  2331:006d  MOV AL,byte ptr ES:[BX]
+  2331:0070  MOV AH,0x0
+  2331:0072  OR AX,AX
+  2331:0074  JZ 0x2000:339e ; -> LAB_2331_008e
+  2331:0076  LES BX,[BP + -0x4]
+  2331:0079  MOV AL,byte ptr ES:[BX]
+  2331:007c  PUSH AX
+  2331:007d  PUSH word ptr [BP + 0x10]
+  2331:0080  MOV AX,word ptr [BP + 0xe]
+  2331:0083  ADD AX,SI
+  2331:0085  PUSH AX
+  2331:0086  CALLF 0x1000:e6fe ; -> SPixF
+  2331:008b  ADD SP,0x6
+  2331:008e  INC SI
+  2331:008f  INC word ptr [BP + -0x4]
+  2331:0092  CMP SI,word ptr [BP + 0x12]
+  2331:0095  JL 0x2000:3374 ; -> LAB_2331_0064
+  2331:0097  INC word ptr [BP + 0xa]
+  2331:009a  INC word ptr [BP + 0x10]
+  2331:009d  INC DI
+  2331:009e  CMP DI,word ptr [BP + 0x14]
+  2331:00a1  JGE 0x2000:33b6 ; -> LAB_2331_00a6
+  2331:00a3  JMP 0x2000:3325 ; -> LAB_2331_0015
+  2331:00a6  MOV AL,byte ptr [BP + 0xc]
+  2331:00a9  PUSH AX
+  2331:00aa  CALLF 0x1000:0308 ; -> LPage
+  2331:00af  POP CX
+  2331:00b0  POP DI
+  2331:00b1  POP SI
+  2331:00b2  MOV SP,BP
+  2331:00b4  POP BP
+  2331:00b5  RETF
+;; ==== 2331:00b6 RWCopyE  ; RWCopyE(unsigned char, int, int, unsigned char, int, int, int, int, unsigned char, float, float)
+  2331:00b6  PUSH BP
+  2331:00b7  MOV BP,SP
+  2331:00b9  SUB SP,0x142
+  2331:00bd  PUSH SI
+  2331:00be  PUSH DI
+  2331:00bf  INT 0x35
+  2331:00c1  INC SI
+  2331:00c2  SBB CH,CL
+  2331:00c4  XOR AX,0xcdee
+  2331:00c7  CMP BL,CL
+  2331:00c9  INT 0x39
+  2331:00cb  JLE 0x2000:33db ; -> LAB_2331_00cb
+  2331:00cd  INT 0x3d
+  2331:00cf  MOV AX,word ptr [BP + -0x2]
+  2331:00d2  SAHF
+  2331:00d3  JZ 0x2000:33fb ; -> LAB_2331_00eb
+  2331:00d5  INT 0x35
+  2331:00d7  INC SI
+  2331:00d8  SBB AL,0xcd
+  2331:00da  XOR AX,0xcdee
+  2331:00dd  CMP BL,CL
+  2331:00df  INT 0x39
+  2331:00e1  JLE 0x2000:33f1 ; -> LAB_2331_00e1
+  2331:00e3  INT 0x3d
+  2331:00e5  MOV AX,word ptr [BP + -0x2]
+  2331:00e8  SAHF
+  2331:00e9  JNZ 0x2000:33fe ; -> LAB_2331_00ee
+  2331:00eb  JMP 0x2000:350b ; -> LAB_2331_01fb
+  2331:00ee  XOR DI,DI
+  2331:00f0  JMP 0x2000:34da ; -> LAB_2331_01ca
+  2331:00f3  MOV AL,byte ptr [BP + 0x6]
+  2331:00f6  PUSH AX
+  2331:00f7  CALLF 0x1000:0308 ; -> LPage
+  2331:00fc  POP CX
+  2331:00fd  XOR SI,SI
+  2331:00ff  JMP 0x2000:3459 ; -> LAB_2331_0149
+  2331:0101  MOV AX,word ptr [BP + 0xa]
+  2331:0104  MOV word ptr [BP + -0x2],AX
+  2331:0107  INT 0x3b
+  2331:0109  INC SI
+  2331:010a  DEC byte ptr [BX + DI + 0xfe7e]
+  2331:010e  INT 0x3b
+  2331:0110  INC SI
+  2331:0111  DEC CH
+  2331:0113  XOR AL,0x76
+  2331:0115  SBB AL,0xcd
+  2331:0117  CMP AL,CL
+  2331:0119  CALLF 0x1000:12c2 ; -> FTOL@
+  2331:011e  PUSH AX
+  2331:011f  MOV AX,word ptr [BP + 0x8]
+  2331:0122  MOV word ptr [BP + -0x2],AX
+  2331:0125  INT 0x3b
+  2331:0127  INC SI
+  2331:0128  DEC byte ptr [BX + DI + 0xfe76]
+  2331:012c  INT 0x3b
+  2331:012e  INC SI
+  2331:012f  DEC CH
+  2331:0131  XOR AL,0x76
+  2331:0133  SBB CH,CL
+  2331:0135  CMP AL,CL
+  2331:0137  CALLF 0x1000:12c2 ; -> FTOL@
+  2331:013c  PUSH AX
+  2331:013d  CALLF 0x1000:e755 ; -> GPixF
+  2331:0142  POP CX
+  2331:0143  POP CX
+  2331:0144  MOV byte ptr [BP + SI + 0xfebe],AL
+  2331:0148  INC SI
+  2331:0149  MOV word ptr [BP + -0x2],SI
+  2331:014c  INT 0x3b
+  2331:014e  INC SI
+  2331:014f  DEC byte ptr [BP + DI + 0x1246]
+  2331:0153  MOV word ptr [BP + -0x2],AX
+  2331:0156  INT 0x3b
+  2331:0158  INC SI
+  2331:0159  DEC CH
+  2331:015b  XOR AL,0x4e
+  2331:015d  SBB CH,CL
+  2331:015f  CMP BL,CL
+  2331:0161  INT 0x39
+  2331:0163  JLE 0x2000:3473 ; -> LAB_2331_0163
+  2331:0165  INT 0x3d
+  2331:0167  MOV AX,word ptr [BP + -0x2]
+  2331:016a  SAHF
+  2331:016b  JA 0x2000:3411 ; -> LAB_2331_0101
+  2331:016d  MOV AL,byte ptr [BP + 0xc]
+  2331:0170  PUSH AX
+  2331:0171  CALLF 0x1000:0308 ; -> LPage
+  2331:0176  POP CX
+  2331:0177  XOR SI,SI
+  2331:0179  JMP 0x2000:34b5 ; -> LAB_2331_01a5
+  2331:017b  CMP byte ptr [BP + 0x16],0x0
+  2331:017f  JZ 0x2000:349b ; -> LAB_2331_018b
+  2331:0181  MOV AL,byte ptr [BP + SI + 0xfebe]
+  2331:0185  MOV AH,0x0
+  2331:0187  OR AX,AX
+  2331:0189  JZ 0x2000:34b4 ; -> LAB_2331_01a4
+  2331:018b  MOV AL,byte ptr [BP + SI + 0xfebe]
+  2331:018f  PUSH AX
+  2331:0190  MOV AX,word ptr [BP + 0x10]
+  2331:0193  ADD AX,DI
+  2331:0195  PUSH AX
+  2331:0196  MOV AX,word ptr [BP + 0xe]
+  2331:0199  ADD AX,SI
+  2331:019b  PUSH AX
+  2331:019c  CALLF 0x1000:e6fe ; -> SPixF
+  2331:01a1  ADD SP,0x6
+  2331:01a4  INC SI
+  2331:01a5  MOV word ptr [BP + -0x2],SI
+  2331:01a8  INT 0x3b
+  2331:01aa  INC SI
+  2331:01ab  DEC byte ptr [BP + DI + 0x1246]
+  2331:01af  MOV word ptr [BP + -0x2],AX
+  2331:01b2  INT 0x3b
+  2331:01b4  INC SI
+  2331:01b5  DEC CH
+  2331:01b7  XOR AL,0x4e
+  2331:01b9  SBB CH,CL
+  2331:01bb  CMP BL,CL
+  2331:01bd  INT 0x39
+  2331:01bf  JLE 0x2000:34cf ; -> LAB_2331_01bf
+  2331:01c1  INT 0x3d
+  2331:01c3  MOV AX,word ptr [BP + -0x2]
+  2331:01c6  SAHF
+  2331:01c7  JA 0x2000:348b ; -> LAB_2331_017b
+  2331:01c9  INC DI
+  2331:01ca  MOV word ptr [BP + -0x2],DI
+  2331:01cd  INT 0x3b
+  2331:01cf  INC SI
+  2331:01d0  DEC byte ptr [BP + DI + 0x1446]
+  2331:01d4  MOV word ptr [BP + -0x2],AX
+  2331:01d7  INT 0x3b
+  2331:01d9  INC SI
+  2331:01da  DEC CH
+  2331:01dc  XOR AL,0x4e
+  2331:01de  SBB AL,0xcd
+  2331:01e0  CMP BL,CL
+  2331:01e2  INT 0x39
+  2331:01e4  JLE 0x2000:34f4 ; -> LAB_2331_01e4
+  2331:01e6  INT 0x3d
+  2331:01e8  MOV AX,word ptr [BP + -0x2]
+  2331:01eb  SAHF
+  2331:01ec  JBE 0x2000:3501 ; -> LAB_2331_01f1
+  2331:01ee  JMP 0x2000:3403 ; -> LAB_2331_00f3
+  2331:01f1  MOV AL,byte ptr [BP + 0xc]
+  2331:01f4  PUSH AX
+  2331:01f5  CALLF 0x1000:0308 ; -> LPage
+  2331:01fa  POP CX
+  2331:01fb  POP DI
+  2331:01fc  POP SI
+  2331:01fd  MOV SP,BP
+  2331:01ff  POP BP
+  2331:0200  RETF
+;; ==== 2331:0201 MaskSize  ; MaskSize(int, int)
+  2331:0201  PUSH BP
+  2331:0202  MOV BP,SP
+  2331:0204  MOV AX,word ptr [BP + 0x6]
+  2331:0207  IMUL word ptr [BP + 0x8]
+  2331:020a  ADD AX,0x7
+  2331:020d  MOV BX,0x8
+  2331:0210  CWD
+  2331:0211  IDIV BX
+  2331:0213  JMP 0x2000:3525 ; -> LAB_2331_0215
+  2331:0215  POP BP
+  2331:0216  RETF
+;; ==== 2331:0217 CreateMask  ; CreateMask(unsigned char*, unsigned char, int, int, int, int)
+  2331:0217  PUSH BP
+  2331:0218  MOV BP,SP
+  2331:021a  SUB SP,0x4
+  2331:021d  PUSH SI
+  2331:021e  PUSH DI
+  2331:021f  PUSH word ptr [BP + 0x12]
+  2331:0222  PUSH word ptr [BP + 0x10]
+  2331:0225  PUSH CS
+  2331:0226  CALL 0x2000:3511 ; -> MaskSize
+  2331:0229  POP CX
+  2331:022a  POP CX
+  2331:022b  MOV word ptr [BP + -0x2],AX
+  2331:022e  XOR DI,DI
+  2331:0230  MOV AL,byte ptr [BP + 0xa]
+  2331:0233  PUSH AX
+  2331:0234  CALLF 0x1000:0308 ; -> LPage
+  2331:0239  POP CX
+  2331:023a  XOR SI,SI
+  2331:023c  JMP 0x2000:35a5 ; -> LAB_2331_0295
+  2331:023e  LES BX,[BP + 0x6]
+  2331:0241  MOV byte ptr ES:[BX + SI],0x0
+  2331:0245  MOV word ptr [BP + -0x4],0x0
+  2331:024a  JMP 0x2000:359e ; -> LAB_2331_028e
+  2331:024c  LES BX,[BP + 0x6]
+  2331:024f  SHR byte ptr ES:[BX + SI],0x1
+  2331:0252  MOV AX,DI
+  2331:0254  XOR DX,DX
+  2331:0256  DIV word ptr [BP + 0x10]
+  2331:0259  MOV DX,word ptr [BP + 0xe]
+  2331:025c  ADD DX,AX
+  2331:025e  PUSH DX
+  2331:025f  MOV AX,DI
+  2331:0261  XOR DX,DX
+  2331:0263  DIV word ptr [BP + 0x10]
+  2331:0266  MOV AX,word ptr [BP + 0xc]
+  2331:0269  ADD AX,DX
+  2331:026b  PUSH AX
+  2331:026c  CALLF 0x1000:e755 ; -> GPixF
+  2331:0271  POP CX
+  2331:0272  POP CX
+  2331:0273  OR AL,AL
+  2331:0275  JZ 0x2000:359a ; -> LAB_2331_028a
+  2331:0277  MOV AX,DI
+  2331:0279  XOR DX,DX
+  2331:027b  DIV word ptr [BP + 0x10]
+  2331:027e  CMP AX,word ptr [BP + 0x12]
+  2331:0281  JA 0x2000:359a ; -> LAB_2331_028a
+  2331:0283  LES BX,[BP + 0x6]
+  2331:0286  OR byte ptr ES:[BX + SI],0x80
+  2331:028a  INC DI
+  2331:028b  INC word ptr [BP + -0x4]
+  2331:028e  CMP word ptr [BP + -0x4],0x8
+  2331:0292  JC 0x2000:355c ; -> LAB_2331_024c
+  2331:0294  INC SI
+  2331:0295  CMP SI,word ptr [BP + -0x2]
+  2331:0298  JC 0x2000:354e ; -> LAB_2331_023e
+  2331:029a  POP DI
+  2331:029b  POP SI
+  2331:029c  MOV SP,BP
+  2331:029e  POP BP
+  2331:029f  RETF
+;; ==== 2331:02a0 TBMove  ; TBMove(unsigned char, int, int, unsigned char, int, int, unsigned char, unsigned char)
+  2331:02a0  PUSH BP
+  2331:02a1  MOV BP,SP
+  2331:02a3  SUB SP,0x6
+  2331:02a6  PUSH SI
+  2331:02a7  PUSH DI
+  2331:02a8  MOV SI,word ptr [BP + 0x8]
+  2331:02ab  MOV DI,word ptr [BP + 0xa]
+  2331:02ae  MOV AL,byte ptr [BP + 0x14]
+  2331:02b1  MOV AH,0x0
+  2331:02b3  PUSH AX
+  2331:02b4  MOV AL,byte ptr [BP + 0x12]
+  2331:02b7  MOV AH,0x0
+  2331:02b9  PUSH AX
+  2331:02ba  PUSH CS
+  2331:02bb  CALL 0x2000:3511 ; -> MaskSize
+  2331:02be  POP CX
+  2331:02bf  POP CX
+  2331:02c0  MOV word ptr [BP + -0x2],AX
+  2331:02c3  PUSH word ptr [BP + -0x2]
+  2331:02c6  CALLF 0x1000:18f4 ; -> _bnew_qui
+  2331:02cb  POP CX
+  2331:02cc  MOV word ptr [BP + -0x4],DX
+  2331:02cf  MOV word ptr [BP + -0x6],AX
+  2331:02d2  OR AX,DX
+  2331:02d4  JNZ 0x2000:35f2 ; -> LAB_2331_02e2
+  2331:02d6  MOV word ptr [BP + -0x4],0x0
+  2331:02db  MOV word ptr [BP + -0x6],0x0
+  2331:02e0  JMP 0x2000:3611 ; -> LAB_2331_0301
+  2331:02e2  MOV AL,byte ptr [BP + 0x14]
+  2331:02e5  MOV AH,0x0
+  2331:02e7  PUSH AX
+  2331:02e8  MOV AL,byte ptr [BP + 0x12]
+  2331:02eb  MOV AH,0x0
+  2331:02ed  PUSH AX
+  2331:02ee  PUSH DI
+  2331:02ef  PUSH SI
+  2331:02f0  MOV AL,byte ptr [BP + 0x6]
+  2331:02f3  PUSH AX
+  2331:02f4  PUSH word ptr [BP + -0x4]
+  2331:02f7  PUSH word ptr [BP + -0x6]
+  2331:02fa  PUSH CS
+  2331:02fb  CALL 0x2000:3527 ; -> CreateMask
+  2331:02fe  ADD SP,0xe
+  2331:0301  PUSH word ptr [BP + -0x6]
+  2331:0304  PUSH word ptr [BP + -0x4]
+  2331:0307  MOV AL,byte ptr [BP + 0x14]
+  2331:030a  PUSH AX
+  2331:030b  MOV AL,byte ptr [BP + 0x12]
+  2331:030e  PUSH AX
+  2331:030f  PUSH word ptr [BP + 0x10]
+  2331:0312  PUSH word ptr [BP + 0xe]
+  2331:0315  MOV AL,byte ptr [BP + 0xc]
+  2331:0318  PUSH AX
+  2331:0319  PUSH DI
+  2331:031a  PUSH SI
+  2331:031b  MOV AL,byte ptr [BP + 0x6]
+  2331:031e  PUSH AX
+  2331:031f  CALLF 0x1000:0344 ; -> BMove
+  2331:0324  ADD SP,0x14
+  2331:0327  MOV AX,word ptr [BP + -0x6]
+  2331:032a  OR AX,word ptr [BP + -0x4]
+  2331:032d  JZ 0x2000:3650 ; -> LAB_2331_0340
+  2331:032f  PUSH word ptr [BP + -0x4]
+  2331:0332  PUSH word ptr [BP + -0x6]
+  2331:0335  CALLF 0x1000:131b ; -> _bdele_qnv
+  2331:033a  POP CX
+  2331:033b  POP CX
+  2331:033c  MOV AL,0x1
+  2331:033e  JMP 0x2000:3654 ; -> LAB_2331_0344
+  2331:0340  MOV AL,0x0
+  2331:0342  JMP 0x2000:364e ; -> LAB_2331_033e
+  2331:0344  POP DI
+  2331:0345  POP SI
+  2331:0346  MOV SP,BP
+  2331:0348  POP BP
+  2331:0349  RETF
+;; ==== 2331:034a CreateCSprite  ; CreateCSprite(unsigned char, int, int, int, int)
+  2331:034a  PUSH BP
+  2331:034b  MOV BP,SP
+  2331:034d  PUSH SI
+  2331:034e  PUSH DI
+  2331:034f  MOV SI,word ptr [BP + 0xc]
+  2331:0352  MOV AL,byte ptr [BP + 0x6]
+  2331:0355  PUSH AX
+  2331:0356  CALLF 0x1000:0308 ; -> LPage
+  2331:035b  POP CX
+  2331:035c  MOV AL,0x0
+  2331:035e  PUSH AX
+  2331:035f  MOV AX,word ptr [BP + 0xa]
+  2331:0362  ADD AX,word ptr [BP + 0xe]
+  2331:0365  DEC AX
+  2331:0366  PUSH AX
+  2331:0367  MOV AX,SI
+  2331:0369  ADD AX,0x4
+  2331:036c  SHL AX,0x1
+  2331:036e  SHL AX,0x1
+  2331:0370  MOV DX,word ptr [BP + 0x8]
+  2331:0373  ADD DX,AX
+  2331:0375  DEC DX
+  2331:0376  PUSH DX
+  2331:0377  PUSH word ptr [BP + 0xa]
+  2331:037a  MOV AX,word ptr [BP + 0x8]
+  2331:037d  ADD AX,SI
+  2331:037f  PUSH AX
+  2331:0380  CALLF 0x1000:e022 ; -> DBox
+  2331:0385  ADD SP,0xa
+  2331:0388  XOR DI,DI
+  2331:038a  JMP 0x2000:36d0 ; -> LAB_2331_03c0
+  2331:038c  MOV AL,0x0
+  2331:038e  PUSH AX
+  2331:038f  PUSH word ptr [BP + 0xe]
+  2331:0392  PUSH SI
+  2331:0393  PUSH word ptr [BP + 0xa]
+  2331:0396  MOV AX,SI
+  2331:0398  ADD AX,0x4
+  2331:039b  IMUL DI
+  2331:039d  MOV DX,word ptr [BP + 0x8]
+  2331:03a0  ADD DX,SI
+  2331:03a2  ADD DX,AX
+  2331:03a4  ADD DX,DI
+  2331:03a6  ADD DX,0x5
+  2331:03a9  PUSH DX
+  2331:03aa  MOV AL,byte ptr [BP + 0x6]
+  2331:03ad  PUSH AX
+  2331:03ae  PUSH word ptr [BP + 0xa]
+  2331:03b1  PUSH word ptr [BP + 0x8]
+  2331:03b4  MOV AL,byte ptr [BP + 0x6]
+  2331:03b7  PUSH AX
+  2331:03b8  PUSH CS
+  2331:03b9  CALL 0x2000:3317 ; -> RWCopy
+  2331:03bc  ADD SP,0x12
+  2331:03bf  INC DI
+  2331:03c0  CMP DI,0x3
+  2331:03c3  JL 0x2000:369c ; -> LAB_2331_038c
+  2331:03c5  POP DI
+  2331:03c6  POP SI
+  2331:03c7  POP BP
+  2331:03c8  RETF
+;; ==== 2331:03c9 CreateBSprite  ; CreateBSprite(BSPRITE*, unsigned char, int, int, int, int)
+  2331:03c9  PUSH BP
+  2331:03ca  MOV BP,SP
+  2331:03cc  SUB SP,0x2
+  2331:03cf  PUSH SI
+  2331:03d0  PUSH DI
+  2331:03d1  MOV SI,word ptr [BP + 0x10]
+  2331:03d4  MOV DI,word ptr [BP + 0x12]
+  2331:03d7  LES BX,[BP + 0x6]
+  2331:03da  MOV AL,byte ptr [BP + 0xa]
+  2331:03dd  MOV byte ptr ES:[BX],AL
+  2331:03e0  LES BX,[BP + 0x6]
+  2331:03e3  MOV AX,word ptr [BP + 0xc]
+  2331:03e6  MOV word ptr ES:[BX + 0x1],AX
+  2331:03ea  LES BX,[BP + 0x6]
+  2331:03ed  MOV AX,word ptr [BP + 0xe]
+  2331:03f0  MOV word ptr ES:[BX + 0x3],AX
+  2331:03f4  LES BX,[BP + 0x6]
+  2331:03f7  MOV word ptr ES:[BX + 0x5],SI
+  2331:03fb  LES BX,[BP + 0x6]
+  2331:03fe  MOV word ptr ES:[BX + 0x7],DI
+  2331:0402  PUSH DI
+  2331:0403  PUSH SI
+  2331:0404  PUSH CS
+  2331:0405  CALL 0x2000:3511 ; -> MaskSize
+  2331:0408  POP CX
+  2331:0409  POP CX
+  2331:040a  MOV word ptr [BP + -0x2],AX
+  2331:040d  PUSH word ptr [BP + -0x2]
+  2331:0410  CALLF 0x1000:18f4 ; -> _bnew_qui
+  2331:0415  POP CX
+  2331:0416  LES BX,[BP + 0x6]
+  2331:0419  MOV word ptr ES:[BX + 0xb],DX
+  2331:041d  MOV word ptr ES:[BX + 0x9],AX
+  2331:0421  OR AX,DX
+  2331:0423  JNZ 0x2000:3748 ; -> LAB_2331_0438
+  2331:0425  LES BX,[BP + 0x6]
+  2331:0428  MOV word ptr ES:[BX + 0xb],0x0
+  2331:042e  MOV word ptr ES:[BX + 0x9],0x0
+  2331:0434  MOV AL,0x0
+  2331:0436  JMP 0x2000:376a ; -> LAB_2331_045a
+  2331:0438  PUSH DI
+  2331:0439  PUSH SI
+  2331:043a  PUSH word ptr [BP + 0xe]
+  2331:043d  PUSH word ptr [BP + 0xc]
+  2331:0440  MOV AL,byte ptr [BP + 0xa]
+  2331:0443  PUSH AX
+  2331:0444  LES BX,[BP + 0x6]
+  2331:0447  PUSH word ptr ES:[BX + 0xb]
+  2331:044b  PUSH word ptr ES:[BX + 0x9]
+  2331:044f  PUSH CS
+  2331:0450  CALL 0x2000:3527 ; -> CreateMask
+  2331:0453  ADD SP,0xe
+  2331:0456  MOV AL,0x1
+  2331:0458  JMP 0x2000:3746 ; -> LAB_2331_0436
+  2331:045a  POP DI
+  2331:045b  POP SI
+  2331:045c  MOV SP,BP
+  2331:045e  POP BP
+  2331:045f  RETF
+;; ==== 2331:0460 DestroyBSprite  ; DestroyBSprite(BSPRITE*)
+  2331:0460  PUSH BP
+  2331:0461  MOV BP,SP
+  2331:0463  LES BX,[BP + 0x6]
+  2331:0466  MOV AX,word ptr ES:[BX + 0x9]
+  2331:046a  OR AX,word ptr ES:[BX + 0xb]
+  2331:046e  JZ 0x2000:3792 ; -> LAB_2331_0482
+  2331:0470  LES BX,[BP + 0x6]
+  2331:0473  PUSH word ptr ES:[BX + 0xb]
+  2331:0477  PUSH word ptr ES:[BX + 0x9]
+  2331:047b  CALLF 0x1000:131b ; -> _bdele_qnv
+  2331:0480  POP CX
+  2331:0481  POP CX
+  2331:0482  POP BP
+  2331:0483  RETF
+;; ==== 2331:0484 CreateASprite  ; CreateASprite(ASPRITE*, unsigned char, int, int, int, int)
+  2331:0484  PUSH BP
+  2331:0485  MOV BP,SP
+  2331:0487  PUSH SI
+  2331:0488  PUSH DI
+  2331:0489  MOV DI,word ptr [BP + 0x10]
+  2331:048c  PUSH word ptr [BP + 0x12]
+  2331:048f  PUSH DI
+  2331:0490  PUSH word ptr [BP + 0xe]
+  2331:0493  PUSH word ptr [BP + 0xc]
+  2331:0496  MOV AL,byte ptr [BP + 0xa]
+  2331:0499  PUSH AX
+  2331:049a  PUSH CS
+  2331:049b  CALL 0x2000:365a ; -> CreateCSprite
+  2331:049e  ADD SP,0xa
+  2331:04a1  XOR SI,SI
+  2331:04a3  JMP 0x2000:37ea ; -> LAB_2331_04da
+  2331:04a5  PUSH word ptr [BP + 0x12]
+  2331:04a8  MOV AX,DI
+  2331:04aa  ADD AX,0x4
+  2331:04ad  PUSH AX
+  2331:04ae  PUSH word ptr [BP + 0xe]
+  2331:04b1  MOV AX,DI
+  2331:04b3  ADD AX,0x4
+  2331:04b6  IMUL SI
+  2331:04b8  MOV DX,word ptr [BP + 0xc]
+  2331:04bb  ADD DX,AX
+  2331:04bd  PUSH DX
+  2331:04be  MOV AL,byte ptr [BP + 0xa]
+  2331:04c1  PUSH AX
+  2331:04c2  MOV AX,SI
+  2331:04c4  MOV DX,0xd
+  2331:04c7  IMUL DX
+  2331:04c9  MOV DX,word ptr [BP + 0x6]
+  2331:04cc  ADD DX,AX
+  2331:04ce  PUSH word ptr [BP + 0x8]
+  2331:04d1  PUSH DX
+  2331:04d2  PUSH CS
+  2331:04d3  CALL 0x2000:36d9 ; -> CreateBSprite
+  2331:04d6  ADD SP,0xe
+  2331:04d9  INC SI
+  2331:04da  CMP SI,0x4
+  2331:04dd  JL 0x2000:37b5 ; -> LAB_2331_04a5
+  2331:04df  POP DI
+  2331:04e0  POP SI
+  2331:04e1  POP BP
+  2331:04e2  RETF
+;; ==== 2331:04e3 DestroyASprite  ; DestroyASprite(ASPRITE*)
+  2331:04e3  PUSH BP
+  2331:04e4  MOV BP,SP
+  2331:04e6  PUSH SI
+  2331:04e7  XOR SI,SI
+  2331:04e9  JMP 0x2000:3812 ; -> LAB_2331_0502
+  2331:04eb  MOV AX,SI
+  2331:04ed  MOV DX,0xd
+  2331:04f0  IMUL DX
+  2331:04f2  MOV DX,word ptr [BP + 0x6]
+  2331:04f5  ADD DX,AX
+  2331:04f7  PUSH word ptr [BP + 0x8]
+  2331:04fa  PUSH DX
+  2331:04fb  PUSH CS
+  2331:04fc  CALL 0x2000:3770 ; -> DestroyBSprite
+  2331:04ff  POP CX
+  2331:0500  POP CX
+  2331:0501  INC SI
+  2331:0502  CMP SI,0x4
+  2331:0505  JL 0x2000:37fb ; -> LAB_2331_04eb
+  2331:0507  POP SI
+  2331:0508  POP BP
+  2331:0509  RETF
+;; ==== 2331:050a ASprite  ; ASprite(ASPRITE*, unsigned char, int, int)
+  2331:050a  PUSH BP
+  2331:050b  MOV BP,SP
+  2331:050d  PUSH SI
+  2331:050e  MOV SI,word ptr [BP + 0xc]
+  2331:0511  PUSH word ptr [BP + 0xe]
+  2331:0514  MOV AX,SI
+  2331:0516  MOV BX,0x4
+  2331:0519  CWD
+  2331:051a  IDIV BX
+  2331:051c  SHL AX,0x1
+  2331:051e  SHL AX,0x1
+  2331:0520  PUSH AX
+  2331:0521  MOV AL,byte ptr [BP + 0xa]
+  2331:0524  PUSH AX
+  2331:0525  MOV AX,SI
+  2331:0527  MOV BX,0x4
+  2331:052a  CWD
+  2331:052b  IDIV BX
+  2331:052d  MOV BX,0xd
+  2331:0530  MOV AX,DX
+  2331:0532  IMUL BX
+  2331:0534  MOV DX,word ptr [BP + 0x6]
+  2331:0537  ADD DX,AX
+  2331:0539  PUSH word ptr [BP + 0x8]
+  2331:053c  PUSH DX
+  2331:053d  NOP
+  2331:053e  PUSH CS
+  2331:053f  CALL 0x2000:3858 ; -> BSprite
+  2331:0542  ADD SP,0xa
+  2331:0545  POP SI
+  2331:0546  POP BP
+  2331:0547  RETF
+;; ==== 2331:0548 BSprite  ; BSprite(BSPRITE*, unsigned char, int, int)
+  2331:0548  PUSH BP
+  2331:0549  MOV BP,SP
+  2331:054b  LES BX,[BP + 0x6]
+  2331:054e  PUSH word ptr ES:[BX + 0x9]
+  2331:0552  LES BX,[BP + 0x6]
+  2331:0555  PUSH word ptr ES:[BX + 0xb]
+  2331:0559  LES BX,[BP + 0x6]
+  2331:055c  MOV AL,byte ptr ES:[BX + 0x7]
+  2331:0560  PUSH AX
+  2331:0561  LES BX,[BP + 0x6]
+  2331:0564  MOV AL,byte ptr ES:[BX + 0x5]
+  2331:0568  PUSH AX
+  2331:0569  LES BX,[BP + 0x6]
+  2331:056c  MOV AX,0xc8
+  2331:056f  SUB AX,word ptr ES:[BX + 0x7]
+  2331:0573  CWD
+  2331:0574  PUSH DX
+  2331:0575  PUSH AX
+  2331:0576  XOR AX,AX
+  2331:0578  PUSH AX
+  2331:0579  PUSH AX
+  2331:057a  MOV AX,word ptr [BP + 0xe]
+  2331:057d  CWD
+  2331:057e  PUSH DX
+  2331:057f  PUSH AX
+  2331:0580  CALLF 0x1000:d357 ; -> BoundBy
+  2331:0585  ADD SP,0xc
+  2331:0588  PUSH AX
+  2331:0589  LES BX,[BP + 0x6]
+  2331:058c  MOV AX,0x140
+  2331:058f  SUB AX,word ptr ES:[BX + 0x5]
+  2331:0593  CWD
+  2331:0594  PUSH DX
+  2331:0595  PUSH AX
+  2331:0596  XOR AX,AX
+  2331:0598  PUSH AX
+  2331:0599  PUSH AX
+  2331:059a  MOV AX,word ptr [BP + 0xc]
+  2331:059d  CWD
+  2331:059e  PUSH DX
+  2331:059f  PUSH AX
+  2331:05a0  CALLF 0x1000:d357 ; -> BoundBy
+  2331:05a5  ADD SP,0xc
+  2331:05a8  PUSH AX
+  2331:05a9  MOV AL,byte ptr [BP + 0xa]
+  2331:05ac  PUSH AX
+  2331:05ad  LES BX,[BP + 0x6]
+  2331:05b0  PUSH word ptr ES:[BX + 0x3]
+  2331:05b4  LES BX,[BP + 0x6]
+  2331:05b7  PUSH word ptr ES:[BX + 0x1]
+  2331:05bb  LES BX,[BP + 0x6]
+  2331:05be  MOV AL,byte ptr ES:[BX]
+  2331:05c1  PUSH AX
+  2331:05c2  CALLF 0x1000:0344 ; -> BMove
+  2331:05c7  ADD SP,0x14
+  2331:05ca  POP BP
+  2331:05cb  RETF

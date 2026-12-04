@@ -1,0 +1,797 @@
+1000:0154 _cleanup 
+1000:0167 _checknull 
+1000:0168 _terminate 
+1000:01bd _restorezero 
+1000:0249 abort 
+1000:0260 DGROUP@ 
+1000:0262 _MMODEL 
+1000:0264 InitVGA 
+1000:02ad SPixA 
+1000:02dd GPixA 
+1000:0308 LPage 
+1000:0317 PPage 
+1000:0336 GetFontPtr 
+1000:0344 BMove 
+1000:041f B4Move 
+1000:049d CPage 
+1000:0520 _OverlayHalt 
+1000:053d _FAR_RETURN 
+1000:06ab __fpreset 
+1000:0792 _fpuint 
+1000:0796 _LDTRUNC 
+1000:0d82 _XCVT 
+1000:0f8a _fperror 
+1000:1039 _POW10 
+1000:1102 pow10 
+1000:110d matherr 
+1000:1137 sqrt 
+1000:1179 sin 
+1000:11c9 _matherr 
+1000:1272 cos 
+1000:12c2 F_FTOL@ 
+1000:12c2 FTOL@ 
+1000:12ee atexit 
+1000:131b _bdele_qnv 
+1000:132d _dos_close 
+1000:1367 _dos_creat 
+1000:1381 _dos_creatnew 
+1000:139b _dos_getfileattr 
+1000:13bb _dos_setfileattr 
+1000:13d8 _dos_freemem 
+1000:13ee _dos_open 
+1000:1424 _dos_read 
+1000:1448 _dos_write 
+1000:14c4 exit 
+1000:14d3 _exit 
+1000:14e5 _cexit 
+1000:14f3 _c_exit 
+1000:14ff F_LXMUL@ 
+1000:14ff LXMUL@ 
+1000:1516 F_SCOPY@ 
+1000:1516 SCOPY@ 
+1000:1532 getdate 
+1000:1545 gettime 
+1000:1558 getvect 
+1000:1567 setvect 
+1000:1578 N_LDIV@ 
+1000:157b F_LDIV@ 
+1000:157b LDIV@ 
+1000:157f N_LUDIV@ 
+1000:1582 F_LUDIV@ 
+1000:1582 LUDIV@ 
+1000:1587 N_LMOD@ 
+1000:158a F_LMOD@ 
+1000:158a LMOD@ 
+1000:158f N_LUMOD@ 
+1000:1592 LUMOD@ 
+1000:1592 F_LUMOD@ 
+1000:1626 N_LXLSH@ 
+1000:1629 LXLSH@ 
+1000:1629 F_LXLSH@ 
+1000:1647 N_LXURSH@ 
+1000:164a F_LXURSH@ 
+1000:164a LXURSH@ 
+1000:1668 N_PADD@ 
+1000:166b F_PADD@ 
+1000:166b PADD@ 
+1000:1697 N_PSUB@ 
+1000:169a F_PSUB@ 
+1000:169a PSUB@ 
+1000:16c8 N_SPUSH@ 
+1000:16ce F_SPUSH@ 
+1000:16ce SPUSH@ 
+1000:16ef _IOERROR 
+1000:1728 _DOSERROR 
+1000:173a isatty 
+1000:174b _LONGTOA 
+1000:17cd _UTOA 
+1000:17ed lseek 
+1000:1816 _MKNAME 
+1000:1873 _TMPNAM 
+1000:18ca set_new_handler set_new_handler(void(*)(void)*)
+1000:18f4 _bnew_qui 
+1000:1936 N_LXMUL@ 
+1000:194d N_PCMP@ 
+1000:196e srand 
+1000:197f rand 
+1000:19a5 _read 
+1000:19d4 segread 
+1000:19f4 setdate 
+1000:1a09 settime 
+1000:1a1e _setupio 
+1000:1ad4 stime 
+1000:1b14 time 
+1000:1b6c tell 
+1000:1b84 unlink 
+1000:1bb4 _VPRINTER 
+1000:2072 _VPTR 
+1000:2097 _VRAM 
+1000:2111 _stpcpy 
+1000:2145 _CPUTN 
+1000:2277 cprintf 
+1000:22cc _VideoInt 
+1000:2350 _c0crtinit 
+1000:236d _crtinit 
+1000:24a3 delay 
+1000:2504 _dos_allocmem 
+1000:2526 __first 
+1000:2528 __last 
+1000:252a __rover 
+1000:2666 free 
+1000:2666 farfree 
+1000:2770 malloc 
+1000:277a farmalloc 
+1000:28d7 realloc 
+1000:28de farrealloc 
+1000:29ce _brk 
+1000:2a0d _sbrk 
+1000:2a9b getch 
+1000:2ab4 _Ngetche 
+1000:2ab7 getche 
+1000:2ad8 _Nungetch 
+1000:2adb ungetch 
+1000:2af7 gettext 
+1000:2b4d puttext 
+1000:2b90 int86 
+1000:2bc1 int86x 
+1000:2c5a intdos 
+1000:2c88 intdosx 
+1000:2ce8 ioctl 
+1000:2d11 kbhit 
+1000:2d23 movetext 
+1000:2dc0 putch 
+1000:2dd5 _REALCVT 
+1000:2f0f _SCREENIO 
+1000:2f4b _VALIDATEXY 
+1000:2fb0 _SCROLL 
+1000:311c setblock 
+1000:3190 _wherexy 
+1000:319a wherex 
+1000:31a9 wherey 
+1000:31bc atol 
+1000:3231 atoi 
+1000:3242 _chmod 
+1000:325f close 
+1000:3287 _close 
+1000:32a5 eof 
+1000:331c fclose 
+1000:33c7 fflush 
+1000:3494 filelength 
+1000:34d5 flushall 
+1000:35d3 _OPENFP 
+1000:36a2 _GETFP 
+1000:36ec fopen 
+1000:3721 fprintf 
+1000:37bf fseek 
+1000:383f ftell 
+1000:394d _fgetc 
+1000:3962 _Nfgetc 
+1000:3965 fgetc 
+1000:3a53 fgetchar 
+1000:3a5f getenv 
+1000:3acf memcpy 
+1000:3af3 setmem 
+1000:3b17 memset 
+1000:3b63 open 
+1000:3cd2 _open 
+1000:3d21 _fputc 
+1000:3d3d fputc 
+1000:3ed0 fputchar 
+1000:3ee4 _FPUTN 
+1000:40e3 __read 
+1000:41b4 rewind 
+1000:41d8 setvbuf 
+1000:4333 sprintf 
+1000:4355 vsprintf 
+1000:4376 strcat 
+1000:43b5 strcpy 
+1000:43de strlen 
+1000:43fd strncpy 
+1000:442e dostounix 
+1000:4558 unixtodos 
+1000:475c tzset 
+1000:4948 _ISDST 
+1000:4a27 __write 
+1000:4b76 _write 
+1000:4bb2 _xfclose 
+1000:4bef _xfflush 
+14c2:0008 IsVGA 
+14c2:003c CloseVGA 
+14c2:0061 CPageY 
+14cd:000a InitCTVoice InitCTVoice()
+14cd:001f DeInitCTVoice DeInitCTVoice()
+14cd:0037 CTVoiceSetBase CTVoiceSetBase(unsigned int)
+14cd:0046 CTVoiceSpeaker CTVoiceSpeaker(unsigned int)
+14cd:0055 CTVoicePlay CTVoicePlay(unsigned char*)
+14cd:0081 CTVoiceStop CTVoiceStop()
+14cd:008d CTVoiceSetInt CTVoiceSetInt(unsigned int)
+14cd:009c CTVoiceSetStatusAdr CTVoiceSetStatusAdr(char*)
+14cd:00bf LoadCTVoice LoadCTVoice(char*)
+14cd:01b9 LoadVOC LoadVOC(char*, unsigned char**)
+14cd:02e2 DestroyVOC DestroyVOC(unsigned char**)
+14cd:0304 InitCTVSound InitCTVSound(char*, unsigned int, unsigned int)
+14cd:037e DeInitCTVSound DeInitCTVSound()
+14cd:0394 CTVPlaySound CTVPlaySound(unsigned char*)
+14cd:03ae CTVSoundCheck CTVSoundCheck()
+14cd:03b6 AutodetectBlaster AutodetectBlaster(unsigned int*, unsigned int*, char*, int)
+151c:000e LoadAGC2PageOld LoadAGC2PageOld(char*, unsigned char, int, int, unsigned int*, unsigned int*, unsigned char*, unsigned char*)
+154b:0004 SetTimerFreq SetTimerFreq(unsigned int)
+154b:0061 SetOrigFreq SetOrigFreq()
+154b:0089 ReadDSP ReadDSP()
+154b:00d8 WriteDSP WriteDSP(unsigned char)
+154b:0123 SpeakerOn SpeakerOn()
+154b:0132 SpeakerOff SpeakerOff()
+154b:0141 InitDSP InitDSP()
+154b:019b DTSTimerInt DTSTimerInt(void, ...)
+154b:01fb DSPPlaySound DSPPlaySound(unsigned char*)
+154b:02e1 DSPSoundCheck DSPSoundCheck()
+154b:0319 InitDSPSound InitDSPSound(unsigned int*)
+154b:0375 DeInitDSPSound DeInitDSPSound()
+154b:037e WriteDirect WriteDirect(unsigned char)
+1584:0009 Randomize3 Randomize3()
+1584:0036 LoadSound LoadSound(int, unsigned char**)
+1584:00d5 BatSeqSoundGen BatSeqSoundGen()
+1584:0188 BatSeqSoundDeGen BatSeqSoundDeGen()
+1584:01d4 BatSeqSpriteGen BatSeqSpriteGen()
+1584:04da BatSeqSpriteDeGen BatSeqSpriteDeGen()
+1584:0623 DrawSkyBack DrawSkyBack(unsigned char)
+1584:0667 DrawGroundBack DrawGroundBack(unsigned char, int*, int*)
+1584:08e6 TitleBars TitleBars(unsigned char)
+1584:0c32 CreateBack CreateBack(unsigned char)
+1584:0d21 TimeSpeed TimeSpeed(unsigned int, unsigned char)
+1584:0db3 InitPXS InitPXS()
+1584:0e0a DeInitPXS DeInitPXS()
+1584:0e45 ChunkMsg ChunkMsg()
+1584:0ea5 PXSOut PXSOut(unsigned char, int, int, int)
+1584:0f9d MoveWater MoveWater(PXSTYPE*)
+1584:1273 MoveSnow MoveSnow(PXSTYPE*)
+1584:14af MoveSmoke MoveSmoke(PXSTYPE*)
+1584:160b CheckMenSting CheckMenSting(MANTYPE*, int, int)
+1584:16f7 MoveZap MoveZap(PXSTYPE*)
+1584:1809 ExecPXS ExecPXS()
+1584:197a DrawPXS DrawPXS()
+1584:1abd DrawWipf DrawWipf(int)
+1584:1c48 DrawLightning DrawLightning()
+1584:1cc0 DrawExplosion DrawExplosion()
+1584:1dd9 DrawScr DrawScr()
+1584:207f ReleaseWater ReleaseWater(int, int)
+1584:2244 DigFree DigFree(int, int, int)
+1584:23ef MeltFree MeltFree(int, int, int)
+1584:24d8 MoveMan MoveMan(MANTYPE*, unsigned char, unsigned char)
+1584:32cf MoveMen MoveMen()
+1584:342c CheckMenHit CheckMenHit(int, int, MANTYPE*, int)
+1584:352f CheckTreeHit CheckTreeHit(int, int)
+1584:361a Explode Explode(int, int)
+1584:36ce ZapNest ZapNest(int, int, unsigned char)
+1584:3784 MoveRocks MoveRocks()
+1584:3e37 MoveLight MoveLight()
+1584:438d MoveTrees MoveTrees()
+1584:44cf MoveComet MoveComet()
+1584:4620 MoveMonster MoveMonster(int)
+1584:48e5 NewRockOut NewRockOut(int, int, int, int, int, int, int)
+1584:498c CaptStop CaptStop(MANTYPE*)
+1584:49c8 CaptLeft CaptLeft(MANTYPE*)
+1584:4a25 CaptRight CaptRight(MANTYPE*)
+1584:4a82 CaptDigBuild CaptDigBuild(MANTYPE*)
+1584:4b20 AllMenTo AllMenTo(MANTYPE*, int)
+1584:4b81 AllMenStop AllMenStop(MANTYPE*)
+1584:4bf8 AllMenThrow AllMenThrow(MANTYPE*)
+1584:4cac AllMenJump AllMenJump(MANTYPE*)
+1584:4d66 CheckFight CheckFight()
+1584:4f9e CheckRocks CheckRocks(MANTYPE*)
+1584:517d CheckMonster CheckMonster(int, MANTYPE*)
+1584:54d0 MoveMonsters MoveMonsters()
+1584:554e CheckWipf CheckWipf(MANTYPE*)
+1584:56da MoveWipfs MoveWipfs()
+1584:59c6 MoveWeather MoveWeather()
+1584:5a4f MoveCat MoveCat(unsigned char, unsigned char, int&, int, int)
+1584:5b00 CheckCat CheckCat(unsigned char, unsigned char, MANTYPE*, int&, int&, int)
+1584:5c6e NewManOut NewManOut(MANTYPE*, int, int, int, int, int, int, int, int, int, int)
+1584:5d43 CheckCar CheckCar(int*, int*, MANTYPE*, int, unsigned char)
+1584:5e71 CheckTrees CheckTrees(MANTYPE*, int)
+1584:5f68 SetUpMen SetUpMen(MANTYPE*, int, int, int, int, int, int, unsigned char)
+1584:6038 PlaceRock PlaceRock(int, int)
+1584:60c1 SetUpIngr SetUpIngr()
+1584:6124 SetUpTrees SetUpTrees(int, unsigned char)
+1584:6243 SetUpMonsters SetUpMonsters(unsigned char)
+1584:6341 SetUpWipfs SetUpWipfs(unsigned char, unsigned char)
+1584:6541 SetUpWeather SetUpWeather()
+1584:6569 GameControl GameControl(char, char)
+1584:678c SeqOptions SeqOptions(unsigned char)
+1584:6a69 WaitSoundOff WaitSoundOff()
+1584:6a96 PlayRound_1584 PlayRound()
+1584:7137 InitBS InitBS()
+1584:7194 DeInitBS DeInitBS()
+1584:71a8 BattleSequence BattleSequence(BSSTATUS&)
+1584:73ed random random(int)
+1584:7411 DrawSkyPix DrawSkyPix(int, int)
+1584:745a DrawGroundPix DrawGroundPix(int, int)
+1584:747a PXSPixFree PXSPixFree(int, int)
+1584:74ae Rnd3 Rnd3()
+1584:74cf DrawTree DrawTree(TREETYPE*)
+1584:7508 DrawComet DrawComet()
+1584:7569 DrawMan DrawMan(MANTYPE*, unsigned char)
+1584:7605 DrawRock DrawRock(ROCKTYPE*)
+1584:766f DrawMonster DrawMonster(int)
+1584:7935 DrawCat DrawCat(unsigned char, int, int, int)
+1584:79c7 DrawCar DrawCar(unsigned char, int, int)
+1584:7ac6 DrawLoamPix DrawLoamPix(int, int)
+1d32:0006 Inside Inside(long, long, long)
+1d32:0037 BoundBy BoundBy(long, long, long)
+1d32:0083 Swap Swap(int&, int&)
+1d32:00a7 Max Max(long, long)
+1d32:00ce Min Min(long, long)
+1d32:00f5 Max3 Max3(long, long, long)
+1d32:011e Min3 Min3(long, long, long)
+1d32:0147 Abs Abs(long)
+1d32:0171 Sign Sign(int)
+1d32:0190 Toggle Toggle(unsigned char&)
+1d32:01ae SetBit SetBit(unsigned char&, unsigned char)
+1d32:01c7 UnSetBit UnSetBit(unsigned char&, unsigned char)
+1d32:01e4 GetBit GetBit(unsigned char, unsigned char)
+1d32:01f6 ToggleBit ToggleBit(unsigned char&, unsigned char)
+1d32:0232 SetBBit SetBBit(unsigned char*, unsigned int)
+1d32:0253 GetBBit GetBBit(unsigned char*, unsigned int)
+1d32:0276 ToggleBBit ToggleBBit(unsigned char*, unsigned int)
+1d32:0297 FillMem FillMem(unsigned char*, unsigned long, unsigned char)
+1d32:02c0 ZeroMem ZeroMem(unsigned char*, unsigned long)
+1d32:02e7 MemEqual MemEqual(unsigned char*, unsigned char*, unsigned long)
+1d32:0320 MemCopy MemCopy(unsigned char*, unsigned char*, unsigned long)
+1d32:034f PathC PathC(int, int, float)
+1d32:0375 SLen SLen(char*)
+1d32:03a9 SCopy SCopy(char*, char*, int)
+1d32:03e9 SCopyB SCopyB(char*, char*, int)
+1d32:041b SEqual SEqual(char*, char*)
+1d32:0466 Capitalize Capitalize(char*)
+1d32:04ac RTCRead RTCRead(unsigned char)
+1d32:04be RTCWrite RTCWrite(unsigned char, unsigned char)
+1d32:04d1 RTCTime RTCTime(unsigned char)
+1d32:0512 DOSAllocmem DOSAllocmem(unsigned char**, unsigned long)
+1d32:055d DOSFreemem DOSFreemem(unsigned char**)
+1d32:057d DOSOpen DOSOpen(char*, int*)
+1d32:05a4 DOSCreate DOSCreate(char*, int*)
+1d32:05cb DOSClose DOSClose(int)
+1d32:05d9 DOSRead DOSRead(int, void*, unsigned int)
+1d32:060c DOSWrite DOSWrite(int, void*, unsigned int)
+1d32:063f DeleteFile DeleteFile(char*)
+1d32:068a FloppyProtected FloppyProtected(int)
+1da8:0008 GetDAC GetDAC(int, int, void*)
+1da8:004a SetDAC SetDAC(int, int, void*)
+1da8:008c SaveDAC SaveDAC(char*)
+1da8:0106 LoadDAC LoadDAC(char*)
+1da8:0182 LoadCPal LoadCPal(char*, COLORTYPE[256]*, int)
+1da8:01fd SetColor SetColor(unsigned char, unsigned char, unsigned char, unsigned char)
+1da8:022f FadeDAC FadeDAC(COLORTYPE*, int)
+1da8:030d Viewport Viewport(int, int, int, int)
+1da8:032a NoViewport NoViewport()
+1da8:0347 DLine DLine(int, int, int, int, unsigned char)
+1da8:0511 DFrame DFrame(int, int, int, int, unsigned char)
+1da8:05a2 DBox DBox(int, int, int, int, unsigned char)
+1da8:0677 DFill DFill(int, int, unsigned char)
+1da8:078b ClPage ClPage()
+1da8:07a8 DefFont DefFont()
+1da8:081c COut COut(unsigned char, int, int, unsigned char, int)
+1da8:09d5 CSLen CSLen(unsigned char*)
+1da8:0a1d SOut SOut(unsigned char*, int, int, unsigned char, int, unsigned char)
+1da8:0aaf SOutS SOutS(unsigned char*, int, int, unsigned char, unsigned char, unsigned char)
+1da8:0afa TOut TOut(unsigned char*, int, int, unsigned char, int, unsigned char)
+1da8:0b83 TOutS TOutS(unsigned char*, int, int, unsigned char, int, unsigned char)
+1da8:0c0e TOutSt TOutSt(unsigned char*, int*, int*)
+1da8:0c7e SPixF SPixF(int, int, unsigned char)
+1da8:0cd5 GPixF GPixF(int, int)
+1e7a:000d InitMouse InitMouse()
+1e7a:0045 Mousebut Mousebut()
+1e7a:0074 MouseX MouseX()
+1e7a:00a5 MouseY MouseY()
+1e7a:00d4 DefCBA DefCBA(int)
+1e7a:018f DrawMouse DrawMouse(int, int)
+1e7a:0230 DrawRFrame DrawRFrame(int, int, int, int, unsigned char)
+1e7a:0358 RemoveRFrame RemoveRFrame(int, int, int, int)
+1e7a:0401 RFramePlacement RFramePlacement(int, int, int, int, int*, int*, int, int, int, int, unsigned char)
+1e7a:04c2 RFrameMorph RFrameMorph(int, int, int, int, int, int, int, int, unsigned char)
+1e7a:0619 RFrameSize RFrameSize(int, int, int, int, int, int, int, int, int*, int*, unsigned char)
+1e7a:0731 DrawWindow DrawWindow(int, int, int, int)
+1e7a:07e2 DrawWindowT DrawWindowT(int, int, int, int, char*)
+1e7a:0883 ReserveIcons ReserveIcons(int, int*)
+1e7a:095f SetIcon SetIcon(int, int, int, int, int, char*, unsigned char)
+1e7a:09e0 DrawIcon DrawIcon(int)
+1e7a:0b87 PressIcon PressIcon(int)
+1e7a:0bbc ReleaseIcon ReleaseIcon(int)
+1e7a:0bee CreateIcon CreateIcon(int, int, int, int, char*)
+1e7a:0c36 DestroyIcon DestroyIcon(int)
+1e7a:0c54 CreateZone CreateZone(int, int, int, int, int, unsigned char)
+1e7a:0c91 SetFlag SetFlag(int, int, int, unsigned char*, char*)
+1e7a:0d76 DrawFlag DrawFlag(int, unsigned char)
+1e7a:0eba DestroyFlag DestroyFlag(int)
+1e7a:0ee7 CreateFlag CreateFlag(int, int, int, unsigned char*, char*)
+1e7a:0f32 SetValB SetValB(int, int, int, int, int, int, int*, char*, unsigned char)
+1e7a:10dc DrawValB DrawValB(int, unsigned char)
+1e7a:12c9 CreateValB CreateValB(int, int, int, int, int, int, int*, char*, unsigned char)
+1e7a:1321 DestroyValB DestroyValB(int)
+1e7a:135d SetLstB SetLstB(int, int, int, int, int, int, int, int*, char*, char*, unsigned char*, int)
+1e7a:1599 DrawLstB DrawLstB(int, unsigned char)
+1e7a:1983 CreateLstB CreateLstB(int, int, int, int, int, int, int, int*, char*, char*, unsigned char*, int)
+1e7a:19e9 DestroyLstB DestroyLstB(int)
+1e7a:1a29 SetTxtB SetTxtB(int, int, int, int, int, char*)
+1e7a:1b23 DrawTxtB DrawTxtB(int, unsigned char)
+1e7a:1d55 CreateTxtB CreateTxtB(int, int, int, int, int, char*)
+1e7a:1da0 DestroyTxtB DestroyTxtB(int)
+1e7a:1dbe ClearIcons ClearIcons()
+1e7a:1e3c InCom InCom(unsigned char)
+1e7a:1fc2 IconHit IconHit(int, int, int)
+1e7a:2048 IconIn IconIn(int, int)
+1e7a:207c NextIcDwn NextIcDwn(int*)
+1e7a:20b8 NextIcUp NextIcUp(int*)
+1e7a:20f4 MarkIcon MarkIcon(int)
+1e7a:2149 UnmarkIcon UnmarkIcon(int)
+1e7a:219e UnmarkAllTxtB UnmarkAllTxtB()
+1e7a:2212 NextTxtBUp NextTxtBUp(int*)
+1e7a:223e IcIncom IcIncom(int*, char*, char*)
+1e7a:2372 EIcIncom EIcIncom(int*, void(*)(void)*)
+1e7a:2bbf AIcIncom AIcIncom(unsigned char)
+1e7a:2c7b FormAlert FormAlert(char*, char*, int)
+1e7a:2f14 FormMenu FormMenu(char*, char*, int)
+1e7a:3113 Message Message(char*)
+1e7a:3139 Confirm Confirm(char*)
+1e7a:316b Decision Decision(char*)
+1e7a:319d LineInput LineInput(char*, char*, int)
+1e7a:32f2 LineInput2 LineInput2(char*, char*, int)
+1e7a:3405 CreatePBox CreatePBox(unsigned char, char*)
+1e7a:3468 UpdatePBox UpdatePBox(unsigned char, int)
+1e7a:34ee DefColors DefColors()
+1e7a:3503 EmMessage EmMessage(char*)
+1e7a:3529 CheckLanguage CheckLanguage()
+1e7a:3533 SetLanguage SetLanguage(unsigned char)
+1e7a:353e DTAFirstEntry DTAFirstEntry(char*, unsigned char)
+1e7a:357d DTANextEntry DTANextEntry()
+1e7a:35a3 DTASet DTASet(DTAENTRYTYPE*)
+1e7a:35d0 GeneralPath GeneralPath(char*)
+1e7a:36ab DiskReadOK DiskReadOK(char*)
+1e7a:3755 SearchPath SearchPath(char*, unsigned char, unsigned char*, unsigned char*, unsigned char, int, int&)
+1e7a:391b FSClearUpPath FSClearUpPath(char*)
+1e7a:39e4 FSChangePath FSChangePath(char*, char*)
+1e7a:3ada AddPath AddPath(char*, char*)
+1e7a:3b77 EnforceExtension EnforceExtension(char*, char*)
+1e7a:3ba9 AddExtension AddExtension(char*, char*)
+1e7a:3bf5 GetFileName GetFileName(char*, char*)
+1e7a:3c51 GetFileName2 GetFileName2(char*, char*)
+1e7a:3cd7 FileSelect FileSelect(char*, char*, char*)
+1e7a:3fcc FileSelect2 FileSelect2(char*, char*, char*, char*, int, int*)
+1e7a:4346 GetPath GetPath(char*)
+1e7a:43e9 Decode Decode(int&)
+1e7a:440f SearchFile SearchFile(FILE*, char*)
+1e7a:4521 NewHLink NewHLink(HLINK*)
+1e7a:455d ClearHLinks ClearHLinks(HLINK*)
+1e7a:4597 Help Help()
+1e7a:4a4c InitHelp InitHelp(char*, char*)
+1e7a:4a88 DeInitHelp DeInitHelp()
+1e7a:4aa4 IMsgOut IMsgOut(char*)
+1e7a:4ad4 InitSVI InitSVI(char*, char*, unsigned char)
+1e7a:4b69 CloseSVI CloseSVI()
+2331:0007 RWCopy RWCopy(unsigned char, int, int, unsigned char, int, int, int, int, unsigned char)
+2331:00b6 RWCopyE RWCopyE(unsigned char, int, int, unsigned char, int, int, int, int, unsigned char, float, float)
+2331:0201 MaskSize MaskSize(int, int)
+2331:0217 CreateMask CreateMask(unsigned char*, unsigned char, int, int, int, int)
+2331:02a0 TBMove TBMove(unsigned char, int, int, unsigned char, int, int, unsigned char, unsigned char)
+2331:034a CreateCSprite CreateCSprite(unsigned char, int, int, int, int)
+2331:03c9 CreateBSprite CreateBSprite(BSPRITE*, unsigned char, int, int, int, int)
+2331:0460 DestroyBSprite DestroyBSprite(BSPRITE*)
+2331:0484 CreateASprite CreateASprite(ASPRITE*, unsigned char, int, int, int, int)
+2331:04e3 DestroyASprite DestroyASprite(ASPRITE*)
+2331:050a ASprite ASprite(ASPRITE*, unsigned char, int, int)
+2331:0548 BSprite BSprite(BSPRITE*, unsigned char, int, int)
+238d:000c _OVRGROUP 
+238d:000e _DGROUP 
+238d:0017 _OVRINIT 
+238d:019a _OVREXIT 
+238d:02a2 _InitModules 
+238d:04cd _ReadOvrDisk 
+238d:07cc _ISOVERLAYMOD 
+238d:0802 _CHECKSTACK 
+238d:089a _CHECKOVERLAY 
+238d:08f2 _OvrPrepare 
+2422:2152 e086_Entry 
+2422:26e0 e086_Shortcut 
+269a:0306 e087_Entry 
+269a:03c6 e087_Shortcut 
+269a:0430 e087_Trap 
+26f7:0010 _CALLEXTEMSSWAP 
+26f7:0012 _CALLEXTEXIT 
+26f7:0014 _CALLEMSEXIT 
+26f7:0016 _OVRHOOK__ 
+26f7:001a _OVRBACKLINK__ 
+26f7:001c _OVRFILENAME 
+26f7:00a0 _OVRTRAP__ 
+26f7:00a2 _OvrMemorySwap 
+26f7:00a4 _OvrFileBase 
+26f7:00a8 _OvrRetrySize 
+26f7:00aa _OvrMinHeapSize 
+26f7:00ac _OvrTrapCount 
+26f7:00ae _OvrProbation 
+26f7:00b0 _OvrHeapPtr 
+26f7:00b2 _OvrCodeList 
+26f7:00b4 _OvrHeapOrg 
+26f7:00b6 _OvrHeapEnd 
+26f7:00b8 _OvrDosHandle 
+26f7:00ba _OvrLoadCount 
+26f7:00bc _OvrLoadList 
+26f7:00c0 _SEGTABLE__ 
+26f7:01e0 _EXENAME__ 
+26f7:01e0 _SEGTABEND__ 
+26f7:01ec _EXEDATE__ 
+3200:0000 FlashOutline FlashOutline()
+3200:01bc FlashLight FlashLight(COLORTYPE*)
+3200:021e Wait Wait(unsigned long)
+3200:0254 RWDLogo RWDLogo()
+3200:035e TitleCross TitleCross()
+3200:04a2 APEIntro APEIntro()
+3200:0533 Intro Intro()
+3300:0000 DefConfig DefConfig(unsigned char)
+3300:00e8 LoadConfig LoadConfig()
+3300:01cc SaveConfig SaveConfig()
+3300:0296 SetCon SetCon(unsigned char)
+3300:04a6 RedefKeys RedefKeys()
+3300:06dd Registered Registered()
+3300:06f8 EnterPassword EnterPassword()
+3300:07ae RegCheck RegCheck()
+3300:0816 SetPlayer SetPlayer(PLAYERTYPE*)
+3300:08ab NewPlayer NewPlayer(PLAYERTYPE*)
+3300:0999 DeletePlayer DeletePlayer(PLAYERTYPE*, int)
+3300:0a17 EditPlayer EditPlayer(PLAYERTYPE*, int)
+3300:0a79 InitPLog InitPLog(PLAYERTYPE*)
+3300:0ab4 LoadPLog LoadPLog(PLAYERTYPE*)
+3300:0bed SavePLog SavePLog(PLAYERTYPE*)
+3300:0d14 Difficulty Difficulty(BSSTATUS&)
+3300:0e1d PromotePlayer PromotePlayer(PLAYERTYPE*)
+3300:0fdc RoundEval RoundEval(PLAYERTYPE*, int, int, BSSTATUS)
+3300:160c SetPreferences SetPreferences()
+3300:1759 CRSDiffOut CRSDiffOut()
+3300:17a2 CustomRoundSetting CustomRoundSetting(PLAYERTYPE*, int, int)
+3300:1e0f RandomRoundSetting RandomRoundSetting(int, int)
+3300:2060 TutorialRoundSetting TutorialRoundSetting()
+3300:22da PlayRound_3300 PlayRound(unsigned char, PLAYERTYPE*, int, int)
+3300:2556 NextOpponent NextOpponent(PLAYERTYPE*, unsigned char*, int*, int*)
+3300:25b9 GetContestants GetContestants(PLAYERTYPE*, unsigned char*, int*, int*, int*, int*)
+3300:26d1 PlaySession PlaySession(PLAYERTYPE*, unsigned char*)
+3300:2a6f SortPLog SortPLog(PLAYERTYPE*)
+3300:2ba1 GameInfo GameInfo()
+3300:2bdf InitTestDSPMethod InitTestDSPMethod()
+3300:2ce0 InitTestCTVMethod InitTestCTVMethod()
+3300:2e46 SoundSetup SoundSetup()
+3300:3099 Options Options()
+3300:311a MainPrg MainPrg()
+3300:35b9 main 
+3300:368c randomize randomize()
+2729:0000 DATASEG@ 
+2729:005b _Int0Vector 
+2729:005f _Int4Vector 
+2729:0063 _Int5Vector 
+2729:0067 _Int6Vector 
+2729:006b _C0argc 
+2729:006d _C0argv 
+2729:0071 _C0environ 
+2729:0075 _envLng 
+2729:0077 _envseg 
+2729:0079 _envSize 
+2729:007b _psp 
+2729:007d _osversion 
+2729:007d _osmajor 
+2729:007d _version 
+2729:007e _osminor 
+2729:007f errno 
+2729:0081 _StartTime 
+2729:0085 __brklvl 
+2729:0087 _heapbase 
+2729:008b _brklvl 
+2729:008f _heaptop 
+2729:0096 CTVoicePtr 
+2729:009a data_ptr 
+2729:009e CTVoiceStatus 
+2729:00a0 CTVErrMsg 
+2729:019c SBBaseA 
+2729:0202 PXSChunk 
+2729:023e PXSCChunk1 
+2729:07b6 TreeSpr 
+2729:0804 CatSpr 
+2729:08a0 CarSpr 
+2729:08ad EggSpr 
+2729:08e1 ManSpr 
+2729:1c61 FireSpr 
+2729:1d31 RckSpr 
+2729:2071 MonSpr 
+2729:21dd WipfSpr 
+2729:23b1 Men1 
+2729:2540 Men2 
+2729:26cf Trees 
+2729:2797 Rocks 
+2729:3543 Expln 
+2729:3549 Comet 
+2729:3551 Lgtn 
+2729:35f3 Mons 
+2729:3652 Wipf 
+2729:376f Wind 
+2729:3771 Temp 
+2729:3773 FPhase 
+2729:3774 CatS1 
+2729:3776 CatS2 
+2729:3778 CatL1 
+2729:377a CatL2 
+2729:377c CarS1 
+2729:377e CarS2 
+2729:3780 CarL1 
+2729:3782 CarL2 
+2729:3784 caphas1 
+2729:3786 caphas2 
+2729:3788 BSA 
+2729:37ca Tick2 
+2729:37cb Tick3 
+2729:37cc CPal 
+2729:3dcc FPS 
+2729:3dce LowFPS 
+2729:3dcf LowMem 
+2729:3dd0 STP 
+2729:3dd2 SNDLoaded 
+2729:3dd3 Sound 
+2729:3e0f FRndBuf 
+2729:41f7 FRndPtr 
+2729:4544 DefQuote 
+2729:4568 KCDef 
+2729:4590 ModeName 
+2729:45a4 TutoDone 
+2729:464c RankName 
+2729:4804 Players 
+2729:4b4c DBSA 
+2729:4b8e DBSP 
+2729:4b98 OSTR 
+2729:4d8c CPGE 
+2729:4d8d CustomAGCOk 
+2729:4d8e Conf 
+2729:5e46 MaxX 
+2729:5e48 MaxY 
+2729:5e4a MxVPX1 
+2729:5e4c MxVPY1 
+2729:5e4e MxVPX2 
+2729:5e50 MxVPY2 
+2729:5e52 VPX1 
+2729:5e54 VPY1 
+2729:5e56 VPX2 
+2729:5e58 VPY2 
+2729:5e5a FnBas 
+2729:5ee6 FntDef 
+2729:63f6 Language 
+2729:6417 BGC 
+2729:6418 FGC 
+2729:6419 WB1 
+2729:641a WB2 
+2729:641b WG1 
+2729:641c WG2 
+2729:641d WT1 
+2729:641e WT2 
+2729:641f MC1 
+2729:6420 MC2 
+2729:6421 WS1 
+2729:6422 WFR 
+2729:6423 WGR 
+2729:6424 CRD 
+2729:6425 CGN 
+2729:6426 CBL 
+2729:6427 CYL 
+2729:6428 CLB 
+2729:6429 Icon 
+2729:742d Flag 
+2729:75c7 ValB 
+2729:77bb LstB 
+2729:7b24 TxtB 
+2729:7b6a CBA 
+2729:7b72 CBAX 
+2729:7b73 CBAY 
+2729:7b74 MSON 
+2729:7b75 HelpRunning 
+2729:7ce6 RFBackBuf 
+2729:8122 HelpIndex 
+2729:8126 HPrgName 
+2729:812a HelpOK 
+2729:812b HelpFile 
+2729:812f imsgl 
+2729:86ac _OvrSize 
+2729:86b0 _ovrbuffer 
+2729:86c0 _8087 
+2729:86d0 _protected 
+2729:86d1 _LDT 
+2729:86d4 _default87 
+2729:86d6 _huge_flt 
+2729:86da _huge_dble 
+2729:86e2 _huge_ldble 
+2729:86ec _indefinite 
+2729:86f0 _tiny_ldble 
+2729:86fa _mathwhy 
+2729:88a4 _atexitcnt 
+2729:88a6 _ctype 
+2729:89a8 _exitbuf 
+2729:89ac _exitfopen 
+2729:89b0 _exitopen 
+2729:89b4 _streams 
+2729:8b44 _nfile 
+2729:8b46 _openfd 
+2729:8b6e _fmode 
+2729:8b70 _notUmask 
+2729:8b72 _fpstklen 
+2729:8b74 _doserrno 
+2729:8b76 _dosErrorToSV 
+2729:8bda _new_handler 
+2729:8be2 _stklen 
+2729:8c4c _wscroll 
+2729:8c4e _video 
+2729:8c5d directvideo 
+2729:8c9e _cFlag 
+2729:8c9f _cChar 
+2729:8ca0 environ 
+2729:8cb6 _monthDay 
+2729:8cd0 tzname 
+2729:8cd8 timezone 
+2729:8cdc daylight 
+2729:8cea _RealCvtVector 
+2729:8cee _ScanTodVector 
+2729:8d36 _atexittbl 
+2729:8dc4 __SignalPtr 
+3007:0000 _emu 
+1000:0000 _turboCvt 
+1000:0000 _turboCrt 
+1000:0000 _cvtfak 
+1000:0000 _setenvp__ 
+1000:000c _AHSHIFT 
+1000:0632 FISRQQ 
+1000:0e32 FICRQQ 
+1000:1000 _AHINCR 
+1000:1632 FIERQQ 
+1000:4000 FJARQQ 
+1000:5c32 FIDRQQ 
+1000:8000 FJSRQQ 
+1000:8087 _turboFloat 
+1000:8087 _floatconvert 
+1000:a23d FIWRQQ 
+1000:c000 FJCRQQ 
+1000:fe32 FIARQQ 
+2716:0020 stub_FlashOutline FlashOutline()
+2716:0025 stub_FlashLight FlashLight(COLORTYPE*)
+2716:002a stub_Wait Wait(unsigned long)
+2716:002f stub_RWDLogo RWDLogo()
+2716:0034 stub_TitleCross TitleCross()
+2716:0039 stub_APEIntro APEIntro()
+2716:003e stub_Intro Intro()
+271b:0020 stub_randomize randomize()
+271b:0025 stub_DefConfig DefConfig(unsigned char)
+271b:002a stub_LoadConfig LoadConfig()
+271b:002f stub_SaveConfig SaveConfig()
+271b:0034 stub_SetCon SetCon(unsigned char)
+271b:0039 stub_RedefKeys RedefKeys()
+271b:003e stub_Registered Registered()
+271b:0043 stub_EnterPassword EnterPassword()
+271b:0048 stub_RegCheck RegCheck()
+271b:004d stub_SetPlayer SetPlayer(PLAYERTYPE*)
+271b:0052 stub_NewPlayer NewPlayer(PLAYERTYPE*)
+271b:0057 stub_DeletePlayer DeletePlayer(PLAYERTYPE*, int)
+271b:005c stub_EditPlayer EditPlayer(PLAYERTYPE*, int)
+271b:0061 stub_InitPLog InitPLog(PLAYERTYPE*)
+271b:0066 stub_LoadPLog LoadPLog(PLAYERTYPE*)
+271b:006b stub_SavePLog SavePLog(PLAYERTYPE*)
+271b:0070 stub_Difficulty Difficulty(BSSTATUS&)
+271b:0075 stub_PromotePlayer PromotePlayer(PLAYERTYPE*)
+271b:007a stub_RoundEval RoundEval(PLAYERTYPE*, int, int, BSSTATUS)
+271b:007f stub_SetPreferences SetPreferences()
+271b:0084 stub_CRSDiffOut CRSDiffOut()
+271b:0089 stub_CustomRoundSetting CustomRoundSetting(PLAYERTYPE*, int, int)
+271b:008e stub_RandomRoundSetting RandomRoundSetting(int, int)
+271b:0093 stub_TutorialRoundSetting TutorialRoundSetting()
+271b:0098 stub_PlayRound PlayRound(unsigned char, PLAYERTYPE*, int, int)
+271b:009d stub_NextOpponent NextOpponent(PLAYERTYPE*, unsigned char*, int*, int*)
+271b:00a2 stub_GetContestants GetContestants(PLAYERTYPE*, unsigned char*, int*, int*, int*, int*)
+271b:00a7 stub_PlaySession PlaySession(PLAYERTYPE*, unsigned char*)
+271b:00ac stub_SortPLog SortPLog(PLAYERTYPE*)
+271b:00b1 stub_GameInfo GameInfo()
+271b:00b6 stub_InitTestDSPMethod InitTestDSPMethod()
+271b:00bb stub_InitTestCTVMethod InitTestCTVMethod()
+271b:00c0 stub_SoundSetup SoundSetup()
+271b:00c5 stub_Options Options()
+271b:00ca stub_MainPrg MainPrg()
+271b:00cf stub_main 

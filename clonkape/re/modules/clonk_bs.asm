@@ -1,0 +1,9990 @@
+;; ==== 1584:0009 Randomize3  ; Randomize3()
+  1584:0009  PUSH BP
+  1584:000a  MOV BP,SP
+  1584:000c  SUB SP,0x2
+  1584:000f  MOV word ptr [BP + -0x2],0x0
+  1584:0014  JMP 0x1000:586d ; -> LAB_1584_002d
+  1584:0016  PUSH 0x3
+  1584:0018  NOP
+  1584:0019  PUSH CS
+  1584:001a  CALL 0x1000:cc2d ; -> random
+  1584:001d  ADD SP,0x2
+  1584:0020  DEC AX
+  1584:0021  MOV BX,word ptr [BP + -0x2]
+  1584:0024  SHL BX,0x1
+  1584:0026  MOV word ptr [BX + 0x3e0f],AX
+  1584:002a  INC word ptr [BP + -0x2]
+  1584:002d  CMP word ptr [BP + -0x2],0x1f4
+  1584:0032  JL 0x1000:5856 ; -> LAB_1584_0016
+  1584:0034  LEAVE
+  1584:0035  RETF
+;; ==== 1584:0036 LoadSound  ; LoadSound(int, unsigned char**)
+  1584:0036  PUSH BP
+  1584:0037  MOV BP,SP
+  1584:0039  SUB SP,0x4
+  1584:003c  LES BX,[BP + 0x8]
+  1584:003f  MOV word ptr ES:[BX + 0x2],0x0
+  1584:0045  MOV word ptr ES:[BX],0x0
+  1584:004a  PUSH 0x2
+  1584:004c  PUSH SS
+  1584:004d  LEA AX,[BP + -0x2]
+  1584:0050  PUSH AX
+  1584:0051  PUSH word ptr [BP + 0x6]
+  1584:0054  CALLF 0x1000:d8f9 ; -> DOSRead
+  1584:0059  ADD SP,0x8
+  1584:005c  MOV AH,0x0
+  1584:005e  OR AX,AX
+  1584:0060  JNZ 0x1000:58a6 ; -> LAB_1584_0066
+  1584:0062  MOV AL,0x0
+  1584:0064  JMP 0x1000:5913 ; -> LAB_1584_00d3
+  1584:0066  PUSH SS
+  1584:0067  LEA AX,[BP + -0x4]
+  1584:006a  PUSH AX
+  1584:006b  MOV AX,word ptr [BP + -0x2]
+  1584:006e  SHR AX,0x4
+  1584:0071  INC AX
+  1584:0072  PUSH AX
+  1584:0073  CALLF 0x1000:2504 ; -> _dos_allocmem
+  1584:0078  ADD SP,0x6
+  1584:007b  OR AX,AX
+  1584:007d  JZ 0x1000:58c3 ; -> LAB_1584_0083
+  1584:007f  MOV AL,0x0
+  1584:0081  JMP 0x1000:5913 ; -> LAB_1584_00d3
+  1584:0083  MOV AX,word ptr [BP + -0x4]
+  1584:0086  LES BX,[BP + 0x8]
+  1584:0089  MOV word ptr ES:[BX + 0x2],AX
+  1584:008d  MOV word ptr ES:[BX],0x0
+  1584:0092  PUSH word ptr [BP + -0x2]
+  1584:0095  LES BX,[BP + 0x8]
+  1584:0098  PUSH word ptr ES:[BX + 0x2]
+  1584:009c  PUSH word ptr ES:[BX]
+  1584:009f  PUSH word ptr [BP + 0x6]
+  1584:00a2  CALLF 0x1000:d8f9 ; -> DOSRead
+  1584:00a7  ADD SP,0x8
+  1584:00aa  MOV AH,0x0
+  1584:00ac  OR AX,AX
+  1584:00ae  JNZ 0x1000:5911 ; -> LAB_1584_00d1
+  1584:00b0  LES BX,[BP + 0x8]
+  1584:00b3  PUSH word ptr ES:[BX + 0x2]
+  1584:00b7  CALLF 0x1000:13d8 ; -> _dos_freemem
+  1584:00bc  ADD SP,0x2
+  1584:00bf  LES BX,[BP + 0x8]
+  1584:00c2  MOV word ptr ES:[BX + 0x2],0x0
+  1584:00c8  MOV word ptr ES:[BX],0x0
+  1584:00cd  MOV AL,0x0
+  1584:00cf  JMP 0x1000:5913 ; -> LAB_1584_00d3
+  1584:00d1  MOV AL,0x1
+  1584:00d3  LEAVE
+  1584:00d4  RETF
+;; ==== 1584:00d5 BatSeqSoundGen  ; BatSeqSoundGen()
+  1584:00d5  PUSH BP
+  1584:00d6  MOV BP,SP
+  1584:00d8  SUB SP,0x6
+  1584:00db  MOV byte ptr [BP + -0x5],0x0
+  1584:00df  MOV AX,0x2729
+  1584:00e2  MOV ES,AX
+  1584:00e4  MOV word ptr ES:[0x8124],DS ; -> HelpIndex+2
+  1584:00e9  MOV word ptr ES:[0x8122],0x4206 ; -> HelpIndex
+  1584:00f0  PUSH SS
+  1584:00f1  LEA AX,[BP + -0x4]
+  1584:00f4  PUSH AX
+  1584:00f5  PUSH DS
+  1584:00f6  PUSH 0x421b
+  1584:00f9  CALLF 0x1000:d89d ; -> DOSOpen
+  1584:00fe  ADD SP,0x8
+  1584:0101  OR AL,AL
+  1584:0103  JZ 0x1000:5982 ; -> LAB_1584_0142
+  1584:0105  MOV word ptr [BP + -0x2],0x0
+  1584:010a  JMP 0x1000:596f ; -> LAB_1584_012f
+  1584:010c  MOV AX,word ptr [BP + -0x2]
+  1584:010f  SHL AX,0x2
+  1584:0112  ADD AX,0x3dd3
+  1584:0115  PUSH DS
+  1584:0116  PUSH AX
+  1584:0117  PUSH word ptr [BP + -0x4]
+  1584:011a  PUSH CS
+  1584:011b  CALL 0x1000:5876 ; -> LoadSound
+  1584:011e  ADD SP,0x6
+  1584:0121  OR AL,AL
+  1584:0123  JZ 0x1000:5975 ; -> LAB_1584_0135
+  1584:0125  INC byte ptr [BP + -0x5]
+  1584:0128  JMP 0x1000:596c ; -> LAB_1584_012c
+  1584:012c  INC word ptr [BP + -0x2]
+  1584:012f  CMP word ptr [BP + -0x2],0xf
+  1584:0133  JL 0x1000:594c ; -> LAB_1584_010c
+  1584:0135  PUSH word ptr [BP + -0x4]
+  1584:0138  CALLF 0x1000:d8eb ; -> DOSClose
+  1584:013d  ADD SP,0x2
+  1584:0140  JMP 0x1000:5990 ; -> LAB_1584_0150
+  1584:0142  PUSH DS
+  1584:0143  PUSH 0x4228
+  1584:0146  CALLF 0x2000:1ca3 ; -> EmMessage
+  1584:014b  ADD SP,0x4
+  1584:014e  JMP 0x1000:59c6 ; -> LAB_1584_0186
+  1584:0150  CMP byte ptr [BP + -0x5],0xf
+  1584:0154  JNC 0x1000:59c1 ; -> LAB_1584_0181
+  1584:0156  MOV AL,byte ptr [BP + -0x5]
+  1584:0159  MOV AH,0x0
+  1584:015b  MOV DX,0xf
+  1584:015e  SUB DX,AX
+  1584:0160  PUSH DX
+  1584:0161  PUSH DS
+  1584:0162  PUSH 0x424b
+  1584:0165  PUSH 0x2729
+  1584:0168  PUSH 0x4b98
+  1584:016b  CALLF 0x1000:4333 ; -> sprintf
+  1584:0170  ADD SP,0xa
+  1584:0173  PUSH 0x2729
+  1584:0176  PUSH 0x4b98
+  1584:0179  CALLF 0x2000:1ca3 ; -> EmMessage
+  1584:017e  ADD SP,0x4
+  1584:0181  MOV byte ptr [0x3dd2],0x1 ; -> SNDLoaded
+  1584:0186  LEAVE
+  1584:0187  RETF
+;; ==== 1584:0188 BatSeqSoundDeGen  ; BatSeqSoundDeGen()
+  1584:0188  PUSH BP
+  1584:0189  MOV BP,SP
+  1584:018b  SUB SP,0x2
+  1584:018e  MOV word ptr [BP + -0x2],0x0
+  1584:0193  JMP 0x1000:5a0c ; -> LAB_1584_01cc
+  1584:0195  MOV BX,word ptr [BP + -0x2]
+  1584:0198  SHL BX,0x2
+  1584:019b  MOV AX,word ptr [BX + 0x3dd3]
+  1584:019f  OR AX,word ptr [BX + 0x3dd5]
+  1584:01a3  JZ 0x1000:59f7 ; -> LAB_1584_01b7
+  1584:01a5  MOV BX,word ptr [BP + -0x2]
+  1584:01a8  SHL BX,0x2
+  1584:01ab  PUSH word ptr [BX + 0x3dd5]
+  1584:01af  CALLF 0x1000:13d8 ; -> _dos_freemem
+  1584:01b4  ADD SP,0x2
+  1584:01b7  MOV BX,word ptr [BP + -0x2]
+  1584:01ba  SHL BX,0x2
+  1584:01bd  MOV word ptr [BX + 0x3dd5],0x0
+  1584:01c3  MOV word ptr [BX + 0x3dd3],0x0
+  1584:01c9  INC word ptr [BP + -0x2]
+  1584:01cc  CMP word ptr [BP + -0x2],0xf
+  1584:01d0  JL 0x1000:59d5 ; -> LAB_1584_0195
+  1584:01d2  LEAVE
+  1584:01d3  RETF
+;; ==== 1584:01d4 BatSeqSpriteGen  ; BatSeqSpriteGen()
+  1584:01d4  PUSH BP
+  1584:01d5  MOV BP,SP
+  1584:01d7  SUB SP,0x4
+  1584:01da  MOV word ptr [BP + -0x2],0x0
+  1584:01df  JMP 0x1000:5a62 ; -> LAB_1584_0222
+  1584:01e1  PUSH 0x9
+  1584:01e3  PUSH 0x8
+  1584:01e5  MOV AX,word ptr [BP + -0x2]
+  1584:01e8  MOV BX,0x4
+  1584:01eb  CWD
+  1584:01ec  IDIV BX
+  1584:01ee  MOV DX,0x9
+  1584:01f1  IMUL DX
+  1584:01f3  PUSH AX
+  1584:01f4  MOV AX,word ptr [BP + -0x2]
+  1584:01f7  MOV BX,0x4
+  1584:01fa  CWD
+  1584:01fb  IDIV BX
+  1584:01fd  MOV BX,0x30
+  1584:0200  MOV AX,DX
+  1584:0202  IMUL BX
+  1584:0204  ADD AX,0x80
+  1584:0207  PUSH AX
+  1584:0208  PUSH 0x2
+  1584:020a  MOV AX,word ptr [BP + -0x2]
+  1584:020d  MOV DX,0x34
+  1584:0210  IMUL DX
+  1584:0212  ADD AX,0x8e1
+  1584:0215  PUSH DS
+  1584:0216  PUSH AX
+  1584:0217  CALLF 0x2000:3794 ; -> CreateASprite
+  1584:021c  ADD SP,0xe
+  1584:021f  INC word ptr [BP + -0x2]
+  1584:0222  CMP word ptr [BP + -0x2],0x58
+  1584:0226  JL 0x1000:5a21 ; -> LAB_1584_01e1
+  1584:0228  PUSH 0x9
+  1584:022a  PUSH 0x8
+  1584:022c  PUSH 0x84
+  1584:022f  PUSH 0x0
+  1584:0231  PUSH 0x2
+  1584:0233  PUSH DS
+  1584:0234  PUSH 0x1ac1
+  1584:0237  CALLF 0x2000:3794 ; -> CreateASprite
+  1584:023c  ADD SP,0xe
+  1584:023f  PUSH 0x9
+  1584:0241  PUSH 0x8
+  1584:0243  PUSH 0x8d
+  1584:0246  PUSH 0x0
+  1584:0248  PUSH 0x2
+  1584:024a  PUSH DS
+  1584:024b  PUSH 0x1b91
+  1584:024e  CALLF 0x2000:3794 ; -> CreateASprite
+  1584:0253  ADD SP,0xe
+  1584:0256  MOV word ptr [BP + -0x2],0x0
+  1584:025b  JMP 0x1000:5b8f ; -> LAB_1584_034f
+  1584:025e  PUSH 0xa
+  1584:0260  PUSH 0x8
+  1584:0262  MOV AX,word ptr [BP + -0x2]
+  1584:0265  MOV DX,0xa
+  1584:0268  IMUL DX
+  1584:026a  ADD AX,0x5c
+  1584:026d  PUSH AX
+  1584:026e  PUSH 0x0
+  1584:0270  PUSH 0x2
+  1584:0272  MOV AX,word ptr [BP + -0x2]
+  1584:0275  MOV DX,0x34
+  1584:0278  IMUL DX
+  1584:027a  ADD AX,0x1c61
+  1584:027d  PUSH DS
+  1584:027e  PUSH AX
+  1584:027f  CALLF 0x2000:3794 ; -> CreateASprite
+  1584:0284  ADD SP,0xe
+  1584:0287  PUSH 0xa
+  1584:0289  PUSH 0x10
+  1584:028b  MOV AX,word ptr [BP + -0x2]
+  1584:028e  MOV DX,0xa
+  1584:0291  IMUL DX
+  1584:0293  ADD AX,0x5c
+  1584:0296  PUSH AX
+  1584:0297  PUSH 0x70
+  1584:0299  PUSH 0x2
+  1584:029b  MOV AX,word ptr [BP + -0x2]
+  1584:029e  MOV DX,0xd
+  1584:02a1  IMUL DX
+  1584:02a3  ADD AX,0x8ad
+  1584:02a6  PUSH DS
+  1584:02a7  PUSH AX
+  1584:02a8  CALLF 0x2000:36d9 ; -> CreateBSprite
+  1584:02ad  ADD SP,0xe
+  1584:02b0  PUSH 0x4
+  1584:02b2  PUSH 0x4
+  1584:02b4  MOV AX,word ptr [BP + -0x2]
+  1584:02b7  SHL AX,0x2
+  1584:02ba  ADD AX,0x96
+  1584:02bd  PUSH AX
+  1584:02be  PUSH 0x0
+  1584:02c0  PUSH 0x2
+  1584:02c2  MOV AX,word ptr [BP + -0x2]
+  1584:02c5  MOV DX,0x34
+  1584:02c8  IMUL DX
+  1584:02ca  ADD AX,0x1d31
+  1584:02cd  PUSH DS
+  1584:02ce  PUSH AX
+  1584:02cf  CALLF 0x2000:3794 ; -> CreateASprite
+  1584:02d4  ADD SP,0xe
+  1584:02d7  PUSH 0x4
+  1584:02d9  PUSH 0x4
+  1584:02db  MOV AX,word ptr [BP + -0x2]
+  1584:02de  SHL AX,0x2
+  1584:02e1  ADD AX,0x96
+  1584:02e4  PUSH AX
+  1584:02e5  PUSH 0x20
+  1584:02e7  PUSH 0x2
+  1584:02e9  MOV AX,word ptr [BP + -0x2]
+  1584:02ec  MOV DX,0x34
+  1584:02ef  IMUL DX
+  1584:02f1  ADD AX,0x1e01
+  1584:02f4  PUSH DS
+  1584:02f5  PUSH AX
+  1584:02f6  CALLF 0x2000:3794 ; -> CreateASprite
+  1584:02fb  ADD SP,0xe
+  1584:02fe  PUSH 0x4
+  1584:0300  PUSH 0x4
+  1584:0302  MOV AX,word ptr [BP + -0x2]
+  1584:0305  SHL AX,0x2
+  1584:0308  ADD AX,0xa6
+  1584:030b  PUSH AX
+  1584:030c  PUSH 0x0
+  1584:030e  PUSH 0x2
+  1584:0310  MOV AX,word ptr [BP + -0x2]
+  1584:0313  MOV DX,0x34
+  1584:0316  IMUL DX
+  1584:0318  ADD AX,0x1ed1
+  1584:031b  PUSH DS
+  1584:031c  PUSH AX
+  1584:031d  CALLF 0x2000:3794 ; -> CreateASprite
+  1584:0322  ADD SP,0xe
+  1584:0325  PUSH 0x4
+  1584:0327  PUSH 0x4
+  1584:0329  MOV AX,word ptr [BP + -0x2]
+  1584:032c  SHL AX,0x2
+  1584:032f  ADD AX,0xa6
+  1584:0332  PUSH AX
+  1584:0333  PUSH 0x20
+  1584:0335  PUSH 0x2
+  1584:0337  MOV AX,word ptr [BP + -0x2]
+  1584:033a  MOV DX,0x34
+  1584:033d  IMUL DX
+  1584:033f  ADD AX,0x1fa1
+  1584:0342  PUSH DS
+  1584:0343  PUSH AX
+  1584:0344  CALLF 0x2000:3794 ; -> CreateASprite
+  1584:0349  ADD SP,0xe
+  1584:034c  INC word ptr [BP + -0x2]
+  1584:034f  CMP word ptr [BP + -0x2],0x4
+  1584:0353  JGE 0x1000:5b98 ; -> LAB_1584_0358
+  1584:0355  JMP 0x1000:5a9e ; -> LAB_1584_025e
+  1584:0358  MOV word ptr [BP + -0x2],0x0
+  1584:035d  JMP 0x1000:5bc6 ; -> LAB_1584_0386
+  1584:035f  PUSH 0x14
+  1584:0361  PUSH 0x10
+  1584:0363  PUSH 0x48
+  1584:0365  MOV AX,word ptr [BP + -0x2]
+  1584:0368  SHL AX,0x4
+  1584:036b  PUSH AX
+  1584:036c  PUSH 0x2
+  1584:036e  MOV AX,word ptr [BP + -0x2]
+  1584:0371  MOV DX,0xd
+  1584:0374  IMUL DX
+  1584:0376  ADD AX,0x7b6
+  1584:0379  PUSH DS
+  1584:037a  PUSH AX
+  1584:037b  CALLF 0x2000:36d9 ; -> CreateBSprite
+  1584:0380  ADD SP,0xe
+  1584:0383  INC word ptr [BP + -0x2]
+  1584:0386  CMP word ptr [BP + -0x2],0x6
+  1584:038a  JL 0x1000:5b9f ; -> LAB_1584_035f
+  1584:038c  MOV word ptr [BP + -0x4],0x0
+  1584:0391  JMP 0x1000:5c1f ; -> LAB_1584_03df
+  1584:0393  MOV word ptr [BP + -0x2],0x0
+  1584:0398  JMP 0x1000:5c16 ; -> LAB_1584_03d6
+  1584:039a  PUSH 0x10
+  1584:039c  PUSH 0x10
+  1584:039e  MOV AX,word ptr [BP + -0x4]
+  1584:03a1  SHL AX,0x4
+  1584:03a4  ADD AX,0x28
+  1584:03a7  PUSH AX
+  1584:03a8  MOV AX,word ptr [BP + -0x2]
+  1584:03ab  SHL AX,0x4
+  1584:03ae  PUSH AX
+  1584:03af  PUSH 0x2
+  1584:03b1  MOV AX,word ptr [BP + -0x4]
+  1584:03b4  MOV DX,0x4e
+  1584:03b7  IMUL DX
+  1584:03b9  PUSH AX
+  1584:03ba  MOV AX,word ptr [BP + -0x2]
+  1584:03bd  MOV DX,0xd
+  1584:03c0  IMUL DX
+  1584:03c2  POP DX
+  1584:03c3  ADD DX,AX
+  1584:03c5  ADD DX,0x804
+  1584:03c9  PUSH DS
+  1584:03ca  PUSH DX
+  1584:03cb  CALLF 0x2000:36d9 ; -> CreateBSprite
+  1584:03d0  ADD SP,0xe
+  1584:03d3  INC word ptr [BP + -0x2]
+  1584:03d6  CMP word ptr [BP + -0x2],0x6
+  1584:03da  JL 0x1000:5bda ; -> LAB_1584_039a
+  1584:03dc  INC word ptr [BP + -0x4]
+  1584:03df  CMP word ptr [BP + -0x4],0x2
+  1584:03e3  JL 0x1000:5bd3 ; -> LAB_1584_0393
+  1584:03e5  PUSH 0xa
+  1584:03e7  PUSH 0x10
+  1584:03e9  PUSH 0x14
+  1584:03eb  PUSH 0x0
+  1584:03ed  PUSH 0x2
+  1584:03ef  PUSH DS
+  1584:03f0  PUSH 0x8a0
+  1584:03f3  CALLF 0x2000:36d9 ; -> CreateBSprite
+  1584:03f8  ADD SP,0xe
+  1584:03fb  MOV word ptr [BP + -0x2],0x0
+  1584:0400  JMP 0x1000:5cc0 ; -> LAB_1584_0480
+  1584:0402  PUSH 0x6
+  1584:0404  PUSH 0xc
+  1584:0406  MOV AX,word ptr [BP + -0x2]
+  1584:0409  MOV DX,0xf
+  1584:040c  IMUL DX
+  1584:040e  ADD AX,0x5c
+  1584:0411  PUSH AX
+  1584:0412  PUSH 0x30
+  1584:0414  PUSH 0x2
+  1584:0416  MOV AX,word ptr [BP + -0x2]
+  1584:0419  MOV DX,0x9c
+  1584:041c  IMUL DX
+  1584:041e  ADD AX,0x2071
+  1584:0421  PUSH DS
+  1584:0422  PUSH AX
+  1584:0423  CALLF 0x2000:3794 ; -> CreateASprite
+  1584:0428  ADD SP,0xe
+  1584:042b  PUSH 0x7
+  1584:042d  PUSH 0xc
+  1584:042f  MOV AX,word ptr [BP + -0x2]
+  1584:0432  MOV DX,0xf
+  1584:0435  IMUL DX
+  1584:0437  ADD AX,0x62
+  1584:043a  PUSH AX
+  1584:043b  PUSH 0x30
+  1584:043d  PUSH 0x2
+  1584:043f  MOV AX,word ptr [BP + -0x2]
+  1584:0442  MOV DX,0x9c
+  1584:0445  IMUL DX
+  1584:0447  ADD AX,0x20a5
+  1584:044a  PUSH DS
+  1584:044b  PUSH AX
+  1584:044c  CALLF 0x2000:3794 ; -> CreateASprite
+  1584:0451  ADD SP,0xe
+  1584:0454  PUSH 0x2
+  1584:0456  PUSH 0x8
+  1584:0458  MOV AX,word ptr [BP + -0x2]
+  1584:045b  MOV DX,0xf
+  1584:045e  IMUL DX
+  1584:0460  ADD AX,0x69
+  1584:0463  PUSH AX
+  1584:0464  PUSH 0x30
+  1584:0466  PUSH 0x2
+  1584:0468  MOV AX,word ptr [BP + -0x2]
+  1584:046b  MOV DX,0x9c
+  1584:046e  IMUL DX
+  1584:0470  ADD AX,0x20d9
+  1584:0473  PUSH DS
+  1584:0474  PUSH AX
+  1584:0475  CALLF 0x2000:3794 ; -> CreateASprite
+  1584:047a  ADD SP,0xe
+  1584:047d  INC word ptr [BP + -0x2]
+  1584:0480  CMP word ptr [BP + -0x2],0x2
+  1584:0484  JGE 0x1000:5cc9 ; -> LAB_1584_0489
+  1584:0486  JMP 0x1000:5c42 ; -> LAB_1584_0402
+  1584:0489  MOV word ptr [BP + -0x2],0x0
+  1584:048e  JMP 0x1000:5cfc ; -> LAB_1584_04bc
+  1584:0490  PUSH 0x7
+  1584:0492  PUSH 0x8
+  1584:0494  MOV AX,word ptr [BP + -0x2]
+  1584:0497  MOV DX,0x7
+  1584:049a  IMUL DX
+  1584:049c  ADD AX,0x82
+  1584:049f  PUSH AX
+  1584:04a0  PUSH 0x40
+  1584:04a2  PUSH 0x2
+  1584:04a4  MOV AX,word ptr [BP + -0x2]
+  1584:04a7  MOV DX,0x34
+  1584:04aa  IMUL DX
+  1584:04ac  ADD AX,0x21dd
+  1584:04af  PUSH DS
+  1584:04b0  PUSH AX
+  1584:04b1  CALLF 0x2000:3794 ; -> CreateASprite
+  1584:04b6  ADD SP,0xe
+  1584:04b9  INC word ptr [BP + -0x2]
+  1584:04bc  CMP word ptr [BP + -0x2],0x9
+  1584:04c0  JL 0x1000:5cd0 ; -> LAB_1584_0490
+  1584:04c2  PUSH 0x8
+  1584:04c4  PUSH 0xc
+  1584:04c6  PUSH 0x7a
+  1584:04c8  PUSH 0x30
+  1584:04ca  PUSH 0x2
+  1584:04cc  PUSH DS
+  1584:04cd  PUSH 0x21a9
+  1584:04d0  CALLF 0x2000:3794 ; -> CreateASprite
+  1584:04d5  ADD SP,0xe
+  1584:04d8  LEAVE
+  1584:04d9  RETF
+;; ==== 1584:04da BatSeqSpriteDeGen  ; BatSeqSpriteDeGen()
+  1584:04da  PUSH BP
+  1584:04db  MOV BP,SP
+  1584:04dd  SUB SP,0x4
+  1584:04e0  MOV word ptr [BP + -0x2],0x0
+  1584:04e5  JMP 0x1000:5d3f ; -> LAB_1584_04ff
+  1584:04e7  MOV AX,word ptr [BP + -0x2]
+  1584:04ea  MOV DX,0xd
+  1584:04ed  IMUL DX
+  1584:04ef  ADD AX,0x7b6
+  1584:04f2  PUSH DS
+  1584:04f3  PUSH AX
+  1584:04f4  CALLF 0x2000:3770 ; -> DestroyBSprite
+  1584:04f9  ADD SP,0x4
+  1584:04fc  INC word ptr [BP + -0x2]
+  1584:04ff  CMP word ptr [BP + -0x2],0x6
+  1584:0503  JL 0x1000:5d27 ; -> LAB_1584_04e7
+  1584:0505  MOV word ptr [BP + -0x4],0x0
+  1584:050a  JMP 0x1000:5d81 ; -> LAB_1584_0541
+  1584:050c  MOV word ptr [BP + -0x2],0x0
+  1584:0511  JMP 0x1000:5d78 ; -> LAB_1584_0538
+  1584:0513  MOV AX,word ptr [BP + -0x4]
+  1584:0516  MOV DX,0x4e
+  1584:0519  IMUL DX
+  1584:051b  PUSH AX
+  1584:051c  MOV AX,word ptr [BP + -0x2]
+  1584:051f  MOV DX,0xd
+  1584:0522  IMUL DX
+  1584:0524  POP DX
+  1584:0525  ADD DX,AX
+  1584:0527  ADD DX,0x804
+  1584:052b  PUSH DS
+  1584:052c  PUSH DX
+  1584:052d  CALLF 0x2000:3770 ; -> DestroyBSprite
+  1584:0532  ADD SP,0x4
+  1584:0535  INC word ptr [BP + -0x2]
+  1584:0538  CMP word ptr [BP + -0x2],0x6
+  1584:053c  JL 0x1000:5d53 ; -> LAB_1584_0513
+  1584:053e  INC word ptr [BP + -0x4]
+  1584:0541  CMP word ptr [BP + -0x4],0x2
+  1584:0545  JL 0x1000:5d4c ; -> LAB_1584_050c
+  1584:0547  MOV word ptr [BP + -0x2],0x0
+  1584:054c  JMP 0x1000:5da6 ; -> LAB_1584_0566
+  1584:054e  MOV AX,word ptr [BP + -0x2]
+  1584:0551  MOV DX,0x34
+  1584:0554  IMUL DX
+  1584:0556  ADD AX,0x8e1
+  1584:0559  PUSH DS
+  1584:055a  PUSH AX
+  1584:055b  CALLF 0x2000:37f3 ; -> DestroyASprite
+  1584:0560  ADD SP,0x4
+  1584:0563  INC word ptr [BP + -0x2]
+  1584:0566  CMP word ptr [BP + -0x2],0x60
+  1584:056a  JL 0x1000:5d8e ; -> LAB_1584_054e
+  1584:056c  MOV word ptr [BP + -0x2],0x0
+  1584:0571  JMP 0x1000:5de0 ; -> LAB_1584_05a0
+  1584:0573  MOV AX,word ptr [BP + -0x2]
+  1584:0576  MOV DX,0x34
+  1584:0579  IMUL DX
+  1584:057b  ADD AX,0x1c61
+  1584:057e  PUSH DS
+  1584:057f  PUSH AX
+  1584:0580  CALLF 0x2000:37f3 ; -> DestroyASprite
+  1584:0585  ADD SP,0x4
+  1584:0588  MOV AX,word ptr [BP + -0x2]
+  1584:058b  MOV DX,0xd
+  1584:058e  IMUL DX
+  1584:0590  ADD AX,0x8ad
+  1584:0593  PUSH DS
+  1584:0594  PUSH AX
+  1584:0595  CALLF 0x2000:3770 ; -> DestroyBSprite
+  1584:059a  ADD SP,0x4
+  1584:059d  INC word ptr [BP + -0x2]
+  1584:05a0  CMP word ptr [BP + -0x2],0x4
+  1584:05a4  JL 0x1000:5db3 ; -> LAB_1584_0573
+  1584:05a6  MOV word ptr [BP + -0x2],0x0
+  1584:05ab  JMP 0x1000:5e05 ; -> LAB_1584_05c5
+  1584:05ad  MOV AX,word ptr [BP + -0x2]
+  1584:05b0  MOV DX,0x34
+  1584:05b3  IMUL DX
+  1584:05b5  ADD AX,0x1d31
+  1584:05b8  PUSH DS
+  1584:05b9  PUSH AX
+  1584:05ba  CALLF 0x2000:37f3 ; -> DestroyASprite
+  1584:05bf  ADD SP,0x4
+  1584:05c2  INC word ptr [BP + -0x2]
+  1584:05c5  CMP word ptr [BP + -0x2],0x10
+  1584:05c9  JL 0x1000:5ded ; -> LAB_1584_05ad
+  1584:05cb  MOV word ptr [BP + -0x2],0x0
+  1584:05d0  JMP 0x1000:5e2a ; -> LAB_1584_05ea
+  1584:05d2  MOV AX,word ptr [BP + -0x2]
+  1584:05d5  MOV DX,0x34
+  1584:05d8  IMUL DX
+  1584:05da  ADD AX,0x2071
+  1584:05dd  PUSH DS
+  1584:05de  PUSH AX
+  1584:05df  CALLF 0x2000:37f3 ; -> DestroyASprite
+  1584:05e4  ADD SP,0x4
+  1584:05e7  INC word ptr [BP + -0x2]
+  1584:05ea  CMP word ptr [BP + -0x2],0x7
+  1584:05ee  JL 0x1000:5e12 ; -> LAB_1584_05d2
+  1584:05f0  MOV word ptr [BP + -0x2],0x0
+  1584:05f5  JMP 0x1000:5e4f ; -> LAB_1584_060f
+  1584:05f7  MOV AX,word ptr [BP + -0x2]
+  1584:05fa  MOV DX,0x34
+  1584:05fd  IMUL DX
+  1584:05ff  ADD AX,0x21dd
+  1584:0602  PUSH DS
+  1584:0603  PUSH AX
+  1584:0604  CALLF 0x2000:37f3 ; -> DestroyASprite
+  1584:0609  ADD SP,0x4
+  1584:060c  INC word ptr [BP + -0x2]
+  1584:060f  CMP word ptr [BP + -0x2],0x9
+  1584:0613  JL 0x1000:5e37 ; -> LAB_1584_05f7
+  1584:0615  PUSH DS
+  1584:0616  PUSH 0x8a0
+  1584:0619  CALLF 0x2000:3770 ; -> DestroyBSprite
+  1584:061e  ADD SP,0x4
+  1584:0621  LEAVE
+  1584:0622  RETF
+;; ==== 1584:0623 DrawSkyBack  ; DrawSkyBack(unsigned char)
+  1584:0623  PUSH BP
+  1584:0624  MOV BP,SP
+  1584:0626  SUB SP,0x4
+  1584:0629  MOV AL,byte ptr [BP + 0x6]
+  1584:062c  PUSH AX
+  1584:062d  CALLF 0x1000:0308 ; -> LPage
+  1584:0632  ADD SP,0x2
+  1584:0635  MOV word ptr [BP + -0x2],0x14
+  1584:063a  JMP 0x1000:5e9e ; -> LAB_1584_065e
+  1584:063c  MOV word ptr [BP + -0x4],0x0
+  1584:0641  JMP 0x1000:5e94 ; -> LAB_1584_0654
+  1584:0643  PUSH word ptr [BP + -0x2]
+  1584:0646  PUSH word ptr [BP + -0x4]
+  1584:0649  NOP
+  1584:064a  PUSH CS
+  1584:064b  CALL 0x1000:cc51 ; -> DrawSkyPix
+  1584:064e  ADD SP,0x4
+  1584:0651  INC word ptr [BP + -0x4]
+  1584:0654  CMP word ptr [BP + -0x4],0x140
+  1584:0659  JL 0x1000:5e83 ; -> LAB_1584_0643
+  1584:065b  INC word ptr [BP + -0x2]
+  1584:065e  CMP word ptr [BP + -0x2],0xb4
+  1584:0663  JL 0x1000:5e7c ; -> LAB_1584_063c
+  1584:0665  LEAVE
+  1584:0666  RETF
+;; ==== 1584:0667 DrawGroundBack  ; DrawGroundBack(unsigned char, int*, int*)
+  1584:0667  PUSH BP
+  1584:0668  MOV BP,SP
+  1584:066a  SUB SP,0x14
+  1584:066d  MOV AL,byte ptr [BP + 0x6]
+  1584:0670  PUSH AX
+  1584:0671  CALLF 0x1000:0308 ; -> LPage
+  1584:0676  ADD SP,0x2
+  1584:0679  PUSH 0x2
+  1584:067b  NOP
+  1584:067c  PUSH CS
+  1584:067d  CALL 0x1000:cc2d ; -> random
+  1584:0680  ADD SP,0x2
+  1584:0683  MOV byte ptr [BP + -0x11],AL
+  1584:0686  PUSH 0x64
+  1584:0688  NOP
+  1584:0689  PUSH CS
+  1584:068a  CALL 0x1000:cc2d ; -> random
+  1584:068d  ADD SP,0x2
+  1584:0690  ADD AX,0x1e
+  1584:0693  MOV word ptr [BP + -0x14],AX
+  1584:0696  INT 0x3b
+  1584:0698  INC SI
+  1584:0699  IN AL,DX
+  1584:069a  INT 0x35
+  1584:069c  POP SI
+  1584:069d  HLT
+;; ==== 1584:08e6 TitleBars  ; TitleBars(unsigned char)
+  1584:08e6  PUSH BP
+  1584:08e7  MOV BP,SP
+  1584:08e9  SUB SP,0x4
+  1584:08ec  MOV AL,byte ptr [BP + 0x6]
+  1584:08ef  PUSH AX
+  1584:08f0  CALLF 0x1000:0308 ; -> LPage
+  1584:08f5  ADD SP,0x2
+  1584:08f8  LES BX,[0x378e] ; -> DAT_2729_378e
+  1584:08fc  CMP byte ptr ES:[BX],0x0
+  1584:0900  JNZ 0x1000:6145 ; -> LAB_1584_0905
+  1584:0902  JMP 0x1000:6292 ; -> LAB_1584_0a52
+  1584:0905  PUSH 0x0
+  1584:0907  PUSH 0x0
+  1584:0909  MOV AL,[0x3796] ; -> DAT_2729_3796
+  1584:090c  SHL AL,0x2
+  1584:090f  ADD AL,0xe3
+  1584:0911  PUSH AX
+  1584:0912  PUSH 0x1
+  1584:0914  PUSH 0x1
+  1584:0916  PUSH word ptr [0x3790] ; -> DAT_2729_378e+2
+  1584:091a  PUSH word ptr [0x378e] ; -> DAT_2729_378e
+  1584:091e  CALLF 0x1000:e52f ; -> SOutS
+  1584:0923  ADD SP,0xe
+  1584:0926  PUSH 0x0
+  1584:0928  PUSH 0x0
+  1584:092a  PUSH 0xf
+  1584:092c  PUSH 0x8
+  1584:092e  PUSH 0x1
+  1584:0930  PUSH DS
+  1584:0931  PUSH 0x4295
+  1584:0934  CALLF 0x1000:e52f ; -> SOutS
+  1584:0939  ADD SP,0xe
+  1584:093c  PUSH 0x0
+  1584:093e  PUSH 0x12
+  1584:0940  PUSH 0x64
+  1584:0942  PUSH 0xe
+  1584:0944  PUSH 0x1
+  1584:0946  CALLF 0x1000:e022 ; -> DBox
+  1584:094b  ADD SP,0xa
+  1584:094e  CMP word ptr [0x3798],0x0 ; -> DAT_2729_3798
+  1584:0953  JLE 0x1000:61c0 ; -> LAB_1584_0980
+  1584:0955  MOV AX,0x2729
+  1584:0958  MOV ES,AX
+  1584:095a  MOV AL,ES:[0x6424] ; -> CRD
+  1584:095e  PUSH AX
+  1584:095f  PUSH 0x11
+  1584:0961  PUSH 0x0
+  1584:0963  PUSH 0x63
+  1584:0965  MOV AX,[0x3798] ; -> DAT_2729_3798
+  1584:0968  CWD
+  1584:0969  PUSH DX
+  1584:096a  PUSH AX
+  1584:096b  CALLF 0x1000:d3ee ; -> Min
+  1584:0970  ADD SP,0x8
+  1584:0973  PUSH AX
+  1584:0974  PUSH 0xf
+  1584:0976  PUSH 0x2
+  1584:0978  CALLF 0x1000:e022 ; -> DBox
+  1584:097d  ADD SP,0xa
+  1584:0980  PUSH 0x0
+  1584:0982  PUSH 0xbb
+  1584:0985  PUSH 0xb
+  1584:0987  PUSH 0xb5
+  1584:098a  PUSH 0x1
+  1584:098c  CALLF 0x1000:e022 ; -> DBox
+  1584:0991  ADD SP,0xa
+  1584:0994  PUSH 0x0
+  1584:0996  PUSH 0x0
+  1584:0998  PUSH 0xf
+  1584:099a  PUSH 0xb6
+  1584:099d  PUSH 0xe
+  1584:099f  PUSH DS
+  1584:09a0  PUSH 0x429d
+  1584:09a3  CALLF 0x1000:e52f ; -> SOutS
+  1584:09a8  ADD SP,0xe
+  1584:09ab  PUSH word ptr [0x379c] ; -> DAT_2729_379c
+  1584:09af  PUSH DS
+  1584:09b0  PUSH 0x42a4
+  1584:09b3  PUSH 0x2729
+  1584:09b6  PUSH 0x4b98
+  1584:09b9  CALLF 0x1000:4333 ; -> sprintf
+  1584:09be  ADD SP,0xa
+  1584:09c1  PUSH 0x0
+  1584:09c3  PUSH -0x1
+  1584:09c5  PUSH 0xf
+  1584:09c7  PUSH 0xb6
+  1584:09ca  PUSH 0x3
+  1584:09cc  PUSH 0x2729
+  1584:09cf  PUSH 0x4b98
+  1584:09d2  CALLF 0x1000:e49d ; -> SOut
+  1584:09d7  ADD SP,0xe
+  1584:09da  PUSH 0x0
+  1584:09dc  PUSH 0x4
+  1584:09de  PUSH 0x4
+  1584:09e0  PUSH 0x9
+  1584:09e2  PUSH 0x1f
+  1584:09e4  MOV AL,byte ptr [BP + 0x6]
+  1584:09e7  PUSH AX
+  1584:09e8  PUSH 0x9
+  1584:09ea  PUSH 0x24
+  1584:09ec  MOV AL,byte ptr [BP + 0x6]
+  1584:09ef  PUSH AX
+  1584:09f0  CALLF 0x2000:3317 ; -> RWCopy
+  1584:09f5  ADD SP,0x12
+  1584:09f8  MOV AX,0x2729
+  1584:09fb  MOV ES,AX
+  1584:09fd  CMP byte ptr ES:[0x4b95],0x0 ; -> DAT_2729_4b95
+  1584:0a03  JZ 0x1000:6292 ; -> LAB_1584_0a52
+  1584:0a05  CMP word ptr [0x23c1],-0x1 ; -> DAT_2729_23c1
+  1584:0a0a  JLE 0x1000:6292 ; -> LAB_1584_0a52
+  1584:0a0c  MOV AX,[0x23c1] ; -> DAT_2729_23c1
+  1584:0a0f  MOV word ptr [BP + -0x2],AX
+  1584:0a12  MOV word ptr [BP + -0x4],0x0
+  1584:0a17  CMP word ptr [BP + -0x2],0x2
+  1584:0a1b  JLE 0x1000:626b ; -> LAB_1584_0a2b
+  1584:0a1d  MOV AX,word ptr [BP + -0x2]
+  1584:0a20  ADD AX,0xfffd
+  1584:0a23  MOV word ptr [BP + -0x4],AX
+  1584:0a26  MOV word ptr [BP + -0x2],0x3
+  1584:0a2b  PUSH 0x9
+  1584:0a2d  PUSH 0x1f
+  1584:0a2f  MOV AL,byte ptr [BP + 0x6]
+  1584:0a32  PUSH AX
+  1584:0a33  MOV AX,word ptr [BP + -0x2]
+  1584:0a36  SHL AX,0x2
+  1584:0a39  PUSH AX
+  1584:0a3a  MOV AX,word ptr [BP + -0x4]
+  1584:0a3d  POP DX
+  1584:0a3e  ADD AX,DX
+  1584:0a40  MOV DX,0x34
+  1584:0a43  IMUL DX
+  1584:0a45  ADD AX,0x1d31
+  1584:0a48  PUSH DS
+  1584:0a49  PUSH AX
+  1584:0a4a  CALLF 0x2000:381a ; -> ASprite
+  1584:0a4f  ADD SP,0xa
+  1584:0a52  LES BX,[0x3792] ; -> DAT_2729_3792
+  1584:0a56  CMP byte ptr ES:[BX],0x0
+  1584:0a5a  JNZ 0x1000:629f ; -> LAB_1584_0a5f
+  1584:0a5c  JMP 0x1000:63fb ; -> LAB_1584_0bbb
+  1584:0a5f  PUSH 0x2
+  1584:0a61  PUSH 0x0
+  1584:0a63  MOV AL,[0x3797] ; -> DAT_2729_3797
+  1584:0a66  SHL AL,0x2
+  1584:0a69  ADD AL,0xe3
+  1584:0a6b  PUSH AX
+  1584:0a6c  PUSH 0x1
+  1584:0a6e  PUSH 0x13e
+  1584:0a71  PUSH word ptr [0x3794] ; -> DAT_2729_3792+2
+  1584:0a75  PUSH word ptr [0x3792] ; -> DAT_2729_3792
+  1584:0a79  CALLF 0x1000:e52f ; -> SOutS
+  1584:0a7e  ADD SP,0xe
+  1584:0a81  PUSH 0x2
+  1584:0a83  PUSH 0x0
+  1584:0a85  PUSH 0xf
+  1584:0a87  PUSH 0x8
+  1584:0a89  PUSH 0x13e
+  1584:0a8c  PUSH DS
+  1584:0a8d  PUSH 0x42a9
+  1584:0a90  CALLF 0x1000:e52f ; -> SOutS
+  1584:0a95  ADD SP,0xe
+  1584:0a98  PUSH 0x0
+  1584:0a9a  PUSH 0x12
+  1584:0a9c  PUSH 0x13e
+  1584:0a9f  PUSH 0xe
+  1584:0aa1  PUSH 0xdb
+  1584:0aa4  CALLF 0x1000:e022 ; -> DBox
+  1584:0aa9  ADD SP,0xa
+  1584:0aac  CMP word ptr [0x379a],0x0 ; -> DAT_2729_379a
+  1584:0ab1  JLE 0x1000:6322 ; -> LAB_1584_0ae2
+  1584:0ab3  MOV AX,0x2729
+  1584:0ab6  MOV ES,AX
+  1584:0ab8  MOV AL,ES:[0x6424] ; -> CRD
+  1584:0abc  PUSH AX
+  1584:0abd  PUSH 0x11
+  1584:0abf  PUSH 0x0
+  1584:0ac1  PUSH 0x63
+  1584:0ac3  MOV AX,[0x379a] ; -> DAT_2729_379a
+  1584:0ac6  CWD
+  1584:0ac7  PUSH DX
+  1584:0ac8  PUSH AX
+  1584:0ac9  CALLF 0x1000:d3ee ; -> Min
+  1584:0ace  ADD SP,0x8
+  1584:0ad1  ADD AX,0xda
+  1584:0ad4  PUSH AX
+  1584:0ad5  PUSH 0xf
+  1584:0ad7  PUSH 0xdc
+  1584:0ada  CALLF 0x1000:e022 ; -> DBox
+  1584:0adf  ADD SP,0xa
+  1584:0ae2  PUSH 0x0
+  1584:0ae4  PUSH 0xbb
+  1584:0ae7  PUSH 0x13e
+  1584:0aea  PUSH 0xb5
+  1584:0aed  PUSH 0x134
+  1584:0af0  CALLF 0x1000:e022 ; -> DBox
+  1584:0af5  ADD SP,0xa
+  1584:0af8  PUSH 0x2
+  1584:0afa  PUSH 0x0
+  1584:0afc  PUSH 0xf
+  1584:0afe  PUSH 0xb6
+  1584:0b01  PUSH 0x130
+  1584:0b04  PUSH DS
+  1584:0b05  PUSH 0x42b1
+  1584:0b08  CALLF 0x1000:e52f ; -> SOutS
+  1584:0b0d  ADD SP,0xe
+  1584:0b10  PUSH word ptr [0x379e] ; -> DAT_2729_379e
+  1584:0b14  PUSH DS
+  1584:0b15  PUSH 0x42b8
+  1584:0b18  PUSH 0x2729
+  1584:0b1b  PUSH 0x4b98
+  1584:0b1e  CALLF 0x1000:4333 ; -> sprintf
+  1584:0b23  ADD SP,0xa
+  1584:0b26  PUSH 0x0
+  1584:0b28  PUSH -0x1
+  1584:0b2a  PUSH 0xf
+  1584:0b2c  PUSH 0xb6
+  1584:0b2f  PUSH 0x136
+  1584:0b32  PUSH 0x2729
+  1584:0b35  PUSH 0x4b98
+  1584:0b38  CALLF 0x1000:e49d ; -> SOut
+  1584:0b3d  ADD SP,0xe
+  1584:0b40  PUSH 0x0
+  1584:0b42  PUSH 0x4
+  1584:0b44  PUSH 0x4
+  1584:0b46  PUSH 0x9
+  1584:0b48  PUSH 0x11d
+  1584:0b4b  MOV AL,byte ptr [BP + 0x6]
+  1584:0b4e  PUSH AX
+  1584:0b4f  PUSH 0x9
+  1584:0b51  PUSH 0x113
+  1584:0b54  MOV AL,byte ptr [BP + 0x6]
+  1584:0b57  PUSH AX
+  1584:0b58  CALLF 0x2000:3317 ; -> RWCopy
+  1584:0b5d  ADD SP,0x12
+  1584:0b60  MOV AX,0x2729
+  1584:0b63  MOV ES,AX
+  1584:0b65  CMP byte ptr ES:[0x4b95],0x0 ; -> DAT_2729_4b95
+  1584:0b6b  JZ 0x1000:63fb ; -> LAB_1584_0bbb
+  1584:0b6d  CMP word ptr [0x2550],-0x1 ; -> DAT_2729_2550
+  1584:0b72  JLE 0x1000:63fb ; -> LAB_1584_0bbb
+  1584:0b74  MOV AX,[0x2550] ; -> DAT_2729_2550
+  1584:0b77  MOV word ptr [BP + -0x2],AX
+  1584:0b7a  MOV word ptr [BP + -0x4],0x0
+  1584:0b7f  CMP word ptr [BP + -0x2],0x2
+  1584:0b83  JLE 0x1000:63d3 ; -> LAB_1584_0b93
+  1584:0b85  MOV AX,word ptr [BP + -0x2]
+  1584:0b88  ADD AX,0xfffd
+  1584:0b8b  MOV word ptr [BP + -0x4],AX
+  1584:0b8e  MOV word ptr [BP + -0x2],0x3
+  1584:0b93  PUSH 0x9
+  1584:0b95  PUSH 0x11d
+  1584:0b98  MOV AL,byte ptr [BP + 0x6]
+  1584:0b9b  PUSH AX
+  1584:0b9c  MOV AX,word ptr [BP + -0x2]
+  1584:0b9f  SHL AX,0x2
+  1584:0ba2  PUSH AX
+  1584:0ba3  MOV AX,word ptr [BP + -0x4]
+  1584:0ba6  POP DX
+  1584:0ba7  ADD AX,DX
+  1584:0ba9  MOV DX,0x34
+  1584:0bac  IMUL DX
+  1584:0bae  ADD AX,0x1d31
+  1584:0bb1  PUSH DS
+  1584:0bb2  PUSH AX
+  1584:0bb3  CALLF 0x2000:381a ; -> ASprite
+  1584:0bb8  ADD SP,0xa
+  1584:0bbb  PUSH 0x0
+  1584:0bbd  PUSH 0xbb
+  1584:0bc0  PUSH 0xb4
+  1584:0bc3  PUSH 0xb5
+  1584:0bc6  PUSH 0x8b
+  1584:0bc9  CALLF 0x1000:df91 ; -> DFrame
+  1584:0bce  ADD SP,0xa
+  1584:0bd1  PUSH 0x0
+  1584:0bd3  PUSH 0xbb
+  1584:0bd6  PUSH 0xb4
+  1584:0bd9  PUSH 0xb5
+  1584:0bdc  PUSH 0x8c
+  1584:0bdf  CALLF 0x1000:df91 ; -> DFrame
+  1584:0be4  ADD SP,0xa
+  1584:0be7  MOV AL,[0x3788] ; -> BSA
+  1584:0bea  MOV AH,0x0
+  1584:0bec  SHL AX,0x2
+  1584:0bef  MOV DX,0x2729
+  1584:0bf2  MOV BX,AX
+  1584:0bf4  MOV ES,DX
+  1584:0bf6  PUSH word ptr ES:[BX + 0x4592]
+  1584:0bfb  PUSH word ptr ES:[BX + 0x4590]
+  1584:0c00  PUSH word ptr [0x378a] ; -> DAT_2729_378a
+  1584:0c04  PUSH DS
+  1584:0c05  PUSH 0x42bd
+  1584:0c08  PUSH 0x2729
+  1584:0c0b  PUSH 0x4b98
+  1584:0c0e  CALLF 0x1000:4333 ; -> sprintf
+  1584:0c13  ADD SP,0xe
+  1584:0c16  PUSH 0x1
+  1584:0c18  PUSH 0x0
+  1584:0c1a  PUSH 0xf
+  1584:0c1c  PUSH 0xbf
+  1584:0c1f  PUSH 0xa0
+  1584:0c22  PUSH 0x2729
+  1584:0c25  PUSH 0x4b98
+  1584:0c28  CALLF 0x1000:e52f ; -> SOutS
+  1584:0c2d  ADD SP,0xe
+  1584:0c30  LEAVE
+  1584:0c31  RETF
+;; ==== 1584:0c32 CreateBack  ; CreateBack(unsigned char)
+  1584:0c32  PUSH BP
+  1584:0c33  MOV BP,SP
+  1584:0c35  SUB SP,0x300
+  1584:0c39  PUSH DS
+  1584:0c3a  PUSH 0x42d7
+  1584:0c3d  PUSH SS
+  1584:0c3e  LEA AX,[BP + 0xfd00]
+  1584:0c42  PUSH AX
+  1584:0c43  PUSH 0x0
+  1584:0c45  PUSH 0x0
+  1584:0c47  PUSH 0x0
+  1584:0c49  PUSH 0x0
+  1584:0c4b  PUSH 0x0
+  1584:0c4d  PUSH 0x0
+  1584:0c4f  MOV AL,byte ptr [BP + 0x6]
+  1584:0c52  PUSH AX
+  1584:0c53  PUSH DS
+  1584:0c54  PUSH 0x42ca
+  1584:0c57  CALLF 0x1000:51ce ; -> LoadAGC2PageOld
+  1584:0c5c  ADD SP,0x1a
+  1584:0c5f  OR AL,AL
+  1584:0c61  JZ 0x1000:64a8 ; -> LAB_1584_0c68
+  1584:0c63  MOV AL,0x0
+  1584:0c65  JMP 0x1000:655f ; -> LAB_1584_0d1f
+  1584:0c68  PUSH 0x14
+  1584:0c6a  PUSH 0x50
+  1584:0c6c  PUSH 0xb4
+  1584:0c6f  PUSH 0x0
+  1584:0c71  PUSH 0x3
+  1584:0c73  PUSH 0x14
+  1584:0c75  PUSH 0x0
+  1584:0c77  PUSH 0x3
+  1584:0c79  CALLF 0x1000:041f ; -> B4Move
+  1584:0c7e  ADD SP,0x10
+  1584:0c81  MOV AL,byte ptr [BP + 0x6]
+  1584:0c84  PUSH AX
+  1584:0c85  PUSH CS
+  1584:0c86  CALL 0x1000:5e63 ; -> DrawSkyBack
+  1584:0c89  ADD SP,0x2
+  1584:0c8c  MOV AL,byte ptr [BP + 0x6]
+  1584:0c8f  PUSH AX
+  1584:0c90  PUSH CS
+  1584:0c91  CALL 0x1000:6126 ; -> TitleBars
+  1584:0c94  ADD SP,0x2
+  1584:0c97  PUSH DS
+  1584:0c98  PUSH 0x37a6
+  1584:0c9b  PUSH DS
+  1584:0c9c  PUSH 0x37a4
+  1584:0c9f  MOV AL,byte ptr [BP + 0x6]
+  1584:0ca2  PUSH AX
+  1584:0ca3  PUSH CS
+  1584:0ca4  CALL 0x1000:5ea7 ; -> DrawGroundBack
+  1584:0ca7  ADD SP,0xa
+  1584:0caa  LES BX,[0x378e] ; -> DAT_2729_378e
+  1584:0cae  CMP byte ptr ES:[BX],0x0
+  1584:0cb2  JZ 0x1000:6523 ; -> LAB_1584_0ce3
+  1584:0cb4  CMP byte ptr [0x37c8],0x0 ; -> DAT_2729_37c8
+  1584:0cb9  JZ 0x1000:6523 ; -> LAB_1584_0ce3
+  1584:0cbb  PUSH 0x14
+  1584:0cbd  PUSH 0x14
+  1584:0cbf  PUSH word ptr [0x37a4] ; -> DAT_2729_37a4
+  1584:0cc3  PUSH 0x0
+  1584:0cc5  MOV AL,byte ptr [BP + 0x6]
+  1584:0cc8  PUSH AX
+  1584:0cc9  PUSH 0x0
+  1584:0ccb  MOV AL,[0x37c8] ; -> DAT_2729_37c8
+  1584:0cce  MOV AH,0x0
+  1584:0cd0  MOV DX,0x14
+  1584:0cd3  IMUL DX
+  1584:0cd5  ADD AX,0xffec
+  1584:0cd8  PUSH AX
+  1584:0cd9  PUSH 0x2
+  1584:0cdb  CALLF 0x2000:35b0 ; -> TBMove
+  1584:0ce0  ADD SP,0x10
+  1584:0ce3  LES BX,[0x3792] ; -> DAT_2729_3792
+  1584:0ce7  CMP byte ptr ES:[BX],0x0
+  1584:0ceb  JZ 0x1000:655d ; -> LAB_1584_0d1d
+  1584:0ced  CMP byte ptr [0x37c9],0x0 ; -> DAT_2729_37c9
+  1584:0cf2  JZ 0x1000:655d ; -> LAB_1584_0d1d
+  1584:0cf4  PUSH 0x14
+  1584:0cf6  PUSH 0x14
+  1584:0cf8  PUSH word ptr [0x37a6] ; -> DAT_2729_37a6
+  1584:0cfc  PUSH 0x12c
+  1584:0cff  MOV AL,byte ptr [BP + 0x6]
+  1584:0d02  PUSH AX
+  1584:0d03  PUSH 0x0
+  1584:0d05  MOV AL,[0x37c9] ; -> DAT_2729_37c9
+  1584:0d08  MOV AH,0x0
+  1584:0d0a  MOV DX,0x14
+  1584:0d0d  IMUL DX
+  1584:0d0f  ADD AX,0xffec
+  1584:0d12  PUSH AX
+  1584:0d13  PUSH 0x2
+  1584:0d15  CALLF 0x2000:35b0 ; -> TBMove
+  1584:0d1a  ADD SP,0x10
+  1584:0d1d  MOV AL,0x1
+  1584:0d1f  LEAVE
+  1584:0d20  RETF
+;; ==== 1584:0d21 TimeSpeed  ; TimeSpeed(unsigned int, unsigned char)
+  1584:0d21  PUSH BP
+  1584:0d22  MOV BP,SP
+  1584:0d24  MOV AL,byte ptr [BP + 0x8]
+  1584:0d27  MOV AH,0x0
+  1584:0d29  PUSH AX
+  1584:0d2a  PUSH 0x0
+  1584:0d2c  PUSH 0x3b
+  1584:0d2e  PUSH 0x0
+  1584:0d30  PUSH 0x0
+  1584:0d32  MOV AX,word ptr [BP + 0x6]
+  1584:0d35  MOV BX,0x3c
+  1584:0d38  XOR DX,DX
+  1584:0d3a  DIV BX
+  1584:0d3c  PUSH 0x0
+  1584:0d3e  PUSH DX
+  1584:0d3f  CALLF 0x1000:d357 ; -> BoundBy
+  1584:0d44  ADD SP,0xc
+  1584:0d47  PUSH DX
+  1584:0d48  PUSH AX
+  1584:0d49  PUSH 0x0
+  1584:0d4b  PUSH 0x3b
+  1584:0d4d  PUSH 0x0
+  1584:0d4f  PUSH 0x0
+  1584:0d51  MOV AX,word ptr [BP + 0x6]
+  1584:0d54  MOV BX,0x3c
+  1584:0d57  XOR DX,DX
+  1584:0d59  DIV BX
+  1584:0d5b  PUSH 0x0
+  1584:0d5d  PUSH AX
+  1584:0d5e  CALLF 0x1000:d357 ; -> BoundBy
+  1584:0d63  ADD SP,0xc
+  1584:0d66  PUSH DX
+  1584:0d67  PUSH AX
+  1584:0d68  PUSH DS
+  1584:0d69  PUSH 0x42e7
+  1584:0d6c  PUSH 0x2729
+  1584:0d6f  PUSH 0x4b98
+  1584:0d72  CALLF 0x1000:4333 ; -> sprintf
+  1584:0d77  ADD SP,0x12
+  1584:0d7a  PUSH 0x3
+  1584:0d7c  CALLF 0x1000:0308 ; -> LPage
+  1584:0d81  ADD SP,0x2
+  1584:0d84  PUSH 0x1
+  1584:0d86  PUSH 0x0
+  1584:0d88  PUSH 0xf
+  1584:0d8a  PUSH 0xb6
+  1584:0d8d  PUSH 0xa1
+  1584:0d90  PUSH 0x2729
+  1584:0d93  PUSH 0x4b98
+  1584:0d96  CALLF 0x1000:e49d ; -> SOut
+  1584:0d9b  ADD SP,0xe
+  1584:0d9e  CMP word ptr [0x3dcc],0xf ; -> FPS
+  1584:0da3  JGE 0x1000:65ec ; -> LAB_1584_0dac
+  1584:0da5  MOV byte ptr [0x3dce],0x1 ; -> LowFPS
+  1584:0daa  JMP 0x1000:65f1 ; -> LAB_1584_0db1
+  1584:0dac  MOV byte ptr [0x3dce],0x0 ; -> LowFPS
+  1584:0db1  POP BP
+  1584:0db2  RETF
+;; ==== 1584:0db3 InitPXS  ; InitPXS()
+  1584:0db3  PUSH BP
+  1584:0db4  MOV BP,SP
+  1584:0db6  SUB SP,0x2
+  1584:0db9  MOV word ptr [BP + -0x2],0x1
+  1584:0dbe  JMP 0x1000:6615 ; -> LAB_1584_0dd5
+  1584:0dc0  MOV BX,word ptr [BP + -0x2]
+  1584:0dc3  SHL BX,0x2
+  1584:0dc6  MOV word ptr [BX + 0x204],0x0 ; -> LAB_2729_0207+1
+  1584:0dcc  MOV word ptr [BX + 0x202],0x0 ; -> LAB_2729_0205+1
+  1584:0dd2  INC word ptr [BP + -0x2]
+  1584:0dd5  CMP word ptr [BP + -0x2],0xf
+  1584:0dd9  JL 0x1000:6600 ; -> LAB_1584_0dc0
+  1584:0ddb  MOV word ptr [0x204],DS ; -> LAB_2729_0203+1
+  1584:0ddf  MOV word ptr [0x202],0x23e ; -> PXSChunk
+  1584:0de5  MOV word ptr [BP + -0x2],0x0
+  1584:0dea  JMP 0x1000:6641 ; -> LAB_1584_0e01
+  1584:0dec  MOV AX,word ptr [BP + -0x2]
+  1584:0def  MOV DX,0x7
+  1584:0df2  IMUL DX
+  1584:0df4  LES BX,[0x202] ; -> PXSChunk
+  1584:0df8  ADD BX,AX
+  1584:0dfa  MOV byte ptr ES:[BX],0x0
+  1584:0dfe  INC word ptr [BP + -0x2]
+  1584:0e01  CMP word ptr [BP + -0x2],0xc8
+  1584:0e06  JL 0x1000:662c ; -> LAB_1584_0dec
+  1584:0e08  LEAVE
+  1584:0e09  RETF
+;; ==== 1584:0e0a DeInitPXS  ; DeInitPXS()
+  1584:0e0a  PUSH BP
+  1584:0e0b  MOV BP,SP
+  1584:0e0d  SUB SP,0x2
+  1584:0e10  MOV word ptr [BP + -0x2],0x1
+  1584:0e15  JMP 0x1000:667d ; -> LAB_1584_0e3d
+  1584:0e17  MOV BX,word ptr [BP + -0x2]
+  1584:0e1a  SHL BX,0x2
+  1584:0e1d  MOV AX,word ptr [BX + 0x202] ; -> LAB_2729_0205+1
+  1584:0e21  OR AX,word ptr [BX + 0x204] ; -> LAB_2729_0207+1
+  1584:0e25  JZ 0x1000:667a ; -> LAB_1584_0e3a
+  1584:0e27  MOV AX,word ptr [BP + -0x2]
+  1584:0e2a  SHL AX,0x2
+  1584:0e2d  ADD AX,0x202
+  1584:0e30  PUSH DS
+  1584:0e31  PUSH AX
+  1584:0e32  CALLF 0x1000:d87d ; -> DOSFreemem
+  1584:0e37  ADD SP,0x4
+  1584:0e3a  INC word ptr [BP + -0x2]
+  1584:0e3d  CMP word ptr [BP + -0x2],0xf
+  1584:0e41  JL 0x1000:6657 ; -> LAB_1584_0e17
+  1584:0e43  LEAVE
+  1584:0e44  RETF
+;; ==== 1584:0e45 ChunkMsg  ; ChunkMsg()
+  1584:0e45  PUSH BP
+  1584:0e46  MOV BP,SP
+  1584:0e48  SUB SP,0x2
+  1584:0e4b  MOV word ptr [BP + -0x2],0x0
+  1584:0e50  JMP 0x1000:66b8 ; -> LAB_1584_0e78
+  1584:0e52  MOV BX,word ptr [BP + -0x2]
+  1584:0e55  SHL BX,0x2
+  1584:0e58  MOV AX,word ptr [BX + 0x202]
+  1584:0e5c  OR AX,word ptr [BX + 0x204]
+  1584:0e60  JZ 0x1000:66a6 ; -> LAB_1584_0e66
+  1584:0e62  MOV AL,0x41
+  1584:0e64  JMP 0x1000:66a8 ; -> LAB_1584_0e68
+  1584:0e66  MOV AL,0x5f
+  1584:0e68  MOV DX,0x2729
+  1584:0e6b  MOV BX,word ptr [BP + -0x2]
+  1584:0e6e  MOV ES,DX
+  1584:0e70  MOV byte ptr ES:[BX + 0x4b98],AL
+  1584:0e75  INC word ptr [BP + -0x2]
+  1584:0e78  CMP word ptr [BP + -0x2],0xf
+  1584:0e7c  JL 0x1000:6692 ; -> LAB_1584_0e52
+  1584:0e7e  MOV AX,0x2729
+  1584:0e81  MOV ES,AX
+  1584:0e83  MOV byte ptr ES:[0x4ba7],0x0 ; -> DAT_2729_4ba7
+  1584:0e89  PUSH 0x0
+  1584:0e8b  PUSH 0x0
+  1584:0e8d  PUSH 0xf
+  1584:0e8f  PUSH 0xc2
+  1584:0e92  PUSH 0xbe
+  1584:0e95  PUSH 0x2729
+  1584:0e98  PUSH 0x4b98
+  1584:0e9b  CALLF 0x1000:e49d ; -> SOut
+  1584:0ea0  ADD SP,0xe
+  1584:0ea3  LEAVE
+  1584:0ea4  RETF
+;; ==== 1584:0ea5 PXSOut  ; PXSOut(unsigned char, int, int, int)
+  1584:0ea5  PUSH BP
+  1584:0ea6  MOV BP,SP
+  1584:0ea8  SUB SP,0x8
+  1584:0eab  CMP byte ptr [BP + 0x6],0x2
+  1584:0eaf  JNZ 0x1000:6703 ; -> LAB_1584_0ec3
+  1584:0eb1  MOV AX,0x2729
+  1584:0eb4  MOV ES,AX
+  1584:0eb6  MOV AL,ES:[0x4b94] ; -> DAT_2729_4b94
+  1584:0eba  MOV AH,0x0
+  1584:0ebc  OR AX,AX
+  1584:0ebe  JNZ 0x1000:6703 ; -> LAB_1584_0ec3
+  1584:0ec0  JMP 0x1000:67db ; -> LAB_1584_0f9b
+  1584:0ec3  MOV word ptr [BP + -0x2],0x0
+  1584:0ec8  JMP 0x1000:67d2 ; -> LAB_1584_0f92
+  1584:0ecb  MOV BX,word ptr [BP + -0x2]
+  1584:0ece  SHL BX,0x2
+  1584:0ed1  MOV AX,word ptr [BX + 0x202]
+  1584:0ed5  OR AX,word ptr [BX + 0x204]
+  1584:0ed9  JNZ 0x1000:6771 ; -> LAB_1584_0f31
+  1584:0edb  PUSH 0x0
+  1584:0edd  PUSH 0x578
+  1584:0ee0  MOV AX,word ptr [BP + -0x2]
+  1584:0ee3  SHL AX,0x2
+  1584:0ee6  ADD AX,0x202
+  1584:0ee9  PUSH DS
+  1584:0eea  PUSH AX
+  1584:0eeb  CALLF 0x1000:d832 ; -> DOSAllocmem
+  1584:0ef0  ADD SP,0x8
+  1584:0ef3  MOV AH,0x0
+  1584:0ef5  OR AX,AX
+  1584:0ef7  JNZ 0x1000:6741 ; -> LAB_1584_0f01
+  1584:0ef9  MOV byte ptr [0x3dcf],0x1 ; -> LowMem
+  1584:0efe  JMP 0x1000:67db ; -> LAB_1584_0f9b
+  1584:0f01  MOV word ptr [BP + -0x4],0x0
+  1584:0f06  MOV BX,word ptr [BP + -0x2]
+  1584:0f09  SHL BX,0x2
+  1584:0f0c  MOV AX,word ptr [BX + 0x204]
+  1584:0f10  MOV DX,word ptr [BX + 0x202]
+  1584:0f14  MOV word ptr [BP + -0x6],AX
+  1584:0f17  MOV word ptr [BP + -0x8],DX
+  1584:0f1a  JMP 0x1000:676a ; -> LAB_1584_0f2a
+  1584:0f1c  LES BX,[BP + -0x8]
+  1584:0f1f  MOV byte ptr ES:[BX],0x0
+  1584:0f23  INC word ptr [BP + -0x4]
+  1584:0f26  ADD word ptr [BP + -0x8],0x7
+  1584:0f2a  CMP word ptr [BP + -0x4],0xc8
+  1584:0f2f  JL 0x1000:675c ; -> LAB_1584_0f1c
+  1584:0f31  MOV word ptr [BP + -0x4],0x0
+  1584:0f36  MOV BX,word ptr [BP + -0x2]
+  1584:0f39  SHL BX,0x2
+  1584:0f3c  MOV AX,word ptr [BX + 0x204]
+  1584:0f40  MOV DX,word ptr [BX + 0x202]
+  1584:0f44  MOV word ptr [BP + -0x6],AX
+  1584:0f47  MOV word ptr [BP + -0x8],DX
+  1584:0f4a  JMP 0x1000:67c8 ; -> LAB_1584_0f88
+  1584:0f4c  LES BX,[BP + -0x8]
+  1584:0f4f  MOV AL,byte ptr ES:[BX]
+  1584:0f52  MOV AH,0x0
+  1584:0f54  OR AX,AX
+  1584:0f56  JNZ 0x1000:67c1 ; -> LAB_1584_0f81
+  1584:0f58  LES BX,[BP + -0x8]
+  1584:0f5b  MOV AL,byte ptr [BP + 0x6]
+  1584:0f5e  MOV byte ptr ES:[BX],AL
+  1584:0f61  LES BX,[BP + -0x8]
+  1584:0f64  MOV AX,word ptr [BP + 0x8]
+  1584:0f67  MOV word ptr ES:[BX + 0x1],AX
+  1584:0f6b  LES BX,[BP + -0x8]
+  1584:0f6e  MOV AX,word ptr [BP + 0xa]
+  1584:0f71  MOV word ptr ES:[BX + 0x3],AX
+  1584:0f75  LES BX,[BP + -0x8]
+  1584:0f78  MOV AX,word ptr [BP + 0xc]
+  1584:0f7b  MOV word ptr ES:[BX + 0x5],AX
+  1584:0f7f  JMP 0x1000:67db ; -> LAB_1584_0f9b
+  1584:0f81  INC word ptr [BP + -0x4]
+  1584:0f84  ADD word ptr [BP + -0x8],0x7
+  1584:0f88  CMP word ptr [BP + -0x4],0xc8
+  1584:0f8d  JL 0x1000:678c ; -> LAB_1584_0f4c
+  1584:0f8f  INC word ptr [BP + -0x2]
+  1584:0f92  CMP word ptr [BP + -0x2],0xf
+  1584:0f96  JGE 0x1000:67db ; -> LAB_1584_0f9b
+  1584:0f98  JMP 0x1000:670b ; -> LAB_1584_0ecb
+  1584:0f9b  LEAVE
+  1584:0f9c  RETF
+;; ==== 1584:0f9d MoveWater  ; MoveWater(PXSTYPE*)
+  1584:0f9d  PUSH BP
+  1584:0f9e  MOV BP,SP
+  1584:0fa0  SUB SP,0xc
+  1584:0fa3  LES BX,[BP + 0x6]
+  1584:0fa6  MOV AX,word ptr ES:[BX + 0x1]
+  1584:0faa  MOV word ptr [BP + -0x2],AX
+  1584:0fad  CMP byte ptr [0x37ca],0x0 ; -> Tick2
+  1584:0fb2  JZ 0x1000:6800 ; -> LAB_1584_0fc0
+  1584:0fb4  MOV AX,[0x376f] ; -> Wind
+  1584:0fb7  MOV BX,0x17
+  1584:0fba  CWD
+  1584:0fbb  IDIV BX
+  1584:0fbd  ADD word ptr [BP + -0x2],AX
+  1584:0fc0  LES BX,[BP + 0x6]
+  1584:0fc3  MOV AX,word ptr ES:[BX + 0x3]
+  1584:0fc7  INC AX
+  1584:0fc8  MOV word ptr [BP + -0x4],AX
+  1584:0fcb  CMP word ptr [BP + -0x2],0x0
+  1584:0fcf  JL 0x1000:6825 ; -> LAB_1584_0fe5
+  1584:0fd1  CMP word ptr [BP + -0x2],0x13f
+  1584:0fd6  JG 0x1000:6825 ; -> LAB_1584_0fe5
+  1584:0fd8  CMP word ptr [BP + -0x4],0x0
+  1584:0fdc  JL 0x1000:6825 ; -> LAB_1584_0fe5
+  1584:0fde  CMP word ptr [BP + -0x4],0x9f
+  1584:0fe3  JLE 0x1000:682f ; -> LAB_1584_0fef
+  1584:0fe5  LES BX,[BP + 0x6]
+  1584:0fe8  MOV byte ptr ES:[BX],0x0
+  1584:0fec  JMP 0x1000:6ab1 ; -> LAB_1584_1271
+  1584:0fef  PUSH word ptr [BP + -0x4]
+  1584:0ff2  PUSH word ptr [BP + -0x2]
+  1584:0ff5  NOP
+  1584:0ff6  PUSH CS
+  1584:0ff7  CALL 0x1000:ccba ; -> PXSPixFree
+  1584:0ffa  ADD SP,0x4
+  1584:0ffd  OR AL,AL
+  1584:0fff  JZ 0x1000:6858 ; -> LAB_1584_1018
+  1584:1001  LES BX,[BP + 0x6]
+  1584:1004  MOV AX,word ptr [BP + -0x2]
+  1584:1007  MOV word ptr ES:[BX + 0x1],AX
+  1584:100b  LES BX,[BP + 0x6]
+  1584:100e  MOV AX,word ptr [BP + -0x4]
+  1584:1011  MOV word ptr ES:[BX + 0x3],AX
+  1584:1015  JMP 0x1000:6ab1 ; -> LAB_1584_1271
+  1584:1018  MOV byte ptr [BP + -0x9],0x0
+  1584:101c  MOV AL,0x1
+  1584:101e  MOV byte ptr [BP + -0xb],AL
+  1584:1021  MOV byte ptr [BP + -0xa],AL
+  1584:1024  MOV word ptr [BP + -0x8],0x1
+  1584:1029  JMP 0x1000:6953 ; -> LAB_1584_1113
+  1584:102c  LES BX,[BP + 0x6]
+  1584:102f  MOV AX,word ptr ES:[BX + 0x1]
+  1584:1033  SUB AX,word ptr [BP + -0x8]
+  1584:1036  JGE 0x1000:687c ; -> LAB_1584_103c
+  1584:1038  MOV byte ptr [BP + -0xa],0x0
+  1584:103c  LES BX,[BP + 0x6]
+  1584:103f  MOV AX,word ptr ES:[BX + 0x1]
+  1584:1043  ADD AX,word ptr [BP + -0x8]
+  1584:1046  CMP AX,0x13f
+  1584:1049  JLE 0x1000:688f ; -> LAB_1584_104f
+  1584:104b  MOV byte ptr [BP + -0xb],0x0
+  1584:104f  CMP byte ptr [BP + -0xa],0x0
+  1584:1053  JZ 0x1000:68eb ; -> LAB_1584_10ab
+  1584:1055  LES BX,[BP + 0x6]
+  1584:1058  PUSH word ptr ES:[BX + 0x3]
+  1584:105c  LES BX,[BP + 0x6]
+  1584:105f  MOV AX,word ptr ES:[BX + 0x1]
+  1584:1063  SUB AX,word ptr [BP + -0x8]
+  1584:1066  PUSH AX
+  1584:1067  NOP
+  1584:1068  PUSH CS
+  1584:1069  CALL 0x1000:ccba ; -> PXSPixFree
+  1584:106c  ADD SP,0x4
+  1584:106f  MOV AH,0x0
+  1584:1071  OR AX,AX
+  1584:1073  JNZ 0x1000:68b9 ; -> LAB_1584_1079
+  1584:1075  MOV byte ptr [BP + -0xa],0x0
+  1584:1079  PUSH word ptr [BP + -0x4]
+  1584:107c  LES BX,[BP + 0x6]
+  1584:107f  MOV AX,word ptr ES:[BX + 0x1]
+  1584:1083  SUB AX,word ptr [BP + -0x8]
+  1584:1086  PUSH AX
+  1584:1087  NOP
+  1584:1088  PUSH CS
+  1584:1089  CALL 0x1000:ccba ; -> PXSPixFree
+  1584:108c  ADD SP,0x4
+  1584:108f  OR AL,AL
+  1584:1091  JZ 0x1000:68eb ; -> LAB_1584_10ab
+  1584:1093  LES BX,[BP + 0x6]
+  1584:1096  MOV AX,word ptr [BP + -0x8]
+  1584:1099  SUB word ptr ES:[BX + 0x1],AX
+  1584:109d  LES BX,[BP + 0x6]
+  1584:10a0  MOV AX,word ptr [BP + -0x4]
+  1584:10a3  MOV word ptr ES:[BX + 0x3],AX
+  1584:10a7  MOV byte ptr [BP + -0x9],0x1
+  1584:10ab  CMP byte ptr [BP + -0xb],0x0
+  1584:10af  JZ 0x1000:6950 ; -> LAB_1584_1110
+  1584:10b1  MOV AL,byte ptr [BP + -0x9]
+  1584:10b4  MOV AH,0x0
+  1584:10b6  OR AX,AX
+  1584:10b8  JNZ 0x1000:6950 ; -> LAB_1584_1110
+  1584:10ba  LES BX,[BP + 0x6]
+  1584:10bd  PUSH word ptr ES:[BX + 0x3]
+  1584:10c1  LES BX,[BP + 0x6]
+  1584:10c4  MOV AX,word ptr ES:[BX + 0x1]
+  1584:10c8  ADD AX,word ptr [BP + -0x8]
+  1584:10cb  PUSH AX
+  1584:10cc  NOP
+  1584:10cd  PUSH CS
+  1584:10ce  CALL 0x1000:ccba ; -> PXSPixFree
+  1584:10d1  ADD SP,0x4
+  1584:10d4  MOV AH,0x0
+  1584:10d6  OR AX,AX
+  1584:10d8  JNZ 0x1000:691e ; -> LAB_1584_10de
+  1584:10da  MOV byte ptr [BP + -0xb],0x0
+  1584:10de  PUSH word ptr [BP + -0x4]
+  1584:10e1  LES BX,[BP + 0x6]
+  1584:10e4  MOV AX,word ptr ES:[BX + 0x1]
+  1584:10e8  ADD AX,word ptr [BP + -0x8]
+  1584:10eb  PUSH AX
+  1584:10ec  NOP
+  1584:10ed  PUSH CS
+  1584:10ee  CALL 0x1000:ccba ; -> PXSPixFree
+  1584:10f1  ADD SP,0x4
+  1584:10f4  OR AL,AL
+  1584:10f6  JZ 0x1000:6950 ; -> LAB_1584_1110
+  1584:10f8  LES BX,[BP + 0x6]
+  1584:10fb  MOV AX,word ptr [BP + -0x8]
+  1584:10fe  ADD word ptr ES:[BX + 0x1],AX
+  1584:1102  LES BX,[BP + 0x6]
+  1584:1105  MOV AX,word ptr [BP + -0x4]
+  1584:1108  MOV word ptr ES:[BX + 0x3],AX
+  1584:110c  MOV byte ptr [BP + -0x9],0x1
+  1584:1110  INC word ptr [BP + -0x8]
+  1584:1113  MOV AL,byte ptr [BP + -0xa]
+  1584:1116  MOV AH,0x0
+  1584:1118  MOV DL,byte ptr [BP + -0xb]
+  1584:111b  MOV DH,0x0
+  1584:111d  ADD AX,DX
+  1584:111f  JZ 0x1000:696d ; -> LAB_1584_112d
+  1584:1121  MOV AL,byte ptr [BP + -0x9]
+  1584:1124  MOV AH,0x0
+  1584:1126  OR AX,AX
+  1584:1128  JNZ 0x1000:696d ; -> LAB_1584_112d
+  1584:112a  JMP 0x1000:686c ; -> LAB_1584_102c
+  1584:112d  MOV AL,byte ptr [BP + -0x9]
+  1584:1130  MOV AH,0x0
+  1584:1132  OR AX,AX
+  1584:1134  JNZ 0x1000:699b ; -> LAB_1584_115b
+  1584:1136  LES BX,[BP + 0x6]
+  1584:1139  MOV AX,word ptr ES:[BX + 0x1]
+  1584:113d  SUB AX,word ptr [BP + -0x8]
+  1584:1140  JL 0x1000:6991 ; -> LAB_1584_1151
+  1584:1142  LES BX,[BP + 0x6]
+  1584:1145  MOV AX,word ptr ES:[BX + 0x1]
+  1584:1149  ADD AX,word ptr [BP + -0x8]
+  1584:114c  CMP AX,0x13f
+  1584:114f  JLE 0x1000:699b ; -> LAB_1584_115b
+  1584:1151  LES BX,[BP + 0x6]
+  1584:1154  MOV byte ptr ES:[BX],0x0
+  1584:1158  JMP 0x1000:6ab1 ; -> LAB_1584_1271
+  1584:115b  MOV AL,byte ptr [BP + -0x9]
+  1584:115e  MOV AH,0x0
+  1584:1160  OR AX,AX
+  1584:1162  JZ 0x1000:69a7 ; -> LAB_1584_1167
+  1584:1164  JMP 0x1000:6ab1 ; -> LAB_1584_1271
+  1584:1167  PUSH 0x0
+  1584:1169  PUSH 0x7f
+  1584:116b  PUSH 0x0
+  1584:116d  PUSH 0x7e
+  1584:116f  MOV AX,word ptr [BP + -0x4]
+  1584:1172  ADD AX,0x14
+  1584:1175  PUSH AX
+  1584:1176  PUSH word ptr [BP + -0x2]
+  1584:1179  CALLF 0x1000:02dd ; -> GPixA
+  1584:117e  ADD SP,0x4
+  1584:1181  MOV AH,0x0
+  1584:1183  CWD
+  1584:1184  PUSH DX
+  1584:1185  PUSH AX
+  1584:1186  CALLF 0x1000:d326 ; -> Inside
+  1584:118b  ADD SP,0xc
+  1584:118e  OR AL,AL
+  1584:1190  JZ 0x1000:69dc ; -> LAB_1584_119c
+  1584:1192  LES BX,[BP + 0x6]
+  1584:1195  MOV byte ptr ES:[BX],0x4
+  1584:1199  JMP 0x1000:6ab1 ; -> LAB_1584_1271
+  1584:119c  LES BX,[BP + 0x6]
+  1584:119f  MOV AX,word ptr ES:[BX + 0x3]
+  1584:11a3  ADD AX,0x14
+  1584:11a6  PUSH AX
+  1584:11a7  LES BX,[BP + 0x6]
+  1584:11aa  PUSH word ptr ES:[BX + 0x1]
+  1584:11ae  CALLF 0x1000:02dd ; -> GPixA
+  1584:11b3  ADD SP,0x4
+  1584:11b6  MOV byte ptr [BP + -0x5],AL
+  1584:11b9  PUSH 0x0
+  1584:11bb  PUSH 0x94
+  1584:11be  PUSH 0x0
+  1584:11c0  PUSH 0x90
+  1584:11c3  MOV AL,byte ptr [BP + -0x5]
+  1584:11c6  MOV AH,0x0
+  1584:11c8  CWD
+  1584:11c9  PUSH DX
+  1584:11ca  PUSH AX
+  1584:11cb  CALLF 0x1000:d326 ; -> Inside
+  1584:11d0  ADD SP,0xc
+  1584:11d3  OR AL,AL
+  1584:11d5  JZ 0x1000:6a3d ; -> LAB_1584_11fd
+  1584:11d7  PUSH 0x86
+  1584:11da  LES BX,[BP + 0x6]
+  1584:11dd  MOV AX,word ptr ES:[BX + 0x3]
+  1584:11e1  ADD AX,0x14
+  1584:11e4  PUSH AX
+  1584:11e5  LES BX,[BP + 0x6]
+  1584:11e8  PUSH word ptr ES:[BX + 0x1]
+  1584:11ec  CALLF 0x1000:02ad ; -> SPixA
+  1584:11f1  ADD SP,0x6
+  1584:11f4  LES BX,[BP + 0x6]
+  1584:11f7  MOV byte ptr ES:[BX],0x0
+  1584:11fb  JMP 0x1000:6ab1 ; -> LAB_1584_1271
+  1584:11fd  PUSH 0x0
+  1584:11ff  PUSH 0xdf
+  1584:1202  PUSH 0x0
+  1584:1204  PUSH 0xc0
+  1584:1207  MOV AL,byte ptr [BP + -0x5]
+  1584:120a  MOV AH,0x0
+  1584:120c  CWD
+  1584:120d  PUSH DX
+  1584:120e  PUSH AX
+  1584:120f  CALLF 0x1000:d326 ; -> Inside
+  1584:1214  ADD SP,0xc
+  1584:1217  OR AL,AL
+  1584:1219  JZ 0x1000:6a81 ; -> LAB_1584_1241
+  1584:121b  PUSH 0x85
+  1584:121e  LES BX,[BP + 0x6]
+  1584:1221  MOV AX,word ptr ES:[BX + 0x3]
+  1584:1225  ADD AX,0x14
+  1584:1228  PUSH AX
+  1584:1229  LES BX,[BP + 0x6]
+  1584:122c  PUSH word ptr ES:[BX + 0x1]
+  1584:1230  CALLF 0x1000:02ad ; -> SPixA
+  1584:1235  ADD SP,0x6
+  1584:1238  LES BX,[BP + 0x6]
+  1584:123b  MOV byte ptr ES:[BX],0x0
+  1584:123f  JMP 0x1000:6ab1 ; -> LAB_1584_1271
+  1584:1241  PUSH 0x0
+  1584:1243  PUSH 0x86
+  1584:1246  PUSH 0x0
+  1584:1248  PUSH 0x85
+  1584:124b  MOV AL,byte ptr [BP + -0x5]
+  1584:124e  MOV AH,0x0
+  1584:1250  CWD
+  1584:1251  PUSH DX
+  1584:1252  PUSH AX
+  1584:1253  CALLF 0x1000:d326 ; -> Inside
+  1584:1258  ADD SP,0xc
+  1584:125b  MOV AH,0x0
+  1584:125d  OR AX,AX
+  1584:125f  JNZ 0x1000:6aaa ; -> LAB_1584_126a
+  1584:1261  LES BX,[BP + 0x6]
+  1584:1264  MOV byte ptr ES:[BX],0x0
+  1584:1268  JMP 0x1000:6ab1 ; -> LAB_1584_1271
+  1584:126a  LES BX,[BP + 0x6]
+  1584:126d  DEC word ptr ES:[BX + 0x3]
+  1584:1271  LEAVE
+  1584:1272  RETF
+;; ==== 1584:1273 MoveSnow  ; MoveSnow(PXSTYPE*)
+  1584:1273  PUSH BP
+  1584:1274  MOV BP,SP
+  1584:1276  SUB SP,0x6
+  1584:1279  LES BX,[BP + 0x6]
+  1584:127c  MOV AX,word ptr ES:[BX + 0x1]
+  1584:1280  MOV word ptr [BP + -0x2],AX
+  1584:1283  CMP byte ptr [0x37ca],0x0 ; -> Tick2
+  1584:1288  JZ 0x1000:6ad6 ; -> LAB_1584_1296
+  1584:128a  MOV AX,[0x376f] ; -> Wind
+  1584:128d  MOV BX,0x14
+  1584:1290  CWD
+  1584:1291  IDIV BX
+  1584:1293  ADD word ptr [BP + -0x2],AX
+  1584:1296  LES BX,[BP + 0x6]
+  1584:1299  MOV AX,word ptr ES:[BX + 0x3]
+  1584:129d  INC AX
+  1584:129e  MOV word ptr [BP + -0x4],AX
+  1584:12a1  CMP word ptr [BP + -0x2],0x13e
+  1584:12a6  JLE 0x1000:6b16 ; -> LAB_1584_12d6
+  1584:12a8  LES BX,[BP + 0x6]
+  1584:12ab  PUSH word ptr ES:[BX + 0x3]
+  1584:12af  PUSH 0x1
+  1584:12b1  NOP
+  1584:12b2  PUSH CS
+  1584:12b3  CALL 0x1000:ccba ; -> PXSPixFree
+  1584:12b6  ADD SP,0x4
+  1584:12b9  OR AL,AL
+  1584:12bb  JZ 0x1000:6b09 ; -> LAB_1584_12c9
+  1584:12bd  LES BX,[BP + 0x6]
+  1584:12c0  MOV word ptr ES:[BX + 0x1],0x1
+  1584:12c6  JMP 0x1000:6ced ; -> LAB_1584_14ad
+  1584:12c9  LES BX,[BP + 0x6]
+  1584:12cc  MOV byte ptr ES:[BX],0x0
+  1584:12d0  JMP 0x1000:6ced ; -> LAB_1584_14ad
+  1584:12d6  CMP word ptr [BP + -0x2],0x1
+  1584:12da  JGE 0x1000:6b4b ; -> LAB_1584_130b
+  1584:12dc  LES BX,[BP + 0x6]
+  1584:12df  PUSH word ptr ES:[BX + 0x3]
+  1584:12e3  PUSH 0x13e
+  1584:12e6  NOP
+  1584:12e7  PUSH CS
+  1584:12e8  CALL 0x1000:ccba ; -> PXSPixFree
+  1584:12eb  ADD SP,0x4
+  1584:12ee  OR AL,AL
+  1584:12f0  JZ 0x1000:6b3e ; -> LAB_1584_12fe
+  1584:12f2  LES BX,[BP + 0x6]
+  1584:12f5  MOV word ptr ES:[BX + 0x1],0x13e
+  1584:12fb  JMP 0x1000:6ced ; -> LAB_1584_14ad
+  1584:12fe  LES BX,[BP + 0x6]
+  1584:1301  MOV byte ptr ES:[BX],0x0
+  1584:1305  JMP 0x1000:6ced ; -> LAB_1584_14ad
+  1584:130b  CMP word ptr [BP + -0x4],0x0
+  1584:130f  JL 0x1000:6b58 ; -> LAB_1584_1318
+  1584:1311  CMP word ptr [BP + -0x4],0x9f
+  1584:1316  JLE 0x1000:6b62 ; -> LAB_1584_1322
+  1584:1318  LES BX,[BP + 0x6]
+  1584:131b  MOV byte ptr ES:[BX],0x0
+  1584:131f  JMP 0x1000:6ced ; -> LAB_1584_14ad
+  1584:1322  PUSH word ptr [BP + -0x4]
+  1584:1325  PUSH word ptr [BP + -0x2]
+  1584:1328  NOP
+  1584:1329  PUSH CS
+  1584:132a  CALL 0x1000:ccba ; -> PXSPixFree
+  1584:132d  ADD SP,0x4
+  1584:1330  OR AL,AL
+  1584:1332  JZ 0x1000:6b8b ; -> LAB_1584_134b
+  1584:1334  LES BX,[BP + 0x6]
+  1584:1337  MOV AX,word ptr [BP + -0x2]
+  1584:133a  MOV word ptr ES:[BX + 0x1],AX
+  1584:133e  LES BX,[BP + 0x6]
+  1584:1341  MOV AX,word ptr [BP + -0x4]
+  1584:1344  MOV word ptr ES:[BX + 0x3],AX
+  1584:1348  JMP 0x1000:6ced ; -> LAB_1584_14ad
+  1584:134b  PUSH word ptr [BP + -0x4]
+  1584:134e  MOV AX,word ptr [BP + -0x2]
+  1584:1351  DEC AX
+  1584:1352  PUSH AX
+  1584:1353  NOP
+  1584:1354  PUSH CS
+  1584:1355  CALL 0x1000:ccba ; -> PXSPixFree
+  1584:1358  ADD SP,0x4
+  1584:135b  OR AL,AL
+  1584:135d  JZ 0x1000:6bb7 ; -> LAB_1584_1377
+  1584:135f  LES BX,[BP + 0x6]
+  1584:1362  MOV AX,word ptr [BP + -0x2]
+  1584:1365  DEC AX
+  1584:1366  MOV word ptr ES:[BX + 0x1],AX
+  1584:136a  LES BX,[BP + 0x6]
+  1584:136d  MOV AX,word ptr [BP + -0x4]
+  1584:1370  MOV word ptr ES:[BX + 0x3],AX
+  1584:1374  JMP 0x1000:6ced ; -> LAB_1584_14ad
+  1584:1377  PUSH word ptr [BP + -0x4]
+  1584:137a  MOV AX,word ptr [BP + -0x2]
+  1584:137d  INC AX
+  1584:137e  PUSH AX
+  1584:137f  NOP
+  1584:1380  PUSH CS
+  1584:1381  CALL 0x1000:ccba ; -> PXSPixFree
+  1584:1384  ADD SP,0x4
+  1584:1387  OR AL,AL
+  1584:1389  JZ 0x1000:6be3 ; -> LAB_1584_13a3
+  1584:138b  LES BX,[BP + 0x6]
+  1584:138e  MOV AX,word ptr [BP + -0x2]
+  1584:1391  INC AX
+  1584:1392  MOV word ptr ES:[BX + 0x1],AX
+  1584:1396  LES BX,[BP + 0x6]
+  1584:1399  MOV AX,word ptr [BP + -0x4]
+  1584:139c  MOV word ptr ES:[BX + 0x3],AX
+  1584:13a0  JMP 0x1000:6ced ; -> LAB_1584_14ad
+  1584:13a3  PUSH 0x0
+  1584:13a5  PUSH 0x86
+  1584:13a8  PUSH 0x0
+  1584:13aa  PUSH 0x85
+  1584:13ad  MOV AX,word ptr [BP + -0x4]
+  1584:13b0  ADD AX,0x14
+  1584:13b3  PUSH AX
+  1584:13b4  PUSH word ptr [BP + -0x2]
+  1584:13b7  CALLF 0x1000:02dd ; -> GPixA
+  1584:13bc  ADD SP,0x4
+  1584:13bf  MOV AH,0x0
+  1584:13c1  CWD
+  1584:13c2  PUSH DX
+  1584:13c3  PUSH AX
+  1584:13c4  CALLF 0x1000:d326 ; -> Inside
+  1584:13c9  ADD SP,0xc
+  1584:13cc  OR AL,AL
+  1584:13ce  JZ 0x1000:6c1a ; -> LAB_1584_13da
+  1584:13d0  LES BX,[BP + 0x6]
+  1584:13d3  MOV byte ptr ES:[BX],0x1
+  1584:13d7  JMP 0x1000:6ced ; -> LAB_1584_14ad
+  1584:13da  LES BX,[BP + 0x6]
+  1584:13dd  MOV AX,word ptr ES:[BX + 0x3]
+  1584:13e1  ADD AX,0x14
+  1584:13e4  PUSH AX
+  1584:13e5  LES BX,[BP + 0x6]
+  1584:13e8  PUSH word ptr ES:[BX + 0x1]
+  1584:13ec  CALLF 0x1000:02dd ; -> GPixA
+  1584:13f1  ADD SP,0x4
+  1584:13f4  MOV byte ptr [BP + -0x5],AL
+  1584:13f7  PUSH 0x0
+  1584:13f9  PUSH 0x94
+  1584:13fc  PUSH 0x0
+  1584:13fe  PUSH 0x90
+  1584:1401  MOV AL,byte ptr [BP + -0x5]
+  1584:1404  MOV AH,0x0
+  1584:1406  CWD
+  1584:1407  PUSH DX
+  1584:1408  PUSH AX
+  1584:1409  CALLF 0x1000:d326 ; -> Inside
+  1584:140e  ADD SP,0xc
+  1584:1411  OR AL,AL
+  1584:1413  JZ 0x1000:6c7a ; -> LAB_1584_143a
+  1584:1415  PUSH 0x7e
+  1584:1417  LES BX,[BP + 0x6]
+  1584:141a  MOV AX,word ptr ES:[BX + 0x3]
+  1584:141e  ADD AX,0x14
+  1584:1421  PUSH AX
+  1584:1422  LES BX,[BP + 0x6]
+  1584:1425  PUSH word ptr ES:[BX + 0x1]
+  1584:1429  CALLF 0x1000:02ad ; -> SPixA
+  1584:142e  ADD SP,0x6
+  1584:1431  LES BX,[BP + 0x6]
+  1584:1434  MOV byte ptr ES:[BX],0x0
+  1584:1438  JMP 0x1000:6ced ; -> LAB_1584_14ad
+  1584:143a  PUSH 0x0
+  1584:143c  PUSH 0xdf
+  1584:143f  PUSH 0x0
+  1584:1441  PUSH 0xc0
+  1584:1444  MOV AL,byte ptr [BP + -0x5]
+  1584:1447  MOV AH,0x0
+  1584:1449  CWD
+  1584:144a  PUSH DX
+  1584:144b  PUSH AX
+  1584:144c  CALLF 0x1000:d326 ; -> Inside
+  1584:1451  ADD SP,0xc
+  1584:1454  OR AL,AL
+  1584:1456  JZ 0x1000:6cbd ; -> LAB_1584_147d
+  1584:1458  PUSH 0x7f
+  1584:145a  LES BX,[BP + 0x6]
+  1584:145d  MOV AX,word ptr ES:[BX + 0x3]
+  1584:1461  ADD AX,0x14
+  1584:1464  PUSH AX
+  1584:1465  LES BX,[BP + 0x6]
+  1584:1468  PUSH word ptr ES:[BX + 0x1]
+  1584:146c  CALLF 0x1000:02ad ; -> SPixA
+  1584:1471  ADD SP,0x6
+  1584:1474  LES BX,[BP + 0x6]
+  1584:1477  MOV byte ptr ES:[BX],0x0
+  1584:147b  JMP 0x1000:6ced ; -> LAB_1584_14ad
+  1584:147d  PUSH 0x0
+  1584:147f  PUSH 0x86
+  1584:1482  PUSH 0x0
+  1584:1484  PUSH 0x85
+  1584:1487  MOV AL,byte ptr [BP + -0x5]
+  1584:148a  MOV AH,0x0
+  1584:148c  CWD
+  1584:148d  PUSH DX
+  1584:148e  PUSH AX
+  1584:148f  CALLF 0x1000:d326 ; -> Inside
+  1584:1494  ADD SP,0xc
+  1584:1497  MOV AH,0x0
+  1584:1499  OR AX,AX
+  1584:149b  JNZ 0x1000:6ce6 ; -> LAB_1584_14a6
+  1584:149d  LES BX,[BP + 0x6]
+  1584:14a0  MOV byte ptr ES:[BX],0x0
+  1584:14a4  JMP 0x1000:6ced ; -> LAB_1584_14ad
+  1584:14a6  LES BX,[BP + 0x6]
+  1584:14a9  MOV byte ptr ES:[BX],0x0
+  1584:14ad  LEAVE
+  1584:14ae  RETF
+;; ==== 1584:14af MoveSmoke  ; MoveSmoke(PXSTYPE*)
+  1584:14af  PUSH BP
+  1584:14b0  MOV BP,SP
+  1584:14b2  SUB SP,0x8
+  1584:14b5  LES BX,[BP + 0x6]
+  1584:14b8  MOV AX,word ptr ES:[BX + 0x1]
+  1584:14bc  MOV word ptr [BP + -0x2],AX
+  1584:14bf  LES BX,[BP + 0x6]
+  1584:14c2  MOV AX,word ptr ES:[BX + 0x3]
+  1584:14c6  DEC AX
+  1584:14c7  MOV word ptr [BP + -0x4],AX
+  1584:14ca  CMP byte ptr [0x37ca],0x0 ; -> Tick2
+  1584:14cf  JZ 0x1000:6d1f ; -> LAB_1584_14df
+  1584:14d1  MOV AX,[0x376f] ; -> Wind
+  1584:14d4  MOV BX,0x12
+  1584:14d7  CWD
+  1584:14d8  IDIV BX
+  1584:14da  ADD word ptr [BP + -0x2],AX
+  1584:14dd  JMP 0x1000:6d28 ; -> LAB_1584_14e8
+  1584:14df  MOV AL,[0x37cb] ; -> Tick3
+  1584:14e2  MOV AH,0x0
+  1584:14e4  DEC AX
+  1584:14e5  ADD word ptr [BP + -0x2],AX
+  1584:14e8  CMP word ptr [BP + -0x2],0x1
+  1584:14ec  JL 0x1000:6d42 ; -> LAB_1584_1502
+  1584:14ee  CMP word ptr [BP + -0x2],0x13e
+  1584:14f3  JG 0x1000:6d42 ; -> LAB_1584_1502
+  1584:14f5  CMP word ptr [BP + -0x4],0x1
+  1584:14f9  JL 0x1000:6d42 ; -> LAB_1584_1502
+  1584:14fb  CMP word ptr [BP + -0x4],0x9e
+  1584:1500  JLE 0x1000:6d4c ; -> LAB_1584_150c
+  1584:1502  LES BX,[BP + 0x6]
+  1584:1505  MOV byte ptr ES:[BX],0x0
+  1584:1509  JMP 0x1000:6e49 ; -> LAB_1584_1609
+  1584:150c  PUSH word ptr [BP + -0x4]
+  1584:150f  PUSH word ptr [BP + -0x2]
+  1584:1512  NOP
+  1584:1513  PUSH CS
+  1584:1514  CALL 0x1000:ccba ; -> PXSPixFree
+  1584:1517  ADD SP,0x4
+  1584:151a  OR AL,AL
+  1584:151c  JZ 0x1000:6d75 ; -> LAB_1584_1535
+  1584:151e  LES BX,[BP + 0x6]
+  1584:1521  MOV AX,word ptr [BP + -0x2]
+  1584:1524  MOV word ptr ES:[BX + 0x1],AX
+  1584:1528  LES BX,[BP + 0x6]
+  1584:152b  MOV AX,word ptr [BP + -0x4]
+  1584:152e  MOV word ptr ES:[BX + 0x3],AX
+  1584:1532  JMP 0x1000:6e49 ; -> LAB_1584_1609
+  1584:1535  LES BX,[BP + 0x6]
+  1584:1538  MOV AX,word ptr ES:[BX + 0x1]
+  1584:153c  MOV word ptr [BP + -0x8],AX
+  1584:153f  MOV word ptr [BP + -0x6],AX
+  1584:1542  JMP 0x1000:6e10 ; -> LAB_1584_15d0
+  1584:1545  CMP word ptr [BP + -0x6],0x1
+  1584:1549  JLE 0x1000:6dca ; -> LAB_1584_158a
+  1584:154b  DEC word ptr [BP + -0x6]
+  1584:154e  LES BX,[BP + 0x6]
+  1584:1551  PUSH word ptr ES:[BX + 0x3]
+  1584:1555  PUSH word ptr [BP + -0x6]
+  1584:1558  NOP
+  1584:1559  PUSH CS
+  1584:155a  CALL 0x1000:ccba ; -> PXSPixFree
+  1584:155d  ADD SP,0x4
+  1584:1560  MOV AH,0x0
+  1584:1562  OR AX,AX
+  1584:1564  JNZ 0x1000:6dad ; -> LAB_1584_156d
+  1584:1566  MOV word ptr [BP + -0x6],0x0
+  1584:156b  JMP 0x1000:6dca ; -> LAB_1584_158a
+  1584:156d  PUSH word ptr [BP + -0x4]
+  1584:1570  PUSH word ptr [BP + -0x6]
+  1584:1573  NOP
+  1584:1574  PUSH CS
+  1584:1575  CALL 0x1000:ccba ; -> PXSPixFree
+  1584:1578  ADD SP,0x4
+  1584:157b  OR AL,AL
+  1584:157d  JZ 0x1000:6dca ; -> LAB_1584_158a
+  1584:157f  MOV AX,word ptr [BP + -0x6]
+  1584:1582  MOV word ptr [BP + -0x2],AX
+  1584:1585  MOV word ptr [BP + -0x6],0x0
+  1584:158a  CMP word ptr [BP + -0x8],0x13e
+  1584:158f  JGE 0x1000:6e10 ; -> LAB_1584_15d0
+  1584:1591  INC word ptr [BP + -0x8]
+  1584:1594  LES BX,[BP + 0x6]
+  1584:1597  PUSH word ptr ES:[BX + 0x3]
+  1584:159b  PUSH word ptr [BP + -0x8]
+  1584:159e  NOP
+  1584:159f  PUSH CS
+  1584:15a0  CALL 0x1000:ccba ; -> PXSPixFree
+  1584:15a3  ADD SP,0x4
+  1584:15a6  MOV AH,0x0
+  1584:15a8  OR AX,AX
+  1584:15aa  JNZ 0x1000:6df3 ; -> LAB_1584_15b3
+  1584:15ac  MOV word ptr [BP + -0x8],0x13f
+  1584:15b1  JMP 0x1000:6e10 ; -> LAB_1584_15d0
+  1584:15b3  PUSH word ptr [BP + -0x4]
+  1584:15b6  PUSH word ptr [BP + -0x8]
+  1584:15b9  NOP
+  1584:15ba  PUSH CS
+  1584:15bb  CALL 0x1000:ccba ; -> PXSPixFree
+  1584:15be  ADD SP,0x4
+  1584:15c1  OR AL,AL
+  1584:15c3  JZ 0x1000:6e10 ; -> LAB_1584_15d0
+  1584:15c5  MOV AX,word ptr [BP + -0x8]
+  1584:15c8  MOV word ptr [BP + -0x2],AX
+  1584:15cb  MOV word ptr [BP + -0x8],0x13f
+  1584:15d0  CMP word ptr [BP + -0x6],0x1
+  1584:15d4  JLE 0x1000:6e19 ; -> LAB_1584_15d9
+  1584:15d6  JMP 0x1000:6d85 ; -> LAB_1584_1545
+  1584:15d9  CMP word ptr [BP + -0x8],0x13e
+  1584:15de  JGE 0x1000:6e23 ; -> LAB_1584_15e3
+  1584:15e0  JMP 0x1000:6d85 ; -> LAB_1584_1545
+  1584:15e3  PUSH word ptr [BP + -0x4]
+  1584:15e6  PUSH word ptr [BP + -0x2]
+  1584:15e9  NOP
+  1584:15ea  PUSH CS
+  1584:15eb  CALL 0x1000:ccba ; -> PXSPixFree
+  1584:15ee  ADD SP,0x4
+  1584:15f1  OR AL,AL
+  1584:15f3  JZ 0x1000:6e49 ; -> LAB_1584_1609
+  1584:15f5  LES BX,[BP + 0x6]
+  1584:15f8  MOV AX,word ptr [BP + -0x2]
+  1584:15fb  MOV word ptr ES:[BX + 0x1],AX
+  1584:15ff  LES BX,[BP + 0x6]
+  1584:1602  MOV AX,word ptr [BP + -0x4]
+  1584:1605  MOV word ptr ES:[BX + 0x3],AX
+  1584:1609  LEAVE
+  1584:160a  RETF
+;; ==== 1584:160b CheckMenSting  ; CheckMenSting(MANTYPE*, int, int)
+  1584:160b  PUSH BP
+  1584:160c  MOV BP,SP
+  1584:160e  SUB SP,0x4
+  1584:1611  MOV AX,word ptr [BP + 0x8]
+  1584:1614  MOV DX,word ptr [BP + 0x6]
+  1584:1617  MOV word ptr [BP + -0x2],AX
+  1584:161a  MOV word ptr [BP + -0x4],DX
+  1584:161d  JMP 0x1000:6f27 ; -> LAB_1584_16e7
+  1584:1620  NOP
+  1584:1621  PUSH CS
+  1584:1622  CALL 0x1000:ccee ; -> Rnd3
+  1584:1625  OR AX,AX
+  1584:1627  JZ 0x1000:6e6c ; -> LAB_1584_162c
+  1584:1629  JMP 0x1000:6f23 ; -> LAB_1584_16e3
+  1584:162c  LES BX,[BP + -0x4]
+  1584:162f  CMP word ptr ES:[BX + 0x6],0x6
+  1584:1634  JNZ 0x1000:6e79 ; -> LAB_1584_1639
+  1584:1636  JMP 0x1000:6f23 ; -> LAB_1584_16e3
+  1584:1639  PUSH 0x0
+  1584:163b  PUSH 0xa
+  1584:163d  PUSH 0x0
+  1584:163f  PUSH 0x0
+  1584:1641  LES BX,[BP + -0x4]
+  1584:1644  MOV AX,word ptr ES:[BX + 0x6]
+  1584:1648  CWD
+  1584:1649  PUSH DX
+  1584:164a  PUSH AX
+  1584:164b  CALLF 0x1000:d326 ; -> Inside
+  1584:1650  ADD SP,0xc
+  1584:1653  OR AL,AL
+  1584:1655  JNZ 0x1000:6e9a ; -> LAB_1584_165a
+  1584:1657  JMP 0x1000:6f23 ; -> LAB_1584_16e3
+  1584:165a  PUSH 0x0
+  1584:165c  PUSH 0x7
+  1584:165e  PUSH 0x0
+  1584:1660  PUSH 0x1
+  1584:1662  LES BX,[BP + -0x4]
+  1584:1665  MOV AX,word ptr [BP + 0xa]
+  1584:1668  SUB AX,word ptr ES:[BX]
+  1584:166b  CWD
+  1584:166c  PUSH DX
+  1584:166d  PUSH AX
+  1584:166e  CALLF 0x1000:d326 ; -> Inside
+  1584:1673  ADD SP,0xc
+  1584:1676  OR AL,AL
+  1584:1678  JZ 0x1000:6f23 ; -> LAB_1584_16e3
+  1584:167a  PUSH 0x0
+  1584:167c  PUSH 0x8
+  1584:167e  PUSH 0x0
+  1584:1680  PUSH 0x1
+  1584:1682  LES BX,[BP + -0x4]
+  1584:1685  MOV AX,word ptr [BP + 0xc]
+  1584:1688  SUB AX,word ptr ES:[BX + 0x2]
+  1584:168c  CWD
+  1584:168d  PUSH DX
+  1584:168e  PUSH AX
+  1584:168f  CALLF 0x1000:d326 ; -> Inside
+  1584:1694  ADD SP,0xc
+  1584:1697  OR AL,AL
+  1584:1699  JZ 0x1000:6f23 ; -> LAB_1584_16e3
+  1584:169b  LES BX,[BP + -0x4]
+  1584:169e  SUB word ptr ES:[BX + 0xa],0xa
+  1584:16a3  LES BX,[BP + -0x4]
+  1584:16a6  MOV word ptr ES:[BX + 0xe],0x0
+  1584:16ac  LES BX,[BP + -0x4]
+  1584:16af  MOV word ptr ES:[BX + 0xc],0xf
+  1584:16b5  LES BX,[BP + -0x4]
+  1584:16b8  MOV word ptr ES:[BX + 0x6],0x6
+  1584:16be  NOP
+  1584:16bf  PUSH CS
+  1584:16c0  CALL 0x1000:ccee ; -> Rnd3
+  1584:16c3  OR AX,AX
+  1584:16c5  JNZ 0x1000:6f0f ; -> LAB_1584_16cf
+  1584:16c7  MOV word ptr [0x3dd0],0xe ; -> STP
+  1584:16cd  JMP 0x1000:6f35 ; -> LAB_1584_16f5
+  1584:16cf  PUSH 0x3
+  1584:16d1  NOP
+  1584:16d2  PUSH CS
+  1584:16d3  CALL 0x1000:cc2d ; -> random
+  1584:16d6  ADD SP,0x2
+  1584:16d9  ADD AX,0x7
+  1584:16dc  MOV [0x3dd0],AX ; -> STP
+  1584:16df  JMP 0x1000:6f35 ; -> LAB_1584_16f5
+  1584:16e3  ADD word ptr [BP + -0x4],0x13
+  1584:16e7  MOV AX,word ptr [BP + 0x6]
+  1584:16ea  ADD AX,0x18f
+  1584:16ed  CMP AX,word ptr [BP + -0x4]
+  1584:16f0  JBE 0x1000:6f35 ; -> LAB_1584_16f5
+  1584:16f2  JMP 0x1000:6e60 ; -> LAB_1584_1620
+  1584:16f5  LEAVE
+  1584:16f6  RETF
+;; ==== 1584:16f7 MoveZap  ; MoveZap(PXSTYPE*)
+  1584:16f7  PUSH BP
+  1584:16f8  MOV BP,SP
+  1584:16fa  SUB SP,0x4
+  1584:16fd  LES BX,[BP + 0x6]
+  1584:1700  DEC word ptr ES:[BX + 0x5]
+  1584:1704  LES BX,[BP + 0x6]
+  1584:1707  CMP word ptr ES:[BX + 0x5],0x1
+  1584:170c  JGE 0x1000:6f55 ; -> LAB_1584_1715
+  1584:170e  LES BX,[BP + 0x6]
+  1584:1711  MOV byte ptr ES:[BX],0x0
+  1584:1715  PUSH 0x0
+  1584:1717  PUSH 0x13f
+  1584:171a  PUSH 0x0
+  1584:171c  PUSH 0x0
+  1584:171e  PUSH 0x3
+  1584:1720  NOP
+  1584:1721  PUSH CS
+  1584:1722  CALL 0x1000:cc2d ; -> random
+  1584:1725  ADD SP,0x2
+  1584:1728  LES BX,[BP + 0x6]
+  1584:172b  MOV DX,word ptr ES:[BX + 0x1]
+  1584:172f  ADD DX,AX
+  1584:1731  DEC DX
+  1584:1732  MOV AX,DX
+  1584:1734  CWD
+  1584:1735  PUSH DX
+  1584:1736  PUSH AX
+  1584:1737  CALLF 0x1000:d357 ; -> BoundBy
+  1584:173c  ADD SP,0xc
+  1584:173f  MOV word ptr [BP + -0x2],AX
+  1584:1742  PUSH 0x0
+  1584:1744  PUSH 0x9f
+  1584:1747  PUSH 0x0
+  1584:1749  PUSH 0x0
+  1584:174b  PUSH 0x3
+  1584:174d  NOP
+  1584:174e  PUSH CS
+  1584:174f  CALL 0x1000:cc2d ; -> random
+  1584:1752  ADD SP,0x2
+  1584:1755  LES BX,[BP + 0x6]
+  1584:1758  MOV DX,word ptr ES:[BX + 0x3]
+  1584:175c  ADD DX,AX
+  1584:175e  DEC DX
+  1584:175f  MOV AX,DX
+  1584:1761  CWD
+  1584:1762  PUSH DX
+  1584:1763  PUSH AX
+  1584:1764  CALLF 0x1000:d357 ; -> BoundBy
+  1584:1769  ADD SP,0xc
+  1584:176c  MOV word ptr [BP + -0x4],AX
+  1584:176f  MOV AL,[0x37cb] ; -> Tick3
+  1584:1772  MOV AH,0x0
+  1584:1774  OR AX,AX
+  1584:1776  JNZ 0x1000:6ffc ; -> LAB_1584_17bc
+  1584:1778  NOP
+  1584:1779  PUSH CS
+  1584:177a  CALL 0x1000:ccee ; -> Rnd3
+  1584:177d  OR AX,AX
+  1584:177f  JNZ 0x1000:6fda ; -> LAB_1584_179a
+  1584:1781  LES BX,[BP + 0x6]
+  1584:1784  PUSH word ptr ES:[BX + 0x3]
+  1584:1788  LES BX,[BP + 0x6]
+  1584:178b  PUSH word ptr ES:[BX + 0x1]
+  1584:178f  PUSH DS
+  1584:1790  PUSH 0x23b1
+  1584:1793  PUSH CS
+  1584:1794  CALL 0x1000:6e4b ; -> CheckMenSting
+  1584:1797  ADD SP,0x8
+  1584:179a  NOP
+  1584:179b  PUSH CS
+  1584:179c  CALL 0x1000:ccee ; -> Rnd3
+  1584:179f  OR AX,AX
+  1584:17a1  JNZ 0x1000:6ffc ; -> LAB_1584_17bc
+  1584:17a3  LES BX,[BP + 0x6]
+  1584:17a6  PUSH word ptr ES:[BX + 0x3]
+  1584:17aa  LES BX,[BP + 0x6]
+  1584:17ad  PUSH word ptr ES:[BX + 0x1]
+  1584:17b1  PUSH DS
+  1584:17b2  PUSH 0x2540
+  1584:17b5  PUSH CS
+  1584:17b6  CALL 0x1000:6e4b ; -> CheckMenSting
+  1584:17b9  ADD SP,0x8
+  1584:17bc  PUSH word ptr [BP + -0x4]
+  1584:17bf  PUSH word ptr [BP + -0x2]
+  1584:17c2  NOP
+  1584:17c3  PUSH CS
+  1584:17c4  CALL 0x1000:ccba ; -> PXSPixFree
+  1584:17c7  ADD SP,0x4
+  1584:17ca  OR AL,AL
+  1584:17cc  JZ 0x1000:7024 ; -> LAB_1584_17e4
+  1584:17ce  LES BX,[BP + 0x6]
+  1584:17d1  MOV AX,word ptr [BP + -0x2]
+  1584:17d4  MOV word ptr ES:[BX + 0x1],AX
+  1584:17d8  LES BX,[BP + 0x6]
+  1584:17db  MOV AX,word ptr [BP + -0x4]
+  1584:17de  MOV word ptr ES:[BX + 0x3],AX
+  1584:17e2  JMP 0x1000:7047 ; -> LAB_1584_1807
+  1584:17e4  LES BX,[BP + 0x6]
+  1584:17e7  PUSH word ptr ES:[BX + 0x3]
+  1584:17eb  LES BX,[BP + 0x6]
+  1584:17ee  PUSH word ptr ES:[BX + 0x1]
+  1584:17f2  NOP
+  1584:17f3  PUSH CS
+  1584:17f4  CALL 0x1000:ccba ; -> PXSPixFree
+  1584:17f7  ADD SP,0x4
+  1584:17fa  MOV AH,0x0
+  1584:17fc  OR AX,AX
+  1584:17fe  JNZ 0x1000:7047 ; -> LAB_1584_1807
+  1584:1800  LES BX,[BP + 0x6]
+  1584:1803  MOV byte ptr ES:[BX],0x0
+  1584:1807  LEAVE
+  1584:1808  RETF
+;; ==== 1584:1809 ExecPXS  ; ExecPXS()
+  1584:1809  PUSH BP
+  1584:180a  MOV BP,SP
+  1584:180c  SUB SP,0xc
+  1584:180f  MOV byte ptr [BP + -0xc],0x0
+  1584:1813  PUSH 0x3
+  1584:1815  CALLF 0x1000:0308 ; -> LPage
+  1584:181a  ADD SP,0x2
+  1584:181d  MOV word ptr [BP + -0x2],0x0
+  1584:1822  JMP 0x1000:7182 ; -> LAB_1584_1942
+  1584:1825  MOV BX,word ptr [BP + -0x2]
+  1584:1828  SHL BX,0x2
+  1584:182b  MOV AX,word ptr [BX + 0x202]
+  1584:182f  OR AX,word ptr [BX + 0x204]
+  1584:1833  JNZ 0x1000:7078 ; -> LAB_1584_1838
+  1584:1835  JMP 0x1000:717f ; -> LAB_1584_193f
+  1584:1838  MOV byte ptr [BP + -0xb],0x1
+  1584:183c  MOV word ptr [BP + -0x4],0x0
+  1584:1841  MOV BX,word ptr [BP + -0x2]
+  1584:1844  SHL BX,0x2
+  1584:1847  MOV AX,word ptr [BX + 0x204]
+  1584:184b  MOV DX,word ptr [BX + 0x202]
+  1584:184f  MOV word ptr [BP + -0x8],AX
+  1584:1852  MOV word ptr [BP + -0xa],DX
+  1584:1855  JMP 0x1000:7156 ; -> LAB_1584_1916
+  1584:1858  LES BX,[BP + -0xa]
+  1584:185b  CMP byte ptr ES:[BX],0x0
+  1584:185f  JNZ 0x1000:70a4 ; -> LAB_1584_1864
+  1584:1861  JMP 0x1000:714f ; -> LAB_1584_190f
+  1584:1864  LES BX,[BP + -0xa]
+  1584:1867  MOV AL,byte ptr ES:[BX]
+  1584:186a  MOV AH,0x0
+  1584:186c  DEC AX
+  1584:186d  MOV BX,AX
+  1584:186f  CMP BX,0x4
+  1584:1872  JBE 0x1000:70b7 ; -> LAB_1584_1877
+  1584:1874  JMP 0x1000:714b ; -> LAB_1584_190b
+  1584:1877  SHL BX,0x1
+  1584:1879  JMP word ptr CS:[BX + 0x1970]
+  1584:190b  MOV byte ptr [BP + -0xb],0x0
+  1584:190f  INC word ptr [BP + -0x4]
+  1584:1912  ADD word ptr [BP + -0xa],0x7
+  1584:1916  CMP word ptr [BP + -0x4],0xc8
+  1584:191b  JGE 0x1000:7160 ; -> LAB_1584_1920
+  1584:191d  JMP 0x1000:7098 ; -> LAB_1584_1858
+  1584:1920  CMP byte ptr [BP + -0xb],0x0
+  1584:1924  JZ 0x1000:717f ; -> LAB_1584_193f
+  1584:1926  CMP word ptr [BP + -0x2],0x0
+  1584:192a  JLE 0x1000:717f ; -> LAB_1584_193f
+  1584:192c  MOV AX,word ptr [BP + -0x2]
+  1584:192f  SHL AX,0x2
+  1584:1932  ADD AX,0x202
+  1584:1935  PUSH DS
+  1584:1936  PUSH AX
+  1584:1937  CALLF 0x1000:d87d ; -> DOSFreemem
+  1584:193c  ADD SP,0x4
+  1584:193f  INC word ptr [BP + -0x2]
+  1584:1942  CMP word ptr [BP + -0x2],0xf
+  1584:1946  JGE 0x1000:718b ; -> LAB_1584_194b
+  1584:1948  JMP 0x1000:7065 ; -> LAB_1584_1825
+  1584:194b  CMP byte ptr [BP + -0xc],0x0
+  1584:194f  JZ 0x1000:71ae ; -> LAB_1584_196e
+  1584:1951  MOV AL,[0x37cb] ; -> Tick3
+  1584:1954  MOV AH,0x0
+  1584:1956  OR AX,AX
+  1584:1958  JNZ 0x1000:71ae ; -> LAB_1584_196e
+  1584:195a  PUSH 0x64
+  1584:195c  NOP
+  1584:195d  PUSH CS
+  1584:195e  CALL 0x1000:cc2d ; -> random
+  1584:1961  ADD SP,0x2
+  1584:1964  OR AX,AX
+  1584:1966  JNZ 0x1000:71ae ; -> LAB_1584_196e
+  1584:1968  MOV word ptr [0x3dd0],0xe ; -> STP
+  1584:196e  LEAVE
+  1584:196f  RETF
+;; ==== 1584:197a DrawPXS  ; DrawPXS()
+  1000:0002  DAA
+  1584:197a  PUSH BP
+  1584:197b  MOV BP,SP
+  1584:197d  SUB SP,0xc
+  1584:1980  MOV word ptr [BP + -0x2],0x0
+  1584:1985  JMP 0x1000:72e8 ; -> LAB_1584_1aa8
+  1584:1988  MOV BX,word ptr [BP + -0x2]
+  1584:198b  SHL BX,0x2
+  1584:198e  MOV AX,word ptr [BX + 0x202]
+  1584:1992  OR AX,word ptr [BX + 0x204]
+  1584:1996  JNZ 0x1000:71db ; -> LAB_1584_199b
+  1584:1998  JMP 0x1000:72e5 ; -> LAB_1584_1aa5
+  1584:199b  MOV word ptr [BP + -0x4],0x0
+  1584:19a0  MOV BX,word ptr [BP + -0x2]
+  1584:19a3  SHL BX,0x2
+  1584:19a6  MOV AX,word ptr [BX + 0x204]
+  1584:19aa  MOV DX,word ptr [BX + 0x202]
+  1584:19ae  MOV word ptr [BP + -0x8],AX
+  1584:19b1  MOV word ptr [BP + -0xa],DX
+  1584:19b4  JMP 0x1000:72db ; -> LAB_1584_1a9b
+  1584:19b7  LES BX,[BP + -0xa]
+  1584:19ba  CMP byte ptr ES:[BX],0x0
+  1584:19be  JNZ 0x1000:7203 ; -> LAB_1584_19c3
+  1584:19c0  JMP 0x1000:72d4 ; -> LAB_1584_1a94
+  1584:19c3  LES BX,[BP + -0xa]
+  1584:19c6  MOV AL,byte ptr ES:[BX]
+  1584:19c9  MOV AH,0x0
+  1584:19cb  DEC AX
+  1584:19cc  MOV BX,AX
+  1584:19ce  CMP BX,0x4
+  1584:19d1  JBE 0x1000:7216 ; -> LAB_1584_19d6
+  1584:19d3  JMP 0x1000:72d4 ; -> LAB_1584_1a94
+  1584:19d6  SHL BX,0x1
+  1584:19d8  JMP word ptr CS:[BX + 0x1ab3] ; -> caseD_0 ; -> caseD_1 ; -> caseD_2 ; -> caseD_3 ; -> caseD_4
+  1584:1a94  INC word ptr [BP + -0x4]
+  1584:1a97  ADD word ptr [BP + -0xa],0x7
+  1584:1a9b  CMP word ptr [BP + -0x4],0xc8
+  1584:1aa0  JGE 0x1000:72e5 ; -> LAB_1584_1aa5
+  1584:1aa2  JMP 0x1000:71f7 ; -> LAB_1584_19b7
+  1584:1aa5  INC word ptr [BP + -0x2]
+  1584:1aa8  CMP word ptr [BP + -0x2],0xf
+  1584:1aac  JGE 0x1000:72f1 ; -> LAB_1584_1ab1
+  1584:1aae  JMP 0x1000:71c8 ; -> LAB_1584_1988
+  1584:1ab1  LEAVE
+  1584:1ab2  RETF
+  1584:1bc2  SUB word ptr [BP + -0x2],0x2
+  1584:1bc6  JMP 0x1000:742f ; -> LAB_1584_1bef
+;; ==== 1584:1abd DrawWipf  ; DrawWipf(int)
+  1000:0588  XOR byte ptr [BP + SI + 0x430],BL
+  1000:058c  CALLF 0x5000:f286 ; -> SUB_5000_f286
+  1000:0591  JMPF 0x0000:0000 ; -> LAB_0000_0000
+  1584:1abd  PUSH BP
+  1584:1abe  MOV BP,SP
+  1584:1ac0  SUB SP,0x2
+  1584:1ac3  MOV word ptr [BP + -0x2],0x0
+  1584:1ac8  MOV AX,word ptr [BP + 0x6]
+  1584:1acb  MOV DX,0x13
+  1584:1ace  IMUL DX
+  1584:1ad0  MOV BX,AX
+  1584:1ad2  CMP byte ptr [BX + 0x3664],0x0
+  1584:1ad7  JZ 0x1000:7369 ; -> LAB_1584_1b29
+  1584:1ad9  MOV AX,word ptr [BP + 0x6]
+  1584:1adc  MOV DX,0x13
+  1584:1adf  IMUL DX
+  1584:1ae1  MOV BX,AX
+  1584:1ae3  MOV AX,word ptr [BX + 0x3654]
+  1584:1ae7  ADD AX,0x12
+  1584:1aea  PUSH AX
+  1584:1aeb  MOV AL,[0x37ca] ; -> Tick2
+  1584:1aee  MOV AH,0x0
+  1584:1af0  PUSH AX
+  1584:1af1  MOV AX,word ptr [BP + 0x6]
+  1584:1af4  MOV DX,0x13
+  1584:1af7  IMUL DX
+  1584:1af9  MOV BX,AX
+  1584:1afb  MOV AX,word ptr [BX + 0x3652]
+  1584:1aff  POP DX
+  1584:1b00  ADD AX,DX
+  1584:1b02  PUSH AX
+  1584:1b03  MOV AX,0x2729
+  1584:1b06  MOV ES,AX
+  1584:1b08  MOV AL,ES:[0x4d8c] ; -> CPGE
+  1584:1b0c  PUSH AX
+  1584:1b0d  PUSH 0x4
+  1584:1b0f  NOP
+  1584:1b10  PUSH CS
+  1584:1b11  CALL 0x1000:cc2d ; -> random
+  1584:1b14  ADD SP,0x2
+  1584:1b17  MOV DX,0x34
+  1584:1b1a  IMUL DX
+  1584:1b1c  ADD AX,0x1c61
+  1584:1b1f  PUSH DS
+  1584:1b20  PUSH AX
+  1584:1b21  CALLF 0x2000:381a ; -> ASprite
+  1584:1b26  ADD SP,0xa
+  1584:1b29  MOV AX,word ptr [BP + 0x6]
+  1584:1b2c  MOV DX,0x13
+  1584:1b2f  IMUL DX
+  1584:1b31  MOV BX,AX
+  1584:1b33  MOV BX,word ptr [BX + 0x3658]
+  1584:1b37  CMP BX,0xb
+  1584:1b3a  JBE 0x1000:737f ; -> LAB_1584_1b3f
+  1584:1b3c  JMP 0x1000:742f ; -> LAB_1584_1bef
+  1584:1b3f  SHL BX,0x1
+  1584:1b41  JMP word ptr CS:[BX + 0x1c30] ; -> caseD_0 ; -> caseD_1 ; -> caseD_2 ; -> caseD_3 ; -> caseD_4 ; -> caseD_5 ; -> caseD_6 ; -> caseD_7 ; -> caseD_8 ; -> caseD_9 ; -> caseD_a ; -> caseD_b
+  1584:1bef  MOV AX,word ptr [BP + 0x6]
+  1584:1bf2  MOV DX,0x13
+  1584:1bf5  IMUL DX
+  1584:1bf7  MOV BX,AX
+  1584:1bf9  MOV AX,word ptr [BX + 0x3654]
+  1584:1bfd  ADD AX,0x16
+  1584:1c00  PUSH AX
+  1584:1c01  MOV AX,word ptr [BP + 0x6]
+  1584:1c04  MOV DX,0x13
+  1584:1c07  IMUL DX
+  1584:1c09  MOV BX,AX
+  1584:1c0b  PUSH word ptr [BX + 0x3652]
+  1584:1c0f  MOV AX,0x2729
+  1584:1c12  MOV ES,AX
+  1584:1c14  MOV AL,ES:[0x4d8c] ; -> CPGE
+  1584:1c18  PUSH AX
+  1584:1c19  MOV AX,word ptr [BP + -0x2]
+  1584:1c1c  MOV DX,0x34
+  1584:1c1f  IMUL DX
+  1584:1c21  ADD AX,0x21dd
+  1584:1c24  PUSH DS
+  1584:1c25  PUSH AX
+  1584:1c26  CALLF 0x2000:381a ; -> ASprite
+  1584:1c2b  ADD SP,0xa
+  1584:1c2e  LEAVE
+  1584:1c2f  RETF
+  1e7a:05df  ADC AL,byte ptr [BX + SI]
+  1e7a:05e1  ADC byte ptr [BX + SI + -0x33],DL
+  1e7a:05e4  XOR AX,0xfa46
+  1e7a:05e7  SUB SP,0x4
+  1e7a:05ea  INT 0x35
+  1e7a:05ec  POP SI
+  1e7a:05ed  OUT DX,AL
+  1e7a:05ee  INT 0x3d
+  1e7a:05f0  PUSH word ptr [BP + 0xe]
+  1e7a:05f3  PUSH word ptr [BP + 0x6]
+  1e7a:05f6  CALLF 0x1000:d66f ; -> PathC
+  1e7a:05fb  ADD SP,0x8
+  1e7a:05fe  CALLF 0x1000:12c2 ; -> FTOL@
+  1e7a:0603  PUSH AX
+  1e7a:0604  PUSH CS
+  1e7a:0605  CALL 0x1000:eaf8 ; -> RemoveRFrame
+  1e7a:0608  ADD SP,0x8
+  1e7a:060b  INC word ptr [BP + -0x2]
+;; ==== 1584:1c48 DrawLightning  ; DrawLightning()
+  1584:1c48  PUSH BP
+  1584:1c49  MOV BP,SP
+  1584:1c4b  SUB SP,0x2
+  1584:1c4e  MOV AX,0x2729
+  1584:1c51  MOV ES,AX
+  1584:1c53  MOV AL,ES:[0x4d8c] ; -> CPGE
+  1584:1c57  PUSH AX
+  1584:1c58  CALLF 0x1000:0308 ; -> LPage
+  1584:1c5d  ADD SP,0x2
+  1584:1c60  MOV word ptr [BP + -0x2],0x1
+  1584:1c65  JMP 0x1000:74f5 ; -> LAB_1584_1cb5
+  1584:1c67  MOV BX,word ptr [BP + -0x2]
+  1584:1c6a  SHL BX,0x1
+  1584:1c6c  MOV AX,word ptr [BX + 0x35a3] ; -> DAT_2729_35a5
+  1584:1c70  MOV BX,word ptr [BP + -0x2]
+  1584:1c73  SHL BX,0x1
+  1584:1c75  CMP AX,word ptr [BX + 0x35a1] ; -> DAT_2729_35a3
+  1584:1c79  JLE 0x1000:74f2 ; -> LAB_1584_1cb2
+  1584:1c7b  PUSH 0x87
+  1584:1c7e  MOV BX,word ptr [BP + -0x2]
+  1584:1c81  SHL BX,0x1
+  1584:1c83  MOV AX,word ptr [BX + 0x35a3] ; -> DAT_2729_35a5
+  1584:1c87  ADD AX,0x14
+  1584:1c8a  PUSH AX
+  1584:1c8b  MOV BX,word ptr [BP + -0x2]
+  1584:1c8e  SHL BX,0x1
+  1584:1c90  PUSH word ptr [BX + 0x3553] ; -> DAT_2729_3555
+  1584:1c94  MOV BX,word ptr [BP + -0x2]
+  1584:1c97  SHL BX,0x1
+  1584:1c99  MOV AX,word ptr [BX + 0x35a1] ; -> DAT_2729_35a3
+  1584:1c9d  ADD AX,0x14
+  1584:1ca0  PUSH AX
+  1584:1ca1  MOV BX,word ptr [BP + -0x2]
+  1584:1ca4  SHL BX,0x1
+  1584:1ca6  PUSH word ptr [BX + 0x3551] ; -> DAT_2729_3553
+  1584:1caa  CALLF 0x1000:ddc7 ; -> DLine
+  1584:1caf  ADD SP,0xa
+  1584:1cb2  INC word ptr [BP + -0x2]
+  1584:1cb5  MOV AX,word ptr [BP + -0x2]
+  1584:1cb8  CMP AX,word ptr [0x3551] ; -> Lgtn
+  1584:1cbc  JLE 0x1000:74a7 ; -> LAB_1584_1c67
+  1584:1cbe  LEAVE
+  1584:1cbf  RETF
+;; ==== 1584:1cc0 DrawExplosion  ; DrawExplosion()
+  1584:1cc0  PUSH BP
+  1584:1cc1  MOV BP,SP
+  1584:1cc3  SUB SP,0x10
+  1584:1cc6  CMP word ptr [0x3543],-0x1 ; -> Expln
+  1584:1ccb  JG 0x1000:7510 ; -> LAB_1584_1cd0
+  1584:1ccd  JMP 0x1000:7617 ; -> LAB_1584_1dd7
+  1584:1cd0  MOV word ptr [BP + -0x2],0x0
+  1584:1cd5  JMP 0x1000:760e ; -> LAB_1584_1dce
+  1584:1cd8  MOV AX,word ptr [BP + -0x2]
+  1584:1cdb  MOV word ptr [BP + -0x6],AX
+  1584:1cde  INT 0x3b
+  1584:1ce0  INC SI
+  1584:1ce1  CLI
+  1584:1ce2  SUB SP,0x8
+  1584:1ce5  INT 0x39
+  1584:1ce7  POP SI
+  1584:1ce8  CALL 0x1000:b2f8 ; -> FUN_1584_5ab8
+  1584:1ceb  CALLF 0x1000:1272 ; -> cos
+  1584:1cf0  ADD SP,0x8
+  1584:1cf3  INT 0x37
+  1584:1cf5  JLE 0x1000:7527 ; -> LAB_1584_1ce7
+  1584:1cf7  PUSH 0x0
+  1584:1cf9  PUSH 0xf
+  1584:1cfb  PUSH 0x0
+  1584:1cfd  PUSH 0x0
+  1584:1cff  MOV AX,[0x3543] ; -> Expln
+  1584:1d02  SUB AX,word ptr [BP + -0x2]
+  1584:1d05  ADD AX,0x2
+  1584:1d08  CWD
+  1584:1d09  PUSH DX
+  1584:1d0a  PUSH AX
+  1584:1d0b  CALLF 0x1000:d357 ; -> BoundBy
+  1584:1d10  ADD SP,0xc
+  1584:1d13  MOV word ptr [BP + -0x6],AX
+  1584:1d16  MOV word ptr [BP + -0x4],DX
+  1584:1d19  INT 0x37
+  1584:1d1b  INC SI
+  1584:1d1c  CLI
+  1584:1d1d  INT 0x37
+  1584:1d1f  OUTSB DX,SI
+  1584:1dce  CMP word ptr [BP + -0x2],0xa
+  1584:1dd2  JGE 0x1000:7617 ; -> LAB_1584_1dd7
+  1584:1dd4  JMP 0x1000:7518 ; -> LAB_1584_1cd8
+  1584:1dd7  LEAVE
+  1584:1dd8  RETF
+;; ==== 1584:1dd9 DrawScr  ; DrawScr()
+  1584:1dd9  PUSH BP
+  1584:1dda  MOV BP,SP
+  1584:1ddc  SUB SP,0xa
+  1584:1ddf  MOV AX,0x2729
+  1584:1de2  MOV ES,AX
+  1584:1de4  MOV AL,ES:[0x4d8c] ; -> CPGE
+  1584:1de8  PUSH AX
+  1584:1de9  PUSH 0x3
+  1584:1deb  CALLF 0x1000:049d ; -> CPage
+  1584:1df0  ADD SP,0x4
+  1584:1df3  MOV AX,0x2729
+  1584:1df6  MOV ES,AX
+  1584:1df8  MOV AL,ES:[0x4d8c] ; -> CPGE
+  1584:1dfc  PUSH AX
+  1584:1dfd  CALLF 0x1000:0308 ; -> LPage
+  1584:1e02  ADD SP,0x2
+  1584:1e05  PUSH CS
+  1584:1e06  CALL 0x1000:71ba ; -> DrawPXS
+  1584:1e09  CMP byte ptr [0x37c8],0x1 ; -> DAT_2729_37c8
+  1584:1e0e  JBE 0x1000:768d ; -> LAB_1584_1e4d
+  1584:1e10  PUSH 0xa
+  1584:1e12  PUSH 0x8
+  1584:1e14  PUSH word ptr [0x37a4] ; -> DAT_2729_37a4
+  1584:1e18  PUSH 0xc
+  1584:1e1a  MOV AX,0x2729
+  1584:1e1d  MOV ES,AX
+  1584:1e1f  MOV AL,ES:[0x4d8c] ; -> CPGE
+  1584:1e23  PUSH AX
+  1584:1e24  MOV AL,[0x3796] ; -> DAT_2729_3796
+  1584:1e27  MOV AH,0x0
+  1584:1e29  MOV DX,0xa
+  1584:1e2c  IMUL DX
+  1584:1e2e  PUSH AX
+  1584:1e2f  MOV AL,[0x3773] ; -> FPhase
+  1584:1e32  MOV AH,0x0
+  1584:1e34  MOV BX,0x2
+  1584:1e37  CWD
+  1584:1e38  IDIV BX
+  1584:1e3a  SHL AX,0x3
+  1584:1e3d  MOV DX,0x54
+  1584:1e40  SUB DX,AX
+  1584:1e42  PUSH DX
+  1584:1e43  PUSH 0x2
+  1584:1e45  CALLF 0x2000:35b0 ; -> TBMove
+  1584:1e4a  ADD SP,0x10
+  1584:1e4d  CMP byte ptr [0x37c9],0x1 ; -> DAT_2729_37c9
+  1584:1e52  JBE 0x1000:76db ; -> LAB_1584_1e9b
+  1584:1e54  PUSH 0xa
+  1584:1e56  PUSH 0x8
+  1584:1e58  PUSH word ptr [0x37a6] ; -> DAT_2729_37a6
+  1584:1e5c  PUSH 0x138
+  1584:1e5f  MOV AX,0x2729
+  1584:1e62  MOV ES,AX
+  1584:1e64  MOV AL,ES:[0x4d8c] ; -> CPGE
+  1584:1e68  PUSH AX
+  1584:1e69  MOV AL,[0x3797] ; -> DAT_2729_3797
+  1584:1e6c  MOV AH,0x0
+  1584:1e6e  MOV DX,0xa
+  1584:1e71  IMUL DX
+  1584:1e73  PUSH AX
+  1584:1e74  MOV AL,[0x3773] ; -> FPhase
+  1584:1e77  MOV AH,0x0
+  1584:1e79  MOV BX,0x2
+  1584:1e7c  CWD
+  1584:1e7d  IDIV BX
+  1584:1e7f  ADD AX,0x2
+  1584:1e82  MOV BX,0x4
+  1584:1e85  CWD
+  1584:1e86  IDIV BX
+  1584:1e88  SHL DX,0x3
+  1584:1e8b  MOV AX,0x54
+  1584:1e8e  SUB AX,DX
+  1584:1e90  PUSH AX
+  1584:1e91  PUSH 0x2
+  1584:1e93  CALLF 0x2000:35b0 ; -> TBMove
+  1584:1e98  ADD SP,0x10
+  1584:1e9b  MOV word ptr [BP + -0x2],0x0
+  1584:1ea0  JMP 0x1000:770b ; -> LAB_1584_1ecb
+  1584:1ea2  MOV AX,word ptr [BP + -0x2]
+  1584:1ea5  MOV DX,0xa
+  1584:1ea8  IMUL DX
+  1584:1eaa  MOV BX,AX
+  1584:1eac  CMP word ptr [BX + 0x26d3],-0x1
+  1584:1eb1  JLE 0x1000:7708 ; -> LAB_1584_1ec8
+  1584:1eb3  MOV AX,word ptr [BP + -0x2]
+  1584:1eb6  MOV DX,0xa
+  1584:1eb9  IMUL DX
+  1584:1ebb  ADD AX,0x26cf
+  1584:1ebe  PUSH DS
+  1584:1ebf  PUSH AX
+  1584:1ec0  NOP
+  1584:1ec1  PUSH CS
+  1584:1ec2  CALL 0x1000:cd0f ; -> DrawTree
+  1584:1ec5  ADD SP,0x4
+  1584:1ec8  INC word ptr [BP + -0x2]
+  1584:1ecb  CMP word ptr [BP + -0x2],0x14
+  1584:1ecf  JL 0x1000:76e2 ; -> LAB_1584_1ea2
+  1584:1ed1  PUSH CS
+  1584:1ed2  CALL 0x1000:7500 ; -> DrawExplosion
+  1584:1ed5  NOP
+  1584:1ed6  PUSH CS
+  1584:1ed7  CALL 0x1000:cd48 ; -> DrawComet
+  1584:1eda  MOV word ptr [BP + -0x2],0x0
+  1584:1edf  MOV word ptr [BP + -0x4],DS
+  1584:1ee2  MOV word ptr [BP + -0x6],0x23b1
+  1584:1ee7  MOV word ptr [BP + -0x8],DS
+  1584:1eea  MOV word ptr [BP + -0xa],0x2540
+  1584:1eef  JMP 0x1000:7798 ; -> LAB_1584_1f58
+  1584:1ef1  PUSH 0x0
+  1584:1ef3  PUSH 0xb
+  1584:1ef5  PUSH 0x0
+  1584:1ef7  PUSH 0x0
+  1584:1ef9  LES BX,[BP + -0x6]
+  1584:1efc  MOV AX,word ptr ES:[BX + 0x6] ; -> DAT_2729_23b7
+  1584:1f00  CWD
+  1584:1f01  PUSH DX
+  1584:1f02  PUSH AX
+  1584:1f03  CALLF 0x1000:d326 ; -> Inside
+  1584:1f08  ADD SP,0xc
+  1584:1f0b  OR AL,AL
+  1584:1f0d  JZ 0x1000:775f ; -> LAB_1584_1f1f
+  1584:1f0f  PUSH 0x0
+  1584:1f11  PUSH word ptr [BP + -0x4]
+  1584:1f14  PUSH word ptr [BP + -0x6]
+  1584:1f17  NOP
+  1584:1f18  PUSH CS
+  1584:1f19  CALL 0x1000:cda9 ; -> DrawMan
+  1584:1f1c  ADD SP,0x6
+  1584:1f1f  PUSH 0x0
+  1584:1f21  PUSH 0xb
+  1584:1f23  PUSH 0x0
+  1584:1f25  PUSH 0x0
+  1584:1f27  LES BX,[BP + -0xa]
+  1584:1f2a  MOV AX,word ptr ES:[BX + 0x6] ; -> DAT_2729_2546
+  1584:1f2e  CWD
+  1584:1f2f  PUSH DX
+  1584:1f30  PUSH AX
+  1584:1f31  CALLF 0x1000:d326 ; -> Inside
+  1584:1f36  ADD SP,0xc
+  1584:1f39  OR AL,AL
+  1584:1f3b  JZ 0x1000:778d ; -> LAB_1584_1f4d
+  1584:1f3d  PUSH 0x1
+  1584:1f3f  PUSH word ptr [BP + -0x8]
+  1584:1f42  PUSH word ptr [BP + -0xa]
+  1584:1f45  NOP
+  1584:1f46  PUSH CS
+  1584:1f47  CALL 0x1000:cda9 ; -> DrawMan
+  1584:1f4a  ADD SP,0x6
+  1584:1f4d  INC word ptr [BP + -0x2]
+  1584:1f50  ADD word ptr [BP + -0x6],0x13
+  1584:1f54  ADD word ptr [BP + -0xa],0x13
+  1584:1f58  CMP word ptr [BP + -0x2],0x15
+  1584:1f5c  JL 0x1000:7731 ; -> LAB_1584_1ef1
+  1584:1f5e  MOV word ptr [BP + -0x2],0x0
+  1584:1f63  JMP 0x1000:77ce ; -> LAB_1584_1f8e
+  1584:1f65  MOV AX,word ptr [BP + -0x2]
+  1584:1f68  MOV DX,0xe
+  1584:1f6b  IMUL DX
+  1584:1f6d  MOV BX,AX
+  1584:1f6f  CMP word ptr [BX + 0x279b],-0x1
+  1584:1f74  JLE 0x1000:77cb ; -> LAB_1584_1f8b
+  1584:1f76  MOV AX,word ptr [BP + -0x2]
+  1584:1f79  MOV DX,0xe
+  1584:1f7c  IMUL DX
+  1584:1f7e  ADD AX,0x2797
+  1584:1f81  PUSH DS
+  1584:1f82  PUSH AX
+  1584:1f83  NOP
+  1584:1f84  PUSH CS
+  1584:1f85  CALL 0x1000:ce45 ; -> DrawRock
+  1584:1f88  ADD SP,0x4
+  1584:1f8b  INC word ptr [BP + -0x2]
+  1584:1f8e  CMP word ptr [BP + -0x2],0xfa
+  1584:1f93  JL 0x1000:77a5 ; -> LAB_1584_1f65
+  1584:1f95  MOV word ptr [BP + -0x2],0x0
+  1584:1f9a  JMP 0x1000:77fb ; -> LAB_1584_1fbb
+  1584:1f9c  MOV AX,word ptr [BP + -0x2]
+  1584:1f9f  MOV DX,0x13
+  1584:1fa2  IMUL DX
+  1584:1fa4  MOV BX,AX
+  1584:1fa6  CMP word ptr [BX + 0x35f9],-0x1
+  1584:1fab  JLE 0x1000:77f8 ; -> LAB_1584_1fb8
+  1584:1fad  PUSH word ptr [BP + -0x2]
+  1584:1fb0  NOP
+  1584:1fb1  PUSH CS
+  1584:1fb2  CALL 0x1000:ceaf ; -> DrawMonster
+  1584:1fb5  ADD SP,0x2
+  1584:1fb8  INC word ptr [BP + -0x2]
+  1584:1fbb  CMP word ptr [BP + -0x2],0x5
+  1584:1fbf  JL 0x1000:77dc ; -> LAB_1584_1f9c
+  1584:1fc1  MOV word ptr [BP + -0x2],0x0
+  1584:1fc6  JMP 0x1000:7826 ; -> LAB_1584_1fe6
+  1584:1fc8  MOV AX,word ptr [BP + -0x2]
+  1584:1fcb  MOV DX,0x13
+  1584:1fce  IMUL DX
+  1584:1fd0  MOV BX,AX
+  1584:1fd2  CMP word ptr [BX + 0x3658],-0x1
+  1584:1fd7  JLE 0x1000:7823 ; -> LAB_1584_1fe3
+  1584:1fd9  PUSH word ptr [BP + -0x2]
+  1584:1fdc  PUSH CS
+  1584:1fdd  CALL 0x1000:72fd ; -> DrawWipf
+  1584:1fe0  ADD SP,0x2
+  1584:1fe3  INC word ptr [BP + -0x2]
+  1584:1fe6  CMP word ptr [BP + -0x2],0xf
+  1584:1fea  JL 0x1000:7808 ; -> LAB_1584_1fc8
+  1584:1fec  CMP word ptr [0x3774],-0x1 ; -> CatS1
+  1584:1ff1  JLE 0x1000:784a ; -> LAB_1584_200a
+  1584:1ff3  MOV AX,[0x37a4] ; -> DAT_2729_37a4
+  1584:1ff6  ADD AX,0x5
+  1584:1ff9  PUSH AX
+  1584:1ffa  PUSH 0x0
+  1584:1ffc  PUSH word ptr [0x3774] ; -> CatS1
+  1584:2000  PUSH 0x0
+  1584:2002  NOP
+  1584:2003  PUSH CS
+  1584:2004  CALL 0x1000:d175 ; -> DrawCat
+  1584:2007  ADD SP,0x8
+  1584:200a  CMP word ptr [0x3776],-0x1 ; -> CatS2
+  1584:200f  JLE 0x1000:7869 ; -> LAB_1584_2029
+  1584:2011  MOV AX,[0x37a6] ; -> DAT_2729_37a6
+  1584:2014  ADD AX,0x5
+  1584:2017  PUSH AX
+  1584:2018  PUSH 0x130
+  1584:201b  PUSH word ptr [0x3776] ; -> CatS2
+  1584:201f  PUSH 0x1
+  1584:2021  NOP
+  1584:2022  PUSH CS
+  1584:2023  CALL 0x1000:d175 ; -> DrawCat
+  1584:2026  ADD SP,0x8
+  1584:2029  CMP word ptr [0x377c],-0x1 ; -> CarS1
+  1584:202e  JLE 0x1000:7882 ; -> LAB_1584_2042
+  1584:2030  PUSH word ptr [0x37a4] ; -> DAT_2729_37a4
+  1584:2034  PUSH word ptr [0x377c] ; -> CarS1
+  1584:2038  PUSH 0x0
+  1584:203a  NOP
+  1584:203b  PUSH CS
+  1584:203c  CALL 0x1000:d207 ; -> DrawCar
+  1584:203f  ADD SP,0x6
+  1584:2042  CMP word ptr [0x377e],-0x1 ; -> CarS2
+  1584:2047  JLE 0x1000:789b ; -> LAB_1584_205b
+  1584:2049  PUSH word ptr [0x37a6] ; -> DAT_2729_37a6
+  1584:204d  PUSH word ptr [0x377e] ; -> CarS2
+  1584:2051  PUSH 0x1
+  1584:2053  NOP
+  1584:2054  PUSH CS
+  1584:2055  CALL 0x1000:d207 ; -> DrawCar
+  1584:2058  ADD SP,0x6
+  1584:205b  PUSH CS
+  1584:205c  CALL 0x1000:7488 ; -> DrawLightning
+  1584:205f  PUSH 0x14
+  1584:2061  PUSH 0x0
+  1584:2063  MOV AX,0x2729
+  1584:2066  MOV ES,AX
+  1584:2068  MOV AL,ES:[0x4d8c] ; -> CPGE
+  1584:206c  PUSH AX
+  1584:206d  PUSH 0x0
+  1584:206f  PUSH 0x3
+  1584:2071  CALLF 0x1000:4c81 ; -> CPageY
+  1584:2076  ADD SP,0xa
+  1584:2079  INC word ptr [0x3dcc] ; -> FPS
+  1584:207d  LEAVE
+  1584:207e  RETF
+;; ==== 1584:207f ReleaseWater  ; ReleaseWater(int, int)
+  1584:207f  PUSH BP
+  1584:2080  MOV BP,SP
+  1584:2082  CMP word ptr [BP + 0x6],0x0
+  1584:2086  JGE 0x1000:78cb ; -> LAB_1584_208b
+  1584:2088  JMP 0x1000:7a70 ; -> LAB_1584_2230
+  1584:208b  CMP word ptr [BP + 0x6],0x13f
+  1584:2090  JLE 0x1000:78d5 ; -> LAB_1584_2095
+  1584:2092  JMP 0x1000:7a70 ; -> LAB_1584_2230
+  1584:2095  CMP word ptr [BP + 0x8],0x0
+  1584:2099  JGE 0x1000:78de ; -> LAB_1584_209e
+  1584:209b  JMP 0x1000:7a70 ; -> LAB_1584_2230
+  1584:209e  MOV AX,word ptr [BP + 0x8]
+  1584:20a1  ADD AX,0x14
+  1584:20a4  PUSH AX
+  1584:20a5  PUSH word ptr [BP + 0x6]
+  1584:20a8  CALLF 0x1000:02dd ; -> GPixA
+  1584:20ad  ADD SP,0x4
+  1584:20b0  MOV AH,0x0
+  1584:20b2  SUB AX,0x7e
+  1584:20b5  MOV BX,AX
+  1584:20b7  CMP BX,0x8
+  1584:20ba  JBE 0x1000:78ff ; -> LAB_1584_20bf
+  1584:20bc  JMP 0x1000:7a70 ; -> LAB_1584_2230
+  1584:20bf  SHL BX,0x1
+  1584:20c1  JMP word ptr CS:[BX + 0x2232] ; -> caseD_0 ; -> caseD_1 ; -> caseD_2 ; -> caseD_4 ; -> caseD_5 ; -> caseD_6 ; -> caseD_7 ; -> caseD_8
+  1584:2230  POP BP
+  1584:2231  RETF
+  1e7a:176d  ADD DX,AX
+  1e7a:176f  ADD DX,0xe
+  1e7a:1772  PUSH DX
+  1e7a:1773  MOV AX,word ptr [BP + -0x8]
+  1e7a:1776  SHL AX,0x2
+  1e7a:1779  MOV DX,word ptr [BP + -0x4]
+  1e7a:177c  ADD DX,AX
+  1e7a:177e  ADD DX,0x3
+  1e7a:1781  PUSH DX
+  1e7a:1782  MOV AX,word ptr [BP + -0x2]
+  1e7a:1785  IMUL AX,AX,0x6
+  1e7a:1788  MOV DX,word ptr [BP + -0x6]
+  1e7a:178b  ADD DX,AX
+  1e7a:178d  ADD DX,0xa
+  1e7a:1790  PUSH DX
+  1e7a:1791  MOV AX,word ptr [BP + -0x4]
+  1e7a:1794  INC AX
+  1e7a:1795  PUSH AX
+  1e7a:1796  CALLF 0x1000:e022 ; -> DBox
+  1e7a:179b  ADD SP,0xa
+  1e7a:179e  MOV BX,word ptr [BP + 0x6]
+  1e7a:17a1  IMUL BX,BX,0x123
+  1e7a:17a5  MOV AX,word ptr [BX + 0x77c5]
+  1e7a:17a9  ADD AX,word ptr [BP + -0x2]
+  1e7a:17ac  MOV BX,word ptr [BP + 0x6]
+  1e7a:17af  IMUL BX,BX,0x123
+  1e7a:17b3  CMP AX,word ptr [BX + 0x77c3]
+  1e7a:17b7  JL 0x1000:ff5c ; -> LAB_1e7a_17bc
+  1e7a:17b9  JMP 0x1000:fffb ; -> LAB_1e7a_185b
+  1e7a:17bc  PUSH word ptr [BP + -0x8]
+  1e7a:17bf  PUSH SS
+  1e7a:17c0  LEA AX,[BP + 0xfef6]
+  1e7a:17c4  PUSH AX
+  1e7a:17c5  MOV BX,word ptr [BP + 0x6]
+  1e7a:17c8  IMUL BX,BX,0x123
+  1e7a:17cc  MOV AX,word ptr [BX + 0x78d6]
+  1e7a:17d0  MOV SI,word ptr [BP + 0x6]
+  1e7a:17d3  IMUL SI,SI,0x123
+  1e7a:17d7  MOV DX,word ptr [SI + 0x77c5]
+  1e7a:17db  ADD DX,word ptr [BP + -0x2]
+  1e7a:17de  PUSH BX
+  1e7a:17df  PUSH AX
+  1e7a:17e0  MOV AX,word ptr [BP + -0x8]
+  1e7a:17e3  IMUL DX
+  1e7a:17e5  POP DX
+  1e7a:17e6  ADD DX,AX
+  1e7a:17e8  POP BX
+  1e7a:17e9  PUSH word ptr [BX + 0x78d8]
+  1e7a:17ed  PUSH DX
+  1e7a:17ee  CALLF 0x1000:d6c9 ; -> SCopy
+  1e7a:17f3  ADD SP,0xa
+  1e7a:17f6  MOV BX,word ptr [BP + 0x6]
+  1e7a:17f9  IMUL BX,BX,0x123
+  1e7a:17fd  MOV AX,word ptr [BX + 0x78da]
+  1e7a:1801  OR AX,word ptr [BX + 0x78dc]
+  1e7a:1805  JZ 0x1000:ffcf ; -> LAB_1e7a_182f
+  1e7a:1807  PUSH 0x0
+  1e7a:1809  PUSH -0x1
+  1e7a:180b  MOV BX,word ptr [BP + 0x6]
+  1e7a:180e  IMUL BX,BX,0x123
+  1e7a:1812  MOV AX,word ptr [BX + 0x77c5]
+  1e7a:1816  ADD AX,word ptr [BP + -0x2]
+  1e7a:1819  MOV BX,word ptr [BP + 0x6]
+  1e7a:181c  IMUL BX,BX,0x123
+  1e7a:1820  MOV ES,word ptr [BX + 0x78dc]
+  1e7a:1824  ADD AX,word ptr [BX + 0x78da]
+  1e7a:1828  MOV BX,AX
+  1e7a:182a  MOV AL,byte ptr ES:[BX]
+  1e7a:182d  JMP 0x1000:ffd6 ; -> LAB_1e7a_1836
+  1e7a:182f  PUSH 0x0
+  1e7a:1831  PUSH -0x1
+  1e7a:1833  MOV AL,[0x641d] ; -> WT1
+  1e7a:1836  PUSH AX
+  1e7a:1837  MOV AX,word ptr [BP + -0x2]
+  1e7a:183a  IMUL AX,AX,0x6
+  1e7a:183d  MOV DX,word ptr [BP + -0x6]
+  1e7a:1840  ADD DX,AX
+  1e7a:1842  ADD DX,0xa
+  1e7a:1845  PUSH DX
+  1e7a:1846  MOV AX,word ptr [BP + -0x4]
+  1e7a:1849  ADD AX,0x2
+  1e7a:184c  PUSH AX
+  1e7a:184d  PUSH SS
+  1e7a:184e  LEA AX,[BP + 0xfef6]
+  1e7a:1852  PUSH AX
+  1e7a:1853  CALLF 0x1000:e49d ; -> SOut
+  1e7a:1858  ADD SP,0xe
+  1e7a:185b  INC word ptr [BP + -0x2]
+;; ==== 1584:2244 DigFree  ; DigFree(int, int, int)
+  1584:2244  PUSH BP
+  1584:2245  MOV BP,SP
+  1584:2247  SUB SP,0xc
+  1584:224a  MOV AX,word ptr [BP + 0xa]
+  1584:224d  MOV word ptr [BP + -0xc],AX
+  1584:2250  INT 0x3b
+  1584:2252  INC SI
+  1584:2253  HLT
+;; ==== 1584:23ef MeltFree  ; MeltFree(int, int, int)
+  1584:23ef  PUSH BP
+  1584:23f0  MOV BP,SP
+  1584:23f2  SUB SP,0xc
+  1584:23f5  MOV AX,word ptr [BP + 0xa]
+  1584:23f8  NEG AX
+  1584:23fa  MOV word ptr [BP + -0x2],AX
+  1584:23fd  JMP 0x1000:7d0b ; -> LAB_1584_24cb
+  1584:2400  MOV AX,word ptr [BP + 0xa]
+  1584:2403  IMUL word ptr [BP + 0xa]
+  1584:2406  PUSH AX
+  1584:2407  MOV AX,word ptr [BP + -0x2]
+  1584:240a  IMUL word ptr [BP + -0x2]
+  1584:240d  POP DX
+  1584:240e  SUB DX,AX
+  1584:2410  MOV word ptr [BP + -0xc],DX
+  1584:2413  INT 0x3b
+  1584:2415  INC SI
+  1584:2416  HLT
+  1584:24cb  MOV AX,word ptr [BP + -0x2]
+  1584:24ce  CMP AX,word ptr [BP + 0xa]
+  1584:24d1  JGE 0x1000:7d16 ; -> LAB_1584_24d6
+  1584:24d3  JMP 0x1000:7c40 ; -> LAB_1584_2400
+  1584:24d6  LEAVE
+  1584:24d7  RETF
+;; ==== 1584:24d8 MoveMan  ; MoveMan(MANTYPE*, unsigned char, unsigned char)
+  1584:24d8  PUSH BP
+  1584:24d9  MOV BP,SP
+  1584:24db  SUB SP,0x2
+  1584:24de  PUSH SI
+  1584:24df  PUSH 0x3
+  1584:24e1  CALLF 0x1000:0308 ; -> LPage
+  1584:24e6  ADD SP,0x2
+  1584:24e9  CMP byte ptr [0x37ca],0x0 ; -> Tick2
+  1584:24ee  JZ 0x1000:7d70 ; -> LAB_1584_2530
+  1584:24f0  PUSH 0x0
+  1584:24f2  PUSH 0x86
+  1584:24f5  PUSH 0x0
+  1584:24f7  PUSH 0x85
+  1584:24fa  LES BX,[BP + 0x6]
+  1584:24fd  MOV AX,word ptr ES:[BX + 0x2]
+  1584:2501  ADD AX,0x19
+  1584:2504  PUSH AX
+  1584:2505  LES BX,[BP + 0x6]
+  1584:2508  MOV AX,word ptr ES:[BX]
+  1584:250b  ADD AX,0x4
+  1584:250e  PUSH AX
+  1584:250f  CALLF 0x1000:02dd ; -> GPixA
+  1584:2514  ADD SP,0x4
+  1584:2517  MOV AH,0x0
+  1584:2519  CWD
+  1584:251a  PUSH DX
+  1584:251b  PUSH AX
+  1584:251c  CALLF 0x1000:d326 ; -> Inside
+  1584:2521  ADD SP,0xc
+  1584:2524  OR AL,AL
+  1584:2526  JZ 0x1000:7d70 ; -> LAB_1584_2530
+  1584:2528  LES BX,[BP + 0x6]
+  1584:252b  MOV byte ptr ES:[BX + 0x12],0x0
+  1584:2530  LES BX,[BP + 0x6]
+  1584:2533  CMP byte ptr ES:[BX + 0x12],0x0
+  1584:2538  JZ 0x1000:7dbd ; -> LAB_1584_257d
+  1584:253a  MOV AL,[0x37cb] ; -> Tick3
+  1584:253d  MOV AH,0x0
+  1584:253f  OR AX,AX
+  1584:2541  JNZ 0x1000:7d8a ; -> LAB_1584_254a
+  1584:2543  LES BX,[BP + 0x6]
+  1584:2546  DEC word ptr ES:[BX + 0xa]
+  1584:254a  PUSH 0x14
+  1584:254c  NOP
+  1584:254d  PUSH CS
+  1584:254e  CALL 0x1000:cc2d ; -> random
+  1584:2551  ADD SP,0x2
+  1584:2554  ADD AX,0xa
+  1584:2557  PUSH AX
+  1584:2558  LES BX,[BP + 0x6]
+  1584:255b  MOV AX,word ptr ES:[BX + 0x2]
+  1584:255f  ADD AX,0x3
+  1584:2562  PUSH AX
+  1584:2563  MOV AL,[0x37cb] ; -> Tick3
+  1584:2566  MOV AH,0x0
+  1584:2568  LES BX,[BP + 0x6]
+  1584:256b  MOV DX,word ptr ES:[BX]
+  1584:256e  ADD DX,AX
+  1584:2570  ADD DX,0x2
+  1584:2573  PUSH DX
+  1584:2574  PUSH 0x2
+  1584:2576  PUSH CS
+  1584:2577  CALL 0x1000:66e5 ; -> PXSOut
+  1584:257a  ADD SP,0x8
+  1584:257d  LES BX,[BP + 0x6]
+  1584:2580  CMP word ptr ES:[BX + 0xa],0x0
+  1584:2585  JG 0x1000:7de3 ; -> LAB_1584_25a3
+  1584:2587  LES BX,[BP + 0x6]
+  1584:258a  MOV word ptr ES:[BX + 0xa],0x0
+  1584:2590  LES BX,[BP + 0x6]
+  1584:2593  CMP word ptr ES:[BX + 0x6],0x6
+  1584:2598  JZ 0x1000:7de3 ; -> LAB_1584_25a3
+  1584:259a  LES BX,[BP + 0x6]
+  1584:259d  MOV word ptr ES:[BX + 0x6],0xb
+  1584:25a3  LES BX,[BP + 0x6]
+  1584:25a6  MOV BX,word ptr ES:[BX + 0x6]
+  1584:25aa  CMP BX,0xc
+  1584:25ad  JBE 0x1000:7df2 ; -> LAB_1584_25b2
+  1584:25af  JMP 0x1000:8af2 ; -> LAB_1584_32b2
+  1584:25b2  SHL BX,0x1
+  1584:25b4  JMP word ptr CS:[BX + 0x32b5] ; -> caseD_0 ; -> caseD_1 ; -> caseD_2 ; -> caseD_3 ; -> caseD_4 ; -> caseD_5 ; -> caseD_6 ; -> caseD_7 ; -> caseD_8 ; -> caseD_9 ; -> caseD_a ; -> caseD_b ; -> caseD_c
+  1584:2fb7  JZ 0x1000:87fc ; -> LAB_1584_2fbc
+  1584:2fb9  JMP 0x1000:88fa ; -> LAB_1584_30ba
+  1584:2fbc  LES BX,[BP + 0x6]
+  1584:2fbf  MOV AX,word ptr ES:[BX + 0xe]
+  1584:2fc3  LES BX,[BP + 0x6]
+  1584:2fc6  ADD word ptr ES:[BX + 0x2],AX
+  1584:2fca  JMP 0x1000:88fa ; -> LAB_1584_30ba
+  1584:30ba  PUSH 0x0
+  1584:30bc  PUSH 0x136
+  1584:30bf  PUSH 0x0
+  1584:30c1  PUSH 0x1
+  1584:30c3  LES BX,[BP + 0x6]
+  1584:30c6  MOV AX,word ptr ES:[BX]
+  1584:30c9  CWD
+  1584:30ca  PUSH DX
+  1584:30cb  PUSH AX
+  1584:30cc  CALLF 0x1000:d326 ; -> Inside
+  1584:30d1  ADD SP,0xc
+  1584:30d4  MOV AH,0x0
+  1584:30d6  OR AX,AX
+  1584:30d8  JNZ 0x1000:891d ; -> LAB_1584_30dd
+  1584:30da  JMP 0x1000:899d ; -> LAB_1584_315d
+  1584:30dd  PUSH 0x0
+  1584:30df  PUSH 0x84
+  1584:30e2  PUSH 0x0
+  1584:30e4  PUSH 0x7e
+  1584:30e6  LES BX,[BP + 0x6]
+  1584:30e9  MOV AX,word ptr ES:[BX + 0x2]
+  1584:30ed  ADD AX,0x1e
+  1584:30f0  PUSH AX
+  1584:30f1  LES BX,[BP + 0x6]
+  1584:30f4  MOV AX,word ptr ES:[BX + 0x6]
+  1584:30f8  SHL AX,0x1
+  1584:30fa  ADD AX,0xffee
+  1584:30fd  LES BX,[BP + 0x6]
+  1584:3100  MOV DX,word ptr ES:[BX]
+  1584:3103  ADD DX,0x4
+  1584:3106  SUB DX,AX
+  1584:3108  PUSH DX
+  1584:3109  CALLF 0x1000:02dd ; -> GPixA
+  1584:310e  ADD SP,0x4
+  1584:3111  MOV AH,0x0
+  1584:3113  CWD
+  1584:3114  PUSH DX
+  1584:3115  PUSH AX
+  1584:3116  CALLF 0x1000:d326 ; -> Inside
+  1584:311b  ADD SP,0xc
+  1584:311e  MOV AH,0x0
+  1584:3120  OR AX,AX
+  1584:3122  JNZ 0x1000:89c0 ; -> LAB_1584_3180
+  1584:3124  PUSH 0x0
+  1584:3126  PUSH 0x84
+  1584:3129  PUSH 0x0
+  1584:312b  PUSH 0x7e
+  1584:312d  LES BX,[BP + 0x6]
+  1584:3130  MOV AX,word ptr ES:[BX + 0x2]
+  1584:3134  ADD AX,0x1e
+  1584:3137  PUSH AX
+  1584:3138  LES BX,[BP + 0x6]
+  1584:313b  MOV AX,word ptr ES:[BX]
+  1584:313e  ADD AX,0x3
+  1584:3141  PUSH AX
+  1584:3142  CALLF 0x1000:02dd ; -> GPixA
+  1584:3147  ADD SP,0x4
+  1584:314a  MOV AH,0x0
+  1584:314c  CWD
+  1584:314d  PUSH DX
+  1584:314e  PUSH AX
+  1584:314f  CALLF 0x1000:d326 ; -> Inside
+  1584:3154  ADD SP,0xc
+  1584:3157  MOV AH,0x0
+  1584:3159  OR AX,AX
+  1584:315b  JNZ 0x1000:89c0 ; -> LAB_1584_3180
+  1584:315d  LES BX,[BP + 0x6]
+  1584:3160  SUB word ptr ES:[BX + 0x6],0x9
+  1584:3165  LES BX,[BP + 0x6]
+  1584:3168  MOV word ptr ES:[BX + 0x8],0x0
+  1584:316e  LES BX,[BP + 0x6]
+  1584:3171  PUSH ES
+  1584:3172  LES SI,[BP + 0x6]
+  1584:3175  MOV AX,word ptr ES:[SI]
+  1584:3178  POP ES
+  1584:3179  MOV word ptr ES:[BX + 0x4],AX
+  1584:317d  JMP 0x1000:8af2 ; -> LAB_1584_32b2
+  1584:3180  LES BX,[BP + 0x6]
+  1584:3183  CMP word ptr ES:[BX + 0x2],0x94
+  1584:3189  JLE 0x1000:89de ; -> LAB_1584_319e
+  1584:318b  LES BX,[BP + 0x6]
+  1584:318e  CMP word ptr ES:[BX + 0xe],0x0
+  1584:3193  JLE 0x1000:89de ; -> LAB_1584_319e
+  1584:3195  LES BX,[BP + 0x6]
+  1584:3198  MOV word ptr ES:[BX + 0xe],0x0
+  1584:319e  PUSH 0x0
+  1584:31a0  PUSH 0x86
+  1584:31a3  PUSH 0x0
+  1584:31a5  PUSH 0x85
+  1584:31a8  LES BX,[BP + 0x6]
+  1584:31ab  MOV AX,word ptr ES:[BX + 0x2]
+  1584:31af  ADD AX,0x17
+  1584:31b2  PUSH AX
+  1584:31b3  LES BX,[BP + 0x6]
+  1584:31b6  MOV AX,word ptr ES:[BX]
+  1584:31b9  ADD AX,0x3
+  1584:31bc  PUSH AX
+  1584:31bd  CALLF 0x1000:02dd ; -> GPixA
+  1584:31c2  ADD SP,0x4
+  1584:31c5  MOV AH,0x0
+  1584:31c7  CWD
+  1584:31c8  PUSH DX
+  1584:31c9  PUSH AX
+  1584:31ca  CALLF 0x1000:d326 ; -> Inside
+  1584:31cf  ADD SP,0xc
+  1584:31d2  OR AL,AL
+  1584:31d4  JNZ 0x1000:8a19 ; -> LAB_1584_31d9
+  1584:31d6  JMP 0x1000:8af2 ; -> LAB_1584_32b2
+  1584:31d9  LES BX,[BP + 0x6]
+  1584:31dc  SUB word ptr ES:[BX + 0x6],0x2
+  1584:31e1  LES BX,[BP + 0x6]
+  1584:31e4  MOV word ptr ES:[BX + 0x8],0x0
+  1584:31ea  LES BX,[BP + 0x6]
+  1584:31ed  MOV word ptr ES:[BX + 0xc],0xc8
+  1584:31f3  JMP 0x1000:8af2 ; -> LAB_1584_32b2
+  1584:32b2  POP SI
+  1584:32b3  LEAVE
+  1584:32b4  RETF
+;; ==== 1584:32cf MoveMen  ; MoveMen()
+  1584:32cf  PUSH BP
+  1584:32d0  MOV BP,SP
+  1584:32d2  SUB SP,0x6
+  1584:32d5  MOV byte ptr [BP + -0x5],0x0
+  1584:32d9  MOV word ptr [BP + -0x4],0x0
+  1584:32de  MOV word ptr [BP + -0x2],0x0
+  1584:32e3  JMP 0x1000:8b6b ; -> LAB_1584_332b
+  1584:32e5  MOV AX,word ptr [BP + -0x2]
+  1584:32e8  MOV DX,0x13
+  1584:32eb  IMUL DX
+  1584:32ed  MOV BX,AX
+  1584:32ef  CMP word ptr [BX + 0x23b7],-0x1
+  1584:32f4  JLE 0x1000:8b68 ; -> LAB_1584_3328
+  1584:32f6  PUSH 0x0
+  1584:32f8  PUSH 0x1
+  1584:32fa  MOV AX,word ptr [BP + -0x2]
+  1584:32fd  MOV DX,0x13
+  1584:3300  IMUL DX
+  1584:3302  ADD AX,0x23b1
+  1584:3305  PUSH DS
+  1584:3306  PUSH AX
+  1584:3307  PUSH CS
+  1584:3308  CALL 0x1000:7d18 ; -> MoveMan
+  1584:330b  ADD SP,0x8
+  1584:330e  MOV AX,word ptr [BP + -0x2]
+  1584:3311  MOV DX,0x13
+  1584:3314  IMUL DX
+  1584:3316  MOV BX,AX
+  1584:3318  CMP word ptr [BX + 0x23b7],0xb
+  1584:331d  JZ 0x1000:8b68 ; -> LAB_1584_3328
+  1584:331f  CMP word ptr [BP + -0x2],0x0
+  1584:3323  JZ 0x1000:8b68 ; -> LAB_1584_3328
+  1584:3325  INC word ptr [BP + -0x4]
+  1584:3328  INC word ptr [BP + -0x2]
+  1584:332b  CMP word ptr [BP + -0x2],0x15
+  1584:332f  JL 0x1000:8b25 ; -> LAB_1584_32e5
+  1584:3331  MOV AL,[0x37cb] ; -> Tick3
+  1584:3334  MOV AH,0x0
+  1584:3336  OR AX,AX
+  1584:3338  JNZ 0x1000:8bc0 ; -> LAB_1584_3380
+  1584:333a  MOV AX,word ptr [BP + -0x4]
+  1584:333d  CMP AX,word ptr [0x379c] ; -> DAT_2729_379c
+  1584:3341  JZ 0x1000:8b8d ; -> LAB_1584_334d
+  1584:3343  MOV AX,word ptr [BP + -0x4]
+  1584:3346  MOV [0x379c],AX ; -> DAT_2729_379c
+  1584:3349  MOV byte ptr [BP + -0x5],0x1
+  1584:334d  MOV AX,[0x23bb] ; -> DAT_2729_23bb
+  1584:3350  CMP AX,word ptr [0x3798] ; -> DAT_2729_3798
+  1584:3354  JZ 0x1000:8ba0 ; -> LAB_1584_3360
+  1584:3356  MOV AX,[0x23bb] ; -> DAT_2729_23bb
+  1584:3359  MOV [0x3798],AX ; -> DAT_2729_3798
+  1584:335c  MOV byte ptr [BP + -0x5],0x1
+  1584:3360  MOV AX,0x2729
+  1584:3363  MOV ES,AX
+  1584:3365  CMP byte ptr ES:[0x4b95],0x0 ; -> DAT_2729_4b95
+  1584:336b  JZ 0x1000:8bc0 ; -> LAB_1584_3380
+  1584:336d  MOV AX,[0x23c1] ; -> DAT_2729_23c1
+  1584:3370  CMP AX,word ptr [0x3784] ; -> caphas1
+  1584:3374  JZ 0x1000:8bc0 ; -> LAB_1584_3380
+  1584:3376  MOV AX,[0x23c1] ; -> DAT_2729_23c1
+  1584:3379  MOV [0x3784],AX ; -> caphas1
+  1584:337c  MOV byte ptr [BP + -0x5],0x1
+  1584:3380  MOV word ptr [BP + -0x4],0x0
+  1584:3385  MOV word ptr [BP + -0x2],0x0
+  1584:338a  JMP 0x1000:8c12 ; -> LAB_1584_33d2
+  1584:338c  MOV AX,word ptr [BP + -0x2]
+  1584:338f  MOV DX,0x13
+  1584:3392  IMUL DX
+  1584:3394  MOV BX,AX
+  1584:3396  CMP word ptr [BX + 0x2546],-0x1
+  1584:339b  JLE 0x1000:8c0f ; -> LAB_1584_33cf
+  1584:339d  PUSH 0x0
+  1584:339f  PUSH 0x2
+  1584:33a1  MOV AX,word ptr [BP + -0x2]
+  1584:33a4  MOV DX,0x13
+  1584:33a7  IMUL DX
+  1584:33a9  ADD AX,0x2540
+  1584:33ac  PUSH DS
+  1584:33ad  PUSH AX
+  1584:33ae  PUSH CS
+  1584:33af  CALL 0x1000:7d18 ; -> MoveMan
+  1584:33b2  ADD SP,0x8
+  1584:33b5  MOV AX,word ptr [BP + -0x2]
+  1584:33b8  MOV DX,0x13
+  1584:33bb  IMUL DX
+  1584:33bd  MOV BX,AX
+  1584:33bf  CMP word ptr [BX + 0x2546],0xb
+  1584:33c4  JZ 0x1000:8c0f ; -> LAB_1584_33cf
+  1584:33c6  CMP word ptr [BP + -0x2],0x0
+  1584:33ca  JZ 0x1000:8c0f ; -> LAB_1584_33cf
+  1584:33cc  INC word ptr [BP + -0x4]
+  1584:33cf  INC word ptr [BP + -0x2]
+  1584:33d2  CMP word ptr [BP + -0x2],0x15
+  1584:33d6  JL 0x1000:8bcc ; -> LAB_1584_338c
+  1584:33d8  MOV AL,[0x37cb] ; -> Tick3
+  1584:33db  MOV AH,0x0
+  1584:33dd  OR AX,AX
+  1584:33df  JNZ 0x1000:8c67 ; -> LAB_1584_3427
+  1584:33e1  MOV AX,word ptr [BP + -0x4]
+  1584:33e4  CMP AX,word ptr [0x379e] ; -> DAT_2729_379e
+  1584:33e8  JZ 0x1000:8c34 ; -> LAB_1584_33f4
+  1584:33ea  MOV AX,word ptr [BP + -0x4]
+  1584:33ed  MOV [0x379e],AX ; -> DAT_2729_379e
+  1584:33f0  MOV byte ptr [BP + -0x5],0x1
+  1584:33f4  MOV AX,[0x254a] ; -> DAT_2729_254a
+  1584:33f7  CMP AX,word ptr [0x379a] ; -> DAT_2729_379a
+  1584:33fb  JZ 0x1000:8c47 ; -> LAB_1584_3407
+  1584:33fd  MOV AX,[0x254a] ; -> DAT_2729_254a
+  1584:3400  MOV [0x379a],AX ; -> DAT_2729_379a
+  1584:3403  MOV byte ptr [BP + -0x5],0x1
+  1584:3407  MOV AX,0x2729
+  1584:340a  MOV ES,AX
+  1584:340c  CMP byte ptr ES:[0x4b95],0x0 ; -> DAT_2729_4b95
+  1584:3412  JZ 0x1000:8c67 ; -> LAB_1584_3427
+  1584:3414  MOV AX,[0x2550] ; -> DAT_2729_2550
+  1584:3417  CMP AX,word ptr [0x3786] ; -> caphas2
+  1584:341b  JZ 0x1000:8c67 ; -> LAB_1584_3427
+  1584:341d  MOV AX,[0x2550] ; -> DAT_2729_2550
+  1584:3420  MOV [0x3786],AX ; -> caphas2
+  1584:3423  MOV byte ptr [BP + -0x5],0x1
+  1584:3427  MOV AL,byte ptr [BP + -0x5]
+  1584:342a  LEAVE
+  1584:342b  RETF
+;; ==== 1584:342c CheckMenHit  ; CheckMenHit(int, int, MANTYPE*, int)
+  1584:342c  PUSH BP
+  1584:342d  MOV BP,SP
+  1584:342f  SUB SP,0x4
+  1584:3432  MOV AX,word ptr [BP + 0xc]
+  1584:3435  MOV DX,word ptr [BP + 0xa]
+  1584:3438  MOV word ptr [BP + -0x2],AX
+  1584:343b  MOV word ptr [BP + -0x4],DX
+  1584:343e  JMP 0x1000:8d5f ; -> LAB_1584_351f
+  1584:3441  PUSH 0x0
+  1584:3443  PUSH 0xa
+  1584:3445  PUSH 0x0
+  1584:3447  PUSH 0x0
+  1584:3449  LES BX,[BP + -0x4]
+  1584:344c  MOV AX,word ptr ES:[BX + 0x6]
+  1584:3450  CWD
+  1584:3451  PUSH DX
+  1584:3452  PUSH AX
+  1584:3453  CALLF 0x1000:d326 ; -> Inside
+  1584:3458  ADD SP,0xc
+  1584:345b  OR AL,AL
+  1584:345d  JNZ 0x1000:8ca2 ; -> LAB_1584_3462
+  1584:345f  JMP 0x1000:8d5b ; -> LAB_1584_351b
+  1584:3462  MOV AX,word ptr [BP + 0x6]
+  1584:3465  ADD AX,word ptr [BP + 0xe]
+  1584:3468  CWD
+  1584:3469  PUSH DX
+  1584:346a  PUSH AX
+  1584:346b  MOV AX,word ptr [BP + 0x6]
+  1584:346e  SUB AX,word ptr [BP + 0xe]
+  1584:3471  CWD
+  1584:3472  PUSH DX
+  1584:3473  PUSH AX
+  1584:3474  LES BX,[BP + -0x4]
+  1584:3477  MOV AX,word ptr ES:[BX]
+  1584:347a  CWD
+  1584:347b  PUSH DX
+  1584:347c  PUSH AX
+  1584:347d  CALLF 0x1000:d326 ; -> Inside
+  1584:3482  ADD SP,0xc
+  1584:3485  OR AL,AL
+  1584:3487  JNZ 0x1000:8ccc ; -> LAB_1584_348c
+  1584:3489  JMP 0x1000:8d5b ; -> LAB_1584_351b
+  1584:348c  MOV AX,word ptr [BP + 0x8]
+  1584:348f  ADD AX,word ptr [BP + 0xe]
+  1584:3492  CWD
+  1584:3493  PUSH DX
+  1584:3494  PUSH AX
+  1584:3495  MOV AX,word ptr [BP + 0x8]
+  1584:3498  SUB AX,word ptr [BP + 0xe]
+  1584:349b  CWD
+  1584:349c  PUSH DX
+  1584:349d  PUSH AX
+  1584:349e  LES BX,[BP + -0x4]
+  1584:34a1  MOV AX,word ptr ES:[BX + 0x2]
+  1584:34a5  CWD
+  1584:34a6  PUSH DX
+  1584:34a7  PUSH AX
+  1584:34a8  CALLF 0x1000:d326 ; -> Inside
+  1584:34ad  ADD SP,0xc
+  1584:34b0  OR AL,AL
+  1584:34b2  JZ 0x1000:8d5b ; -> LAB_1584_351b
+  1584:34b4  LES BX,[BP + -0x4]
+  1584:34b7  SUB word ptr ES:[BX + 0xa],0xf
+  1584:34bc  LES BX,[BP + -0x4]
+  1584:34bf  MOV AX,word ptr ES:[BX + 0x6]
+  1584:34c3  MOV BX,0x2
+  1584:34c6  CWD
+  1584:34c7  IDIV BX
+  1584:34c9  OR DX,DX
+  1584:34cb  JNZ 0x1000:8d16 ; -> LAB_1584_34d6
+  1584:34cd  LES BX,[BP + -0x4]
+  1584:34d0  MOV word ptr ES:[BX + 0xe],0xffff
+  1584:34d6  LES BX,[BP + -0x4]
+  1584:34d9  MOV AX,word ptr ES:[BX + 0x6]
+  1584:34dd  MOV BX,0x2
+  1584:34e0  CWD
+  1584:34e1  IDIV BX
+  1584:34e3  OR DX,DX
+  1584:34e5  JZ 0x1000:8d30 ; -> LAB_1584_34f0
+  1584:34e7  LES BX,[BP + -0x4]
+  1584:34ea  MOV word ptr ES:[BX + 0xe],0x1
+  1584:34f0  LES BX,[BP + -0x4]
+  1584:34f3  MOV word ptr ES:[BX + 0x6],0x6
+  1584:34f9  LES BX,[BP + -0x4]
+  1584:34fc  MOV word ptr ES:[BX + 0x8],0x0
+  1584:3502  LES BX,[BP + -0x4]
+  1584:3505  MOV word ptr ES:[BX + 0xc],0x0
+  1584:350b  PUSH 0x3
+  1584:350d  NOP
+  1584:350e  PUSH CS
+  1584:350f  CALL 0x1000:cc2d ; -> random
+  1584:3512  ADD SP,0x2
+  1584:3515  ADD AX,0x7
+  1584:3518  MOV [0x3dd0],AX ; -> STP
+  1584:351b  ADD word ptr [BP + -0x4],0x13
+  1584:351f  MOV AX,word ptr [BP + 0xa]
+  1584:3522  ADD AX,0x18f
+  1584:3525  CMP AX,word ptr [BP + -0x4]
+  1584:3528  JBE 0x1000:8d6d ; -> LAB_1584_352d
+  1584:352a  JMP 0x1000:8c81 ; -> LAB_1584_3441
+  1584:352d  LEAVE
+  1584:352e  RETF
+;; ==== 1584:352f CheckTreeHit  ; CheckTreeHit(int, int)
+  1584:352f  PUSH BP
+  1584:3530  MOV BP,SP
+  1584:3532  SUB SP,0x2
+  1584:3535  MOV word ptr [BP + -0x2],0x0
+  1584:353a  JMP 0x1000:8e4f ; -> LAB_1584_360f
+  1584:353d  MOV AX,word ptr [BP + -0x2]
+  1584:3540  MOV DX,0xa
+  1584:3543  IMUL DX
+  1584:3545  MOV BX,AX
+  1584:3547  CMP word ptr [BX + 0x26d3],-0x1
+  1584:354c  JG 0x1000:8d91 ; -> LAB_1584_3551
+  1584:354e  JMP 0x1000:8e4c ; -> LAB_1584_360c
+  1584:3551  PUSH 0x0
+  1584:3553  PUSH 0x1
+  1584:3555  PUSH 0x0
+  1584:3557  PUSH 0x0
+  1584:3559  MOV AX,word ptr [BP + -0x2]
+  1584:355c  MOV DX,0xa
+  1584:355f  IMUL DX
+  1584:3561  MOV BX,AX
+  1584:3563  MOV AX,word ptr [BX + 0x26d5]
+  1584:3567  CWD
+  1584:3568  PUSH DX
+  1584:3569  PUSH AX
+  1584:356a  CALLF 0x1000:d326 ; -> Inside
+  1584:356f  ADD SP,0xc
+  1584:3572  OR AL,AL
+  1584:3574  JNZ 0x1000:8db9 ; -> LAB_1584_3579
+  1584:3576  JMP 0x1000:8e4c ; -> LAB_1584_360c
+  1584:3579  MOV AX,word ptr [BP + 0x6]
+  1584:357c  ADD AX,0xa
+  1584:357f  CWD
+  1584:3580  PUSH DX
+  1584:3581  PUSH AX
+  1584:3582  MOV AX,word ptr [BP + 0x6]
+  1584:3585  ADD AX,0xfff6
+  1584:3588  CWD
+  1584:3589  PUSH DX
+  1584:358a  PUSH AX
+  1584:358b  MOV AX,word ptr [BP + -0x2]
+  1584:358e  MOV DX,0xa
+  1584:3591  IMUL DX
+  1584:3593  MOV BX,AX
+  1584:3595  MOV AX,word ptr [BX + 0x26cf]
+  1584:3599  ADD AX,0x8
+  1584:359c  CWD
+  1584:359d  PUSH DX
+  1584:359e  PUSH AX
+  1584:359f  CALLF 0x1000:d326 ; -> Inside
+  1584:35a4  ADD SP,0xc
+  1584:35a7  OR AL,AL
+  1584:35a9  JZ 0x1000:8e4c ; -> LAB_1584_360c
+  1584:35ab  MOV AX,word ptr [BP + 0x8]
+  1584:35ae  ADD AX,0xa
+  1584:35b1  CWD
+  1584:35b2  PUSH DX
+  1584:35b3  PUSH AX
+  1584:35b4  MOV AX,word ptr [BP + 0x8]
+  1584:35b7  ADD AX,0xfff6
+  1584:35ba  CWD
+  1584:35bb  PUSH DX
+  1584:35bc  PUSH AX
+  1584:35bd  MOV AX,word ptr [BP + -0x2]
+  1584:35c0  MOV DX,0xa
+  1584:35c3  IMUL DX
+  1584:35c5  MOV BX,AX
+  1584:35c7  MOV AX,word ptr [BX + 0x26d1]
+  1584:35cb  ADD AX,0xa
+  1584:35ce  CWD
+  1584:35cf  PUSH DX
+  1584:35d0  PUSH AX
+  1584:35d1  CALLF 0x1000:d326 ; -> Inside
+  1584:35d6  ADD SP,0xc
+  1584:35d9  OR AL,AL
+  1584:35db  JZ 0x1000:8e4c ; -> LAB_1584_360c
+  1584:35dd  MOV AX,word ptr [BP + -0x2]
+  1584:35e0  MOV DX,0xa
+  1584:35e3  IMUL DX
+  1584:35e5  MOV BX,AX
+  1584:35e7  MOV word ptr [BX + 0x26d5],0x3
+  1584:35ed  PUSH 0x32
+  1584:35ef  NOP
+  1584:35f0  PUSH CS
+  1584:35f1  CALL 0x1000:cc2d ; -> random
+  1584:35f4  ADD SP,0x2
+  1584:35f7  MOV DX,0x12c
+  1584:35fa  SUB DX,AX
+  1584:35fc  MOV AX,word ptr [BP + -0x2]
+  1584:35ff  MOV BX,0xa
+  1584:3602  PUSH DX
+  1584:3603  IMUL BX
+  1584:3605  MOV BX,AX
+  1584:3607  POP AX
+  1584:3608  MOV word ptr [BX + 0x26d7],AX
+  1584:360c  INC word ptr [BP + -0x2]
+  1584:360f  CMP word ptr [BP + -0x2],0x14
+  1584:3613  JGE 0x1000:8e58 ; -> LAB_1584_3618
+  1584:3615  JMP 0x1000:8d7d ; -> LAB_1584_353d
+  1584:3618  LEAVE
+  1584:3619  RETF
+;; ==== 1584:361a Explode  ; Explode(int, int)
+  1584:361a  PUSH BP
+  1584:361b  MOV BP,SP
+  1584:361d  SUB SP,0x2
+  1584:3620  MOV AX,0x2729
+  1584:3623  MOV ES,AX
+  1584:3625  PUSH word ptr ES:[0x4b8e] ; -> DBSP
+  1584:362a  PUSH word ptr [BP + 0x8]
+  1584:362d  PUSH word ptr [BP + 0x6]
+  1584:3630  PUSH CS
+  1584:3631  CALL 0x1000:7a84 ; -> DigFree
+  1584:3634  ADD SP,0x6
+  1584:3637  MOV word ptr [BP + -0x2],0x0
+  1584:363c  JMP 0x1000:8ebb ; -> LAB_1584_367b
+  1584:363e  PUSH 0x1e
+  1584:3640  NOP
+  1584:3641  PUSH CS
+  1584:3642  CALL 0x1000:cc2d ; -> random
+  1584:3645  ADD SP,0x2
+  1584:3648  PUSH AX
+  1584:3649  PUSH 0x14
+  1584:364b  NOP
+  1584:364c  PUSH CS
+  1584:364d  CALL 0x1000:cc2d ; -> random
+  1584:3650  ADD SP,0x2
+  1584:3653  MOV DX,word ptr [BP + 0x8]
+  1584:3656  ADD DX,AX
+  1584:3658  ADD DX,-0xa
+  1584:365b  PUSH DX
+  1584:365c  PUSH 0x14
+  1584:365e  NOP
+  1584:365f  PUSH CS
+  1584:3660  CALL 0x1000:cc2d ; -> random
+  1584:3663  ADD SP,0x2
+  1584:3666  MOV DX,word ptr [BP + 0x6]
+  1584:3669  ADD DX,AX
+  1584:366b  ADD DX,-0xa
+  1584:366e  PUSH DX
+  1584:366f  PUSH 0x2
+  1584:3671  PUSH CS
+  1584:3672  CALL 0x1000:66e5 ; -> PXSOut
+  1584:3675  ADD SP,0x8
+  1584:3678  INC word ptr [BP + -0x2]
+  1584:367b  CMP word ptr [BP + -0x2],0x14
+  1584:367f  JL 0x1000:8e7e ; -> LAB_1584_363e
+  1584:3681  PUSH 0xc
+  1584:3683  PUSH DS
+  1584:3684  PUSH 0x23b1
+  1584:3687  PUSH word ptr [BP + 0x8]
+  1584:368a  PUSH word ptr [BP + 0x6]
+  1584:368d  PUSH CS
+  1584:368e  CALL 0x1000:8c6c ; -> CheckMenHit
+  1584:3691  ADD SP,0xa
+  1584:3694  PUSH 0xc
+  1584:3696  PUSH DS
+  1584:3697  PUSH 0x2540
+  1584:369a  PUSH word ptr [BP + 0x8]
+  1584:369d  PUSH word ptr [BP + 0x6]
+  1584:36a0  PUSH CS
+  1584:36a1  CALL 0x1000:8c6c ; -> CheckMenHit
+  1584:36a4  ADD SP,0xa
+  1584:36a7  PUSH word ptr [BP + 0x8]
+  1584:36aa  PUSH word ptr [BP + 0x6]
+  1584:36ad  PUSH CS
+  1584:36ae  CALL 0x1000:8d6f ; -> CheckTreeHit
+  1584:36b1  ADD SP,0x4
+  1584:36b4  MOV word ptr [0x3543],0x7 ; -> Expln
+  1584:36ba  MOV AX,word ptr [BP + 0x6]
+  1584:36bd  MOV [0x3545],AX ; -> DAT_2729_3545
+  1584:36c0  MOV AX,word ptr [BP + 0x8]
+  1584:36c3  MOV [0x3547],AX ; -> DAT_2729_3547
+  1584:36c6  MOV word ptr [0x3dd0],0x1 ; -> STP
+  1584:36cc  LEAVE
+  1584:36cd  RETF
+;; ==== 1584:36ce ZapNest  ; ZapNest(int, int, unsigned char)
+  1584:36ce  PUSH BP
+  1584:36cf  MOV BP,SP
+  1584:36d1  SUB SP,0x6
+  1584:36d4  MOV word ptr [BP + -0x2],0x0
+  1584:36d9  JMP 0x1000:8fa5 ; -> LAB_1584_3765
+  1584:36dc  PUSH 0x0
+  1584:36de  PUSH 0x13f
+  1584:36e1  PUSH 0x0
+  1584:36e3  PUSH 0x0
+  1584:36e5  PUSH 0xb
+  1584:36e7  NOP
+  1584:36e8  PUSH CS
+  1584:36e9  CALL 0x1000:cc2d ; -> random
+  1584:36ec  ADD SP,0x2
+  1584:36ef  MOV DX,word ptr [BP + 0x6]
+  1584:36f2  ADD DX,AX
+  1584:36f4  ADD DX,-0x5
+  1584:36f7  MOV AX,DX
+  1584:36f9  CWD
+  1584:36fa  PUSH DX
+  1584:36fb  PUSH AX
+  1584:36fc  CALLF 0x1000:d357 ; -> BoundBy
+  1584:3701  ADD SP,0xc
+  1584:3704  MOV word ptr [BP + -0x4],AX
+  1584:3707  PUSH 0x0
+  1584:3709  PUSH 0x9f
+  1584:370c  PUSH 0x0
+  1584:370e  PUSH 0x0
+  1584:3710  PUSH 0xb
+  1584:3712  NOP
+  1584:3713  PUSH CS
+  1584:3714  CALL 0x1000:cc2d ; -> random
+  1584:3717  ADD SP,0x2
+  1584:371a  MOV DX,word ptr [BP + 0x8]
+  1584:371d  ADD DX,AX
+  1584:371f  ADD DX,-0x5
+  1584:3722  MOV AX,DX
+  1584:3724  CWD
+  1584:3725  PUSH DX
+  1584:3726  PUSH AX
+  1584:3727  CALLF 0x1000:d357 ; -> BoundBy
+  1584:372c  ADD SP,0xc
+  1584:372f  MOV word ptr [BP + -0x6],AX
+  1584:3732  PUSH word ptr [BP + -0x6]
+  1584:3735  PUSH word ptr [BP + -0x4]
+  1584:3738  NOP
+  1584:3739  PUSH CS
+  1584:373a  CALL 0x1000:ccba ; -> PXSPixFree
+  1584:373d  ADD SP,0x4
+  1584:3740  OR AL,AL
+  1584:3742  JZ 0x1000:8fa2 ; -> LAB_1584_3762
+  1584:3744  PUSH 0xc8
+  1584:3747  NOP
+  1584:3748  PUSH CS
+  1584:3749  CALL 0x1000:cc2d ; -> random
+  1584:374c  ADD SP,0x2
+  1584:374f  ADD AX,0x1f4
+  1584:3752  PUSH AX
+  1584:3753  PUSH word ptr [BP + -0x6]
+  1584:3756  PUSH word ptr [BP + -0x4]
+  1584:3759  PUSH 0x5
+  1584:375b  PUSH CS
+  1584:375c  CALL 0x1000:66e5 ; -> PXSOut
+  1584:375f  ADD SP,0x8
+  1584:3762  INC word ptr [BP + -0x2]
+  1584:3765  MOV AL,byte ptr [BP + 0xa]
+  1584:3768  MOV AH,0x0
+  1584:376a  MOV DX,0x32
+  1584:376d  IMUL DX
+  1584:376f  MOV DX,0x4b
+  1584:3772  SUB DX,AX
+  1584:3774  CMP DX,word ptr [BP + -0x2]
+  1584:3777  JLE 0x1000:8fbc ; -> LAB_1584_377c
+  1584:3779  JMP 0x1000:8f1c ; -> LAB_1584_36dc
+  1584:377c  MOV word ptr [0x3dd0],0xe ; -> STP
+  1584:3782  LEAVE
+  1584:3783  RETF
+;; ==== 1584:3784 MoveRocks  ; MoveRocks()
+  1584:3784  PUSH BP
+  1584:3785  MOV BP,SP
+  1584:3787  SUB SP,0xa
+  1584:378a  PUSH SI
+  1584:378b  MOV word ptr [BP + -0x8],DS
+  1584:378e  MOV word ptr [BP + -0xa],0x2797
+  1584:3793  JMP 0x1000:964a ; -> LAB_1584_3e0a
+  1584:3796  LES BX,[BP + -0xa]
+  1584:3799  CMP word ptr ES:[BX + 0x4],-0x1 ; -> DAT_2729_279b
+  1584:379e  JG 0x1000:8fe3 ; -> LAB_1584_37a3
+  1584:37a0  JMP 0x1000:9646 ; -> LAB_1584_3e06
+  1584:37a3  PUSH 0x3
+  1584:37a5  CALLF 0x1000:0308 ; -> LPage
+  1584:37aa  ADD SP,0x2
+  1584:37ad  LES BX,[BP + -0xa]
+  1584:37b0  MOV AX,word ptr ES:[BX + 0x4] ; -> DAT_2729_279b
+  1584:37b4  OR AX,AX
+  1584:37b6  JZ 0x1000:900b ; -> LAB_1584_37cb
+  1584:37b8  CMP AX,0x1
+  1584:37bb  JNZ 0x1000:9000 ; -> LAB_1584_37c0
+  1584:37bd  JMP 0x1000:945e ; -> LAB_1584_3c1e
+  1584:37c0  CMP AX,0x2
+  1584:37c3  JNZ 0x1000:9008 ; -> LAB_1584_37c8
+  1584:37c5  JMP 0x1000:95d9 ; -> LAB_1584_3d99
+  1584:37c8  JMP 0x1000:9646 ; -> LAB_1584_3e06
+  1584:37cb  LES BX,[BP + -0xa]
+  1584:37ce  INC word ptr ES:[BX + 0x6] ; -> DAT_2729_279d
+  1584:37d2  LES BX,[BP + -0xa]
+  1584:37d5  CMP word ptr ES:[BX + 0x6],0x4 ; -> DAT_2729_279d
+  1584:37da  JNZ 0x1000:9025 ; -> LAB_1584_37e5
+  1584:37dc  LES BX,[BP + -0xa]
+  1584:37df  MOV word ptr ES:[BX + 0x6],0x0 ; -> DAT_2729_279d
+  1584:37e5  LES BX,[BP + -0xa]
+  1584:37e8  ADD word ptr ES:[BX + 0x8],0x2 ; -> DAT_2729_279f
+  1584:37ed  PUSH 0x0
+  1584:37ef  PUSH 0x138
+  1584:37f2  PUSH 0x0
+  1584:37f4  PUSH 0x4
+  1584:37f6  LES BX,[BP + -0xa]
+  1584:37f9  PUSH ES
+  1584:37fa  LES SI,[BP + -0xa]
+  1584:37fd  MOV AX,word ptr ES:[SI] ; -> Rocks
+  1584:3800  POP ES
+  1584:3801  ADD AX,word ptr ES:[BX + 0xa] ; -> DAT_2729_27a1
+  1584:3805  CWD
+  1584:3806  PUSH DX
+  1584:3807  PUSH AX
+  1584:3808  CALLF 0x1000:d357 ; -> BoundBy
+  1584:380d  ADD SP,0xc
+  1584:3810  MOV word ptr [BP + -0x6],AX
+  1584:3813  JMP 0x1000:9117 ; -> LAB_1584_38d7
+  1584:3816  LES BX,[BP + -0xa]
+  1584:3819  MOV AX,word ptr ES:[BX] ; -> Rocks
+  1584:381c  CMP AX,word ptr [BP + -0x6]
+  1584:381f  JLE 0x1000:9066 ; -> LAB_1584_3826
+  1584:3821  MOV AX,0x1
+  1584:3824  JMP 0x1000:9068 ; -> LAB_1584_3828
+  1584:3826  XOR AX,AX
+  1584:3828  SHL AX,0x1
+  1584:382a  MOV DX,0x1
+  1584:382d  SUB DX,AX
+  1584:382f  LES BX,[BP + -0xa]
+  1584:3832  ADD word ptr ES:[BX],DX ; -> Rocks
+  1584:3835  PUSH 0x0
+  1584:3837  PUSH 0x84
+  1584:383a  PUSH 0x0
+  1584:383c  PUSH 0x7e
+  1584:383e  LES BX,[BP + -0xa]
+  1584:3841  MOV AX,word ptr ES:[BX + 0x2] ; -> DAT_2729_2799
+  1584:3845  ADD AX,0x15
+  1584:3848  PUSH AX
+  1584:3849  LES BX,[BP + -0xa]
+  1584:384c  MOV AX,word ptr ES:[BX] ; -> Rocks
+  1584:384f  DEC AX
+  1584:3850  PUSH AX
+  1584:3851  CALLF 0x1000:02dd ; -> GPixA
+  1584:3856  ADD SP,0x4
+  1584:3859  MOV AH,0x0
+  1584:385b  CWD
+  1584:385c  PUSH DX
+  1584:385d  PUSH AX
+  1584:385e  CALLF 0x1000:d326 ; -> Inside
+  1584:3863  ADD SP,0xc
+  1584:3866  OR AL,AL
+  1584:3868  JZ 0x1000:90c5 ; -> LAB_1584_3885
+  1584:386a  LES BX,[BP + -0xa]
+  1584:386d  MOV AX,word ptr ES:[BX] ; -> Rocks
+  1584:3870  MOV word ptr [BP + -0x6],AX
+  1584:3873  LES BX,[BP + -0xa]
+  1584:3876  MOV word ptr ES:[BX + 0xa],0x0 ; -> DAT_2729_27a1
+  1584:387c  LES BX,[BP + -0xa]
+  1584:387f  MOV word ptr ES:[BX + 0x8],0x23 ; -> DAT_2729_279f
+  1584:3885  PUSH 0x0
+  1584:3887  PUSH 0x84
+  1584:388a  PUSH 0x0
+  1584:388c  PUSH 0x7e
+  1584:388e  LES BX,[BP + -0xa]
+  1584:3891  MOV AX,word ptr ES:[BX + 0x2] ; -> DAT_2729_2799
+  1584:3895  ADD AX,0x15
+  1584:3898  PUSH AX
+  1584:3899  LES BX,[BP + -0xa]
+  1584:389c  MOV AX,word ptr ES:[BX] ; -> Rocks
+  1584:389f  ADD AX,0x4
+  1584:38a2  PUSH AX
+  1584:38a3  CALLF 0x1000:02dd ; -> GPixA
+  1584:38a8  ADD SP,0x4
+  1584:38ab  MOV AH,0x0
+  1584:38ad  CWD
+  1584:38ae  PUSH DX
+  1584:38af  PUSH AX
+  1584:38b0  CALLF 0x1000:d326 ; -> Inside
+  1584:38b5  ADD SP,0xc
+  1584:38b8  OR AL,AL
+  1584:38ba  JZ 0x1000:9117 ; -> LAB_1584_38d7
+  1584:38bc  LES BX,[BP + -0xa]
+  1584:38bf  MOV AX,word ptr ES:[BX] ; -> Rocks
+  1584:38c2  MOV word ptr [BP + -0x6],AX
+  1584:38c5  LES BX,[BP + -0xa]
+  1584:38c8  MOV word ptr ES:[BX + 0xa],0x0 ; -> DAT_2729_27a1
+  1584:38ce  LES BX,[BP + -0xa]
+  1584:38d1  MOV word ptr ES:[BX + 0x8],0x23 ; -> DAT_2729_279f
+  1584:38d7  LES BX,[BP + -0xa]
+  1584:38da  MOV AX,word ptr ES:[BX] ; -> Rocks
+  1584:38dd  CMP AX,word ptr [BP + -0x6]
+  1584:38e0  JZ 0x1000:9125 ; -> LAB_1584_38e5
+  1584:38e2  JMP 0x1000:9056 ; -> LAB_1584_3816
+  1584:38e5  PUSH 0x0
+  1584:38e7  PUSH 0x9a
+  1584:38ea  PUSH -0x1
+  1584:38ec  PUSH -0xf
+  1584:38ee  LES BX,[BP + -0xa]
+  1584:38f1  MOV AX,word ptr ES:[BX + 0x2] ; -> DAT_2729_2799
+  1584:38f5  LES BX,[BP + -0xa]
+  1584:38f8  PUSH AX
+  1584:38f9  MOV AX,word ptr ES:[BX + 0x8] ; -> DAT_2729_279f
+  1584:38fd  ADD AX,0xffec
+  1584:3900  MOV BX,0xa
+  1584:3903  CWD
+  1584:3904  IDIV BX
+  1584:3906  MOV DX,AX
+  1584:3908  POP AX
+  1584:3909  ADD AX,DX
+  1584:390b  CWD
+  1584:390c  PUSH DX
+  1584:390d  PUSH AX
+  1584:390e  CALLF 0x1000:d357 ; -> BoundBy
+  1584:3913  ADD SP,0xc
+  1584:3916  MOV word ptr [BP + -0x6],AX
+  1584:3919  JMP 0x1000:92a7 ; -> LAB_1584_3a67
+  1584:391c  LES BX,[BP + -0xa]
+  1584:391f  MOV AX,word ptr ES:[BX + 0x2] ; -> DAT_2729_2799
+  1584:3923  CMP AX,word ptr [BP + -0x6]
+  1584:3926  JLE 0x1000:916d ; -> LAB_1584_392d
+  1584:3928  MOV AX,0x1
+  1584:392b  JMP 0x1000:916f ; -> LAB_1584_392f
+  1584:392d  XOR AX,AX
+  1584:392f  SHL AX,0x1
+  1584:3931  MOV DX,0x1
+  1584:3934  SUB DX,AX
+  1584:3936  LES BX,[BP + -0xa]
+  1584:3939  ADD word ptr ES:[BX + 0x2],DX ; -> DAT_2729_2799
+  1584:393d  PUSH 0x0
+  1584:393f  PUSH 0x84
+  1584:3942  PUSH 0x0
+  1584:3944  PUSH 0x7e
+  1584:3946  LES BX,[BP + -0xa]
+  1584:3949  MOV AX,word ptr ES:[BX + 0x2] ; -> DAT_2729_2799
+  1584:394d  ADD AX,0x13
+  1584:3950  PUSH AX
+  1584:3951  LES BX,[BP + -0xa]
+  1584:3954  MOV AX,word ptr ES:[BX] ; -> Rocks
+  1584:3957  INC AX
+  1584:3958  PUSH AX
+  1584:3959  CALLF 0x1000:02dd ; -> GPixA
+  1584:395e  ADD SP,0x4
+  1584:3961  MOV AH,0x0
+  1584:3963  CWD
+  1584:3964  PUSH DX
+  1584:3965  PUSH AX
+  1584:3966  CALLF 0x1000:d326 ; -> Inside
+  1584:396b  ADD SP,0xc
+  1584:396e  OR AL,AL
+  1584:3970  JZ 0x1000:91c5 ; -> LAB_1584_3985
+  1584:3972  LES BX,[BP + -0xa]
+  1584:3975  MOV AX,word ptr ES:[BX + 0x2] ; -> DAT_2729_2799
+  1584:3979  MOV word ptr [BP + -0x6],AX
+  1584:397c  LES BX,[BP + -0xa]
+  1584:397f  MOV word ptr ES:[BX + 0x8],0x23 ; -> DAT_2729_279f
+  1584:3985  PUSH 0x0
+  1584:3987  PUSH 0x84
+  1584:398a  PUSH 0x0
+  1584:398c  PUSH 0x7e
+  1584:398e  LES BX,[BP + -0xa]
+  1584:3991  MOV AX,word ptr ES:[BX + 0x2] ; -> DAT_2729_2799
+  1584:3995  ADD AX,0x18
+  1584:3998  PUSH AX
+  1584:3999  LES BX,[BP + -0xa]
+  1584:399c  PUSH word ptr ES:[BX] ; -> Rocks
+  1584:399f  CALLF 0x1000:02dd ; -> GPixA
+  1584:39a4  ADD SP,0x4
+  1584:39a7  MOV AH,0x0
+  1584:39a9  CWD
+  1584:39aa  PUSH DX
+  1584:39ab  PUSH AX
+  1584:39ac  CALLF 0x1000:d326 ; -> Inside
+  1584:39b1  ADD SP,0xc
+  1584:39b4  OR AL,AL
+  1584:39b6  JNZ 0x1000:922f ; -> LAB_1584_39ef
+  1584:39b8  PUSH 0x0
+  1584:39ba  PUSH 0x84
+  1584:39bd  PUSH 0x0
+  1584:39bf  PUSH 0x7e
+  1584:39c1  LES BX,[BP + -0xa]
+  1584:39c4  MOV AX,word ptr ES:[BX + 0x2] ; -> DAT_2729_2799
+  1584:39c8  ADD AX,0x18
+  1584:39cb  PUSH AX
+  1584:39cc  LES BX,[BP + -0xa]
+  1584:39cf  MOV AX,word ptr ES:[BX] ; -> Rocks
+  1584:39d2  ADD AX,0x3
+  1584:39d5  PUSH AX
+  1584:39d6  CALLF 0x1000:02dd ; -> GPixA
+  1584:39db  ADD SP,0x4
+  1584:39de  MOV AH,0x0
+  1584:39e0  CWD
+  1584:39e1  PUSH DX
+  1584:39e2  PUSH AX
+  1584:39e3  CALLF 0x1000:d326 ; -> Inside
+  1584:39e8  ADD SP,0xc
+  1584:39eb  OR AL,AL
+  1584:39ed  JZ 0x1000:92a7 ; -> LAB_1584_3a67
+  1584:39ef  LES BX,[BP + -0xa]
+  1584:39f2  MOV BX,word ptr ES:[BX + 0xc] ; -> DAT_2729_27a3
+  1584:39f6  CMP BX,0x5
+  1584:39f9  JA 0x1000:92a7 ; -> LAB_1584_3a67
+  1584:39fb  SHL BX,0x1
+  1584:39fd  JMP word ptr CS:[BX + 0x3e2b]
+  1584:3a67  LES BX,[BP + -0xa]
+  1584:3a6a  MOV AX,word ptr ES:[BX + 0x2] ; -> DAT_2729_2799
+  1584:3a6e  CMP AX,word ptr [BP + -0x6]
+  1584:3a71  JZ 0x1000:92b6 ; -> LAB_1584_3a76
+  1584:3a73  JMP 0x1000:915c ; -> LAB_1584_391c
+  1584:3a76  LES BX,[BP + -0xa]
+  1584:3a79  CMP word ptr ES:[BX + 0x4],-0x1 ; -> DAT_2729_279b
+  1584:3a7e  JNZ 0x1000:92c3 ; -> LAB_1584_3a83
+  1584:3a80  JMP 0x1000:9646 ; -> LAB_1584_3e06
+  1584:3a83  CMP word ptr [0x377c],0xf ; -> CarS1
+  1584:3a88  JZ 0x1000:92cd ; -> LAB_1584_3a8d
+  1584:3a8a  JMP 0x1000:9388 ; -> LAB_1584_3b48
+  1584:3a8d  MOV AX,[0x37a4] ; -> DAT_2729_37a4
+  1584:3a90  ADD AX,0x11
+  1584:3a93  CWD
+  1584:3a94  PUSH DX
+  1584:3a95  PUSH AX
+  1584:3a96  MOV AX,[0x37a4] ; -> DAT_2729_37a4
+  1584:3a99  ADD AX,0xc
+  1584:3a9c  CWD
+  1584:3a9d  PUSH DX
+  1584:3a9e  PUSH AX
+  1584:3a9f  LES BX,[BP + -0xa]
+  1584:3aa2  MOV AX,word ptr ES:[BX + 0x2] ; -> DAT_2729_2799
+  1584:3aa6  ADD AX,0x15
+  1584:3aa9  CWD
+  1584:3aaa  PUSH DX
+  1584:3aab  PUSH AX
+  1584:3aac  CALLF 0x1000:d326 ; -> Inside
+  1584:3ab1  ADD SP,0xc
+  1584:3ab4  OR AL,AL
+  1584:3ab6  JNZ 0x1000:92fb ; -> LAB_1584_3abb
+  1584:3ab8  JMP 0x1000:9388 ; -> LAB_1584_3b48
+  1584:3abb  PUSH 0x0
+  1584:3abd  PUSH 0xe
+  1584:3abf  PUSH 0x0
+  1584:3ac1  PUSH 0x3
+  1584:3ac3  LES BX,[BP + -0xa]
+  1584:3ac6  MOV AX,word ptr ES:[BX] ; -> Rocks
+  1584:3ac9  INC AX
+  1584:3aca  CWD
+  1584:3acb  PUSH DX
+  1584:3acc  PUSH AX
+  1584:3acd  CALLF 0x1000:d326 ; -> Inside
+  1584:3ad2  ADD SP,0xc
+  1584:3ad5  OR AL,AL
+  1584:3ad7  JZ 0x1000:9388 ; -> LAB_1584_3b48
+  1584:3ad9  LES BX,[BP + -0xa]
+  1584:3adc  MOV BX,word ptr ES:[BX + 0xc] ; -> DAT_2729_27a3
+  1584:3ae0  CMP BX,0x4
+  1584:3ae3  JA 0x1000:9388 ; -> LAB_1584_3b48
+  1584:3ae5  SHL BX,0x1
+  1584:3ae7  JMP word ptr CS:[BX + 0x3e21]
+  1584:3b48  CMP word ptr [0x377e],0xf ; -> CarS2
+  1584:3b4d  JZ 0x1000:9392 ; -> LAB_1584_3b52
+  1584:3b4f  JMP 0x1000:9646 ; -> LAB_1584_3e06
+  1584:3b52  MOV AX,[0x37a6] ; -> DAT_2729_37a6
+  1584:3b55  ADD AX,0x11
+  1584:3b58  CWD
+  1584:3b59  PUSH DX
+  1584:3b5a  PUSH AX
+  1584:3b5b  MOV AX,[0x37a6] ; -> DAT_2729_37a6
+  1584:3b5e  ADD AX,0xc
+  1584:3b61  CWD
+  1584:3b62  PUSH DX
+  1584:3b63  PUSH AX
+  1584:3b64  LES BX,[BP + -0xa]
+  1584:3b67  MOV AX,word ptr ES:[BX + 0x2] ; -> DAT_2729_2799
+  1584:3b6b  ADD AX,0x15
+  1584:3b6e  CWD
+  1584:3b6f  PUSH DX
+  1584:3b70  PUSH AX
+  1584:3b71  CALLF 0x1000:d326 ; -> Inside
+  1584:3b76  ADD SP,0xc
+  1584:3b79  OR AL,AL
+  1584:3b7b  JNZ 0x1000:93c0 ; -> LAB_1584_3b80
+  1584:3b7d  JMP 0x1000:9646 ; -> LAB_1584_3e06
+  1584:3b80  PUSH 0x0
+  1584:3b82  PUSH 0x13d
+  1584:3b85  PUSH 0x0
+  1584:3b87  PUSH 0x132
+  1584:3b8a  LES BX,[BP + -0xa]
+  1584:3b8d  MOV AX,word ptr ES:[BX] ; -> Rocks
+  1584:3b90  INC AX
+  1584:3b91  CWD
+  1584:3b92  PUSH DX
+  1584:3b93  PUSH AX
+  1584:3b94  CALLF 0x1000:d326 ; -> Inside
+  1584:3b99  ADD SP,0xc
+  1584:3b9c  OR AL,AL
+  1584:3b9e  JNZ 0x1000:93e3 ; -> LAB_1584_3ba3
+  1584:3ba0  JMP 0x1000:9646 ; -> LAB_1584_3e06
+  1584:3ba3  LES BX,[BP + -0xa]
+  1584:3ba6  MOV BX,word ptr ES:[BX + 0xc] ; -> DAT_2729_27a3
+  1584:3baa  CMP BX,0x4
+  1584:3bad  JBE 0x1000:93f2 ; -> LAB_1584_3bb2
+  1584:3baf  JMP 0x1000:9646 ; -> LAB_1584_3e06
+  1584:3bb2  SHL BX,0x1
+  1584:3bb4  JMP word ptr CS:[BX + 0x3e17]
+  1584:3c1e  PUSH 0x0
+  1584:3c20  PUSH 0x84
+  1584:3c23  PUSH 0x0
+  1584:3c25  PUSH 0x7e
+  1584:3c27  LES BX,[BP + -0xa]
+  1584:3c2a  MOV AX,word ptr ES:[BX + 0x2] ; -> DAT_2729_2799
+  1584:3c2e  ADD AX,0x18
+  1584:3c31  PUSH AX
+  1584:3c32  LES BX,[BP + -0xa]
+  1584:3c35  MOV AX,word ptr ES:[BX] ; -> Rocks
+  1584:3c38  ADD AX,0x2
+  1584:3c3b  PUSH AX
+  1584:3c3c  CALLF 0x1000:02dd ; -> GPixA
+  1584:3c41  ADD SP,0x4
+  1584:3c44  MOV AH,0x0
+  1584:3c46  CWD
+  1584:3c47  PUSH DX
+  1584:3c48  PUSH AX
+  1584:3c49  CALLF 0x1000:d326 ; -> Inside
+  1584:3c4e  ADD SP,0xc
+  1584:3c51  OR AL,AL
+  1584:3c53  JNZ 0x1000:9498 ; -> LAB_1584_3c58
+  1584:3c55  JMP 0x1000:95ce ; -> LAB_1584_3d8e
+  1584:3c58  MOV word ptr [BP + -0x2],0x64
+  1584:3c5d  MOV word ptr [BP + -0x4],0xffff
+  1584:3c62  JMP 0x1000:950d ; -> LAB_1584_3ccd
+  1584:3c64  PUSH 0x0
+  1584:3c66  PUSH 0x138
+  1584:3c69  PUSH 0x0
+  1584:3c6b  PUSH 0x4
+  1584:3c6d  LES BX,[BP + -0xa]
+  1584:3c70  MOV AX,word ptr ES:[BX] ; -> Rocks
+  1584:3c73  ADD AX,word ptr [BP + -0x4]
+  1584:3c76  ADD AX,0x2
+  1584:3c79  CWD
+  1584:3c7a  PUSH DX
+  1584:3c7b  PUSH AX
+  1584:3c7c  CALLF 0x1000:d326 ; -> Inside
+  1584:3c81  ADD SP,0xc
+  1584:3c84  OR AL,AL
+  1584:3c86  JZ 0x1000:950a ; -> LAB_1584_3cca
+  1584:3c88  PUSH 0x0
+  1584:3c8a  PUSH 0x84
+  1584:3c8d  PUSH 0x0
+  1584:3c8f  PUSH 0x7e
+  1584:3c91  LES BX,[BP + -0xa]
+  1584:3c94  MOV AX,word ptr ES:[BX + 0x2] ; -> DAT_2729_2799
+  1584:3c98  ADD AX,0x18
+  1584:3c9b  PUSH AX
+  1584:3c9c  LES BX,[BP + -0xa]
+  1584:3c9f  MOV AX,word ptr ES:[BX] ; -> Rocks
+  1584:3ca2  ADD AX,word ptr [BP + -0x4]
+  1584:3ca5  ADD AX,0x2
+  1584:3ca8  PUSH AX
+  1584:3ca9  CALLF 0x1000:02dd ; -> GPixA
+  1584:3cae  ADD SP,0x4
+  1584:3cb1  MOV AH,0x0
+  1584:3cb3  CWD
+  1584:3cb4  PUSH DX
+  1584:3cb5  PUSH AX
+  1584:3cb6  CALLF 0x1000:d326 ; -> Inside
+  1584:3cbb  ADD SP,0xc
+  1584:3cbe  MOV AH,0x0
+  1584:3cc0  OR AX,AX
+  1584:3cc2  JNZ 0x1000:950a ; -> LAB_1584_3cca
+  1584:3cc4  MOV AX,word ptr [BP + -0x4]
+  1584:3cc7  MOV word ptr [BP + -0x2],AX
+  1584:3cca  INC word ptr [BP + -0x4]
+  1584:3ccd  CMP word ptr [BP + -0x4],0x2
+  1584:3cd1  JL 0x1000:94a4 ; -> LAB_1584_3c64
+  1584:3cd3  CMP word ptr [BP + -0x2],0x64
+  1584:3cd7  JNZ 0x1000:958f ; -> LAB_1584_3d4f
+  1584:3cd9  MOV word ptr [BP + -0x4],0xfffe
+  1584:3cde  JMP 0x1000:9589 ; -> LAB_1584_3d49
+  1584:3ce0  PUSH 0x0
+  1584:3ce2  PUSH 0x138
+  1584:3ce5  PUSH 0x0
+  1584:3ce7  PUSH 0x4
+  1584:3ce9  LES BX,[BP + -0xa]
+  1584:3cec  MOV AX,word ptr ES:[BX] ; -> Rocks
+  1584:3cef  ADD AX,word ptr [BP + -0x4]
+  1584:3cf2  ADD AX,0x2
+  1584:3cf5  CWD
+  1584:3cf6  PUSH DX
+  1584:3cf7  PUSH AX
+  1584:3cf8  CALLF 0x1000:d326 ; -> Inside
+  1584:3cfd  ADD SP,0xc
+  1584:3d00  OR AL,AL
+  1584:3d02  JZ 0x1000:9586 ; -> LAB_1584_3d46
+  1584:3d04  PUSH 0x0
+  1584:3d06  PUSH 0x84
+  1584:3d09  PUSH 0x0
+  1584:3d0b  PUSH 0x7e
+  1584:3d0d  LES BX,[BP + -0xa]
+  1584:3d10  MOV AX,word ptr ES:[BX + 0x2] ; -> DAT_2729_2799
+  1584:3d14  ADD AX,0x18
+  1584:3d17  PUSH AX
+  1584:3d18  LES BX,[BP + -0xa]
+  1584:3d1b  MOV AX,word ptr ES:[BX] ; -> Rocks
+  1584:3d1e  ADD AX,word ptr [BP + -0x4]
+  1584:3d21  ADD AX,0x2
+  1584:3d24  PUSH AX
+  1584:3d25  CALLF 0x1000:02dd ; -> GPixA
+  1584:3d2a  ADD SP,0x4
+  1584:3d2d  MOV AH,0x0
+  1584:3d2f  CWD
+  1584:3d30  PUSH DX
+  1584:3d31  PUSH AX
+  1584:3d32  CALLF 0x1000:d326 ; -> Inside
+  1584:3d37  ADD SP,0xc
+  1584:3d3a  MOV AH,0x0
+  1584:3d3c  OR AX,AX
+  1584:3d3e  JNZ 0x1000:9586 ; -> LAB_1584_3d46
+  1584:3d40  MOV AX,word ptr [BP + -0x4]
+  1584:3d43  MOV word ptr [BP + -0x2],AX
+  1584:3d46  INC word ptr [BP + -0x4]
+  1584:3d49  CMP word ptr [BP + -0x4],0x3
+  1584:3d4d  JL 0x1000:9520 ; -> LAB_1584_3ce0
+  1584:3d4f  CMP word ptr [BP + -0x2],0x64
+  1584:3d53  JZ 0x1000:95c1 ; -> LAB_1584_3d81
+  1584:3d55  LES BX,[BP + -0xa]
+  1584:3d58  MOV AX,word ptr [BP + -0x2]
+  1584:3d5b  ADD word ptr ES:[BX],AX ; -> Rocks
+  1584:3d5e  LES BX,[BP + -0xa]
+  1584:3d61  INC word ptr ES:[BX + 0x6] ; -> DAT_2729_279d
+  1584:3d65  LES BX,[BP + -0xa]
+  1584:3d68  CMP word ptr ES:[BX + 0x6],0x4 ; -> DAT_2729_279d
+  1584:3d6d  JZ 0x1000:95b2 ; -> LAB_1584_3d72
+  1584:3d6f  JMP 0x1000:9646 ; -> LAB_1584_3e06
+  1584:3d72  LES BX,[BP + -0xa]
+  1584:3d75  MOV word ptr ES:[BX + 0x6],0x0 ; -> DAT_2729_279d
+  1584:3d7b  JMP 0x1000:9646 ; -> LAB_1584_3e06
+  1584:3d81  LES BX,[BP + -0xa]
+  1584:3d84  MOV word ptr ES:[BX + 0x4],0x2 ; -> DAT_2729_279b
+  1584:3d8a  JMP 0x1000:9646 ; -> LAB_1584_3e06
+  1584:3d8e  LES BX,[BP + -0xa]
+  1584:3d91  INC word ptr ES:[BX + 0x2] ; -> DAT_2729_2799
+  1584:3d95  JMP 0x1000:9646 ; -> LAB_1584_3e06
+  1584:3d99  PUSH 0x0
+  1584:3d9b  PUSH 0x84
+  1584:3d9e  PUSH 0x0
+  1584:3da0  PUSH 0x7e
+  1584:3da2  LES BX,[BP + -0xa]
+  1584:3da5  MOV AX,word ptr ES:[BX + 0x2] ; -> DAT_2729_2799
+  1584:3da9  ADD AX,0x18
+  1584:3dac  PUSH AX
+  1584:3dad  LES BX,[BP + -0xa]
+  1584:3db0  MOV AX,word ptr ES:[BX] ; -> Rocks
+  1584:3db3  INC AX
+  1584:3db4  PUSH AX
+  1584:3db5  CALLF 0x1000:02dd ; -> GPixA
+  1584:3dba  ADD SP,0x4
+  1584:3dbd  MOV AH,0x0
+  1584:3dbf  CWD
+  1584:3dc0  PUSH DX
+  1584:3dc1  PUSH AX
+  1584:3dc2  CALLF 0x1000:d326 ; -> Inside
+  1584:3dc7  ADD SP,0xc
+  1584:3dca  MOV AH,0x0
+  1584:3dcc  OR AX,AX
+  1584:3dce  JNZ 0x1000:9646 ; -> LAB_1584_3e06
+  1584:3dd0  LES BX,[BP + -0xa]
+  1584:3dd3  INC word ptr ES:[BX + 0x2] ; -> DAT_2729_2799
+  1584:3dd7  LES BX,[BP + -0xa]
+  1584:3dda  CMP word ptr ES:[BX + 0xc],0x4 ; -> DAT_2729_27a3
+  1584:3ddf  JNZ 0x1000:9646 ; -> LAB_1584_3e06
+  1584:3de1  PUSH 0x1
+  1584:3de3  LES BX,[BP + -0xa]
+  1584:3de6  MOV AX,word ptr ES:[BX + 0x2] ; -> DAT_2729_2799
+  1584:3dea  INC AX
+  1584:3deb  PUSH AX
+  1584:3dec  LES BX,[BP + -0xa]
+  1584:3def  MOV AX,word ptr ES:[BX] ; -> Rocks
+  1584:3df2  INC AX
+  1584:3df3  PUSH AX
+  1584:3df4  PUSH CS
+  1584:3df5  CALL 0x1000:8f0e ; -> ZapNest
+  1584:3df8  ADD SP,0x6
+  1584:3dfb  LES BX,[BP + -0xa]
+  1584:3dfe  MOV word ptr ES:[BX + 0x4],0xffff ; -> DAT_2729_279b
+  1584:3e04  JMP 0x1000:9646 ; -> LAB_1584_3e06
+  1584:3e06  ADD word ptr [BP + -0xa],0xe
+  1584:3e0a  CMP word ptr [BP + -0xa],0x3543
+  1584:3e0f  JNC 0x1000:9654 ; -> LAB_1584_3e14
+  1584:3e11  JMP 0x1000:8fd6 ; -> LAB_1584_3796
+  1584:3e14  POP SI
+  1584:3e15  LEAVE
+  1584:3e16  RETF
+;; ==== 1584:3e37 MoveLight  ; MoveLight()
+  1584:3e37  PUSH BP
+  1584:3e38  MOV BP,SP
+  1584:3e3a  SUB SP,0xa
+  1584:3e3d  MOV word ptr [BP + -0x8],DS
+  1584:3e40  MOV word ptr [BP + -0xa],0x3551
+  1584:3e45  LES BX,[BP + -0xa]
+  1584:3e48  CMP word ptr ES:[BX],0x27 ; -> Lgtn
+  1584:3e4c  JL 0x1000:96c4 ; -> LAB_1584_3e84
+  1584:3e4e  LES BX,[BP + -0xa]
+  1584:3e51  MOV word ptr ES:[BX],0xffff ; -> Lgtn
+  1584:3e56  MOV AX,0x2729
+  1584:3e59  MOV ES,AX
+  1584:3e5b  CMP byte ptr ES:[0x4da5],0x1 ; -> DAT_2729_4da5
+  1584:3e61  JNZ 0x1000:96ae ; -> LAB_1584_3e6e
+  1584:3e63  CALLF 0x1000:507e ; -> CTVSoundCheck
+  1584:3e68  MOV AH,0x0
+  1584:3e6a  OR AX,AX
+  1584:3e6c  JNZ 0x1000:96c4 ; -> LAB_1584_3e84
+  1584:3e6e  PUSH DS
+  1584:3e6f  PUSH 0x37cc
+  1584:3e72  PUSH 0x100
+  1584:3e75  PUSH 0x0
+  1584:3e77  CALLF 0x1000:daca ; -> SetDAC
+  1584:3e7c  ADD SP,0x8
+  1584:3e7f  MOV byte ptr [0x41f9],0x0 ; -> DAT_2729_41f9
+  1584:3e84  LES BX,[BP + -0xa]
+  1584:3e87  CMP word ptr ES:[BX],-0x1 ; -> Lgtn
+  1584:3e8b  JG 0x1000:96d0 ; -> LAB_1584_3e90
+  1584:3e8d  JMP 0x1000:9962 ; -> LAB_1584_4122
+  1584:3e90  PUSH 0x3
+  1584:3e92  CALLF 0x1000:0308 ; -> LPage
+  1584:3e97  ADD SP,0x2
+  1584:3e9a  PUSH 0x0
+  1584:3e9c  PUSH 0x86
+  1584:3e9f  PUSH 0x0
+  1584:3ea1  PUSH 0x7e
+  1584:3ea3  LES BX,[BP + -0xa]
+  1584:3ea6  MOV AX,word ptr ES:[BX] ; -> Lgtn
+  1584:3ea9  SHL AX,0x1
+  1584:3eab  LES BX,[BP + -0xa]
+  1584:3eae  ADD BX,AX
+  1584:3eb0  MOV AX,word ptr ES:[BX + 0x52] ; -> DAT_2729_35a1
+  1584:3eb4  ADD AX,0x14
+  1584:3eb7  PUSH AX
+  1584:3eb8  LES BX,[BP + -0xa]
+  1584:3ebb  MOV AX,word ptr ES:[BX] ; -> Lgtn
+  1584:3ebe  SHL AX,0x1
+  1584:3ec0  LES BX,[BP + -0xa]
+  1584:3ec3  ADD BX,AX
+  1584:3ec5  PUSH word ptr ES:[BX + 0x2] ; -> Lgtn
+  1584:3ec9  CALLF 0x1000:02dd ; -> GPixA
+  1584:3ece  ADD SP,0x4
+  1584:3ed1  MOV AH,0x0
+  1584:3ed3  CWD
+  1584:3ed4  PUSH DX
+  1584:3ed5  PUSH AX
+  1584:3ed6  CALLF 0x1000:d326 ; -> Inside
+  1584:3edb  ADD SP,0xc
+  1584:3ede  OR AL,AL
+  1584:3ee0  JNZ 0x1000:9725 ; -> LAB_1584_3ee5
+  1584:3ee2  JMP 0x1000:9962 ; -> LAB_1584_4122
+  1584:3ee5  MOV AX,0x2729
+  1584:3ee8  MOV ES,AX
+  1584:3eea  CMP byte ptr ES:[0x4da5],0x1 ; -> DAT_2729_4da5
+  1584:3ef0  JNZ 0x1000:973d ; -> LAB_1584_3efd
+  1584:3ef2  CALLF 0x1000:507e ; -> CTVSoundCheck
+  1584:3ef7  MOV AH,0x0
+  1584:3ef9  OR AX,AX
+  1584:3efb  JNZ 0x1000:9768 ; -> LAB_1584_3f28
+  1584:3efd  PUSH DS
+  1584:3efe  PUSH 0x37cc
+  1584:3f01  PUSH 0x100
+  1584:3f04  PUSH 0x0
+  1584:3f06  CALLF 0x1000:daca ; -> SetDAC
+  1584:3f0b  ADD SP,0x8
+  1584:3f0e  MOV byte ptr [0x41f9],0x0 ; -> DAT_2729_41f9
+  1584:3f13  JMP 0x1000:9768 ; -> LAB_1584_3f28
+  1584:3f17  LES BX,[BP + -0xa]
+  1584:3f1a  MOV AX,word ptr ES:[BX] ; -> Lgtn
+  1584:3f1d  SHL AX,0x1
+  1584:3f1f  LES BX,[BP + -0xa]
+  1584:3f22  ADD BX,AX
+  1584:3f24  DEC word ptr ES:[BX + 0x52] ; -> DAT_2729_35a1
+  1584:3f28  PUSH 0x0
+  1584:3f2a  PUSH 0x86
+  1584:3f2d  PUSH 0x0
+  1584:3f2f  PUSH 0x7e
+  1584:3f31  LES BX,[BP + -0xa]
+  1584:3f34  MOV AX,word ptr ES:[BX] ; -> Lgtn
+  1584:3f37  SHL AX,0x1
+  1584:3f39  LES BX,[BP + -0xa]
+  1584:3f3c  ADD BX,AX
+  1584:3f3e  MOV AX,word ptr ES:[BX + 0x52] ; -> DAT_2729_35a1
+  1584:3f42  ADD AX,0x14
+  1584:3f45  PUSH AX
+  1584:3f46  LES BX,[BP + -0xa]
+  1584:3f49  MOV AX,word ptr ES:[BX] ; -> Lgtn
+  1584:3f4c  SHL AX,0x1
+  1584:3f4e  LES BX,[BP + -0xa]
+  1584:3f51  ADD BX,AX
+  1584:3f53  PUSH word ptr ES:[BX + 0x2] ; -> Lgtn
+  1584:3f57  CALLF 0x1000:02dd ; -> GPixA
+  1584:3f5c  ADD SP,0x4
+  1584:3f5f  MOV AH,0x0
+  1584:3f61  CWD
+  1584:3f62  PUSH DX
+  1584:3f63  PUSH AX
+  1584:3f64  CALLF 0x1000:d326 ; -> Inside
+  1584:3f69  ADD SP,0xc
+  1584:3f6c  OR AL,AL
+  1584:3f6e  JNZ 0x1000:9757 ; -> LAB_1584_3f17
+  1584:3f70  LES BX,[BP + -0xa]
+  1584:3f73  MOV AX,word ptr ES:[BX] ; -> Lgtn
+  1584:3f76  SHL AX,0x1
+  1584:3f78  LES BX,[BP + -0xa]
+  1584:3f7b  ADD BX,AX
+  1584:3f7d  INC word ptr ES:[BX + 0x52] ; -> DAT_2729_35a1
+  1584:3f81  LES BX,[BP + -0xa]
+  1584:3f84  MOV AX,word ptr ES:[BX] ; -> Lgtn
+  1584:3f87  SHL AX,0x1
+  1584:3f89  LES BX,[BP + -0xa]
+  1584:3f8c  ADD BX,AX
+  1584:3f8e  MOV AX,word ptr ES:[BX + 0x2] ; -> Lgtn
+  1584:3f92  MOV word ptr [BP + -0x4],AX
+  1584:3f95  LES BX,[BP + -0xa]
+  1584:3f98  MOV AX,word ptr ES:[BX] ; -> Lgtn
+  1584:3f9b  SHL AX,0x1
+  1584:3f9d  LES BX,[BP + -0xa]
+  1584:3fa0  ADD BX,AX
+  1584:3fa2  MOV AX,word ptr ES:[BX + 0x52] ; -> DAT_2729_35a1
+  1584:3fa6  MOV word ptr [BP + -0x6],AX
+  1584:3fa9  PUSH 0xa
+  1584:3fab  PUSH DS
+  1584:3fac  PUSH 0x23b1
+  1584:3faf  PUSH word ptr [BP + -0x6]
+  1584:3fb2  PUSH word ptr [BP + -0x4]
+  1584:3fb5  PUSH CS
+  1584:3fb6  CALL 0x1000:8c6c ; -> CheckMenHit
+  1584:3fb9  ADD SP,0xa
+  1584:3fbc  PUSH 0xa
+  1584:3fbe  PUSH DS
+  1584:3fbf  PUSH 0x2540
+  1584:3fc2  PUSH word ptr [BP + -0x6]
+  1584:3fc5  PUSH word ptr [BP + -0x4]
+  1584:3fc8  PUSH CS
+  1584:3fc9  CALL 0x1000:8c6c ; -> CheckMenHit
+  1584:3fcc  ADD SP,0xa
+  1584:3fcf  PUSH word ptr [BP + -0x6]
+  1584:3fd2  PUSH word ptr [BP + -0x4]
+  1584:3fd5  PUSH CS
+  1584:3fd6  CALL 0x1000:8d6f ; -> CheckTreeHit
+  1584:3fd9  ADD SP,0x4
+  1584:3fdc  JMP 0x1000:9877 ; -> LAB_1584_4037
+  1584:3fde  DEC word ptr [BP + -0x4]
+  1584:3fe1  PUSH 0x0
+  1584:3fe3  PUSH 0x86
+  1584:3fe6  PUSH 0x0
+  1584:3fe8  PUSH 0x85
+  1584:3feb  MOV AX,word ptr [BP + -0x6]
+  1584:3fee  ADD AX,0x14
+  1584:3ff1  PUSH AX
+  1584:3ff2  PUSH word ptr [BP + -0x4]
+  1584:3ff5  CALLF 0x1000:02dd ; -> GPixA
+  1584:3ffa  ADD SP,0x4
+  1584:3ffd  MOV AH,0x0
+  1584:3fff  CWD
+  1584:4000  PUSH DX
+  1584:4001  PUSH AX
+  1584:4002  CALLF 0x1000:d326 ; -> Inside
+  1584:4007  ADD SP,0xc
+  1584:400a  OR AL,AL
+  1584:400c  JZ 0x1000:9851 ; -> LAB_1584_4011
+  1584:400e  INC word ptr [BP + -0x6]
+  1584:4011  PUSH 0x2
+  1584:4013  PUSH DS
+  1584:4014  PUSH 0x23b1
+  1584:4017  PUSH word ptr [BP + -0x6]
+  1584:401a  PUSH word ptr [BP + -0x4]
+  1584:401d  PUSH CS
+  1584:401e  CALL 0x1000:8c6c ; -> CheckMenHit
+  1584:4021  ADD SP,0xa
+  1584:4024  PUSH 0x2
+  1584:4026  PUSH DS
+  1584:4027  PUSH 0x2540
+  1584:402a  PUSH word ptr [BP + -0x6]
+  1584:402d  PUSH word ptr [BP + -0x4]
+  1584:4030  PUSH CS
+  1584:4031  CALL 0x1000:8c6c ; -> CheckMenHit
+  1584:4034  ADD SP,0xa
+  1584:4037  PUSH 0x0
+  1584:4039  PUSH 0x86
+  1584:403c  PUSH 0x0
+  1584:403e  PUSH 0x85
+  1584:4041  MOV AX,word ptr [BP + -0x6]
+  1584:4044  ADD AX,0x14
+  1584:4047  PUSH AX
+  1584:4048  PUSH word ptr [BP + -0x4]
+  1584:404b  CALLF 0x1000:02dd ; -> GPixA
+  1584:4050  ADD SP,0x4
+  1584:4053  MOV AH,0x0
+  1584:4055  CWD
+  1584:4056  PUSH DX
+  1584:4057  PUSH AX
+  1584:4058  CALLF 0x1000:d326 ; -> Inside
+  1584:405d  ADD SP,0xc
+  1584:4060  OR AL,AL
+  1584:4062  JZ 0x1000:98a7 ; -> LAB_1584_4067
+  1584:4064  JMP 0x1000:981e ; -> LAB_1584_3fde
+  1584:4067  LES BX,[BP + -0xa]
+  1584:406a  MOV AX,word ptr ES:[BX] ; -> Lgtn
+  1584:406d  SHL AX,0x1
+  1584:406f  LES BX,[BP + -0xa]
+  1584:4072  ADD BX,AX
+  1584:4074  MOV AX,word ptr ES:[BX + 0x2] ; -> Lgtn
+  1584:4078  MOV word ptr [BP + -0x4],AX
+  1584:407b  LES BX,[BP + -0xa]
+  1584:407e  MOV AX,word ptr ES:[BX] ; -> Lgtn
+  1584:4081  SHL AX,0x1
+  1584:4083  LES BX,[BP + -0xa]
+  1584:4086  ADD BX,AX
+  1584:4088  MOV AX,word ptr ES:[BX + 0x52] ; -> DAT_2729_35a1
+  1584:408c  MOV word ptr [BP + -0x6],AX
+  1584:408f  JMP 0x1000:992a ; -> LAB_1584_40ea
+  1584:4091  INC word ptr [BP + -0x4]
+  1584:4094  PUSH 0x0
+  1584:4096  PUSH 0x86
+  1584:4099  PUSH 0x0
+  1584:409b  PUSH 0x85
+  1584:409e  MOV AX,word ptr [BP + -0x6]
+  1584:40a1  ADD AX,0x14
+  1584:40a4  PUSH AX
+  1584:40a5  PUSH word ptr [BP + -0x4]
+  1584:40a8  CALLF 0x1000:02dd ; -> GPixA
+  1584:40ad  ADD SP,0x4
+  1584:40b0  MOV AH,0x0
+  1584:40b2  CWD
+  1584:40b3  PUSH DX
+  1584:40b4  PUSH AX
+  1584:40b5  CALLF 0x1000:d326 ; -> Inside
+  1584:40ba  ADD SP,0xc
+  1584:40bd  OR AL,AL
+  1584:40bf  JZ 0x1000:9904 ; -> LAB_1584_40c4
+  1584:40c1  INC word ptr [BP + -0x6]
+  1584:40c4  PUSH 0x2
+  1584:40c6  PUSH DS
+  1584:40c7  PUSH 0x23b1
+  1584:40ca  PUSH word ptr [BP + -0x6]
+  1584:40cd  PUSH word ptr [BP + -0x4]
+  1584:40d0  PUSH CS
+  1584:40d1  CALL 0x1000:8c6c ; -> CheckMenHit
+  1584:40d4  ADD SP,0xa
+  1584:40d7  PUSH 0x2
+  1584:40d9  PUSH DS
+  1584:40da  PUSH 0x2540
+  1584:40dd  PUSH word ptr [BP + -0x6]
+  1584:40e0  PUSH word ptr [BP + -0x4]
+  1584:40e3  PUSH CS
+  1584:40e4  CALL 0x1000:8c6c ; -> CheckMenHit
+  1584:40e7  ADD SP,0xa
+  1584:40ea  PUSH 0x0
+  1584:40ec  PUSH 0x86
+  1584:40ef  PUSH 0x0
+  1584:40f1  PUSH 0x85
+  1584:40f4  MOV AX,word ptr [BP + -0x6]
+  1584:40f7  ADD AX,0x14
+  1584:40fa  PUSH AX
+  1584:40fb  PUSH word ptr [BP + -0x4]
+  1584:40fe  CALLF 0x1000:02dd ; -> GPixA
+  1584:4103  ADD SP,0x4
+  1584:4106  MOV AH,0x0
+  1584:4108  CWD
+  1584:4109  PUSH DX
+  1584:410a  PUSH AX
+  1584:410b  CALLF 0x1000:d326 ; -> Inside
+  1584:4110  ADD SP,0xc
+  1584:4113  OR AL,AL
+  1584:4115  JZ 0x1000:995a ; -> LAB_1584_411a
+  1584:4117  JMP 0x1000:98d1 ; -> LAB_1584_4091
+  1584:411a  LES BX,[BP + -0xa]
+  1584:411d  MOV word ptr ES:[BX],0xffff ; -> Lgtn
+  1584:4122  LES BX,[BP + -0xa]
+  1584:4125  CMP word ptr ES:[BX],0x0 ; -> Lgtn
+  1584:4129  JGE 0x1000:99e6 ; -> LAB_1584_41a6
+  1584:412b  CMP byte ptr [0x41f9],0x0 ; -> DAT_2729_41f9
+  1584:4130  JZ 0x1000:99a0 ; -> LAB_1584_4160
+  1584:4132  MOV AX,0x2729
+  1584:4135  MOV ES,AX
+  1584:4137  CMP byte ptr ES:[0x4da5],0x1 ; -> DAT_2729_4da5
+  1584:413d  JNZ 0x1000:998a ; -> LAB_1584_414a
+  1584:413f  CALLF 0x1000:507e ; -> CTVSoundCheck
+  1584:4144  MOV AH,0x0
+  1584:4146  OR AX,AX
+  1584:4148  JNZ 0x1000:99a0 ; -> LAB_1584_4160
+  1584:414a  PUSH DS
+  1584:414b  PUSH 0x37cc
+  1584:414e  PUSH 0x100
+  1584:4151  PUSH 0x0
+  1584:4153  CALLF 0x1000:daca ; -> SetDAC
+  1584:4158  ADD SP,0x8
+  1584:415b  MOV byte ptr [0x41f9],0x0 ; -> DAT_2729_41f9
+  1584:4160  MOV AL,[0x37cb] ; -> Tick3
+  1584:4163  MOV AH,0x0
+  1584:4165  OR AX,AX
+  1584:4167  JNZ 0x1000:99e6 ; -> LAB_1584_41a6
+  1584:4169  MOV AX,[0x37aa] ; -> DAT_2729_37aa
+  1584:416c  MOV DX,0xa
+  1584:416f  IMUL DX
+  1584:4171  MOV DX,0x96
+  1584:4174  SUB DX,AX
+  1584:4176  PUSH DX
+  1584:4177  NOP
+  1584:4178  PUSH CS
+  1584:4179  CALL 0x1000:cc2d ; -> random
+  1584:417c  ADD SP,0x2
+  1584:417f  OR AX,AX
+  1584:4181  JNZ 0x1000:99e6 ; -> LAB_1584_41a6
+  1584:4183  LES BX,[BP + -0xa]
+  1584:4186  MOV word ptr ES:[BX],0x0 ; -> Lgtn
+  1584:418b  PUSH 0x140
+  1584:418e  NOP
+  1584:418f  PUSH CS
+  1584:4190  CALL 0x1000:cc2d ; -> random
+  1584:4193  ADD SP,0x2
+  1584:4196  LES BX,[BP + -0xa]
+  1584:4199  MOV word ptr ES:[BX + 0x2],AX ; -> DAT_2729_3553
+  1584:419d  LES BX,[BP + -0xa]
+  1584:41a0  MOV word ptr ES:[BX + 0x52],0x0 ; -> DAT_2729_35a3
+  1584:41a6  LES BX,[BP + -0xa]
+  1584:41a9  CMP word ptr ES:[BX],-0x1 ; -> Lgtn
+  1584:41ad  JG 0x1000:99f2 ; -> LAB_1584_41b2
+  1584:41af  JMP 0x1000:9bcb ; -> LAB_1584_438b
+  1584:41b2  LES BX,[BP + -0xa]
+  1584:41b5  INC word ptr ES:[BX] ; -> Lgtn
+  1584:41b8  LES BX,[BP + -0xa]
+  1584:41bb  MOV AX,word ptr ES:[BX] ; -> Lgtn
+  1584:41be  MOV BX,0xa
+  1584:41c1  CWD
+  1584:41c2  IDIV BX
+  1584:41c4  OR DX,DX
+  1584:41c6  JNZ 0x1000:9a36 ; -> LAB_1584_41f6
+  1584:41c8  MOV AX,0x2729
+  1584:41cb  MOV ES,AX
+  1584:41cd  CMP byte ptr ES:[0x4da5],0x1 ; -> DAT_2729_4da5
+  1584:41d3  JNZ 0x1000:9a20 ; -> LAB_1584_41e0
+  1584:41d5  CALLF 0x1000:507e ; -> CTVSoundCheck
+  1584:41da  MOV AH,0x0
+  1584:41dc  OR AX,AX
+  1584:41de  JNZ 0x1000:9a36 ; -> LAB_1584_41f6
+  1584:41e0  PUSH DS
+  1584:41e1  PUSH 0x3acc
+  1584:41e4  PUSH 0x100
+  1584:41e7  PUSH 0x0
+  1584:41e9  CALLF 0x1000:daca ; -> SetDAC
+  1584:41ee  ADD SP,0x8
+  1584:41f1  MOV byte ptr [0x41f9],0x1 ; -> DAT_2729_41f9
+  1584:41f6  LES BX,[BP + -0xa]
+  1584:41f9  MOV AX,word ptr ES:[BX] ; -> Lgtn
+  1584:41fc  MOV BX,0xf
+  1584:41ff  CWD
+  1584:4200  IDIV BX
+  1584:4202  OR DX,DX
+  1584:4204  JNZ 0x1000:9a81 ; -> LAB_1584_4241
+  1584:4206  MOV AX,0x2729
+  1584:4209  MOV ES,AX
+  1584:420b  CMP byte ptr ES:[0x4da5],0x1 ; -> DAT_2729_4da5
+  1584:4211  JNZ 0x1000:9a5e ; -> LAB_1584_421e
+  1584:4213  CALLF 0x1000:507e ; -> CTVSoundCheck
+  1584:4218  MOV AH,0x0
+  1584:421a  OR AX,AX
+  1584:421c  JNZ 0x1000:9a81 ; -> LAB_1584_4241
+  1584:421e  PUSH DS
+  1584:421f  PUSH 0x37cc
+  1584:4222  PUSH 0x100
+  1584:4225  PUSH 0x0
+  1584:4227  CALLF 0x1000:daca ; -> SetDAC
+  1584:422c  ADD SP,0x8
+  1584:422f  MOV byte ptr [0x41f9],0x0 ; -> DAT_2729_41f9
+  1584:4234  CMP byte ptr [0x37ca],0x0 ; -> Tick2
+  1584:4239  JZ 0x1000:9a81 ; -> LAB_1584_4241
+  1584:423b  MOV word ptr [0x3dd0],0x6 ; -> STP
+  1584:4241  PUSH 0x8
+  1584:4243  NOP
+  1584:4244  PUSH CS
+  1584:4245  CALL 0x1000:cc2d ; -> random
+  1584:4248  ADD SP,0x2
+  1584:424b  OR AX,AX
+  1584:424d  JZ 0x1000:9a92 ; -> LAB_1584_4252
+  1584:424f  JMP 0x1000:9b3e ; -> LAB_1584_42fe
+  1584:4252  LES BX,[BP + -0xa]
+  1584:4255  CMP word ptr ES:[BX],0x2 ; -> Lgtn
+  1584:4259  JGE 0x1000:9a9e ; -> LAB_1584_425e
+  1584:425b  JMP 0x1000:9b3e ; -> LAB_1584_42fe
+  1584:425e  PUSH 0x0
+  1584:4260  PUSH 0x3
+  1584:4262  PUSH 0x0
+  1584:4264  PUSH 0x0
+  1584:4266  LES BX,[BP + -0xa]
+  1584:4269  MOV AX,word ptr ES:[BX] ; -> Lgtn
+  1584:426c  ADD AX,0xfffe
+  1584:426f  PUSH AX
+  1584:4270  NOP
+  1584:4271  PUSH CS
+  1584:4272  CALL 0x1000:cc2d ; -> random
+  1584:4275  ADD SP,0x2
+  1584:4278  CWD
+  1584:4279  PUSH DX
+  1584:427a  PUSH AX
+  1584:427b  CALLF 0x1000:d357 ; -> BoundBy
+  1584:4280  ADD SP,0xc
+  1584:4283  ADD AX,0x2
+  1584:4286  MOV word ptr [BP + -0x2],AX
+  1584:4289  PUSH 0x0
+  1584:428b  PUSH 0x13f
+  1584:428e  PUSH 0x0
+  1584:4290  PUSH 0x0
+  1584:4292  LES BX,[BP + -0xa]
+  1584:4295  MOV AX,word ptr ES:[BX] ; -> Lgtn
+  1584:4298  SUB AX,word ptr [BP + -0x2]
+  1584:429b  SHL AX,0x1
+  1584:429d  LES BX,[BP + -0xa]
+  1584:42a0  ADD BX,AX
+  1584:42a2  MOV AX,word ptr ES:[BX + 0x2]
+  1584:42a6  CWD
+  1584:42a7  PUSH DX
+  1584:42a8  PUSH AX
+  1584:42a9  CALLF 0x1000:d357 ; -> BoundBy
+  1584:42ae  ADD SP,0xc
+  1584:42b1  LES BX,[BP + -0xa]
+  1584:42b4  MOV DX,word ptr ES:[BX] ; -> Lgtn
+  1584:42b7  SHL DX,0x1
+  1584:42b9  LES BX,[BP + -0xa]
+  1584:42bc  ADD BX,DX
+  1584:42be  MOV word ptr ES:[BX + 0x2],AX ; -> DAT_2729_3555
+  1584:42c2  PUSH 0x0
+  1584:42c4  PUSH 0x9f
+  1584:42c7  PUSH 0x0
+  1584:42c9  PUSH 0x0
+  1584:42cb  LES BX,[BP + -0xa]
+  1584:42ce  MOV AX,word ptr ES:[BX] ; -> Lgtn
+  1584:42d1  SUB AX,word ptr [BP + -0x2]
+  1584:42d4  SHL AX,0x1
+  1584:42d6  LES BX,[BP + -0xa]
+  1584:42d9  ADD BX,AX
+  1584:42db  MOV AX,word ptr ES:[BX + 0x52]
+  1584:42df  CWD
+  1584:42e0  PUSH DX
+  1584:42e1  PUSH AX
+  1584:42e2  CALLF 0x1000:d357 ; -> BoundBy
+  1584:42e7  ADD SP,0xc
+  1584:42ea  LES BX,[BP + -0xa]
+  1584:42ed  MOV DX,word ptr ES:[BX] ; -> Lgtn
+  1584:42f0  SHL DX,0x1
+  1584:42f2  LES BX,[BP + -0xa]
+  1584:42f5  ADD BX,DX
+  1584:42f7  MOV word ptr ES:[BX + 0x52],AX ; -> DAT_2729_35a5
+  1584:42fb  JMP 0x1000:9bcb ; -> LAB_1584_438b
+  1584:42fe  PUSH 0x0
+  1584:4300  PUSH 0x13f
+  1584:4303  PUSH 0x0
+  1584:4305  PUSH 0x0
+  1584:4307  PUSH 0x28
+  1584:4309  NOP
+  1584:430a  PUSH CS
+  1584:430b  CALL 0x1000:cc2d ; -> random
+  1584:430e  ADD SP,0x2
+  1584:4311  LES BX,[BP + -0xa]
+  1584:4314  MOV DX,word ptr ES:[BX] ; -> Lgtn
+  1584:4317  SHL DX,0x1
+  1584:4319  LES BX,[BP + -0xa]
+  1584:431c  ADD BX,DX
+  1584:431e  MOV DX,word ptr ES:[BX] ; -> DAT_2729_3553
+  1584:4321  ADD DX,AX
+  1584:4323  ADD DX,-0x13
+  1584:4326  MOV AX,DX
+  1584:4328  CWD
+  1584:4329  PUSH DX
+  1584:432a  PUSH AX
+  1584:432b  CALLF 0x1000:d357 ; -> BoundBy
+  1584:4330  ADD SP,0xc
+  1584:4333  LES BX,[BP + -0xa]
+  1584:4336  MOV DX,word ptr ES:[BX] ; -> Lgtn
+  1584:4339  SHL DX,0x1
+  1584:433b  LES BX,[BP + -0xa]
+  1584:433e  ADD BX,DX
+  1584:4340  MOV word ptr ES:[BX + 0x2],AX ; -> DAT_2729_3555
+  1584:4344  PUSH 0x0
+  1584:4346  PUSH 0x9f
+  1584:4349  PUSH 0x0
+  1584:434b  PUSH 0x0
+  1584:434d  PUSH 0x5
+  1584:434f  NOP
+  1584:4350  PUSH CS
+  1584:4351  CALL 0x1000:cc2d ; -> random
+  1584:4354  ADD SP,0x2
+  1584:4357  LES BX,[BP + -0xa]
+  1584:435a  MOV DX,word ptr ES:[BX] ; -> Lgtn
+  1584:435d  SHL DX,0x1
+  1584:435f  LES BX,[BP + -0xa]
+  1584:4362  ADD BX,DX
+  1584:4364  MOV DX,word ptr ES:[BX + 0x50] ; -> DAT_2729_35a3
+  1584:4368  ADD DX,AX
+  1584:436a  ADD DX,0x5
+  1584:436d  MOV AX,DX
+  1584:436f  CWD
+  1584:4370  PUSH DX
+  1584:4371  PUSH AX
+  1584:4372  CALLF 0x1000:d357 ; -> BoundBy
+  1584:4377  ADD SP,0xc
+  1584:437a  LES BX,[BP + -0xa]
+  1584:437d  MOV DX,word ptr ES:[BX] ; -> Lgtn
+  1584:4380  SHL DX,0x1
+  1584:4382  LES BX,[BP + -0xa]
+  1584:4385  ADD BX,DX
+  1584:4387  MOV word ptr ES:[BX + 0x52],AX ; -> DAT_2729_35a5
+  1584:438b  LEAVE
+  1584:438c  RETF
+;; ==== 1584:438d MoveTrees  ; MoveTrees()
+  1584:438d  PUSH BP
+  1584:438e  MOV BP,SP
+  1584:4390  SUB SP,0x4
+  1584:4393  MOV word ptr [BP + -0x2],DS
+  1584:4396  MOV word ptr [BP + -0x4],0x26cf
+  1584:439b  JMP 0x1000:9d03 ; -> LAB_1584_44c3
+  1584:439e  LES BX,[BP + -0x4]
+  1584:43a1  CMP word ptr ES:[BX + 0x4],-0x1 ; -> DAT_2729_26d3
+  1584:43a6  JG 0x1000:9beb ; -> LAB_1584_43ab
+  1584:43a8  JMP 0x1000:9cff ; -> LAB_1584_44bf
+  1584:43ab  PUSH 0x0
+  1584:43ad  PUSH 0x5
+  1584:43af  PUSH 0x0
+  1584:43b1  PUSH 0x3
+  1584:43b3  LES BX,[BP + -0x4]
+  1584:43b6  MOV AX,word ptr ES:[BX + 0x6] ; -> DAT_2729_26d5
+  1584:43ba  CWD
+  1584:43bb  PUSH DX
+  1584:43bc  PUSH AX
+  1584:43bd  CALLF 0x1000:d326 ; -> Inside
+  1584:43c2  ADD SP,0xc
+  1584:43c5  OR AL,AL
+  1584:43c7  JNZ 0x1000:9c0c ; -> LAB_1584_43cc
+  1584:43c9  JMP 0x1000:9cff ; -> LAB_1584_44bf
+  1584:43cc  PUSH 0x3
+  1584:43ce  CALLF 0x1000:0308 ; -> LPage
+  1584:43d3  ADD SP,0x2
+  1584:43d6  CMP byte ptr [0x37ca],0x0 ; -> Tick2
+  1584:43db  JZ 0x1000:9c31 ; -> LAB_1584_43f1
+  1584:43dd  PUSH 0x3
+  1584:43df  NOP
+  1584:43e0  PUSH CS
+  1584:43e1  CALL 0x1000:cc2d ; -> random
+  1584:43e4  ADD SP,0x2
+  1584:43e7  ADD AX,0x3
+  1584:43ea  LES BX,[BP + -0x4]
+  1584:43ed  MOV word ptr ES:[BX + 0x6],AX ; -> DAT_2729_26d5
+  1584:43f1  LES BX,[BP + -0x4]
+  1584:43f4  DEC word ptr ES:[BX + 0x8] ; -> DAT_2729_26d7
+  1584:43f8  LES BX,[BP + -0x4]
+  1584:43fb  MOV AX,word ptr ES:[BX + 0x8] ; -> DAT_2729_26d7
+  1584:43ff  MOV BX,0x14
+  1584:4402  CWD
+  1584:4403  IDIV BX
+  1584:4405  OR DX,DX
+  1584:4407  JNZ 0x1000:9c67 ; -> LAB_1584_4427
+  1584:4409  PUSH 0x9
+  1584:440b  LES BX,[BP + -0x4]
+  1584:440e  MOV AX,word ptr ES:[BX + 0x2] ; -> DAT_2729_26d1
+  1584:4412  ADD AX,0x9
+  1584:4415  PUSH AX
+  1584:4416  LES BX,[BP + -0x4]
+  1584:4419  MOV AX,word ptr ES:[BX] ; -> Trees
+  1584:441c  ADD AX,0x8
+  1584:441f  PUSH AX
+  1584:4420  PUSH CS
+  1584:4421  CALL 0x1000:7c2f ; -> MeltFree
+  1584:4424  ADD SP,0x6
+  1584:4427  LES BX,[BP + -0x4]
+  1584:442a  CMP word ptr ES:[BX + 0x8],0x0 ; -> DAT_2729_26d7
+  1584:442f  JG 0x1000:9c7a ; -> LAB_1584_443a
+  1584:4431  LES BX,[BP + -0x4]
+  1584:4434  MOV word ptr ES:[BX + 0x6],0x2 ; -> DAT_2729_26d5
+  1584:443a  PUSH 0x0
+  1584:443c  PUSH 0x86
+  1584:443f  PUSH 0x0
+  1584:4441  PUSH 0x85
+  1584:4444  LES BX,[BP + -0x4]
+  1584:4447  MOV AX,word ptr ES:[BX + 0x2] ; -> DAT_2729_26d1
+  1584:444b  ADD AX,0x20
+  1584:444e  PUSH AX
+  1584:444f  LES BX,[BP + -0x4]
+  1584:4452  MOV AX,word ptr ES:[BX] ; -> Trees
+  1584:4455  ADD AX,0x8
+  1584:4458  PUSH AX
+  1584:4459  CALLF 0x1000:02dd ; -> GPixA
+  1584:445e  ADD SP,0x4
+  1584:4461  MOV AH,0x0
+  1584:4463  CWD
+  1584:4464  PUSH DX
+  1584:4465  PUSH AX
+  1584:4466  CALLF 0x1000:d326 ; -> Inside
+  1584:446b  ADD SP,0xc
+  1584:446e  OR AL,AL
+  1584:4470  JZ 0x1000:9cbb ; -> LAB_1584_447b
+  1584:4472  LES BX,[BP + -0x4]
+  1584:4475  MOV word ptr ES:[BX + 0x6],0x2 ; -> DAT_2729_26d5
+  1584:447b  PUSH 0x28
+  1584:447d  NOP
+  1584:447e  PUSH CS
+  1584:447f  CALL 0x1000:cc2d ; -> random
+  1584:4482  ADD SP,0x2
+  1584:4485  ADD AX,0x1e
+  1584:4488  PUSH AX
+  1584:4489  PUSH 0x6
+  1584:448b  NOP
+  1584:448c  PUSH CS
+  1584:448d  CALL 0x1000:cc2d ; -> random
+  1584:4490  ADD SP,0x2
+  1584:4493  LES BX,[BP + -0x4]
+  1584:4496  MOV DX,word ptr ES:[BX + 0x2] ; -> DAT_2729_26d1
+  1584:449a  ADD DX,AX
+  1584:449c  ADD DX,0x2
+  1584:449f  PUSH DX
+  1584:44a0  PUSH 0xb
+  1584:44a2  NOP
+  1584:44a3  PUSH CS
+  1584:44a4  CALL 0x1000:cc2d ; -> random
+  1584:44a7  ADD SP,0x2
+  1584:44aa  LES BX,[BP + -0x4]
+  1584:44ad  MOV DX,word ptr ES:[BX] ; -> Trees
+  1584:44b0  ADD DX,AX
+  1584:44b2  ADD DX,0x3
+  1584:44b5  PUSH DX
+  1584:44b6  PUSH 0x2
+  1584:44b8  PUSH CS
+  1584:44b9  CALL 0x1000:66e5 ; -> PXSOut
+  1584:44bc  ADD SP,0x8
+  1584:44bf  ADD word ptr [BP + -0x4],0xa
+  1584:44c3  CMP word ptr [BP + -0x4],0x2797
+  1584:44c8  JNC 0x1000:9d0d ; -> LAB_1584_44cd
+  1584:44ca  JMP 0x1000:9bde ; -> LAB_1584_439e
+  1584:44cd  LEAVE
+  1584:44ce  RETF
+;; ==== 1584:44cf MoveComet  ; MoveComet()
+  1584:44cf  PUSH BP
+  1584:44d0  MOV BP,SP
+  1584:44d2  CMP word ptr [0x3549],-0x1 ; -> Comet
+  1584:44d7  JG 0x1000:9d1c ; -> LAB_1584_44dc
+  1584:44d9  JMP 0x1000:9e0a ; -> LAB_1584_45ca
+  1584:44dc  PUSH 0x3
+  1584:44de  CALLF 0x1000:0308 ; -> LPage
+  1584:44e3  ADD SP,0x2
+  1584:44e6  PUSH 0x0
+  1584:44e8  PUSH 0x84
+  1584:44eb  PUSH 0x0
+  1584:44ed  PUSH 0x7e
+  1584:44ef  MOV AX,[0x354d] ; -> DAT_2729_354d
+  1584:44f2  ADD AX,0x16
+  1584:44f5  PUSH AX
+  1584:44f6  MOV AX,[0x354b] ; -> DAT_2729_354b
+  1584:44f9  ADD AX,0x2
+  1584:44fc  PUSH AX
+  1584:44fd  CALLF 0x1000:02dd ; -> GPixA
+  1584:4502  ADD SP,0x4
+  1584:4505  MOV AH,0x0
+  1584:4507  CWD
+  1584:4508  PUSH DX
+  1584:4509  PUSH AX
+  1584:450a  CALLF 0x1000:d326 ; -> Inside
+  1584:450f  ADD SP,0xc
+  1584:4512  OR AL,AL
+  1584:4514  JZ 0x1000:9d96 ; -> LAB_1584_4556
+  1584:4516  DEC word ptr [0x3549] ; -> Comet
+  1584:451a  MOV AX,[0x354d] ; -> DAT_2729_354d
+  1584:451d  ADD AX,0x2
+  1584:4520  PUSH AX
+  1584:4521  MOV AX,[0x354b] ; -> DAT_2729_354b
+  1584:4524  ADD AX,0x2
+  1584:4527  PUSH AX
+  1584:4528  PUSH CS
+  1584:4529  CALL 0x1000:8e5a ; -> Explode
+  1584:452c  ADD SP,0x4
+  1584:452f  PUSH 0xc8
+  1584:4532  NOP
+  1584:4533  PUSH CS
+  1584:4534  CALL 0x1000:cc2d ; -> random
+  1584:4537  ADD SP,0x2
+  1584:453a  ADD AX,0x3c
+  1584:453d  MOV [0x354b],AX ; -> DAT_2729_354b
+  1584:4540  MOV word ptr [0x354d],0xfff1 ; -> DAT_2729_354d
+  1584:4546  PUSH 0x7
+  1584:4548  NOP
+  1584:4549  PUSH CS
+  1584:454a  CALL 0x1000:cc2d ; -> random
+  1584:454d  ADD SP,0x2
+  1584:4550  ADD AX,0xfffd
+  1584:4553  MOV [0x354f],AX ; -> DAT_2729_354f
+  1584:4556  ADD word ptr [0x354d],0x4 ; -> DAT_2729_354d
+  1584:455b  MOV AX,[0x354f] ; -> DAT_2729_354f
+  1584:455e  ADD word ptr [0x354b],AX ; -> DAT_2729_354b
+  1584:4562  PUSH 0x0
+  1584:4564  PUSH 0x9b
+  1584:4567  PUSH -0x1
+  1584:4569  PUSH -0xf
+  1584:456b  MOV AX,[0x354d] ; -> DAT_2729_354d
+  1584:456e  CWD
+  1584:456f  PUSH DX
+  1584:4570  PUSH AX
+  1584:4571  CALLF 0x1000:d326 ; -> Inside
+  1584:4576  ADD SP,0xc
+  1584:4579  OR AL,AL
+  1584:457b  JZ 0x1000:9ddb ; -> LAB_1584_459b
+  1584:457d  PUSH 0x0
+  1584:457f  PUSH 0x13b
+  1584:4582  PUSH 0x0
+  1584:4584  PUSH 0x0
+  1584:4586  MOV AX,[0x354b] ; -> DAT_2729_354b
+  1584:4589  CWD
+  1584:458a  PUSH DX
+  1584:458b  PUSH AX
+  1584:458c  CALLF 0x1000:d326 ; -> Inside
+  1584:4591  ADD SP,0xc
+  1584:4594  OR AL,AL
+  1584:4596  JZ 0x1000:9ddb ; -> LAB_1584_459b
+  1584:4598  JMP 0x1000:9e5e ; -> LAB_1584_461e
+  1584:459b  DEC word ptr [0x3549] ; -> Comet
+  1584:459f  PUSH 0xc8
+  1584:45a2  NOP
+  1584:45a3  PUSH CS
+  1584:45a4  CALL 0x1000:cc2d ; -> random
+  1584:45a7  ADD SP,0x2
+  1584:45aa  ADD AX,0x3c
+  1584:45ad  MOV [0x354b],AX ; -> DAT_2729_354b
+  1584:45b0  MOV word ptr [0x354d],0xfff1 ; -> DAT_2729_354d
+  1584:45b6  PUSH 0x7
+  1584:45b8  NOP
+  1584:45b9  PUSH CS
+  1584:45ba  CALL 0x1000:cc2d ; -> random
+  1584:45bd  ADD SP,0x2
+  1584:45c0  ADD AX,0xfffd
+  1584:45c3  MOV [0x354f],AX ; -> DAT_2729_354f
+  1584:45c6  JMP 0x1000:9e5e ; -> LAB_1584_461e
+  1584:45ca  CMP byte ptr [0x37cb],0x0 ; -> Tick3
+  1584:45cf  JZ 0x1000:9e5e ; -> LAB_1584_461e
+  1584:45d1  MOV AX,[0x37ac] ; -> DAT_2729_37ac
+  1584:45d4  MOV DX,0x190
+  1584:45d7  IMUL DX
+  1584:45d9  MOV DX,0xe10
+  1584:45dc  SUB DX,AX
+  1584:45de  MOV AX,DX
+  1584:45e0  SHL AX,0x1
+  1584:45e2  ADD AX,DX
+  1584:45e4  PUSH AX
+  1584:45e5  NOP
+  1584:45e6  PUSH CS
+  1584:45e7  CALL 0x1000:cc2d ; -> random
+  1584:45ea  ADD SP,0x2
+  1584:45ed  OR AX,AX
+  1584:45ef  JNZ 0x1000:9e5e ; -> LAB_1584_461e
+  1584:45f1  MOV word ptr [0x3549],0x0 ; -> Comet
+  1584:45f7  PUSH 0xc8
+  1584:45fa  NOP
+  1584:45fb  PUSH CS
+  1584:45fc  CALL 0x1000:cc2d ; -> random
+  1584:45ff  ADD SP,0x2
+  1584:4602  ADD AX,0x3c
+  1584:4605  MOV [0x354b],AX ; -> DAT_2729_354b
+  1584:4608  MOV word ptr [0x354d],0xfff1 ; -> DAT_2729_354d
+  1584:460e  PUSH 0x7
+  1584:4610  NOP
+  1584:4611  PUSH CS
+  1584:4612  CALL 0x1000:cc2d ; -> random
+  1584:4615  ADD SP,0x2
+  1584:4618  ADD AX,0xfffd
+  1584:461b  MOV [0x354f],AX ; -> DAT_2729_354f
+  1584:461e  POP BP
+  1584:461f  RETF
+;; ==== 1584:4620 MoveMonster  ; MoveMonster(int)
+  1584:4620  PUSH BP
+  1584:4621  MOV BP,SP
+  1584:4623  SUB SP,0x2
+  1584:4626  MOV AX,word ptr [BP + 0x6]
+  1584:4629  MOV DX,0x13
+  1584:462c  IMUL DX
+  1584:462e  MOV BX,AX
+  1584:4630  MOV AX,word ptr [BX + 0x35f3]
+  1584:4634  MOV word ptr [BP + -0x2],AX
+  1584:4637  PUSH 0x1
+  1584:4639  PUSH 0x0
+  1584:463b  MOV AX,word ptr [BP + 0x6]
+  1584:463e  MOV DX,0x13
+  1584:4641  IMUL DX
+  1584:4643  ADD AX,0x35f3
+  1584:4646  PUSH DS
+  1584:4647  PUSH AX
+  1584:4648  PUSH CS
+  1584:4649  CALL 0x1000:7d18 ; -> MoveMan
+  1584:464c  ADD SP,0x8
+  1584:464f  PUSH 0x0
+  1584:4651  PUSH 0x131
+  1584:4654  PUSH 0x0
+  1584:4656  PUSH 0x6
+  1584:4658  MOV AX,word ptr [BP + 0x6]
+  1584:465b  MOV DX,0x13
+  1584:465e  IMUL DX
+  1584:4660  MOV BX,AX
+  1584:4662  MOV AX,word ptr [BX + 0x35f3]
+  1584:4666  CWD
+  1584:4667  PUSH DX
+  1584:4668  PUSH AX
+  1584:4669  CALLF 0x1000:d357 ; -> BoundBy
+  1584:466e  ADD SP,0xc
+  1584:4671  PUSH AX
+  1584:4672  MOV AX,word ptr [BP + 0x6]
+  1584:4675  MOV DX,0x13
+  1584:4678  IMUL DX
+  1584:467a  MOV BX,AX
+  1584:467c  POP AX
+  1584:467d  MOV word ptr [BX + 0x35f3],AX
+  1584:4681  MOV AX,word ptr [BP + 0x6]
+  1584:4684  MOV DX,0x13
+  1584:4687  IMUL DX
+  1584:4689  MOV BX,AX
+  1584:468b  CMP word ptr [BX + 0x3603],-0x1
+  1584:4690  JLE 0x1000:9f09 ; -> LAB_1584_46c9
+  1584:4692  MOV AX,word ptr [BP + 0x6]
+  1584:4695  MOV DX,0x13
+  1584:4698  IMUL DX
+  1584:469a  MOV BX,AX
+  1584:469c  MOV AX,word ptr [BX + 0x35f3]
+  1584:46a0  CMP AX,word ptr [BP + -0x2]
+  1584:46a3  JNZ 0x1000:9ef5 ; -> LAB_1584_46b5
+  1584:46a5  MOV AX,word ptr [BP + 0x6]
+  1584:46a8  MOV DX,0x13
+  1584:46ab  IMUL DX
+  1584:46ad  MOV BX,AX
+  1584:46af  INC word ptr [BX + 0x3603]
+  1584:46b3  JMP 0x1000:9f64 ; -> LAB_1584_4724
+  1584:46b5  MOV AX,word ptr [BP + 0x6]
+  1584:46b8  MOV DX,0x13
+  1584:46bb  IMUL DX
+  1584:46bd  MOV BX,AX
+  1584:46bf  MOV word ptr [BX + 0x3603],0x0
+  1584:46c5  JMP 0x1000:9f64 ; -> LAB_1584_4724
+  1584:46c9  MOV AX,word ptr [BP + 0x6]
+  1584:46cc  MOV DX,0x13
+  1584:46cf  IMUL DX
+  1584:46d1  MOV DX,word ptr [BP + -0x2]
+  1584:46d4  MOV BX,AX
+  1584:46d6  MOV word ptr [BX + 0x35f3],DX
+  1584:46da  PUSH 0x0
+  1584:46dc  PUSH 0x1
+  1584:46de  PUSH 0x0
+  1584:46e0  PUSH 0x0
+  1584:46e2  MOV AX,word ptr [BP + 0x6]
+  1584:46e5  MOV DX,0x13
+  1584:46e8  IMUL DX
+  1584:46ea  MOV BX,AX
+  1584:46ec  MOV AX,word ptr [BX + 0x35f9]
+  1584:46f0  CWD
+  1584:46f1  PUSH DX
+  1584:46f2  PUSH AX
+  1584:46f3  CALLF 0x1000:d326 ; -> Inside
+  1584:46f8  ADD SP,0xc
+  1584:46fb  OR AL,AL
+  1584:46fd  JZ 0x1000:9f64 ; -> LAB_1584_4724
+  1584:46ff  MOV AX,word ptr [BP + 0x6]
+  1584:4702  MOV DX,0x13
+  1584:4705  IMUL DX
+  1584:4707  MOV BX,AX
+  1584:4709  CMP word ptr [BX + 0x3603],-0x8
+  1584:470e  JNZ 0x1000:9f56 ; -> LAB_1584_4716
+  1584:4710  MOV word ptr [0x3dd0],0xb ; -> STP
+  1584:4716  MOV AX,word ptr [BP + 0x6]
+  1584:4719  MOV DX,0x13
+  1584:471c  IMUL DX
+  1584:471e  MOV BX,AX
+  1584:4720  INC word ptr [BX + 0x3603]
+  1584:4724  MOV AX,word ptr [BP + 0x6]
+  1584:4727  MOV DX,0x13
+  1584:472a  IMUL DX
+  1584:472c  MOV BX,AX
+  1584:472e  CMP word ptr [BX + 0x3603],0xa
+  1584:4733  JLE 0x1000:9fc1 ; -> LAB_1584_4781
+  1584:4735  MOV AX,word ptr [BP + 0x6]
+  1584:4738  MOV DX,0x13
+  1584:473b  IMUL DX
+  1584:473d  MOV BX,AX
+  1584:473f  MOV BX,word ptr [BX + 0x35f9]
+  1584:4743  CMP BX,0x8
+  1584:4746  JA 0x1000:9fb1 ; -> LAB_1584_4771
+  1584:4748  SHL BX,0x1
+  1584:474a  JMP word ptr CS:[BX + 0x48d3]
+  1584:4771  MOV AX,word ptr [BP + 0x6]
+  1584:4774  MOV DX,0x13
+  1584:4777  IMUL DX
+  1584:4779  MOV BX,AX
+  1584:477b  MOV word ptr [BX + 0x3603],0x0
+  1584:4781  PUSH 0x0
+  1584:4783  PUSH 0x8
+  1584:4785  PUSH 0x0
+  1584:4787  PUSH 0x7
+  1584:4789  MOV AX,word ptr [BP + 0x6]
+  1584:478c  MOV DX,0x13
+  1584:478f  IMUL DX
+  1584:4791  MOV BX,AX
+  1584:4793  MOV AX,word ptr [BX + 0x35f9]
+  1584:4797  CWD
+  1584:4798  PUSH DX
+  1584:4799  PUSH AX
+  1584:479a  CALLF 0x1000:d326 ; -> Inside
+  1584:479f  ADD SP,0xc
+  1584:47a2  OR AL,AL
+  1584:47a4  JZ 0x1000:9ff6 ; -> LAB_1584_47b6
+  1584:47a6  MOV AX,word ptr [BP + 0x6]
+  1584:47a9  MOV DX,0x13
+  1584:47ac  IMUL DX
+  1584:47ae  MOV BX,AX
+  1584:47b0  MOV word ptr [BX + 0x35ff],0x64
+  1584:47b6  MOV AX,word ptr [BP + 0x6]
+  1584:47b9  MOV DX,0x13
+  1584:47bc  IMUL DX
+  1584:47be  MOV BX,AX
+  1584:47c0  MOV AX,word ptr [BX + 0x35f3]
+  1584:47c4  PUSH AX
+  1584:47c5  MOV AX,word ptr [BP + 0x6]
+  1584:47c8  MOV DX,0x13
+  1584:47cb  IMUL DX
+  1584:47cd  MOV BX,AX
+  1584:47cf  POP AX
+  1584:47d0  CMP AX,word ptr [BX + 0x35f7]
+  1584:47d4  JNZ 0x1000:a034 ; -> LAB_1584_47f4
+  1584:47d6  PUSH 0x118
+  1584:47d9  NOP
+  1584:47da  PUSH CS
+  1584:47db  CALL 0x1000:cc2d ; -> random
+  1584:47de  ADD SP,0x2
+  1584:47e1  ADD AX,0xa
+  1584:47e4  PUSH AX
+  1584:47e5  MOV AX,word ptr [BP + 0x6]
+  1584:47e8  MOV DX,0x13
+  1584:47eb  IMUL DX
+  1584:47ed  MOV BX,AX
+  1584:47ef  POP AX
+  1584:47f0  MOV word ptr [BX + 0x35f7],AX
+  1584:47f4  PUSH 0x0
+  1584:47f6  PUSH 0x1
+  1584:47f8  PUSH 0x0
+  1584:47fa  PUSH 0x0
+  1584:47fc  MOV AX,word ptr [BP + 0x6]
+  1584:47ff  MOV DX,0x13
+  1584:4802  IMUL DX
+  1584:4804  MOV BX,AX
+  1584:4806  MOV AX,word ptr [BX + 0x35f9]
+  1584:480a  CWD
+  1584:480b  PUSH DX
+  1584:480c  PUSH AX
+  1584:480d  CALLF 0x1000:d326 ; -> Inside
+  1584:4812  ADD SP,0xc
+  1584:4815  OR AL,AL
+  1584:4817  JNZ 0x1000:a05c ; -> LAB_1584_481c
+  1584:4819  JMP 0x1000:a111 ; -> LAB_1584_48d1
+  1584:481c  PUSH 0x96
+  1584:481f  NOP
+  1584:4820  PUSH CS
+  1584:4821  CALL 0x1000:cc2d ; -> random
+  1584:4824  ADD SP,0x2
+  1584:4827  OR AX,AX
+  1584:4829  JZ 0x1000:a06e ; -> LAB_1584_482e
+  1584:482b  JMP 0x1000:a111 ; -> LAB_1584_48d1
+  1584:482e  PUSH 0x0
+  1584:4830  PUSH 0x86
+  1584:4833  PUSH 0x0
+  1584:4835  PUSH 0x7e
+  1584:4837  MOV AX,word ptr [BP + 0x6]
+  1584:483a  MOV DX,0x13
+  1584:483d  IMUL DX
+  1584:483f  MOV BX,AX
+  1584:4841  MOV AX,word ptr [BX + 0x35f5]
+  1584:4845  ADD AX,0x12
+  1584:4848  PUSH AX
+  1584:4849  MOV AX,word ptr [BP + 0x6]
+  1584:484c  MOV DX,0x13
+  1584:484f  IMUL DX
+  1584:4851  MOV BX,AX
+  1584:4853  MOV AX,word ptr [BX + 0x35f3]
+  1584:4857  ADD AX,0x4
+  1584:485a  PUSH AX
+  1584:485b  CALLF 0x1000:02dd ; -> GPixA
+  1584:4860  ADD SP,0x4
+  1584:4863  MOV AH,0x0
+  1584:4865  CWD
+  1584:4866  PUSH DX
+  1584:4867  PUSH AX
+  1584:4868  CALLF 0x1000:d326 ; -> Inside
+  1584:486d  ADD SP,0xc
+  1584:4870  MOV AH,0x0
+  1584:4872  OR AX,AX
+  1584:4874  JNZ 0x1000:a111 ; -> LAB_1584_48d1
+  1584:4876  MOV AX,word ptr [BP + 0x6]
+  1584:4879  MOV DX,0x13
+  1584:487c  IMUL DX
+  1584:487e  MOV BX,AX
+  1584:4880  MOV AX,word ptr [BX + 0x35f9]
+  1584:4884  SHL AX,0x1
+  1584:4886  MOV DX,0x1
+  1584:4889  SUB DX,AX
+  1584:488b  MOV AX,word ptr [BP + 0x6]
+  1584:488e  MOV BX,0x13
+  1584:4891  PUSH DX
+  1584:4892  IMUL BX
+  1584:4894  MOV BX,AX
+  1584:4896  POP AX
+  1584:4897  MOV word ptr [BX + 0x3601],AX
+  1584:489b  MOV AX,word ptr [BP + 0x6]
+  1584:489e  MOV DX,0x13
+  1584:48a1  IMUL DX
+  1584:48a3  MOV BX,AX
+  1584:48a5  MOV word ptr [BX + 0x35ff],0xfff9
+  1584:48ab  MOV AX,word ptr [BP + 0x6]
+  1584:48ae  MOV DX,0x13
+  1584:48b1  IMUL DX
+  1584:48b3  MOV BX,AX
+  1584:48b5  MOV word ptr [BX + 0x35f9],0x6
+  1584:48bb  MOV AX,word ptr [BP + 0x6]
+  1584:48be  MOV DX,0x13
+  1584:48c1  IMUL DX
+  1584:48c3  MOV BX,AX
+  1584:48c5  MOV word ptr [BX + 0x35fb],0x0
+  1584:48cb  MOV word ptr [0x3dd0],0xb ; -> STP
+  1584:48d1  LEAVE
+  1584:48d2  RETF
+;; ==== 1584:48e5 NewRockOut  ; NewRockOut(int, int, int, int, int, int, int)
+  1584:48e5  PUSH BP
+  1584:48e6  MOV BP,SP
+  1584:48e8  SUB SP,0x2
+  1584:48eb  MOV word ptr [BP + -0x2],0x0
+  1584:48f0  JMP 0x1000:a1c0 ; -> LAB_1584_4980
+  1584:48f3  MOV AX,word ptr [BP + -0x2]
+  1584:48f6  MOV DX,0xe
+  1584:48f9  IMUL DX
+  1584:48fb  MOV BX,AX
+  1584:48fd  CMP word ptr [BX + 0x279b],0x0
+  1584:4902  JGE 0x1000:a1bd ; -> LAB_1584_497d
+  1584:4904  MOV AX,word ptr [BP + -0x2]
+  1584:4907  MOV DX,0xe
+  1584:490a  IMUL DX
+  1584:490c  MOV DX,word ptr [BP + 0x8]
+  1584:490f  MOV BX,AX
+  1584:4911  MOV word ptr [BX + 0x279b],DX
+  1584:4915  MOV AX,word ptr [BP + -0x2]
+  1584:4918  MOV DX,0xe
+  1584:491b  IMUL DX
+  1584:491d  MOV DX,word ptr [BP + 0xe]
+  1584:4920  MOV BX,AX
+  1584:4922  MOV word ptr [BX + 0x279d],DX
+  1584:4926  MOV AX,word ptr [BP + -0x2]
+  1584:4929  MOV DX,0xe
+  1584:492c  IMUL DX
+  1584:492e  MOV DX,word ptr [BP + 0xa]
+  1584:4931  MOV BX,AX
+  1584:4933  MOV word ptr [BX + 0x2797],DX
+  1584:4937  MOV AX,word ptr [BP + -0x2]
+  1584:493a  MOV DX,0xe
+  1584:493d  IMUL DX
+  1584:493f  MOV DX,word ptr [BP + 0xc]
+  1584:4942  MOV BX,AX
+  1584:4944  MOV word ptr [BX + 0x2799],DX
+  1584:4948  MOV AX,word ptr [BP + -0x2]
+  1584:494b  MOV DX,0xe
+  1584:494e  IMUL DX
+  1584:4950  MOV DX,word ptr [BP + 0x10]
+  1584:4953  MOV BX,AX
+  1584:4955  MOV word ptr [BX + 0x279f],DX
+  1584:4959  MOV AX,word ptr [BP + -0x2]
+  1584:495c  MOV DX,0xe
+  1584:495f  IMUL DX
+  1584:4961  MOV DX,word ptr [BP + 0x12]
+  1584:4964  MOV BX,AX
+  1584:4966  MOV word ptr [BX + 0x27a1],DX
+  1584:496a  MOV AX,word ptr [BP + -0x2]
+  1584:496d  MOV DX,0xe
+  1584:4970  IMUL DX
+  1584:4972  MOV DX,word ptr [BP + 0x6]
+  1584:4975  MOV BX,AX
+  1584:4977  MOV word ptr [BX + 0x27a3],DX
+  1584:497b  JMP 0x1000:a1ca ; -> LAB_1584_498a
+  1584:497d  INC word ptr [BP + -0x2]
+  1584:4980  CMP word ptr [BP + -0x2],0xfa
+  1584:4985  JGE 0x1000:a1ca ; -> LAB_1584_498a
+  1584:4987  JMP 0x1000:a133 ; -> LAB_1584_48f3
+  1584:498a  LEAVE
+  1584:498b  RETF
+;; ==== 1584:498c CaptStop  ; CaptStop(MANTYPE*)
+  1584:498c  PUSH BP
+  1584:498d  MOV BP,SP
+  1584:498f  PUSH SI
+  1584:4990  LES BX,[BP + 0x6]
+  1584:4993  PUSH ES
+  1584:4994  LES SI,[BP + 0x6]
+  1584:4997  MOV AX,word ptr ES:[SI]
+  1584:499a  POP ES
+  1584:499b  MOV word ptr ES:[BX + 0x4],AX
+  1584:499f  PUSH 0x0
+  1584:49a1  PUSH 0xa
+  1584:49a3  PUSH 0x0
+  1584:49a5  PUSH 0x9
+  1584:49a7  LES BX,[BP + 0x6]
+  1584:49aa  MOV AX,word ptr ES:[BX + 0x6]
+  1584:49ae  CWD
+  1584:49af  PUSH DX
+  1584:49b0  PUSH AX
+  1584:49b1  CALLF 0x1000:d326 ; -> Inside
+  1584:49b6  ADD SP,0xc
+  1584:49b9  OR AL,AL
+  1584:49bb  JZ 0x1000:a205 ; -> LAB_1584_49c5
+  1584:49bd  LES BX,[BP + 0x6]
+  1584:49c0  SUB word ptr ES:[BX + 0x6],0x9
+  1584:49c5  POP SI
+  1584:49c6  POP BP
+  1584:49c7  RETF
+;; ==== 1584:49c8 CaptLeft  ; CaptLeft(MANTYPE*)
+  1584:49c8  PUSH BP
+  1584:49c9  MOV BP,SP
+  1584:49cb  LES BX,[BP + 0x6]
+  1584:49ce  MOV word ptr ES:[BX + 0x4],0x0
+  1584:49d4  PUSH 0x0
+  1584:49d6  PUSH 0xa
+  1584:49d8  PUSH 0x0
+  1584:49da  PUSH 0x9
+  1584:49dc  LES BX,[BP + 0x6]
+  1584:49df  MOV AX,word ptr ES:[BX + 0x6]
+  1584:49e3  CWD
+  1584:49e4  PUSH DX
+  1584:49e5  PUSH AX
+  1584:49e6  CALLF 0x1000:d326 ; -> Inside
+  1584:49eb  ADD SP,0xc
+  1584:49ee  OR AL,AL
+  1584:49f0  JZ 0x1000:a263 ; -> LAB_1584_4a23
+  1584:49f2  LES BX,[BP + 0x6]
+  1584:49f5  CMP word ptr ES:[BX + 0xc],-0x1
+  1584:49fa  JNZ 0x1000:a263 ; -> LAB_1584_4a23
+  1584:49fc  LES BX,[BP + 0x6]
+  1584:49ff  MOV word ptr ES:[BX + 0x6],0xa
+  1584:4a05  PUSH -0x1
+  1584:4a07  PUSH -0x1
+  1584:4a09  LES BX,[BP + 0x6]
+  1584:4a0c  MOV AX,word ptr ES:[BX + 0xe]
+  1584:4a10  DEC AX
+  1584:4a11  CWD
+  1584:4a12  PUSH DX
+  1584:4a13  PUSH AX
+  1584:4a14  CALLF 0x1000:d3c7 ; -> Max
+  1584:4a19  ADD SP,0x8
+  1584:4a1c  LES BX,[BP + 0x6]
+  1584:4a1f  MOV word ptr ES:[BX + 0xe],AX
+  1584:4a23  POP BP
+  1584:4a24  RETF
+;; ==== 1584:4a25 CaptRight  ; CaptRight(MANTYPE*)
+  1584:4a25  PUSH BP
+  1584:4a26  MOV BP,SP
+  1584:4a28  LES BX,[BP + 0x6]
+  1584:4a2b  MOV word ptr ES:[BX + 0x4],0x137
+  1584:4a31  PUSH 0x0
+  1584:4a33  PUSH 0xa
+  1584:4a35  PUSH 0x0
+  1584:4a37  PUSH 0x9
+  1584:4a39  LES BX,[BP + 0x6]
+  1584:4a3c  MOV AX,word ptr ES:[BX + 0x6]
+  1584:4a40  CWD
+  1584:4a41  PUSH DX
+  1584:4a42  PUSH AX
+  1584:4a43  CALLF 0x1000:d326 ; -> Inside
+  1584:4a48  ADD SP,0xc
+  1584:4a4b  OR AL,AL
+  1584:4a4d  JZ 0x1000:a2c0 ; -> LAB_1584_4a80
+  1584:4a4f  LES BX,[BP + 0x6]
+  1584:4a52  CMP word ptr ES:[BX + 0xc],-0x1
+  1584:4a57  JNZ 0x1000:a2c0 ; -> LAB_1584_4a80
+  1584:4a59  LES BX,[BP + 0x6]
+  1584:4a5c  MOV word ptr ES:[BX + 0x6],0x9
+  1584:4a62  PUSH -0x1
+  1584:4a64  PUSH -0x1
+  1584:4a66  LES BX,[BP + 0x6]
+  1584:4a69  MOV AX,word ptr ES:[BX + 0xe]
+  1584:4a6d  DEC AX
+  1584:4a6e  CWD
+  1584:4a6f  PUSH DX
+  1584:4a70  PUSH AX
+  1584:4a71  CALLF 0x1000:d3c7 ; -> Max
+  1584:4a76  ADD SP,0x8
+  1584:4a79  LES BX,[BP + 0x6]
+  1584:4a7c  MOV word ptr ES:[BX + 0xe],AX
+  1584:4a80  POP BP
+  1584:4a81  RETF
+;; ==== 1584:4a82 CaptDigBuild  ; CaptDigBuild(MANTYPE*)
+  1584:4a82  PUSH BP
+  1584:4a83  MOV BP,SP
+  1584:4a85  PUSH 0x0
+  1584:4a87  PUSH 0xa
+  1584:4a89  PUSH 0x0
+  1584:4a8b  PUSH 0x9
+  1584:4a8d  LES BX,[BP + 0x6]
+  1584:4a90  MOV AX,word ptr ES:[BX + 0x6]
+  1584:4a94  CWD
+  1584:4a95  PUSH DX
+  1584:4a96  PUSH AX
+  1584:4a97  CALLF 0x1000:d326 ; -> Inside
+  1584:4a9c  ADD SP,0xc
+  1584:4a9f  OR AL,AL
+  1584:4aa1  JZ 0x1000:a301 ; -> LAB_1584_4ac1
+  1584:4aa3  PUSH 0x0
+  1584:4aa5  PUSH 0x1
+  1584:4aa7  LES BX,[BP + 0x6]
+  1584:4aaa  MOV AX,word ptr ES:[BX + 0xe]
+  1584:4aae  INC AX
+  1584:4aaf  CWD
+  1584:4ab0  PUSH DX
+  1584:4ab1  PUSH AX
+  1584:4ab2  CALLF 0x1000:d3ee ; -> Min
+  1584:4ab7  ADD SP,0x8
+  1584:4aba  LES BX,[BP + 0x6]
+  1584:4abd  MOV word ptr ES:[BX + 0xe],AX
+  1584:4ac1  PUSH 0x0
+  1584:4ac3  PUSH 0x1
+  1584:4ac5  PUSH 0x0
+  1584:4ac7  PUSH 0x0
+  1584:4ac9  LES BX,[BP + 0x6]
+  1584:4acc  MOV AX,word ptr ES:[BX + 0x6]
+  1584:4ad0  CWD
+  1584:4ad1  PUSH DX
+  1584:4ad2  PUSH AX
+  1584:4ad3  CALLF 0x1000:d326 ; -> Inside
+  1584:4ad8  ADD SP,0xc
+  1584:4adb  OR AL,AL
+  1584:4add  JZ 0x1000:a35e ; -> LAB_1584_4b1e
+  1584:4adf  LES BX,[BP + 0x6]
+  1584:4ae2  ADD word ptr ES:[BX + 0x6],0x9
+  1584:4ae7  LES BX,[BP + 0x6]
+  1584:4aea  MOV word ptr ES:[BX + 0x8],0x0
+  1584:4af0  LES BX,[BP + 0x6]
+  1584:4af3  MOV word ptr ES:[BX + 0xe],0x1
+  1584:4af9  LES BX,[BP + 0x6]
+  1584:4afc  MOV word ptr ES:[BX + 0xc],0xffff
+  1584:4b02  LES BX,[BP + 0x6]
+  1584:4b05  CMP word ptr ES:[BX + 0x10],0x5
+  1584:4b0a  JNZ 0x1000:a35e ; -> LAB_1584_4b1e
+  1584:4b0c  LES BX,[BP + 0x6]
+  1584:4b0f  MOV word ptr ES:[BX + 0x10],0xffff
+  1584:4b15  LES BX,[BP + 0x6]
+  1584:4b18  MOV word ptr ES:[BX + 0xc],0x0
+  1584:4b1e  POP BP
+  1584:4b1f  RETF
+;; ==== 1584:4b20 AllMenTo  ; AllMenTo(MANTYPE*, int)
+  1584:4b20  PUSH BP
+  1584:4b21  MOV BP,SP
+  1584:4b23  SUB SP,0x4
+  1584:4b26  MOV AX,word ptr [BP + 0x8]
+  1584:4b29  MOV DX,word ptr [BP + 0x6]
+  1584:4b2c  ADD DX,0x13
+  1584:4b2f  MOV word ptr [BP + -0x2],AX
+  1584:4b32  MOV word ptr [BP + -0x4],DX
+  1584:4b35  JMP 0x1000:a3b4 ; -> LAB_1584_4b74
+  1584:4b37  LES BX,[BP + -0x4]
+  1584:4b3a  CMP word ptr ES:[BX + 0x6],-0x1
+  1584:4b3f  JLE 0x1000:a3b0 ; -> LAB_1584_4b70
+  1584:4b41  PUSH 0x0
+  1584:4b43  PUSH 0x137
+  1584:4b46  PUSH 0x0
+  1584:4b48  PUSH 0x0
+  1584:4b4a  PUSH 0xa
+  1584:4b4c  NOP
+  1584:4b4d  PUSH CS
+  1584:4b4e  CALL 0x1000:cc2d ; -> random
+  1584:4b51  ADD SP,0x2
+  1584:4b54  MOV DX,word ptr [BP + 0xa]
+  1584:4b57  ADD DX,AX
+  1584:4b59  ADD DX,-0x5
+  1584:4b5c  MOV AX,DX
+  1584:4b5e  CWD
+  1584:4b5f  PUSH DX
+  1584:4b60  PUSH AX
+  1584:4b61  CALLF 0x1000:d357 ; -> BoundBy
+  1584:4b66  ADD SP,0xc
+  1584:4b69  LES BX,[BP + -0x4]
+  1584:4b6c  MOV word ptr ES:[BX + 0x4],AX
+  1584:4b70  ADD word ptr [BP + -0x4],0x13
+  1584:4b74  MOV AX,word ptr [BP + 0x6]
+  1584:4b77  ADD AX,0x18f
+  1584:4b7a  CMP AX,word ptr [BP + -0x4]
+  1584:4b7d  JA 0x1000:a377 ; -> LAB_1584_4b37
+  1584:4b7f  LEAVE
+  1584:4b80  RETF
+;; ==== 1584:4b81 AllMenStop  ; AllMenStop(MANTYPE*)
+  1584:4b81  PUSH BP
+  1584:4b82  MOV BP,SP
+  1584:4b84  SUB SP,0x8
+  1584:4b87  MOV word ptr [BP + -0x2],0x0
+  1584:4b8c  MOV word ptr [BP + -0x4],0x0
+  1584:4b91  MOV AX,word ptr [BP + 0x8]
+  1584:4b94  MOV DX,word ptr [BP + 0x6]
+  1584:4b97  ADD DX,0x13
+  1584:4b9a  MOV word ptr [BP + -0x6],AX
+  1584:4b9d  MOV word ptr [BP + -0x8],DX
+  1584:4ba0  JMP 0x1000:a410 ; -> LAB_1584_4bd0
+  1584:4ba2  PUSH 0x0
+  1584:4ba4  PUSH 0xa
+  1584:4ba6  PUSH 0x0
+  1584:4ba8  PUSH 0x0
+  1584:4baa  LES BX,[BP + -0x8]
+  1584:4bad  MOV AX,word ptr ES:[BX + 0x6]
+  1584:4bb1  CWD
+  1584:4bb2  PUSH DX
+  1584:4bb3  PUSH AX
+  1584:4bb4  CALLF 0x1000:d326 ; -> Inside
+  1584:4bb9  ADD SP,0xc
+  1584:4bbc  OR AL,AL
+  1584:4bbe  JZ 0x1000:a40c ; -> LAB_1584_4bcc
+  1584:4bc0  INC word ptr [BP + -0x2]
+  1584:4bc3  LES BX,[BP + -0x8]
+  1584:4bc6  MOV AX,word ptr ES:[BX]
+  1584:4bc9  ADD word ptr [BP + -0x4],AX
+  1584:4bcc  ADD word ptr [BP + -0x8],0x13
+  1584:4bd0  MOV AX,word ptr [BP + 0x6]
+  1584:4bd3  ADD AX,0x18f
+  1584:4bd6  CMP AX,word ptr [BP + -0x8]
+  1584:4bd9  JA 0x1000:a3e2 ; -> LAB_1584_4ba2
+  1584:4bdb  CMP word ptr [BP + -0x2],0x0
+  1584:4bdf  JLE 0x1000:a436 ; -> LAB_1584_4bf6
+  1584:4be1  MOV AX,word ptr [BP + -0x4]
+  1584:4be4  CWD
+  1584:4be5  IDIV word ptr [BP + -0x2]
+  1584:4be8  PUSH AX
+  1584:4be9  PUSH word ptr [BP + 0x8]
+  1584:4bec  PUSH word ptr [BP + 0x6]
+  1584:4bef  PUSH CS
+  1584:4bf0  CALL 0x1000:a360 ; -> AllMenTo
+  1584:4bf3  ADD SP,0x6
+  1584:4bf6  LEAVE
+  1584:4bf7  RETF
+;; ==== 1584:4bf8 AllMenThrow  ; AllMenThrow(MANTYPE*)
+  1584:4bf8  PUSH BP
+  1584:4bf9  MOV BP,SP
+  1584:4bfb  SUB SP,0x6
+  1584:4bfe  MOV AX,word ptr [BP + 0x8]
+  1584:4c01  MOV DX,word ptr [BP + 0x6]
+  1584:4c04  MOV word ptr [BP + -0x2],AX
+  1584:4c07  MOV word ptr [BP + -0x4],DX
+  1584:4c0a  JMP 0x1000:a4dc ; -> LAB_1584_4c9c
+  1584:4c0d  PUSH 0x0
+  1584:4c0f  PUSH 0x1
+  1584:4c11  PUSH 0x0
+  1584:4c13  PUSH 0x0
+  1584:4c15  LES BX,[BP + -0x4]
+  1584:4c18  MOV AX,word ptr ES:[BX + 0x6]
+  1584:4c1c  CWD
+  1584:4c1d  PUSH DX
+  1584:4c1e  PUSH AX
+  1584:4c1f  CALLF 0x1000:d326 ; -> Inside
+  1584:4c24  ADD SP,0xc
+  1584:4c27  OR AL,AL
+  1584:4c29  JZ 0x1000:a4d8 ; -> LAB_1584_4c98
+  1584:4c2b  LES BX,[BP + -0x4]
+  1584:4c2e  CMP word ptr ES:[BX + 0x10],-0x1
+  1584:4c33  JLE 0x1000:a4d8 ; -> LAB_1584_4c98
+  1584:4c35  LES BX,[BP + -0x4]
+  1584:4c38  ADD word ptr ES:[BX + 0x6],0x4
+  1584:4c3d  LES BX,[BP + -0x4]
+  1584:4c40  MOV word ptr ES:[BX + 0x8],0x0
+  1584:4c46  MOV word ptr [BP + -0x6],0xffff
+  1584:4c4b  LES BX,[BP + -0x4]
+  1584:4c4e  CMP word ptr ES:[BX + 0x6],0x4
+  1584:4c53  JNZ 0x1000:a49a ; -> LAB_1584_4c5a
+  1584:4c55  MOV word ptr [BP + -0x6],0x1
+  1584:4c5a  PUSH word ptr [BP + -0x6]
+  1584:4c5d  PUSH 0x0
+  1584:4c5f  PUSH 0x4
+  1584:4c61  NOP
+  1584:4c62  PUSH CS
+  1584:4c63  CALL 0x1000:cc2d ; -> random
+  1584:4c66  ADD SP,0x2
+  1584:4c69  PUSH AX
+  1584:4c6a  LES BX,[BP + -0x4]
+  1584:4c6d  MOV AX,word ptr ES:[BX + 0x2]
+  1584:4c71  ADD AX,0xfffe
+  1584:4c74  PUSH AX
+  1584:4c75  LES BX,[BP + -0x4]
+  1584:4c78  MOV AX,word ptr ES:[BX]
+  1584:4c7b  ADD AX,0x4
+  1584:4c7e  PUSH AX
+  1584:4c7f  PUSH 0x0
+  1584:4c81  LES BX,[BP + -0x4]
+  1584:4c84  PUSH word ptr ES:[BX + 0x10]
+  1584:4c88  PUSH CS
+  1584:4c89  CALL 0x1000:a125 ; -> NewRockOut
+  1584:4c8c  ADD SP,0xe
+  1584:4c8f  LES BX,[BP + -0x4]
+  1584:4c92  MOV word ptr ES:[BX + 0x10],0xffff
+  1584:4c98  ADD word ptr [BP + -0x4],0x13
+  1584:4c9c  MOV AX,word ptr [BP + 0x6]
+  1584:4c9f  ADD AX,0x18f
+  1584:4ca2  CMP AX,word ptr [BP + -0x4]
+  1584:4ca5  JBE 0x1000:a4ea ; -> LAB_1584_4caa
+  1584:4ca7  JMP 0x1000:a44d ; -> LAB_1584_4c0d
+  1584:4caa  LEAVE
+  1584:4cab  RETF
+;; ==== 1584:4cac AllMenJump  ; AllMenJump(MANTYPE*)
+  1584:4cac  PUSH BP
+  1584:4cad  MOV BP,SP
+  1584:4caf  SUB SP,0x4
+  1584:4cb2  PUSH 0x3
+  1584:4cb4  CALLF 0x1000:0308 ; -> LPage
+  1584:4cb9  ADD SP,0x2
+  1584:4cbc  MOV AX,word ptr [BP + 0x8]
+  1584:4cbf  MOV DX,word ptr [BP + 0x6]
+  1584:4cc2  MOV word ptr [BP + -0x2],AX
+  1584:4cc5  MOV word ptr [BP + -0x4],DX
+  1584:4cc8  JMP 0x1000:a596 ; -> LAB_1584_4d56
+  1584:4ccb  PUSH 0x0
+  1584:4ccd  PUSH 0x1
+  1584:4ccf  PUSH 0x0
+  1584:4cd1  PUSH 0x0
+  1584:4cd3  LES BX,[BP + -0x4]
+  1584:4cd6  MOV AX,word ptr ES:[BX + 0x6]
+  1584:4cda  CWD
+  1584:4cdb  PUSH DX
+  1584:4cdc  PUSH AX
+  1584:4cdd  CALLF 0x1000:d326 ; -> Inside
+  1584:4ce2  ADD SP,0xc
+  1584:4ce5  OR AL,AL
+  1584:4ce7  JZ 0x1000:a592 ; -> LAB_1584_4d52
+  1584:4ce9  PUSH 0x0
+  1584:4ceb  PUSH 0x86
+  1584:4cee  PUSH 0x0
+  1584:4cf0  PUSH 0x7e
+  1584:4cf2  LES BX,[BP + -0x4]
+  1584:4cf5  MOV AX,word ptr ES:[BX + 0x2]
+  1584:4cf9  ADD AX,0x12
+  1584:4cfc  PUSH AX
+  1584:4cfd  LES BX,[BP + -0x4]
+  1584:4d00  MOV AX,word ptr ES:[BX]
+  1584:4d03  ADD AX,0x4
+  1584:4d06  PUSH AX
+  1584:4d07  CALLF 0x1000:02dd ; -> GPixA
+  1584:4d0c  ADD SP,0x4
+  1584:4d0f  MOV AH,0x0
+  1584:4d11  CWD
+  1584:4d12  PUSH DX
+  1584:4d13  PUSH AX
+  1584:4d14  CALLF 0x1000:d326 ; -> Inside
+  1584:4d19  ADD SP,0xc
+  1584:4d1c  MOV AH,0x0
+  1584:4d1e  OR AX,AX
+  1584:4d20  JNZ 0x1000:a592 ; -> LAB_1584_4d52
+  1584:4d22  LES BX,[BP + -0x4]
+  1584:4d25  MOV AX,word ptr ES:[BX + 0x6]
+  1584:4d29  SHL AX,0x1
+  1584:4d2b  MOV DX,0x1
+  1584:4d2e  SUB DX,AX
+  1584:4d30  LES BX,[BP + -0x4]
+  1584:4d33  MOV word ptr ES:[BX + 0xe],DX
+  1584:4d37  LES BX,[BP + -0x4]
+  1584:4d3a  MOV word ptr ES:[BX + 0xc],0xfff9
+  1584:4d40  LES BX,[BP + -0x4]
+  1584:4d43  MOV word ptr ES:[BX + 0x6],0x6
+  1584:4d49  LES BX,[BP + -0x4]
+  1584:4d4c  MOV word ptr ES:[BX + 0x8],0x0
+  1584:4d52  ADD word ptr [BP + -0x4],0x13
+  1584:4d56  MOV AX,word ptr [BP + 0x6]
+  1584:4d59  ADD AX,0x18f
+  1584:4d5c  CMP AX,word ptr [BP + -0x4]
+  1584:4d5f  JBE 0x1000:a5a4 ; -> LAB_1584_4d64
+  1584:4d61  JMP 0x1000:a50b ; -> LAB_1584_4ccb
+  1584:4d64  LEAVE
+  1584:4d65  RETF
+;; ==== 1584:4d66 CheckFight  ; CheckFight()
+  1584:4d66  PUSH BP
+  1584:4d67  MOV BP,SP
+  1584:4d69  SUB SP,0x8
+  1584:4d6c  MOV word ptr [BP + -0x2],DS
+  1584:4d6f  MOV word ptr [BP + -0x4],0x23b1
+  1584:4d74  JMP 0x1000:a7d2 ; -> LAB_1584_4f92
+  1584:4d77  MOV word ptr [BP + -0x6],DS
+  1584:4d7a  MOV word ptr [BP + -0x8],0x2540
+  1584:4d7f  JMP 0x1000:a7c4 ; -> LAB_1584_4f84
+  1584:4d82  PUSH 0x0
+  1584:4d84  PUSH 0x1
+  1584:4d86  PUSH 0x0
+  1584:4d88  PUSH 0x0
+  1584:4d8a  LES BX,[BP + -0x8]
+  1584:4d8d  MOV AX,word ptr ES:[BX + 0x6] ; -> DAT_2729_2546
+  1584:4d91  CWD
+  1584:4d92  PUSH DX
+  1584:4d93  PUSH AX
+  1584:4d94  CALLF 0x1000:d326 ; -> Inside
+  1584:4d99  ADD SP,0xc
+  1584:4d9c  OR AL,AL
+  1584:4d9e  JNZ 0x1000:a601 ; -> LAB_1584_4dc1
+  1584:4da0  PUSH 0x0
+  1584:4da2  PUSH 0xa
+  1584:4da4  PUSH 0x0
+  1584:4da6  PUSH 0x9
+  1584:4da8  LES BX,[BP + -0x8]
+  1584:4dab  MOV AX,word ptr ES:[BX + 0x6] ; -> DAT_2729_2546
+  1584:4daf  CWD
+  1584:4db0  PUSH DX
+  1584:4db1  PUSH AX
+  1584:4db2  CALLF 0x1000:d326 ; -> Inside
+  1584:4db7  ADD SP,0xc
+  1584:4dba  OR AL,AL
+  1584:4dbc  JNZ 0x1000:a601 ; -> LAB_1584_4dc1
+  1584:4dbe  JMP 0x1000:a7c0 ; -> LAB_1584_4f80
+  1584:4dc1  PUSH 0x0
+  1584:4dc3  PUSH 0x1
+  1584:4dc5  PUSH 0x0
+  1584:4dc7  PUSH 0x0
+  1584:4dc9  LES BX,[BP + -0x4]
+  1584:4dcc  MOV AX,word ptr ES:[BX + 0x6] ; -> DAT_2729_23b7
+  1584:4dd0  CWD
+  1584:4dd1  PUSH DX
+  1584:4dd2  PUSH AX
+  1584:4dd3  CALLF 0x1000:d326 ; -> Inside
+  1584:4dd8  ADD SP,0xc
+  1584:4ddb  OR AL,AL
+  1584:4ddd  JNZ 0x1000:a640 ; -> LAB_1584_4e00
+  1584:4ddf  PUSH 0x0
+  1584:4de1  PUSH 0xa
+  1584:4de3  PUSH 0x0
+  1584:4de5  PUSH 0x9
+  1584:4de7  LES BX,[BP + -0x4]
+  1584:4dea  MOV AX,word ptr ES:[BX + 0x6] ; -> DAT_2729_23b7
+  1584:4dee  CWD
+  1584:4def  PUSH DX
+  1584:4df0  PUSH AX
+  1584:4df1  CALLF 0x1000:d326 ; -> Inside
+  1584:4df6  ADD SP,0xc
+  1584:4df9  OR AL,AL
+  1584:4dfb  JNZ 0x1000:a640 ; -> LAB_1584_4e00
+  1584:4dfd  JMP 0x1000:a7c0 ; -> LAB_1584_4f80
+  1584:4e00  LES BX,[BP + -0x4]
+  1584:4e03  MOV AX,word ptr ES:[BX] ; -> Men1
+  1584:4e06  ADD AX,0x5
+  1584:4e09  CWD
+  1584:4e0a  PUSH DX
+  1584:4e0b  PUSH AX
+  1584:4e0c  LES BX,[BP + -0x4]
+  1584:4e0f  MOV AX,word ptr ES:[BX] ; -> Men1
+  1584:4e12  INC AX
+  1584:4e13  CWD
+  1584:4e14  PUSH DX
+  1584:4e15  PUSH AX
+  1584:4e16  LES BX,[BP + -0x8]
+  1584:4e19  MOV AX,word ptr ES:[BX] ; -> Men2
+  1584:4e1c  CWD
+  1584:4e1d  PUSH DX
+  1584:4e1e  PUSH AX
+  1584:4e1f  CALLF 0x1000:d326 ; -> Inside
+  1584:4e24  ADD SP,0xc
+  1584:4e27  OR AL,AL
+  1584:4e29  JNZ 0x1000:a66e ; -> LAB_1584_4e2e
+  1584:4e2b  JMP 0x1000:a7c0 ; -> LAB_1584_4f80
+  1584:4e2e  LES BX,[BP + -0x4]
+  1584:4e31  MOV AX,word ptr ES:[BX + 0x2] ; -> DAT_2729_23b3
+  1584:4e35  ADD AX,0x7
+  1584:4e38  CWD
+  1584:4e39  PUSH DX
+  1584:4e3a  PUSH AX
+  1584:4e3b  LES BX,[BP + -0x4]
+  1584:4e3e  MOV AX,word ptr ES:[BX + 0x2] ; -> DAT_2729_23b3
+  1584:4e42  ADD AX,0xfffb
+  1584:4e45  CWD
+  1584:4e46  PUSH DX
+  1584:4e47  PUSH AX
+  1584:4e48  LES BX,[BP + -0x8]
+  1584:4e4b  MOV AX,word ptr ES:[BX + 0x2] ; -> DAT_2729_2542
+  1584:4e4f  CWD
+  1584:4e50  PUSH DX
+  1584:4e51  PUSH AX
+  1584:4e52  CALLF 0x1000:d326 ; -> Inside
+  1584:4e57  ADD SP,0xc
+  1584:4e5a  OR AL,AL
+  1584:4e5c  JNZ 0x1000:a6a1 ; -> LAB_1584_4e61
+  1584:4e5e  JMP 0x1000:a7c0 ; -> LAB_1584_4f80
+  1584:4e61  LES BX,[BP + -0x4]
+  1584:4e64  MOV word ptr ES:[BX + 0x6],0x2 ; -> DAT_2729_23b7
+  1584:4e6a  LES BX,[BP + -0x8]
+  1584:4e6d  MOV word ptr ES:[BX + 0x6],0x3 ; -> DAT_2729_2546
+  1584:4e73  LES BX,[BP + -0x4]
+  1584:4e76  MOV AX,word ptr ES:[BX + 0x4] ; -> DAT_2729_23b5
+  1584:4e7a  LES BX,[BP + -0x8]
+  1584:4e7d  CMP AX,word ptr ES:[BX + 0x4] ; -> DAT_2729_2544
+  1584:4e81  JGE 0x1000:a6d5 ; -> LAB_1584_4e95
+  1584:4e83  LES BX,[BP + -0x4]
+  1584:4e86  MOV word ptr ES:[BX + 0x6],0x3 ; -> DAT_2729_23b7
+  1584:4e8c  LES BX,[BP + -0x8]
+  1584:4e8f  MOV word ptr ES:[BX + 0x6],0x2 ; -> DAT_2729_2546
+  1584:4e95  LES BX,[BP + -0x4]
+  1584:4e98  CMP byte ptr ES:[BX + 0x12],0x0 ; -> DAT_2729_23c3
+  1584:4e9d  JZ 0x1000:a6e7 ; -> LAB_1584_4ea7
+  1584:4e9f  LES BX,[BP + -0x8]
+  1584:4ea2  MOV byte ptr ES:[BX + 0x12],0x1 ; -> DAT_2729_2552
+  1584:4ea7  LES BX,[BP + -0x8]
+  1584:4eaa  CMP byte ptr ES:[BX + 0x12],0x0 ; -> DAT_2729_2552
+  1584:4eaf  JZ 0x1000:a6f9 ; -> LAB_1584_4eb9
+  1584:4eb1  LES BX,[BP + -0x4]
+  1584:4eb4  MOV byte ptr ES:[BX + 0x12],0x1 ; -> DAT_2729_23c3
+  1584:4eb9  LES BX,[BP + -0x4]
+  1584:4ebc  MOV AX,word ptr ES:[BX + 0xa] ; -> DAT_2729_23bb
+  1584:4ec0  LES BX,[BP + -0x8]
+  1584:4ec3  CMP AX,word ptr ES:[BX + 0xa] ; -> DAT_2729_254a
+  1584:4ec7  JLE 0x1000:a736 ; -> LAB_1584_4ef6
+  1584:4ec9  LES BX,[BP + -0x8]
+  1584:4ecc  MOV AX,word ptr ES:[BX + 0xa] ; -> DAT_2729_254a
+  1584:4ed0  MOV BX,0x5
+  1584:4ed3  CWD
+  1584:4ed4  IDIV BX
+  1584:4ed6  LES BX,[BP + -0x8]
+  1584:4ed9  MOV word ptr ES:[BX + 0xc],AX ; -> DAT_2729_254c
+  1584:4edd  LES BX,[BP + -0x4]
+  1584:4ee0  MOV word ptr ES:[BX + 0xc],AX ; -> DAT_2729_23bd
+  1584:4ee4  LES BX,[BP + -0x4]
+  1584:4ee7  MOV word ptr ES:[BX + 0xe],0x1 ; -> DAT_2729_23bf
+  1584:4eed  LES BX,[BP + -0x8]
+  1584:4ef0  MOV word ptr ES:[BX + 0xe],0x0 ; -> DAT_2729_254e
+  1584:4ef6  LES BX,[BP + -0x4]
+  1584:4ef9  MOV AX,word ptr ES:[BX + 0xa] ; -> DAT_2729_23bb
+  1584:4efd  LES BX,[BP + -0x8]
+  1584:4f00  CMP AX,word ptr ES:[BX + 0xa] ; -> DAT_2729_254a
+  1584:4f04  JGE 0x1000:a773 ; -> LAB_1584_4f33
+  1584:4f06  LES BX,[BP + -0x4]
+  1584:4f09  MOV AX,word ptr ES:[BX + 0xa] ; -> DAT_2729_23bb
+  1584:4f0d  MOV BX,0x5
+  1584:4f10  CWD
+  1584:4f11  IDIV BX
+  1584:4f13  LES BX,[BP + -0x8]
+  1584:4f16  MOV word ptr ES:[BX + 0xc],AX ; -> DAT_2729_254c
+  1584:4f1a  LES BX,[BP + -0x4]
+  1584:4f1d  MOV word ptr ES:[BX + 0xc],AX ; -> DAT_2729_23bd
+  1584:4f21  LES BX,[BP + -0x4]
+  1584:4f24  MOV word ptr ES:[BX + 0xe],0x0 ; -> DAT_2729_23bf
+  1584:4f2a  LES BX,[BP + -0x8]
+  1584:4f2d  MOV word ptr ES:[BX + 0xe],0x1 ; -> DAT_2729_254e
+  1584:4f33  LES BX,[BP + -0x4]
+  1584:4f36  MOV AX,word ptr ES:[BX + 0xa] ; -> DAT_2729_23bb
+  1584:4f3a  LES BX,[BP + -0x8]
+  1584:4f3d  CMP AX,word ptr ES:[BX + 0xa] ; -> DAT_2729_254a
+  1584:4f41  JNZ 0x1000:a7b0 ; -> LAB_1584_4f70
+  1584:4f43  LES BX,[BP + -0x4]
+  1584:4f46  MOV AX,word ptr ES:[BX + 0xa] ; -> DAT_2729_23bb
+  1584:4f4a  MOV BX,0x5
+  1584:4f4d  CWD
+  1584:4f4e  IDIV BX
+  1584:4f50  LES BX,[BP + -0x8]
+  1584:4f53  MOV word ptr ES:[BX + 0xc],AX ; -> DAT_2729_254c
+  1584:4f57  LES BX,[BP + -0x4]
+  1584:4f5a  MOV word ptr ES:[BX + 0xc],AX ; -> DAT_2729_23bd
+  1584:4f5e  LES BX,[BP + -0x4]
+  1584:4f61  MOV word ptr ES:[BX + 0xe],0x0 ; -> DAT_2729_23bf
+  1584:4f67  LES BX,[BP + -0x8]
+  1584:4f6a  MOV word ptr ES:[BX + 0xe],0x0 ; -> DAT_2729_254e
+  1584:4f70  PUSH 0x3
+  1584:4f72  NOP
+  1584:4f73  PUSH CS
+  1584:4f74  CALL 0x1000:cc2d ; -> random
+  1584:4f77  ADD SP,0x2
+  1584:4f7a  ADD AX,0x7
+  1584:4f7d  MOV [0x3dd0],AX ; -> STP
+  1584:4f80  ADD word ptr [BP + -0x8],0x13
+  1584:4f84  CMP word ptr [BP + -0x8],0x26cf
+  1584:4f89  JNC 0x1000:a7ce ; -> LAB_1584_4f8e
+  1584:4f8b  JMP 0x1000:a5c2 ; -> LAB_1584_4d82
+  1584:4f8e  ADD word ptr [BP + -0x4],0x13
+  1584:4f92  CMP word ptr [BP + -0x4],0x2540
+  1584:4f97  JNC 0x1000:a7dc ; -> LAB_1584_4f9c
+  1584:4f99  JMP 0x1000:a5b7 ; -> LAB_1584_4d77
+  1584:4f9c  LEAVE
+  1584:4f9d  RETF
+;; ==== 1584:4f9e CheckRocks  ; CheckRocks(MANTYPE*)
+  1584:4f9e  PUSH BP
+  1584:4f9f  MOV BP,SP
+  1584:4fa1  SUB SP,0x8
+  1584:4fa4  PUSH SI
+  1584:4fa5  MOV AX,word ptr [BP + 0x8]
+  1584:4fa8  MOV DX,word ptr [BP + 0x6]
+  1584:4fab  MOV word ptr [BP + -0x2],AX
+  1584:4fae  MOV word ptr [BP + -0x4],DX
+  1584:4fb1  JMP 0x1000:a9ac ; -> LAB_1584_516c
+  1584:4fb4  PUSH 0x0
+  1584:4fb6  PUSH 0x1
+  1584:4fb8  PUSH 0x0
+  1584:4fba  PUSH 0x0
+  1584:4fbc  LES BX,[BP + -0x4]
+  1584:4fbf  MOV AX,word ptr ES:[BX + 0x6]
+  1584:4fc3  CWD
+  1584:4fc4  PUSH DX
+  1584:4fc5  PUSH AX
+  1584:4fc6  CALLF 0x1000:d326 ; -> Inside
+  1584:4fcb  ADD SP,0xc
+  1584:4fce  OR AL,AL
+  1584:4fd0  JNZ 0x1000:a833 ; -> LAB_1584_4ff3
+  1584:4fd2  PUSH 0x0
+  1584:4fd4  PUSH 0xa
+  1584:4fd6  PUSH 0x0
+  1584:4fd8  PUSH 0x7
+  1584:4fda  LES BX,[BP + -0x4]
+  1584:4fdd  MOV AX,word ptr ES:[BX + 0x6]
+  1584:4fe1  CWD
+  1584:4fe2  PUSH DX
+  1584:4fe3  PUSH AX
+  1584:4fe4  CALLF 0x1000:d326 ; -> Inside
+  1584:4fe9  ADD SP,0xc
+  1584:4fec  OR AL,AL
+  1584:4fee  JNZ 0x1000:a833 ; -> LAB_1584_4ff3
+  1584:4ff0  JMP 0x1000:a9a8 ; -> LAB_1584_5168
+  1584:4ff3  MOV word ptr [BP + -0x6],DS
+  1584:4ff6  MOV word ptr [BP + -0x8],0x2797
+  1584:4ffb  JMP 0x1000:a99e ; -> LAB_1584_515e
+  1584:4ffe  LES BX,[BP + -0x8]
+  1584:5001  CMP word ptr ES:[BX + 0x4],0x2 ; -> DAT_2729_279b
+  1584:5006  JNZ 0x1000:a8a9 ; -> LAB_1584_5069
+  1584:5008  LES BX,[BP + -0x8]
+  1584:500b  PUSH ES
+  1584:500c  LES SI,[BP + -0x4]
+  1584:500f  MOV AX,word ptr ES:[SI]
+  1584:5012  ADD AX,0x2
+  1584:5015  POP ES
+  1584:5016  CMP word ptr ES:[BX],AX ; -> Rocks
+  1584:5019  JNZ 0x1000:a8a9 ; -> LAB_1584_5069
+  1584:501b  LES BX,[BP + -0x4]
+  1584:501e  MOV AX,word ptr ES:[BX + 0x2]
+  1584:5022  ADD AX,0x8
+  1584:5025  CWD
+  1584:5026  PUSH DX
+  1584:5027  PUSH AX
+  1584:5028  LES BX,[BP + -0x4]
+  1584:502b  MOV AX,word ptr ES:[BX + 0x2]
+  1584:502f  CWD
+  1584:5030  PUSH DX
+  1584:5031  PUSH AX
+  1584:5032  LES BX,[BP + -0x8]
+  1584:5035  MOV AX,word ptr ES:[BX + 0x2] ; -> DAT_2729_2799
+  1584:5039  CWD
+  1584:503a  PUSH DX
+  1584:503b  PUSH AX
+  1584:503c  CALLF 0x1000:d326 ; -> Inside
+  1584:5041  ADD SP,0xc
+  1584:5044  OR AL,AL
+  1584:5046  JZ 0x1000:a8a9 ; -> LAB_1584_5069
+  1584:5048  LES BX,[BP + -0x4]
+  1584:504b  CMP word ptr ES:[BX + 0x10],-0x1
+  1584:5050  JNZ 0x1000:a8a9 ; -> LAB_1584_5069
+  1584:5052  LES BX,[BP + -0x8]
+  1584:5055  MOV AX,word ptr ES:[BX + 0xc] ; -> DAT_2729_27a3
+  1584:5059  LES BX,[BP + -0x4]
+  1584:505c  MOV word ptr ES:[BX + 0x10],AX
+  1584:5060  LES BX,[BP + -0x8]
+  1584:5063  MOV word ptr ES:[BX + 0x4],0xffff ; -> DAT_2729_279b
+  1584:5069  PUSH 0x0
+  1584:506b  PUSH 0x1
+  1584:506d  PUSH 0x0
+  1584:506f  PUSH 0x0
+  1584:5071  LES BX,[BP + -0x8]
+  1584:5074  MOV AX,word ptr ES:[BX + 0x4] ; -> DAT_2729_279b
+  1584:5078  CWD
+  1584:5079  PUSH DX
+  1584:507a  PUSH AX
+  1584:507b  CALLF 0x1000:d326 ; -> Inside
+  1584:5080  ADD SP,0xc
+  1584:5083  OR AL,AL
+  1584:5085  JNZ 0x1000:a8ca ; -> LAB_1584_508a
+  1584:5087  JMP 0x1000:a99a ; -> LAB_1584_515a
+  1584:508a  LES BX,[BP + -0x4]
+  1584:508d  MOV AX,word ptr ES:[BX]
+  1584:5090  ADD AX,0x3
+  1584:5093  CWD
+  1584:5094  PUSH DX
+  1584:5095  PUSH AX
+  1584:5096  LES BX,[BP + -0x4]
+  1584:5099  MOV AX,word ptr ES:[BX]
+  1584:509c  INC AX
+  1584:509d  CWD
+  1584:509e  PUSH DX
+  1584:509f  PUSH AX
+  1584:50a0  LES BX,[BP + -0x8]
+  1584:50a3  MOV AX,word ptr ES:[BX] ; -> Rocks
+  1584:50a6  CWD
+  1584:50a7  PUSH DX
+  1584:50a8  PUSH AX
+  1584:50a9  CALLF 0x1000:d326 ; -> Inside
+  1584:50ae  ADD SP,0xc
+  1584:50b1  OR AL,AL
+  1584:50b3  JNZ 0x1000:a8f8 ; -> LAB_1584_50b8
+  1584:50b5  JMP 0x1000:a99a ; -> LAB_1584_515a
+  1584:50b8  LES BX,[BP + -0x4]
+  1584:50bb  MOV AX,word ptr ES:[BX + 0x2]
+  1584:50bf  ADD AX,0x6
+  1584:50c2  CWD
+  1584:50c3  PUSH DX
+  1584:50c4  PUSH AX
+  1584:50c5  LES BX,[BP + -0x4]
+  1584:50c8  MOV AX,word ptr ES:[BX + 0x2]
+  1584:50cc  CWD
+  1584:50cd  PUSH DX
+  1584:50ce  PUSH AX
+  1584:50cf  LES BX,[BP + -0x8]
+  1584:50d2  MOV AX,word ptr ES:[BX + 0x2] ; -> DAT_2729_2799
+  1584:50d6  CWD
+  1584:50d7  PUSH DX
+  1584:50d8  PUSH AX
+  1584:50d9  CALLF 0x1000:d326 ; -> Inside
+  1584:50de  ADD SP,0xc
+  1584:50e1  OR AL,AL
+  1584:50e3  JZ 0x1000:a99a ; -> LAB_1584_515a
+  1584:50e5  LES BX,[BP + -0x4]
+  1584:50e8  SUB word ptr ES:[BX + 0xa],0x5
+  1584:50ed  LES BX,[BP + -0x4]
+  1584:50f0  CMP word ptr ES:[BX + 0xa],0x1
+  1584:50f5  JGE 0x1000:a940 ; -> LAB_1584_5100
+  1584:50f7  LES BX,[BP + -0x4]
+  1584:50fa  MOV word ptr ES:[BX + 0xa],0x0
+  1584:5100  LES BX,[BP + -0x4]
+  1584:5103  MOV AX,word ptr ES:[BX + 0x6]
+  1584:5107  MOV BX,0x2
+  1584:510a  CWD
+  1584:510b  IDIV BX
+  1584:510d  OR DX,DX
+  1584:510f  JNZ 0x1000:a95c ; -> LAB_1584_511c
+  1584:5111  LES BX,[BP + -0x4]
+  1584:5114  MOV word ptr ES:[BX + 0xe],0xffff
+  1584:511a  JMP 0x1000:a965 ; -> LAB_1584_5125
+  1584:511c  LES BX,[BP + -0x4]
+  1584:511f  MOV word ptr ES:[BX + 0xe],0x1
+  1584:5125  LES BX,[BP + -0x4]
+  1584:5128  MOV word ptr ES:[BX + 0x6],0x6
+  1584:512e  LES BX,[BP + -0x4]
+  1584:5131  MOV word ptr ES:[BX + 0x8],0x0
+  1584:5137  LES BX,[BP + -0x4]
+  1584:513a  MOV word ptr ES:[BX + 0xc],0x0
+  1584:5140  LES BX,[BP + -0x8]
+  1584:5143  CMP word ptr ES:[BX + 0xc],0x2 ; -> DAT_2729_27a3
+  1584:5148  JZ 0x1000:a99a ; -> LAB_1584_515a
+  1584:514a  PUSH 0x3
+  1584:514c  NOP
+  1584:514d  PUSH CS
+  1584:514e  CALL 0x1000:cc2d ; -> random
+  1584:5151  ADD SP,0x2
+  1584:5154  ADD AX,0x7
+  1584:5157  MOV [0x3dd0],AX ; -> STP
+  1584:515a  ADD word ptr [BP + -0x8],0xe
+  1584:515e  CMP word ptr [BP + -0x8],0x3543
+  1584:5163  JNC 0x1000:a9a8 ; -> LAB_1584_5168
+  1584:5165  JMP 0x1000:a83e ; -> LAB_1584_4ffe
+  1584:5168  ADD word ptr [BP + -0x4],0x13
+  1584:516c  MOV AX,word ptr [BP + 0x6]
+  1584:516f  ADD AX,0x18f
+  1584:5172  CMP AX,word ptr [BP + -0x4]
+  1584:5175  JBE 0x1000:a9ba ; -> LAB_1584_517a
+  1584:5177  JMP 0x1000:a7f4 ; -> LAB_1584_4fb4
+  1584:517a  POP SI
+  1584:517b  LEAVE
+  1584:517c  RETF
+;; ==== 1584:517d CheckMonster  ; CheckMonster(int, MANTYPE*)
+  1000:067e  AAS
+  1000:067f  JNO 0x1000:467c ; -> LAB_1000_467c
+  1000:0683  ADD SI,word ptr [DI + 0x19]
+  1000:0686  MOV word ptr [0x86c0],0xffff ; -> _8087
+  1000:068c  FNSTSW word ptr [0x86c0] ; -> _8087
+  1000:0690  MOV CX,0x14
+  1000:0693  LOOP 0x1000:0693 ; -> LAB_1000_0693
+  1000:0695  TEST word ptr [0x86c0],0xb8bf
+  1000:069b  JNZ 0x1000:069f ; -> LAB_1000_069f
+  1000:069d  INC AL
+  1584:517d  PUSH BP
+  1584:517e  MOV BP,SP
+  1584:5180  SUB SP,0x6
+  1584:5183  PUSH 0x0
+  1584:5185  PUSH 0x1
+  1584:5187  PUSH 0x0
+  1584:5189  PUSH 0x0
+  1584:518b  MOV AX,word ptr [BP + 0x6]
+  1584:518e  MOV DX,0x13
+  1584:5191  IMUL DX
+  1584:5193  MOV BX,AX
+  1584:5195  MOV AX,word ptr [BX + 0x35f9]
+  1584:5199  CWD
+  1584:519a  PUSH DX
+  1584:519b  PUSH AX
+  1584:519c  CALLF 0x1000:d326 ; -> Inside
+  1584:51a1  ADD SP,0xc
+  1584:51a4  OR AL,AL
+  1584:51a6  JNZ 0x1000:aa10 ; -> LAB_1584_51d0
+  1584:51a8  PUSH 0x0
+  1584:51aa  PUSH 0x8
+  1584:51ac  PUSH 0x0
+  1584:51ae  PUSH 0x7
+  1584:51b0  MOV AX,word ptr [BP + 0x6]
+  1584:51b3  MOV DX,0x13
+  1584:51b6  IMUL DX
+  1584:51b8  MOV BX,AX
+  1584:51ba  MOV AX,word ptr [BX + 0x35f9]
+  1584:51be  CWD
+  1584:51bf  PUSH DX
+  1584:51c0  PUSH AX
+  1584:51c1  CALLF 0x1000:d326 ; -> Inside
+  1584:51c6  ADD SP,0xc
+  1584:51c9  OR AL,AL
+  1584:51cb  JNZ 0x1000:aa10 ; -> LAB_1584_51d0
+  1584:51cd  JMP 0x1000:acfc ; -> LAB_1584_54bc
+  1584:51d0  MOV AX,word ptr [BP + 0xa]
+  1584:51d3  MOV DX,word ptr [BP + 0x8]
+  1584:51d6  MOV word ptr [BP + -0x4],AX
+  1584:51d9  MOV word ptr [BP + -0x6],DX
+  1584:51dc  JMP 0x1000:ab41 ; -> LAB_1584_5301
+  1584:51df  PUSH 0x0
+  1584:51e1  PUSH 0x1
+  1584:51e3  PUSH 0x0
+  1584:51e5  PUSH 0x0
+  1584:51e7  LES BX,[BP + -0x6]
+  1584:51ea  MOV AX,word ptr ES:[BX + 0x6]
+  1584:51ee  CWD
+  1584:51ef  PUSH DX
+  1584:51f0  PUSH AX
+  1584:51f1  CALLF 0x1000:d326 ; -> Inside
+  1584:51f6  ADD SP,0xc
+  1584:51f9  OR AL,AL
+  1584:51fb  JNZ 0x1000:aa5e ; -> LAB_1584_521e
+  1584:51fd  PUSH 0x0
+  1584:51ff  PUSH 0xa
+  1584:5201  PUSH 0x0
+  1584:5203  PUSH 0x7
+  1584:5205  LES BX,[BP + -0x6]
+  1584:5208  MOV AX,word ptr ES:[BX + 0x6]
+  1584:520c  CWD
+  1584:520d  PUSH DX
+  1584:520e  PUSH AX
+  1584:520f  CALLF 0x1000:d326 ; -> Inside
+  1584:5214  ADD SP,0xc
+  1584:5217  OR AL,AL
+  1584:5219  JNZ 0x1000:aa5e ; -> LAB_1584_521e
+  1584:521b  JMP 0x1000:ab3d ; -> LAB_1584_52fd
+  1584:521e  MOV AX,word ptr [BP + 0x6]
+  1584:5221  MOV DX,0x13
+  1584:5224  IMUL DX
+  1584:5226  MOV BX,AX
+  1584:5228  MOV AX,word ptr [BX + 0x35f3]
+  1584:522c  ADD AX,0xe
+  1584:522f  CWD
+  1584:5230  PUSH DX
+  1584:5231  PUSH AX
+  1584:5232  MOV AX,word ptr [BP + 0x6]
+  1584:5235  MOV DX,0x13
+  1584:5238  IMUL DX
+  1584:523a  MOV BX,AX
+  1584:523c  MOV AX,word ptr [BX + 0x35f3]
+  1584:5240  ADD AX,0xfffa
+  1584:5243  CWD
+  1584:5244  PUSH DX
+  1584:5245  PUSH AX
+  1584:5246  LES BX,[BP + -0x6]
+  1584:5249  MOV AX,word ptr ES:[BX]
+  1584:524c  CWD
+  1584:524d  PUSH DX
+  1584:524e  PUSH AX
+  1584:524f  CALLF 0x1000:d326 ; -> Inside
+  1584:5254  ADD SP,0xc
+  1584:5257  OR AL,AL
+  1584:5259  JNZ 0x1000:aa9e ; -> LAB_1584_525e
+  1584:525b  JMP 0x1000:ab3d ; -> LAB_1584_52fd
+  1584:525e  MOV AX,word ptr [BP + 0x6]
+  1584:5261  MOV DX,0x13
+  1584:5264  IMUL DX
+  1584:5266  MOV BX,AX
+  1584:5268  MOV AX,word ptr [BX + 0x35f5]
+  1584:526c  ADD AX,0x6
+  1584:526f  CWD
+  1584:5270  PUSH DX
+  1584:5271  PUSH AX
+  1584:5272  MOV AX,word ptr [BP + 0x6]
+  1584:5275  MOV DX,0x13
+  1584:5278  IMUL DX
+  1584:527a  MOV BX,AX
+  1584:527c  MOV AX,word ptr [BX + 0x35f5]
+  1584:5280  ADD AX,0xfffc
+  1584:5283  CWD
+  1584:5284  PUSH DX
+  1584:5285  PUSH AX
+  1584:5286  LES BX,[BP + -0x6]
+  1584:5289  MOV AX,word ptr ES:[BX + 0x2]
+  1584:528d  CWD
+  1584:528e  PUSH DX
+  1584:528f  PUSH AX
+  1584:5290  CALLF 0x1000:d326 ; -> Inside
+  1584:5295  ADD SP,0xc
+  1584:5298  OR AL,AL
+  1584:529a  JZ 0x1000:ab3d ; -> LAB_1584_52fd
+  1584:529c  LES BX,[BP + -0x6]
+  1584:529f  SUB word ptr ES:[BX + 0xa],0x5
+  1584:52a4  MOV AX,word ptr [BP + 0x6]
+  1584:52a7  MOV DX,0x13
+  1584:52aa  IMUL DX
+  1584:52ac  MOV BX,AX
+  1584:52ae  MOV BX,word ptr [BX + 0x35f9]
+  1584:52b2  CMP BX,0x8
+  1584:52b5  JA 0x1000:ab12 ; -> LAB_1584_52d2
+  1584:52b7  SHL BX,0x1
+  1584:52b9  JMP word ptr CS:[BX + 0x54be] ; -> caseD_0 ; -> caseD_1 ; -> caseD_2 ; -> caseD_3 ; -> caseD_4 ; -> caseD_5 ; -> caseD_6 ; -> caseD_8
+  1584:52d2  LES BX,[BP + -0x6]
+  1584:52d5  MOV word ptr ES:[BX + 0x6],0x6
+  1584:52db  LES BX,[BP + -0x6]
+  1584:52de  MOV word ptr ES:[BX + 0x8],0x0
+  1584:52e4  LES BX,[BP + -0x6]
+  1584:52e7  MOV word ptr ES:[BX + 0xc],0x0
+  1584:52ed  PUSH 0x3
+  1584:52ef  NOP
+  1584:52f0  PUSH CS
+  1584:52f1  CALL 0x1000:cc2d ; -> random
+  1584:52f4  ADD SP,0x2
+  1584:52f7  ADD AX,0x7
+  1584:52fa  MOV [0x3dd0],AX ; -> STP
+  1584:52fd  ADD word ptr [BP + -0x6],0x13
+  1584:5301  MOV AX,word ptr [BP + 0x8]
+  1584:5304  ADD AX,0x18f
+  1584:5307  CMP AX,word ptr [BP + -0x6]
+  1584:530a  JBE 0x1000:ab4f ; -> LAB_1584_530f
+  1584:530c  JMP 0x1000:aa1f ; -> LAB_1584_51df
+  1584:530f  MOV word ptr [BP + -0x2],0x0
+  1584:5314  JMP 0x1000:acf2 ; -> LAB_1584_54b2
+  1584:5317  MOV AX,word ptr [BP + -0x2]
+  1584:531a  MOV DX,0xe
+  1584:531d  IMUL DX
+  1584:531f  MOV BX,AX
+  1584:5321  CMP word ptr [BX + 0x279b],0x0
+  1584:5326  JZ 0x1000:ab6b ; -> LAB_1584_532b
+  1584:5328  JMP 0x1000:acef ; -> LAB_1584_54af
+  1584:532b  MOV AX,word ptr [BP + 0x6]
+  1584:532e  MOV DX,0x13
+  1584:5331  IMUL DX
+  1584:5333  MOV BX,AX
+  1584:5335  MOV AX,word ptr [BX + 0x35f3]
+  1584:5339  ADD AX,0xa
+  1584:533c  CWD
+  1584:533d  PUSH DX
+  1584:533e  PUSH AX
+  1584:533f  MOV AX,word ptr [BP + 0x6]
+  1584:5342  MOV DX,0x13
+  1584:5345  IMUL DX
+  1584:5347  MOV BX,AX
+  1584:5349  MOV AX,word ptr [BX + 0x35f3]
+  1584:534d  ADD AX,0xfffa
+  1584:5350  CWD
+  1584:5351  PUSH DX
+  1584:5352  PUSH AX
+  1584:5353  MOV AX,word ptr [BP + -0x2]
+  1584:5356  MOV DX,0xe
+  1584:5359  IMUL DX
+  1584:535b  MOV BX,AX
+  1584:535d  MOV AX,word ptr [BX + 0x2797]
+  1584:5361  CWD
+  1584:5362  PUSH DX
+  1584:5363  PUSH AX
+  1584:5364  CALLF 0x1000:d326 ; -> Inside
+  1584:5369  ADD SP,0xc
+  1584:536c  OR AL,AL
+  1584:536e  JNZ 0x1000:abb3 ; -> LAB_1584_5373
+  1584:5370  JMP 0x1000:acef ; -> LAB_1584_54af
+  1584:5373  MOV AX,word ptr [BP + 0x6]
+  1584:5376  MOV DX,0x13
+  1584:5379  IMUL DX
+  1584:537b  MOV BX,AX
+  1584:537d  MOV AX,word ptr [BX + 0x35f5]
+  1584:5381  ADD AX,0x4
+  1584:5384  CWD
+  1584:5385  PUSH DX
+  1584:5386  PUSH AX
+  1584:5387  MOV AX,word ptr [BP + 0x6]
+  1584:538a  MOV DX,0x13
+  1584:538d  IMUL DX
+  1584:538f  MOV BX,AX
+  1584:5391  MOV AX,word ptr [BX + 0x35f5]
+  1584:5395  ADD AX,0xfffe
+  1584:5398  CWD
+  1584:5399  PUSH DX
+  1584:539a  PUSH AX
+  1584:539b  MOV AX,word ptr [BP + -0x2]
+  1584:539e  MOV DX,0xe
+  1584:53a1  IMUL DX
+  1584:53a3  MOV BX,AX
+  1584:53a5  MOV AX,word ptr [BX + 0x2799]
+  1584:53a9  CWD
+  1584:53aa  PUSH DX
+  1584:53ab  PUSH AX
+  1584:53ac  CALLF 0x1000:d326 ; -> Inside
+  1584:53b1  ADD SP,0xc
+  1584:53b4  OR AL,AL
+  1584:53b6  JNZ 0x1000:abfb ; -> LAB_1584_53bb
+  1584:53b8  JMP 0x1000:acef ; -> LAB_1584_54af
+  1584:53bb  MOV AX,word ptr [BP + 0x6]
+  1584:53be  MOV DX,0x13
+  1584:53c1  IMUL DX
+  1584:53c3  MOV BX,AX
+  1584:53c5  SUB word ptr [BX + 0x35fd],0x5
+  1584:53ca  MOV AX,word ptr [BP + -0x2]
+  1584:53cd  MOV DX,0xe
+  1584:53d0  IMUL DX
+  1584:53d2  MOV BX,AX
+  1584:53d4  CMP word ptr [BX + 0x27a1],0x0
+  1584:53d9  JGE 0x1000:ac4a ; -> FUN_1584_540a
+  1584:53db  MOV AX,word ptr [BP + 0x6]
+  1584:53de  MOV DX,0x13
+  1584:53e1  IMUL DX
+  1584:53e3  MOV BX,AX
+  1584:53e5  MOV AX,word ptr [BX + 0x35f3]
+  1584:53e9  ADD AX,0xfffa
+  1584:53ec  PUSH AX
+  1584:53ed  NOP
+  1584:53ee  PUSH CS
+  1584:53ef  CALL 0x1000:cc2d ; -> random
+  1584:53f2  ADD SP,0x2
+  1584:53f5  ADD AX,0x6
+  1584:53f8  PUSH AX
+  1584:53f9  MOV AX,word ptr [BP + 0x6]
+  1584:53fc  MOV DX,0x13
+  1584:53ff  IMUL DX
+  1584:5401  MOV BX,AX
+  1584:5403  POP AX
+  1584:5404  MOV word ptr [BX + 0x35f7],AX
+  1584:5408  JMP 0x1000:ac84 ; -> LAB_1584_5444
+;; ==== 1584:540a FUN_1584_540a
+  1584:540a  MOV AX,word ptr [BP + 0x6]
+  1584:540d  MOV DX,0x13
+  1584:5410  IMUL DX
+  1584:5412  MOV DX,0x130
+  1584:5415  MOV BX,AX
+  1584:5417  SUB DX,word ptr [BX + 0x35f3]
+  1584:541b  PUSH DX
+  1584:541c  NOP
+  1584:541d  PUSH CS
+  1584:541e  CALL 0x1000:cc2d ; -> random
+  1584:5421  ADD SP,0x2
+  1584:5424  PUSH AX
+  1584:5425  MOV AX,word ptr [BP + 0x6]
+  1584:5428  MOV DX,0x13
+  1584:542b  IMUL DX
+  1584:542d  MOV BX,AX
+  1584:542f  POP AX
+  1584:5430  ADD AX,word ptr [BX + 0x35f3]
+  1584:5434  PUSH AX
+  1584:5435  MOV AX,word ptr [BP + 0x6]
+  1584:5438  MOV DX,0x13
+  1584:543b  IMUL DX
+  1584:543d  MOV BX,AX
+  1584:543f  POP AX
+  1584:5440  MOV word ptr [BX + 0x35f7],AX
+  1584:5444  MOV AX,word ptr [BP + -0x2]
+  1584:5447  MOV DX,0xe
+  1584:544a  IMUL DX
+  1584:544c  MOV BX,AX
+  1584:544e  MOV word ptr [BX + 0x279b],0x1
+  1584:5454  MOV AX,word ptr [BP + -0x2]
+  1584:5457  MOV DX,0xe
+  1584:545a  IMUL DX
+  1584:545c  MOV BX,AX
+  1584:545e  CMP word ptr [BX + 0x27a3],0x2
+  1584:5463  JNZ 0x1000:acef ; -> LAB_1584_54af
+  1584:5465  MOV AX,word ptr [BP + -0x2]
+  1584:5468  MOV DX,0xe
+  1584:546b  IMUL DX
+  1584:546d  MOV BX,AX
+  1584:546f  MOV AX,word ptr [BX + 0x2799]
+  1584:5473  ADD AX,0x2
+  1584:5476  PUSH AX
+  1584:5477  MOV AX,word ptr [BP + -0x2]
+  1584:547a  MOV DX,0xe
+  1584:547d  IMUL DX
+  1584:547f  MOV BX,AX
+  1584:5481  MOV AX,word ptr [BX + 0x2797]
+  1584:5485  ADD AX,0x2
+  1584:5488  PUSH AX
+  1584:5489  PUSH CS
+  1584:548a  CALL 0x1000:8e5a ; -> Explode
+  1584:548d  ADD SP,0x4
+  1584:5490  MOV AX,word ptr [BP + -0x2]
+  1584:5493  MOV DX,0xe
+  1584:5496  IMUL DX
+  1584:5498  MOV BX,AX
+  1584:549a  MOV word ptr [BX + 0x279b],0xffff
+  1584:54a0  MOV AX,word ptr [BP + 0x6]
+  1584:54a3  MOV DX,0x13
+  1584:54a6  IMUL DX
+  1584:54a8  MOV BX,AX
+  1584:54aa  SUB word ptr [BX + 0x35fd],0xf
+  1584:54af  INC word ptr [BP + -0x2]
+  1584:54b2  CMP word ptr [BP + -0x2],0xfa
+  1584:54b7  JGE 0x1000:acfc ; -> LAB_1584_54bc
+  1584:54b9  JMP 0x1000:ab57 ; -> LAB_1584_5317
+  1584:54bc  LEAVE
+  1584:54bd  RETF
+;; ==== 1584:54d0 MoveMonsters  ; MoveMonsters()
+  1584:54d0  PUSH BP
+  1584:54d1  MOV BP,SP
+  1584:54d3  SUB SP,0x2
+  1584:54d6  MOV word ptr [0x37be],0x0 ; -> DAT_2729_37be
+  1584:54dc  MOV word ptr [BP + -0x2],0x0
+  1584:54e1  JMP 0x1000:ad86 ; -> LAB_1584_5546
+  1584:54e3  MOV AX,word ptr [BP + -0x2]
+  1584:54e6  MOV DX,0x13
+  1584:54e9  IMUL DX
+  1584:54eb  MOV BX,AX
+  1584:54ed  CMP word ptr [BX + 0x35f9],-0x1
+  1584:54f2  JLE 0x1000:ad83 ; -> LAB_1584_5543
+  1584:54f4  PUSH word ptr [BP + -0x2]
+  1584:54f7  PUSH CS
+  1584:54f8  CALL 0x1000:9e60 ; -> MoveMonster
+  1584:54fb  ADD SP,0x2
+  1584:54fe  PUSH 0x0
+  1584:5500  PUSH 0xa
+  1584:5502  PUSH 0x0
+  1584:5504  PUSH 0x0
+  1584:5506  MOV AX,word ptr [BP + -0x2]
+  1584:5509  MOV DX,0x13
+  1584:550c  IMUL DX
+  1584:550e  MOV BX,AX
+  1584:5510  MOV AX,word ptr [BX + 0x35f9]
+  1584:5514  CWD
+  1584:5515  PUSH DX
+  1584:5516  PUSH AX
+  1584:5517  CALLF 0x1000:d326 ; -> Inside
+  1584:551c  ADD SP,0xc
+  1584:551f  OR AL,AL
+  1584:5521  JZ 0x1000:ad83 ; -> LAB_1584_5543
+  1584:5523  PUSH DS
+  1584:5524  PUSH 0x23b1
+  1584:5527  PUSH word ptr [BP + -0x2]
+  1584:552a  PUSH CS
+  1584:552b  CALL 0x1000:a9bd ; -> CheckMonster
+  1584:552e  ADD SP,0x6
+  1584:5531  PUSH DS
+  1584:5532  PUSH 0x2540
+  1584:5535  PUSH word ptr [BP + -0x2]
+  1584:5538  PUSH CS
+  1584:5539  CALL 0x1000:a9bd ; -> CheckMonster
+  1584:553c  ADD SP,0x6
+  1584:553f  INC word ptr [0x37be] ; -> DAT_2729_37be
+  1584:5543  INC word ptr [BP + -0x2]
+  1584:5546  CMP word ptr [BP + -0x2],0x5
+  1584:554a  JL 0x1000:ad23 ; -> LAB_1584_54e3
+  1584:554c  LEAVE
+  1584:554d  RETF
+;; ==== 1584:554e CheckWipf  ; CheckWipf(MANTYPE*)
+  1584:554e  PUSH BP
+  1584:554f  MOV BP,SP
+  1584:5551  SUB SP,0x4
+  1584:5554  LES BX,[BP + 0x6]
+  1584:5557  CMP byte ptr ES:[BX + 0x12],0x0
+  1584:555c  JNZ 0x1000:ada1 ; -> LAB_1584_5561
+  1584:555e  JMP 0x1000:af18 ; -> LAB_1584_56d8
+  1584:5561  PUSH 0x0
+  1584:5563  PUSH 0x1
+  1584:5565  PUSH 0x0
+  1584:5567  PUSH 0x0
+  1584:5569  LES BX,[BP + 0x6]
+  1584:556c  MOV AX,word ptr ES:[BX + 0x6]
+  1584:5570  CWD
+  1584:5571  PUSH DX
+  1584:5572  PUSH AX
+  1584:5573  CALLF 0x1000:d326 ; -> Inside
+  1584:5578  ADD SP,0xc
+  1584:557b  OR AL,AL
+  1584:557d  JNZ 0x1000:adc2 ; -> LAB_1584_5582
+  1584:557f  JMP 0x1000:af18 ; -> LAB_1584_56d8
+  1584:5582  MOV word ptr [BP + -0x2],DS
+  1584:5585  MOV word ptr [BP + -0x4],0x23b1
+  1584:558a  JMP 0x1000:ae63 ; -> LAB_1584_5623
+  1584:558d  PUSH 0x0
+  1584:558f  PUSH 0x1
+  1584:5591  PUSH 0x0
+  1584:5593  PUSH 0x0
+  1584:5595  LES BX,[BP + -0x4]
+  1584:5598  MOV AX,word ptr ES:[BX + 0x6] ; -> DAT_2729_23b7
+  1584:559c  CWD
+  1584:559d  PUSH DX
+  1584:559e  PUSH AX
+  1584:559f  CALLF 0x1000:d326 ; -> Inside
+  1584:55a4  ADD SP,0xc
+  1584:55a7  OR AL,AL
+  1584:55a9  JNZ 0x1000:ae09 ; -> LAB_1584_55c9
+  1584:55ab  PUSH 0x0
+  1584:55ad  PUSH 0xa
+  1584:55af  PUSH 0x0
+  1584:55b1  PUSH 0x7
+  1584:55b3  LES BX,[BP + -0x4]
+  1584:55b6  MOV AX,word ptr ES:[BX + 0x6] ; -> DAT_2729_23b7
+  1584:55ba  CWD
+  1584:55bb  PUSH DX
+  1584:55bc  PUSH AX
+  1584:55bd  CALLF 0x1000:d326 ; -> Inside
+  1584:55c2  ADD SP,0xc
+  1584:55c5  OR AL,AL
+  1584:55c7  JZ 0x1000:ae5f ; -> LAB_1584_561f
+  1584:55c9  PUSH 0x0
+  1584:55cb  PUSH 0x8
+  1584:55cd  PUSH 0x0
+  1584:55cf  PUSH 0x0
+  1584:55d1  LES BX,[BP + -0x4]
+  1584:55d4  MOV AX,word ptr ES:[BX] ; -> Men1
+  1584:55d7  ADD AX,0x4
+  1584:55da  LES BX,[BP + 0x6]
+  1584:55dd  SUB AX,word ptr ES:[BX]
+  1584:55e0  CWD
+  1584:55e1  PUSH DX
+  1584:55e2  PUSH AX
+  1584:55e3  CALLF 0x1000:d326 ; -> Inside
+  1584:55e8  ADD SP,0xc
+  1584:55eb  OR AL,AL
+  1584:55ed  JZ 0x1000:ae5f ; -> LAB_1584_561f
+  1584:55ef  PUSH 0x0
+  1584:55f1  PUSH 0x7
+  1584:55f3  PUSH 0x0
+  1584:55f5  PUSH 0x0
+  1584:55f7  LES BX,[BP + -0x4]
+  1584:55fa  MOV AX,word ptr ES:[BX + 0x2] ; -> DAT_2729_23b3
+  1584:55fe  ADD AX,0x4
+  1584:5601  LES BX,[BP + 0x6]
+  1584:5604  SUB AX,word ptr ES:[BX + 0x2]
+  1584:5608  CWD
+  1584:5609  PUSH DX
+  1584:560a  PUSH AX
+  1584:560b  CALLF 0x1000:d326 ; -> Inside
+  1584:5610  ADD SP,0xc
+  1584:5613  OR AL,AL
+  1584:5615  JZ 0x1000:ae5f ; -> LAB_1584_561f
+  1584:5617  LES BX,[BP + -0x4]
+  1584:561a  MOV byte ptr ES:[BX + 0x12],0x1 ; -> DAT_2729_23c3
+  1584:561f  ADD word ptr [BP + -0x4],0x13
+  1584:5623  CMP word ptr [BP + -0x4],0x2540
+  1584:5628  JNC 0x1000:ae6d ; -> LAB_1584_562d
+  1584:562a  JMP 0x1000:adcd ; -> LAB_1584_558d
+  1584:562d  MOV word ptr [BP + -0x2],DS
+  1584:5630  MOV word ptr [BP + -0x4],0x2540
+  1584:5635  JMP 0x1000:af0e ; -> LAB_1584_56ce
+  1584:5638  PUSH 0x0
+  1584:563a  PUSH 0x1
+  1584:563c  PUSH 0x0
+  1584:563e  PUSH 0x0
+  1584:5640  LES BX,[BP + -0x4]
+  1584:5643  MOV AX,word ptr ES:[BX + 0x6] ; -> DAT_2729_2546
+  1584:5647  CWD
+  1584:5648  PUSH DX
+  1584:5649  PUSH AX
+  1584:564a  CALLF 0x1000:d326 ; -> Inside
+  1584:564f  ADD SP,0xc
+  1584:5652  OR AL,AL
+  1584:5654  JNZ 0x1000:aeb4 ; -> LAB_1584_5674
+  1584:5656  PUSH 0x0
+  1584:5658  PUSH 0xa
+  1584:565a  PUSH 0x0
+  1584:565c  PUSH 0x7
+  1584:565e  LES BX,[BP + -0x4]
+  1584:5661  MOV AX,word ptr ES:[BX + 0x6] ; -> DAT_2729_2546
+  1584:5665  CWD
+  1584:5666  PUSH DX
+  1584:5667  PUSH AX
+  1584:5668  CALLF 0x1000:d326 ; -> Inside
+  1584:566d  ADD SP,0xc
+  1584:5670  OR AL,AL
+  1584:5672  JZ 0x1000:af0a ; -> LAB_1584_56ca
+  1584:5674  PUSH 0x0
+  1584:5676  PUSH 0x8
+  1584:5678  PUSH 0x0
+  1584:567a  PUSH 0x0
+  1584:567c  LES BX,[BP + -0x4]
+  1584:567f  MOV AX,word ptr ES:[BX] ; -> Men2
+  1584:5682  ADD AX,0x4
+  1584:5685  LES BX,[BP + 0x6]
+  1584:5688  SUB AX,word ptr ES:[BX]
+  1584:568b  CWD
+  1584:568c  PUSH DX
+  1584:568d  PUSH AX
+  1584:568e  CALLF 0x1000:d326 ; -> Inside
+  1584:5693  ADD SP,0xc
+  1584:5696  OR AL,AL
+  1584:5698  JZ 0x1000:af0a ; -> LAB_1584_56ca
+  1584:569a  PUSH 0x0
+  1584:569c  PUSH 0x7
+  1584:569e  PUSH 0x0
+  1584:56a0  PUSH 0x0
+  1584:56a2  LES BX,[BP + -0x4]
+  1584:56a5  MOV AX,word ptr ES:[BX + 0x2] ; -> DAT_2729_2542
+  1584:56a9  ADD AX,0x4
+  1584:56ac  LES BX,[BP + 0x6]
+  1584:56af  SUB AX,word ptr ES:[BX + 0x2]
+  1584:56b3  CWD
+  1584:56b4  PUSH DX
+  1584:56b5  PUSH AX
+  1584:56b6  CALLF 0x1000:d326 ; -> Inside
+  1584:56bb  ADD SP,0xc
+  1584:56be  OR AL,AL
+  1584:56c0  JZ 0x1000:af0a ; -> LAB_1584_56ca
+  1584:56c2  LES BX,[BP + -0x4]
+  1584:56c5  MOV byte ptr ES:[BX + 0x12],0x1 ; -> DAT_2729_2552
+  1584:56ca  ADD word ptr [BP + -0x4],0x13
+  1584:56ce  CMP word ptr [BP + -0x4],0x26cf
+  1584:56d3  JNC 0x1000:af18 ; -> LAB_1584_56d8
+  1584:56d5  JMP 0x1000:ae78 ; -> LAB_1584_5638
+  1584:56d8  LEAVE
+  1584:56d9  RETF
+;; ==== 1584:56da MoveWipfs  ; MoveWipfs()
+  1584:56da  PUSH BP
+  1584:56db  MOV BP,SP
+  1584:56dd  SUB SP,0x6
+  1584:56e0  MOV word ptr [0x37c0],0x0 ; -> DAT_2729_37c0
+  1584:56e6  MOV word ptr [BP + -0x2],DS
+  1584:56e9  MOV word ptr [BP + -0x4],0x3652
+  1584:56ee  JMP 0x1000:b1fa ; -> LAB_1584_59ba
+  1584:56f1  LES BX,[BP + -0x4]
+  1584:56f4  CMP word ptr ES:[BX + 0x6],-0x1 ; -> DAT_2729_3658
+  1584:56f9  JG 0x1000:af3e ; -> LAB_1584_56fe
+  1584:56fb  JMP 0x1000:b1f6 ; -> LAB_1584_59b6
+  1584:56fe  LES BX,[BP + -0x4]
+  1584:5701  MOV AX,word ptr ES:[BX] ; -> Wipf
+  1584:5704  MOV word ptr [BP + -0x6],AX
+  1584:5707  PUSH 0x2
+  1584:5709  PUSH 0x0
+  1584:570b  PUSH word ptr [BP + -0x2]
+  1584:570e  PUSH word ptr [BP + -0x4]
+  1584:5711  PUSH CS
+  1584:5712  CALL 0x1000:7d18 ; -> MoveMan
+  1584:5715  ADD SP,0x8
+  1584:5718  LES BX,[BP + -0x4]
+  1584:571b  CMP word ptr ES:[BX + 0x6],0xb ; -> DAT_2729_3658
+  1584:5720  JL 0x1000:af65 ; -> LAB_1584_5725
+  1584:5722  JMP 0x1000:b1f6 ; -> LAB_1584_59b6
+  1584:5725  LES BX,[BP + -0x4]
+  1584:5728  MOV AX,word ptr ES:[BX + 0x4] ; -> DAT_2729_3656
+  1584:572c  LES BX,[BP + -0x4]
+  1584:572f  CMP AX,word ptr ES:[BX] ; -> Wipf
+  1584:5732  JZ 0x1000:af77 ; -> LAB_1584_5737
+  1584:5734  JMP 0x1000:b01d ; -> LAB_1584_57dd
+  1584:5737  PUSH 0x0
+  1584:5739  PUSH 0x8
+  1584:573b  PUSH 0x0
+  1584:573d  PUSH 0x7
+  1584:573f  LES BX,[BP + -0x4]
+  1584:5742  MOV AX,word ptr ES:[BX + 0x6] ; -> DAT_2729_3658
+  1584:5746  CWD
+  1584:5747  PUSH DX
+  1584:5748  PUSH AX
+  1584:5749  CALLF 0x1000:d326 ; -> Inside
+  1584:574e  ADD SP,0xc
+  1584:5751  OR AL,AL
+  1584:5753  JZ 0x1000:afaa ; -> LAB_1584_576a
+  1584:5755  PUSH 0x138
+  1584:5758  NOP
+  1584:5759  PUSH CS
+  1584:575a  CALL 0x1000:cc2d ; -> random
+  1584:575d  ADD SP,0x2
+  1584:5760  LES BX,[BP + -0x4]
+  1584:5763  MOV word ptr ES:[BX + 0x4],AX ; -> DAT_2729_3656
+  1584:5767  JMP 0x1000:b137 ; -> LAB_1584_58f7
+  1584:576a  LES BX,[BP + -0x4]
+  1584:576d  CMP word ptr ES:[BX + 0x10],0x1 ; -> DAT_2729_3662
+  1584:5772  JGE 0x1000:afd7 ; -> LAB_1584_5797
+  1584:5774  PUSH 0x28
+  1584:5776  NOP
+  1584:5777  PUSH CS
+  1584:5778  CALL 0x1000:cc2d ; -> random
+  1584:577b  ADD SP,0x2
+  1584:577e  ADD AX,0x1e
+  1584:5781  LES BX,[BP + -0x4]
+  1584:5784  MOV word ptr ES:[BX + 0x10],AX ; -> DAT_2729_3662
+  1584:5788  MOV AL,[0x37cb] ; -> Tick3
+  1584:578b  MOV AH,0x0
+  1584:578d  OR AX,AX
+  1584:578f  JNZ 0x1000:afd7 ; -> LAB_1584_5797
+  1584:5791  MOV word ptr [0x3dd0],0xc ; -> STP
+  1584:5797  LES BX,[BP + -0x4]
+  1584:579a  INC word ptr ES:[BX + 0x8] ; -> DAT_2729_365a
+  1584:579e  LES BX,[BP + -0x4]
+  1584:57a1  CMP word ptr ES:[BX + 0x8],0x7 ; -> DAT_2729_365a
+  1584:57a6  JLE 0x1000:aff1 ; -> LAB_1584_57b1
+  1584:57a8  LES BX,[BP + -0x4]
+  1584:57ab  MOV word ptr ES:[BX + 0x8],0x0 ; -> DAT_2729_365a
+  1584:57b1  LES BX,[BP + -0x4]
+  1584:57b4  DEC word ptr ES:[BX + 0x10] ; -> DAT_2729_3662
+  1584:57b8  LES BX,[BP + -0x4]
+  1584:57bb  CMP word ptr ES:[BX + 0x10],0x1 ; -> DAT_2729_3662
+  1584:57c0  JL 0x1000:b005 ; -> LAB_1584_57c5
+  1584:57c2  JMP 0x1000:b137 ; -> LAB_1584_58f7
+  1584:57c5  PUSH 0x138
+  1584:57c8  NOP
+  1584:57c9  PUSH CS
+  1584:57ca  CALL 0x1000:cc2d ; -> random
+  1584:57cd  ADD SP,0x2
+  1584:57d0  LES BX,[BP + -0x4]
+  1584:57d3  MOV word ptr ES:[BX + 0x4],AX ; -> DAT_2729_3656
+  1584:57d7  JMP 0x1000:b137 ; -> LAB_1584_58f7
+  1584:57dd  LES BX,[BP + -0x4]
+  1584:57e0  MOV AX,word ptr ES:[BX] ; -> Wipf
+  1584:57e3  CMP AX,word ptr [BP + -0x6]
+  1584:57e6  JNZ 0x1000:b067 ; -> LAB_1584_5827
+  1584:57e8  PUSH 0x2
+  1584:57ea  NOP
+  1584:57eb  PUSH CS
+  1584:57ec  CALL 0x1000:cc2d ; -> random
+  1584:57ef  ADD SP,0x2
+  1584:57f2  OR AX,AX
+  1584:57f4  JZ 0x1000:b04f ; -> LAB_1584_580f
+  1584:57f6  PUSH 0x2
+  1584:57f8  NOP
+  1584:57f9  PUSH CS
+  1584:57fa  CALL 0x1000:cc2d ; -> random
+  1584:57fd  ADD SP,0x2
+  1584:5800  MOV DX,0x137
+  1584:5803  IMUL DX
+  1584:5805  LES BX,[BP + -0x4]
+  1584:5808  MOV word ptr ES:[BX + 0x4],AX ; -> DAT_2729_3656
+  1584:580c  JMP 0x1000:b137 ; -> LAB_1584_58f7
+  1584:580f  PUSH 0x138
+  1584:5812  NOP
+  1584:5813  PUSH CS
+  1584:5814  CALL 0x1000:cc2d ; -> random
+  1584:5817  ADD SP,0x2
+  1584:581a  LES BX,[BP + -0x4]
+  1584:581d  MOV word ptr ES:[BX + 0x4],AX ; -> DAT_2729_3656
+  1584:5821  JMP 0x1000:b137 ; -> LAB_1584_58f7
+  1584:5827  LES BX,[BP + -0x4]
+  1584:582a  CMP word ptr ES:[BX + 0x6],0x2 ; -> DAT_2729_3658
+  1584:582f  JL 0x1000:b074 ; -> LAB_1584_5834
+  1584:5831  JMP 0x1000:b137 ; -> LAB_1584_58f7
+  1584:5834  MOV AX,0x2729
+  1584:5837  MOV ES,AX
+  1584:5839  PUSH word ptr ES:[0x4b90] ; -> DAT_2729_4b90
+  1584:583e  NOP
+  1584:583f  PUSH CS
+  1584:5840  CALL 0x1000:cc2d ; -> random
+  1584:5843  ADD SP,0x2
+  1584:5846  OR AX,AX
+  1584:5848  JZ 0x1000:b08d ; -> LAB_1584_584d
+  1584:584a  JMP 0x1000:b137 ; -> LAB_1584_58f7
+  1584:584d  PUSH 0x0
+  1584:584f  PUSH 0x86
+  1584:5852  PUSH 0x0
+  1584:5854  PUSH 0x7e
+  1584:5856  LES BX,[BP + -0x4]
+  1584:5859  MOV AX,word ptr ES:[BX + 0x2] ; -> DAT_2729_3654
+  1584:585d  ADD AX,0x12
+  1584:5860  PUSH AX
+  1584:5861  LES BX,[BP + -0x4]
+  1584:5864  MOV AX,word ptr ES:[BX] ; -> Wipf
+  1584:5867  ADD AX,0x4
+  1584:586a  PUSH AX
+  1584:586b  CALLF 0x1000:02dd ; -> GPixA
+  1584:5870  ADD SP,0x4
+  1584:5873  MOV AH,0x0
+  1584:5875  CWD
+  1584:5876  PUSH DX
+  1584:5877  PUSH AX
+  1584:5878  CALLF 0x1000:d326 ; -> Inside
+  1584:587d  ADD SP,0xc
+  1584:5880  MOV AH,0x0
+  1584:5882  OR AX,AX
+  1584:5884  JNZ 0x1000:b137 ; -> LAB_1584_58f7
+  1584:5886  LES BX,[BP + -0x4]
+  1584:5889  MOV AX,word ptr ES:[BX + 0x6] ; -> DAT_2729_3658
+  1584:588d  SHL AX,0x1
+  1584:588f  MOV DX,0x1
+  1584:5892  SUB DX,AX
+  1584:5894  LES BX,[BP + -0x4]
+  1584:5897  MOV word ptr ES:[BX + 0xe],DX ; -> DAT_2729_3660
+  1584:589b  LES BX,[BP + -0x4]
+  1584:589e  MOV word ptr ES:[BX + 0xc],0xfffe ; -> DAT_2729_365e
+  1584:58a4  PUSH 0x0
+  1584:58a6  PUSH 0x94
+  1584:58a9  PUSH 0x0
+  1584:58ab  PUSH 0x90
+  1584:58ae  LES BX,[BP + -0x4]
+  1584:58b1  MOV AX,word ptr ES:[BX + 0x2] ; -> DAT_2729_3654
+  1584:58b5  ADD AX,0x19
+  1584:58b8  PUSH AX
+  1584:58b9  LES BX,[BP + -0x4]
+  1584:58bc  MOV AX,word ptr ES:[BX] ; -> Wipf
+  1584:58bf  ADD AX,0x4
+  1584:58c2  PUSH AX
+  1584:58c3  CALLF 0x1000:02dd ; -> GPixA
+  1584:58c8  ADD SP,0x4
+  1584:58cb  MOV AH,0x0
+  1584:58cd  CWD
+  1584:58ce  PUSH DX
+  1584:58cf  PUSH AX
+  1584:58d0  CALLF 0x1000:d326 ; -> Inside
+  1584:58d5  ADD SP,0xc
+  1584:58d8  OR AL,AL
+  1584:58da  JZ 0x1000:b125 ; -> LAB_1584_58e5
+  1584:58dc  LES BX,[BP + -0x4]
+  1584:58df  MOV word ptr ES:[BX + 0xc],0xfff9 ; -> DAT_2729_365e
+  1584:58e5  LES BX,[BP + -0x4]
+  1584:58e8  MOV word ptr ES:[BX + 0x6],0x6 ; -> DAT_2729_3658
+  1584:58ee  LES BX,[BP + -0x4]
+  1584:58f1  MOV word ptr ES:[BX + 0x8],0x0 ; -> DAT_2729_365a
+  1584:58f7  CMP word ptr [0x377c],0xf ; -> CarS1
+  1584:58fc  JNZ 0x1000:b189 ; -> LAB_1584_5949
+  1584:58fe  MOV AX,[0x37a4] ; -> DAT_2729_37a4
+  1584:5901  ADD AX,0x13
+  1584:5904  CWD
+  1584:5905  PUSH DX
+  1584:5906  PUSH AX
+  1584:5907  MOV AX,[0x37a4] ; -> DAT_2729_37a4
+  1584:590a  ADD AX,0xa
+  1584:590d  CWD
+  1584:590e  PUSH DX
+  1584:590f  PUSH AX
+  1584:5910  LES BX,[BP + -0x4]
+  1584:5913  MOV AX,word ptr ES:[BX + 0x2] ; -> DAT_2729_3654
+  1584:5917  ADD AX,0x15
+  1584:591a  CWD
+  1584:591b  PUSH DX
+  1584:591c  PUSH AX
+  1584:591d  CALLF 0x1000:d326 ; -> Inside
+  1584:5922  ADD SP,0xc
+  1584:5925  OR AL,AL
+  1584:5927  JZ 0x1000:b189 ; -> LAB_1584_5949
+  1584:5929  LES BX,[BP + -0x4]
+  1584:592c  CMP word ptr ES:[BX],0x9 ; -> Wipf
+  1584:5930  JGE 0x1000:b189 ; -> LAB_1584_5949
+  1584:5932  LES BX,[BP + -0x4]
+  1584:5935  MOV word ptr ES:[BX + 0x6],0xffff ; -> DAT_2729_3658
+  1584:593b  INC word ptr [0x37a0] ; -> DAT_2729_37a0
+  1584:593f  INC word ptr [0x377c] ; -> CarS1
+  1584:5943  MOV word ptr [0x3dd0],0xd ; -> STP
+  1584:5949  CMP word ptr [0x377e],0xf ; -> CarS2
+  1584:594e  JNZ 0x1000:b1dc ; -> LAB_1584_599c
+  1584:5950  MOV AX,[0x37a6] ; -> DAT_2729_37a6
+  1584:5953  ADD AX,0x13
+  1584:5956  CWD
+  1584:5957  PUSH DX
+  1584:5958  PUSH AX
+  1584:5959  MOV AX,[0x37a6] ; -> DAT_2729_37a6
+  1584:595c  ADD AX,0xa
+  1584:595f  CWD
+  1584:5960  PUSH DX
+  1584:5961  PUSH AX
+  1584:5962  LES BX,[BP + -0x4]
+  1584:5965  MOV AX,word ptr ES:[BX + 0x2] ; -> DAT_2729_3654
+  1584:5969  ADD AX,0x15
+  1584:596c  CWD
+  1584:596d  PUSH DX
+  1584:596e  PUSH AX
+  1584:596f  CALLF 0x1000:d326 ; -> Inside
+  1584:5974  ADD SP,0xc
+  1584:5977  OR AL,AL
+  1584:5979  JZ 0x1000:b1dc ; -> LAB_1584_599c
+  1584:597b  LES BX,[BP + -0x4]
+  1584:597e  CMP word ptr ES:[BX],0x12e ; -> Wipf
+  1584:5983  JLE 0x1000:b1dc ; -> LAB_1584_599c
+  1584:5985  LES BX,[BP + -0x4]
+  1584:5988  MOV word ptr ES:[BX + 0x6],0xffff ; -> DAT_2729_3658
+  1584:598e  INC word ptr [0x37a2] ; -> DAT_2729_37a2
+  1584:5992  INC word ptr [0x377e] ; -> CarS2
+  1584:5996  MOV word ptr [0x3dd0],0xd ; -> STP
+  1584:599c  MOV AL,[0x37cb] ; -> Tick3
+  1584:599f  MOV AH,0x0
+  1584:59a1  OR AX,AX
+  1584:59a3  JNZ 0x1000:b1f2 ; -> LAB_1584_59b2
+  1584:59a5  PUSH word ptr [BP + -0x2]
+  1584:59a8  PUSH word ptr [BP + -0x4]
+  1584:59ab  PUSH CS
+  1584:59ac  CALL 0x1000:ad8e ; -> CheckWipf
+  1584:59af  ADD SP,0x4
+  1584:59b2  INC word ptr [0x37c0] ; -> DAT_2729_37c0
+  1584:59b6  ADD word ptr [BP + -0x4],0x13
+  1584:59ba  CMP word ptr [BP + -0x4],0x376f
+  1584:59bf  JNC 0x1000:b204 ; -> LAB_1584_59c4
+  1584:59c1  JMP 0x1000:af31 ; -> LAB_1584_56f1
+  1584:59c4  LEAVE
+  1584:59c5  RETF
+;; ==== 1584:59c6 MoveWeather  ; MoveWeather()
+  1584:59c6  PUSH BP
+  1584:59c7  MOV BP,SP
+  1584:59c9  SUB SP,0x2
+  1584:59cc  PUSH 0x0
+  1584:59ce  PUSH 0x32
+  1584:59d0  PUSH -0x1
+  1584:59d2  PUSH -0x32
+  1584:59d4  PUSH 0xb
+  1584:59d6  NOP
+  1584:59d7  PUSH CS
+  1584:59d8  CALL 0x1000:cc2d ; -> random
+  1584:59db  ADD SP,0x2
+  1584:59de  MOV DX,word ptr [0x376f] ; -> Wind
+  1584:59e2  ADD DX,AX
+  1584:59e4  ADD DX,-0x5
+  1584:59e7  MOV AX,DX
+  1584:59e9  CWD
+  1584:59ea  PUSH DX
+  1584:59eb  PUSH AX
+  1584:59ec  CALLF 0x1000:d357 ; -> BoundBy
+  1584:59f1  ADD SP,0xc
+  1584:59f4  MOV [0x376f],AX ; -> Wind
+  1584:59f7  MOV word ptr [BP + -0x2],0x0
+  1584:59fc  JMP 0x1000:b287 ; -> LAB_1584_5a47
+  1584:59fe  CMP word ptr [0x37a8],0x0 ; -> DAT_2729_37a8
+  1584:5a03  JLE 0x1000:b284 ; -> LAB_1584_5a44
+  1584:5a05  CMP word ptr [0x3771],0x0 ; -> Temp
+  1584:5a0a  JGE 0x1000:b267 ; -> LAB_1584_5a27
+  1584:5a0c  PUSH 0x0
+  1584:5a0e  PUSH 0x0
+  1584:5a10  PUSH 0x140
+  1584:5a13  NOP
+  1584:5a14  PUSH CS
+  1584:5a15  CALL 0x1000:cc2d ; -> random
+  1584:5a18  ADD SP,0x2
+  1584:5a1b  PUSH AX
+  1584:5a1c  PUSH 0x4
+  1584:5a1e  PUSH CS
+  1584:5a1f  CALL 0x1000:66e5 ; -> PXSOut
+  1584:5a22  ADD SP,0x8
+  1584:5a25  JMP 0x1000:b280 ; -> LAB_1584_5a40
+  1584:5a27  PUSH 0x0
+  1584:5a29  PUSH 0x0
+  1584:5a2b  PUSH 0x140
+  1584:5a2e  NOP
+  1584:5a2f  PUSH CS
+  1584:5a30  CALL 0x1000:cc2d ; -> random
+  1584:5a33  ADD SP,0x2
+  1584:5a36  PUSH AX
+  1584:5a37  PUSH 0x1
+  1584:5a39  PUSH CS
+  1584:5a3a  CALL 0x1000:66e5 ; -> PXSOut
+  1584:5a3d  ADD SP,0x8
+  1584:5a40  DEC word ptr [0x37a8] ; -> DAT_2729_37a8
+  1584:5a44  INC word ptr [BP + -0x2]
+  1584:5a47  CMP word ptr [BP + -0x2],0x2
+  1584:5a4b  JL 0x1000:b23e ; -> LAB_1584_59fe
+  1584:5a4d  LEAVE
+  1584:5a4e  RETF
+;; ==== 1584:5a4f MoveCat  ; MoveCat(unsigned char, unsigned char, int&, int, int)
+  1584:5a4f  PUSH BP
+  1584:5a50  MOV BP,SP
+  1584:5a52  SUB SP,0x2
+  1584:5a55  MOV word ptr [BP + -0x2],0x0
+  1584:5a5a  JMP 0x1000:b311 ; -> LAB_1584_5ad1
+  1584:5a5c  LES BX,[BP + 0xa]
+  1584:5a5f  INC word ptr ES:[BX]
+  1584:5a62  LES BX,[BP + 0xa]
+  1584:5a65  CMP word ptr ES:[BX],0x3f
+  1584:5a69  JNZ 0x1000:b2b7 ; -> LAB_1584_5a77
+  1584:5a6b  CMP word ptr [BP + 0xe],-0x1
+  1584:5a6f  JLE 0x1000:b2b7 ; -> LAB_1584_5a77
+  1584:5a71  MOV word ptr [0x3dd0],0x5
+  1584:5a77  LES BX,[BP + 0xa]
+  1584:5a7a  CMP word ptr ES:[BX],0x41
+  1584:5a7e  JNZ 0x1000:b30e ; -> LAB_1584_5ace
+  1584:5a80  CMP word ptr [BP + 0xe],-0x1
+  1584:5a84  JLE 0x1000:b30e ; -> LAB_1584_5ace
+  1584:5a86  MOV AL,byte ptr [BP + 0x6]
+  1584:5a89  MOV AH,0x0
+  1584:5a8b  SHL AX,0x3
+  1584:5a8e  MOV DX,0x4
+  1584:5a91  SUB DX,AX
+  1584:5a93  PUSH DX
+  1584:5a94  PUSH 0x32
+  1584:5a96  NOP
+  1584:5a97  PUSH CS
+  1584:5a98  CALL 0x1000:cc2d ; -> random
+  1584:5a9b  ADD SP,0x2
+  1584:5a9e  ADD AX,0xffba
+  1584:5aa1  PUSH AX
+  1584:5aa2  PUSH 0x4
+  1584:5aa4  NOP
+  1584:5aa5  PUSH CS
+  1584:5aa6  CALL 0x1000:cc2d ; -> random
+  1584:5aa9  ADD SP,0x2
+  1584:5aac  PUSH AX
+  1584:5aad  MOV AX,word ptr [BP + 0x10]
+  1584:5ab0  ADD AX,0xfff2
+  1584:5ab3  PUSH AX
+  1584:5ab4  MOV AL,byte ptr [BP + 0x6]
+;; ==== 1584:5ab8 FUN_1584_5ab8
+  1584:5ab8  ADD byte ptr [BP + SI + 0x12a],BH
+  1584:5abc  IMUL DX
+  1584:5abe  ADD AX,0xa
+  1584:5ac1  PUSH AX
+  1584:5ac2  PUSH 0x0
+  1584:5ac4  PUSH word ptr [BP + 0xe]
+  1584:5ac7  PUSH CS
+  1584:5ac8  CALL 0x1000:a125 ; -> NewRockOut
+  1584:5acb  ADD SP,0xe
+  1584:5ace  INC word ptr [BP + -0x2]
+  1584:5ad1  CMP byte ptr [BP + 0x8],0x2
+  1584:5ad5  JNZ 0x1000:b31c ; -> LAB_1584_5adc
+  1584:5ad7  MOV AX,0x1
+  1584:5ada  JMP 0x1000:b31e ; -> LAB_1584_5ade
+  1584:5adc  XOR AX,AX
+  1584:5ade  MOV DX,AX
+  1584:5ae0  SHL DX,0x1
+  1584:5ae2  ADD DX,AX
+  1584:5ae4  INC DX
+  1584:5ae5  CMP DX,word ptr [BP + -0x2]
+  1584:5ae8  JLE 0x1000:b32d ; -> LAB_1584_5aed
+  1584:5aea  JMP 0x1000:b29c ; -> LAB_1584_5a5c
+  1584:5aed  LES BX,[BP + 0xa]
+  1584:5af0  CMP word ptr ES:[BX],0x42
+  1584:5af4  JL 0x1000:b33e ; -> LAB_1584_5afe
+  1584:5af6  LES BX,[BP + 0xa]
+  1584:5af9  MOV word ptr ES:[BX],0x0
+  1584:5afe  LEAVE
+  1584:5aff  RETF
+;; ==== 1584:5b00 CheckCat  ; CheckCat(unsigned char, unsigned char, MANTYPE*, int&, int&, int)
+  1584:5b00  PUSH BP
+  1584:5b01  MOV BP,SP
+  1584:5b03  SUB SP,0x4
+  1584:5b06  MOV AX,word ptr [BP + 0xc]
+  1584:5b09  MOV DX,word ptr [BP + 0xa]
+  1584:5b0c  MOV word ptr [BP + -0x2],AX
+  1584:5b0f  MOV word ptr [BP + -0x4],DX
+  1584:5b12  JMP 0x1000:b495 ; -> LAB_1584_5c55
+  1584:5b15  LES BX,[BP + -0x4]
+  1584:5b18  CMP word ptr ES:[BX + 0x10],-0x1
+  1584:5b1d  JG 0x1000:b362 ; -> LAB_1584_5b22
+  1584:5b1f  JMP 0x1000:b491 ; -> LAB_1584_5c51
+  1584:5b22  PUSH 0x0
+  1584:5b24  PUSH 0x1
+  1584:5b26  PUSH 0x0
+  1584:5b28  PUSH 0x0
+  1584:5b2a  LES BX,[BP + -0x4]
+  1584:5b2d  MOV AX,word ptr ES:[BX + 0x6]
+  1584:5b31  CWD
+  1584:5b32  PUSH DX
+  1584:5b33  PUSH AX
+  1584:5b34  CALLF 0x1000:d326 ; -> Inside
+  1584:5b39  ADD SP,0xc
+  1584:5b3c  OR AL,AL
+  1584:5b3e  JNZ 0x1000:b383 ; -> LAB_1584_5b43
+  1584:5b40  JMP 0x1000:b491 ; -> LAB_1584_5c51
+  1584:5b43  MOV AL,byte ptr [BP + 0x6]
+  1584:5b46  MOV AH,0x0
+  1584:5b48  MOV DX,0x12f
+  1584:5b4b  IMUL DX
+  1584:5b4d  ADD AX,0x10
+  1584:5b50  CWD
+  1584:5b51  PUSH DX
+  1584:5b52  PUSH AX
+  1584:5b53  MOV AL,byte ptr [BP + 0x6]
+  1584:5b56  MOV AH,0x0
+  1584:5b58  MOV DX,0x12f
+  1584:5b5b  IMUL DX
+  1584:5b5d  CWD
+  1584:5b5e  PUSH DX
+  1584:5b5f  PUSH AX
+  1584:5b60  LES BX,[BP + -0x4]
+  1584:5b63  MOV AX,word ptr ES:[BX]
+  1584:5b66  CWD
+  1584:5b67  PUSH DX
+  1584:5b68  PUSH AX
+  1584:5b69  CALLF 0x1000:d326 ; -> Inside
+  1584:5b6e  ADD SP,0xc
+  1584:5b71  OR AL,AL
+  1584:5b73  JNZ 0x1000:b3b8 ; -> LAB_1584_5b78
+  1584:5b75  JMP 0x1000:b491 ; -> LAB_1584_5c51
+  1584:5b78  PUSH 0x0
+  1584:5b7a  PUSH 0x14
+  1584:5b7c  PUSH 0x0
+  1584:5b7e  PUSH 0x0
+  1584:5b80  LES BX,[BP + -0x4]
+  1584:5b83  MOV AX,word ptr ES:[BX + 0x2]
+  1584:5b87  ADD AX,0x14
+  1584:5b8a  SUB AX,word ptr [BP + 0x16]
+  1584:5b8d  CWD
+  1584:5b8e  PUSH DX
+  1584:5b8f  PUSH AX
+  1584:5b90  CALLF 0x1000:d326 ; -> Inside
+  1584:5b95  ADD SP,0xc
+  1584:5b98  OR AL,AL
+  1584:5b9a  JNZ 0x1000:b3df ; -> LAB_1584_5b9f
+  1584:5b9c  JMP 0x1000:b491 ; -> LAB_1584_5c51
+  1584:5b9f  PUSH 0xf
+  1584:5ba1  NOP
+  1584:5ba2  PUSH CS
+  1584:5ba3  CALL 0x1000:cc2d ; -> random
+  1584:5ba6  ADD SP,0x2
+  1584:5ba9  OR AX,AX
+  1584:5bab  JZ 0x1000:b3f0 ; -> LAB_1584_5bb0
+  1584:5bad  JMP 0x1000:b473 ; -> LAB_1584_5c33
+  1584:5bb0  MOV AX,word ptr [BP + -0x2]
+  1584:5bb3  MOV DX,word ptr [BP + -0x4]
+  1584:5bb6  CMP AX,word ptr [BP + 0xc]
+  1584:5bb9  JNZ 0x1000:b400 ; -> LAB_1584_5bc0
+  1584:5bbb  CMP DX,word ptr [BP + 0xa]
+  1584:5bbe  JZ 0x1000:b473 ; -> LAB_1584_5c33
+  1584:5bc0  LES BX,[BP + -0x4]
+  1584:5bc3  MOV word ptr ES:[BX + 0x6],0xc
+  1584:5bc9  LES BX,[BP + -0x4]
+  1584:5bcc  MOV word ptr ES:[BX + 0x8],0x3e
+  1584:5bd2  CMP byte ptr [BP + 0x8],0x2
+  1584:5bd6  JNZ 0x1000:b421 ; -> LAB_1584_5be1
+  1584:5bd8  LES BX,[BP + -0x4]
+  1584:5bdb  MOV word ptr ES:[BX + 0x8],0x10
+  1584:5be1  MOV AL,byte ptr [BP + 0x6]
+  1584:5be4  MOV AH,0x0
+  1584:5be6  MOV DX,0x12a
+  1584:5be9  IMUL DX
+  1584:5beb  ADD AX,0xa
+  1584:5bee  LES BX,[BP + -0x4]
+  1584:5bf1  MOV word ptr ES:[BX],AX
+  1584:5bf4  LES BX,[BP + -0x4]
+  1584:5bf7  MOV AX,word ptr [BP + 0x16]
+  1584:5bfa  ADD AX,0xfff2
+  1584:5bfd  MOV word ptr ES:[BX + 0x2],AX
+  1584:5c01  PUSH 0x14
+  1584:5c03  NOP
+  1584:5c04  PUSH CS
+  1584:5c05  CALL 0x1000:cc2d ; -> random
+  1584:5c08  ADD SP,0x2
+  1584:5c0b  ADD AX,0xffe2
+  1584:5c0e  LES BX,[BP + -0x4]
+  1584:5c11  MOV word ptr ES:[BX + 0xc],AX
+  1584:5c15  MOV AL,byte ptr [BP + 0x6]
+  1584:5c18  MOV AH,0x0
+  1584:5c1a  SHL AX,0x3
+  1584:5c1d  MOV DX,0x4
+  1584:5c20  SUB DX,AX
+  1584:5c22  LES BX,[BP + -0x4]
+  1584:5c25  MOV word ptr ES:[BX + 0xe],DX
+  1584:5c29  LES BX,[BP + 0x12]
+  1584:5c2c  MOV word ptr ES:[BX],0xffff
+  1584:5c31  JMP 0x1000:b489 ; -> LAB_1584_5c49
+  1584:5c33  LES BX,[BP + -0x4]
+  1584:5c36  MOV AX,word ptr ES:[BX + 0x10]
+  1584:5c3a  LES BX,[BP + 0x12]
+  1584:5c3d  MOV word ptr ES:[BX],AX
+  1584:5c40  LES BX,[BP + -0x4]
+  1584:5c43  MOV word ptr ES:[BX + 0x10],0xffff
+  1584:5c49  LES BX,[BP + 0xe]
+  1584:5c4c  MOV word ptr ES:[BX],0x1
+  1584:5c51  ADD word ptr [BP + -0x4],0x13
+  1584:5c55  MOV AX,word ptr [BP + 0xa]
+  1584:5c58  ADD AX,0x18f
+  1584:5c5b  CMP AX,word ptr [BP + -0x4]
+  1584:5c5e  JBE 0x1000:b4ac ; -> LAB_1584_5c6c
+  1584:5c60  LES BX,[BP + 0xe]
+  1584:5c63  CMP word ptr ES:[BX],0x0
+  1584:5c67  JNZ 0x1000:b4ac ; -> LAB_1584_5c6c
+  1584:5c69  JMP 0x1000:b355 ; -> LAB_1584_5b15
+  1584:5c6c  LEAVE
+  1584:5c6d  RETF
+;; ==== 1584:5c6e NewManOut  ; NewManOut(MANTYPE*, int, int, int, int, int, int, int, int, int, int)
+  1584:5c6e  PUSH BP
+  1584:5c6f  MOV BP,SP
+  1584:5c71  SUB SP,0x4
+  1584:5c74  MOV AX,word ptr [BP + 0x8]
+  1584:5c77  MOV DX,word ptr [BP + 0x6]
+  1584:5c7a  MOV word ptr [BP + -0x2],AX
+  1584:5c7d  MOV word ptr [BP + -0x4],DX
+  1584:5c80  JMP 0x1000:b4c6 ; -> LAB_1584_5c86
+  1584:5c82  ADD word ptr [BP + -0x4],0x13
+  1584:5c86  MOV AX,word ptr [BP + 0x6]
+  1584:5c89  ADD AX,0x18f
+  1584:5c8c  CMP AX,word ptr [BP + -0x4]
+  1584:5c8f  JBE 0x1000:b4db ; -> LAB_1584_5c9b
+  1584:5c91  LES BX,[BP + -0x4]
+  1584:5c94  CMP word ptr ES:[BX + 0x6],-0x1
+  1584:5c99  JG 0x1000:b4c2 ; -> LAB_1584_5c82
+  1584:5c9b  MOV AX,word ptr [BP + 0x6]
+  1584:5c9e  ADD AX,0x18f
+  1584:5ca1  CMP AX,word ptr [BP + -0x4]
+  1584:5ca4  JA 0x1000:b50d ; -> LAB_1584_5ccd
+  1584:5ca6  MOV AX,word ptr [BP + 0x8]
+  1584:5ca9  MOV DX,word ptr [BP + 0x6]
+  1584:5cac  MOV word ptr [BP + -0x2],AX
+  1584:5caf  MOV word ptr [BP + -0x4],DX
+  1584:5cb2  JMP 0x1000:b4f8 ; -> LAB_1584_5cb8
+  1584:5cb4  ADD word ptr [BP + -0x4],0x13
+  1584:5cb8  MOV AX,word ptr [BP + 0x6]
+  1584:5cbb  ADD AX,0x18f
+  1584:5cbe  CMP AX,word ptr [BP + -0x4]
+  1584:5cc1  JBE 0x1000:b50d ; -> LAB_1584_5ccd
+  1584:5cc3  LES BX,[BP + -0x4]
+  1584:5cc6  CMP word ptr ES:[BX + 0x6],0xb
+  1584:5ccb  JNZ 0x1000:b4f4 ; -> LAB_1584_5cb4
+  1584:5ccd  MOV AX,word ptr [BP + 0x6]
+  1584:5cd0  ADD AX,0x18f
+  1584:5cd3  CMP AX,word ptr [BP + -0x4]
+  1584:5cd6  JA 0x1000:b51c ; -> LAB_1584_5cdc
+  1584:5cd8  MOV AL,0x0
+  1584:5cda  JMP 0x1000:b581 ; -> LAB_1584_5d41
+  1584:5cdc  LES BX,[BP + -0x4]
+  1584:5cdf  MOV AX,word ptr [BP + 0xa]
+  1584:5ce2  MOV word ptr ES:[BX],AX
+  1584:5ce5  LES BX,[BP + -0x4]
+  1584:5ce8  MOV AX,word ptr [BP + 0xc]
+  1584:5ceb  MOV word ptr ES:[BX + 0x2],AX
+  1584:5cef  LES BX,[BP + -0x4]
+  1584:5cf2  MOV AX,word ptr [BP + 0xe]
+  1584:5cf5  MOV word ptr ES:[BX + 0x4],AX
+  1584:5cf9  LES BX,[BP + -0x4]
+  1584:5cfc  MOV AX,word ptr [BP + 0x10]
+  1584:5cff  MOV word ptr ES:[BX + 0x8],AX
+  1584:5d03  LES BX,[BP + -0x4]
+  1584:5d06  MOV AX,word ptr [BP + 0x12]
+  1584:5d09  MOV word ptr ES:[BX + 0xa],AX
+  1584:5d0d  LES BX,[BP + -0x4]
+  1584:5d10  MOV AX,word ptr [BP + 0x14]
+  1584:5d13  MOV word ptr ES:[BX + 0x6],AX
+  1584:5d17  LES BX,[BP + -0x4]
+  1584:5d1a  MOV AX,word ptr [BP + 0x16]
+  1584:5d1d  MOV word ptr ES:[BX + 0xc],AX
+  1584:5d21  LES BX,[BP + -0x4]
+  1584:5d24  MOV AX,word ptr [BP + 0x18]
+  1584:5d27  MOV word ptr ES:[BX + 0xe],AX
+  1584:5d2b  LES BX,[BP + -0x4]
+  1584:5d2e  MOV AX,word ptr [BP + 0x1a]
+  1584:5d31  MOV word ptr ES:[BX + 0x10],AX
+  1584:5d35  LES BX,[BP + -0x4]
+  1584:5d38  MOV AL,byte ptr [BP + 0x1c]
+  1584:5d3b  MOV byte ptr ES:[BX + 0x12],AL
+  1584:5d3f  MOV AL,0x1
+  1584:5d41  LEAVE
+  1584:5d42  RETF
+;; ==== 1584:5d43 CheckCar  ; CheckCar(int*, int*, MANTYPE*, int, unsigned char)
+  1584:5d43  PUSH BP
+  1584:5d44  MOV BP,SP
+  1584:5d46  PUSH 0x0
+  1584:5d48  PUSH 0xe
+  1584:5d4a  PUSH 0x0
+  1584:5d4c  PUSH 0x0
+  1584:5d4e  LES BX,[BP + 0x6]
+  1584:5d51  MOV AX,word ptr ES:[BX]
+  1584:5d54  CWD
+  1584:5d55  PUSH DX
+  1584:5d56  PUSH AX
+  1584:5d57  CALLF 0x1000:d326 ; -> Inside
+  1584:5d5c  ADD SP,0xc
+  1584:5d5f  OR AL,AL
+  1584:5d61  JZ 0x1000:b5a9 ; -> LAB_1584_5d69
+  1584:5d63  LES BX,[BP + 0x6]
+  1584:5d66  INC word ptr ES:[BX]
+  1584:5d69  LES BX,[BP + 0x6]
+  1584:5d6c  CMP word ptr ES:[BX],0xf
+  1584:5d70  JNZ 0x1000:b5c3 ; -> LAB_1584_5d83
+  1584:5d72  LES BX,[BP + 0xa]
+  1584:5d75  CMP word ptr ES:[BX],0x5
+  1584:5d79  JL 0x1000:b5c3 ; -> LAB_1584_5d83
+  1584:5d7b  LES BX,[BP + 0x6]
+  1584:5d7e  MOV word ptr ES:[BX],0x10
+  1584:5d83  PUSH 0x0
+  1584:5d85  PUSH 0x1f
+  1584:5d87  PUSH 0x0
+  1584:5d89  PUSH 0x10
+  1584:5d8b  LES BX,[BP + 0x6]
+  1584:5d8e  MOV AX,word ptr ES:[BX]
+  1584:5d91  CWD
+  1584:5d92  PUSH DX
+  1584:5d93  PUSH AX
+  1584:5d94  CALLF 0x1000:d326 ; -> Inside
+  1584:5d99  ADD SP,0xc
+  1584:5d9c  OR AL,AL
+  1584:5d9e  JZ 0x1000:b5e6 ; -> LAB_1584_5da6
+  1584:5da0  LES BX,[BP + 0x6]
+  1584:5da3  INC word ptr ES:[BX]
+  1584:5da6  LES BX,[BP + 0x6]
+  1584:5da9  CMP word ptr ES:[BX],0x20
+  1584:5dad  JZ 0x1000:b5f2 ; -> LAB_1584_5db2
+  1584:5daf  JMP 0x1000:b67b ; -> LAB_1584_5e3b
+  1584:5db2  LES BX,[BP + 0xa]
+  1584:5db5  CMP word ptr ES:[BX],0x5
+  1584:5db9  JL 0x1000:b675 ; -> LAB_1584_5e35
+  1584:5dbb  PUSH 0x0
+  1584:5dbd  PUSH -0x1
+  1584:5dbf  MOV AL,byte ptr [BP + 0x14]
+  1584:5dc2  MOV AH,0x0
+  1584:5dc4  SHL AX,0x1
+  1584:5dc6  MOV DX,0x1
+  1584:5dc9  SUB DX,AX
+  1584:5dcb  PUSH DX
+  1584:5dcc  PUSH -0x3
+  1584:5dce  PUSH 0xc
+  1584:5dd0  PUSH 0x5f
+  1584:5dd2  PUSH 0x3f
+  1584:5dd4  MOV AL,byte ptr [BP + 0x14]
+  1584:5dd7  MOV AH,0x0
+  1584:5dd9  MOV DX,0xef
+  1584:5ddc  IMUL DX
+  1584:5dde  ADD AX,0x28
+  1584:5de1  PUSH AX
+  1584:5de2  MOV AX,word ptr [BP + 0x12]
+  1584:5de5  ADD AX,0xfff3
+  1584:5de8  PUSH AX
+  1584:5de9  MOV AL,byte ptr [BP + 0x14]
+  1584:5dec  MOV AH,0x0
+  1584:5dee  MOV DX,0x132
+  1584:5df1  IMUL DX
+  1584:5df3  ADD AX,0x3
+  1584:5df6  PUSH AX
+  1584:5df7  PUSH word ptr [BP + 0x10]
+  1584:5dfa  PUSH word ptr [BP + 0xe]
+  1584:5dfd  PUSH CS
+  1584:5dfe  CALL 0x1000:b4ae ; -> NewManOut
+  1584:5e01  ADD SP,0x18
+  1584:5e04  MOV AH,0x0
+  1584:5e06  OR AX,AX
+  1584:5e08  JNZ 0x1000:b654 ; -> LAB_1584_5e14
+  1584:5e0a  LES BX,[BP + 0xa]
+  1584:5e0d  MOV word ptr ES:[BX],0x0
+  1584:5e12  JMP 0x1000:b65b ; -> LAB_1584_5e1b
+  1584:5e14  LES BX,[BP + 0xa]
+  1584:5e17  SUB word ptr ES:[BX],0x5
+  1584:5e1b  LES BX,[BP + 0x6]
+  1584:5e1e  INC word ptr ES:[BX]
+  1584:5e21  CMP byte ptr [BP + 0x14],0x0
+  1584:5e25  JZ 0x1000:b66d ; -> LAB_1584_5e2d
+  1584:5e27  INC word ptr [0x37a2] ; -> DAT_2729_37a2
+  1584:5e2b  JMP 0x1000:b67b ; -> LAB_1584_5e3b
+  1584:5e2d  INC word ptr [0x37a0] ; -> DAT_2729_37a0
+  1584:5e31  JMP 0x1000:b67b ; -> LAB_1584_5e3b
+  1584:5e35  LES BX,[BP + 0x6]
+  1584:5e38  INC word ptr ES:[BX]
+  1584:5e3b  PUSH 0x0
+  1584:5e3d  PUSH 0x50
+  1584:5e3f  PUSH 0x0
+  1584:5e41  PUSH 0x20
+  1584:5e43  LES BX,[BP + 0x6]
+  1584:5e46  MOV AX,word ptr ES:[BX]
+  1584:5e49  CWD
+  1584:5e4a  PUSH DX
+  1584:5e4b  PUSH AX
+  1584:5e4c  CALLF 0x1000:d326 ; -> Inside
+  1584:5e51  ADD SP,0xc
+  1584:5e54  OR AL,AL
+  1584:5e56  JZ 0x1000:b69e ; -> LAB_1584_5e5e
+  1584:5e58  LES BX,[BP + 0x6]
+  1584:5e5b  INC word ptr ES:[BX]
+  1584:5e5e  LES BX,[BP + 0x6]
+  1584:5e61  CMP word ptr ES:[BX],0x51
+  1584:5e65  JNZ 0x1000:b6af ; -> LAB_1584_5e6f
+  1584:5e67  LES BX,[BP + 0x6]
+  1584:5e6a  MOV word ptr ES:[BX],0x0
+  1584:5e6f  POP BP
+  1584:5e70  RETF
+;; ==== 1584:5e71 CheckTrees  ; CheckTrees(MANTYPE*, int)
+  1584:5e71  PUSH BP
+  1584:5e72  MOV BP,SP
+  1584:5e74  SUB SP,0x8
+  1584:5e77  MOV AX,word ptr [BP + 0x8]
+  1584:5e7a  MOV DX,word ptr [BP + 0x6]
+  1584:5e7d  MOV word ptr [BP + -0x6],AX
+  1584:5e80  MOV word ptr [BP + -0x8],DX
+  1584:5e83  JMP 0x1000:b791 ; -> LAB_1584_5f51
+  1584:5e86  PUSH 0x0
+  1584:5e88  PUSH 0x1
+  1584:5e8a  PUSH 0x0
+  1584:5e8c  PUSH 0x0
+  1584:5e8e  LES BX,[BP + -0x8]
+  1584:5e91  MOV AX,word ptr ES:[BX + 0x6]
+  1584:5e95  CWD
+  1584:5e96  PUSH DX
+  1584:5e97  PUSH AX
+  1584:5e98  CALLF 0x1000:d326 ; -> Inside
+  1584:5e9d  ADD SP,0xc
+  1584:5ea0  OR AL,AL
+  1584:5ea2  JNZ 0x1000:b6e7 ; -> LAB_1584_5ea7
+  1584:5ea4  JMP 0x1000:b78d ; -> LAB_1584_5f4d
+  1584:5ea7  MOV word ptr [BP + -0x2],DS
+  1584:5eaa  MOV word ptr [BP + -0x4],0x26cf
+  1584:5eaf  JMP 0x1000:b783 ; -> LAB_1584_5f43
+  1584:5eb2  LES BX,[BP + -0x4]
+  1584:5eb5  CMP word ptr ES:[BX + 0x4],-0x1 ; -> DAT_2729_26d3
+  1584:5eba  JG 0x1000:b6ff ; -> LAB_1584_5ebf
+  1584:5ebc  JMP 0x1000:b77f ; -> LAB_1584_5f3f
+  1584:5ebf  PUSH 0x0
+  1584:5ec1  PUSH 0x5
+  1584:5ec3  PUSH 0x0
+  1584:5ec5  PUSH 0x3
+  1584:5ec7  LES BX,[BP + -0x4]
+  1584:5eca  MOV AX,word ptr ES:[BX + 0x6] ; -> DAT_2729_26d5
+  1584:5ece  CWD
+  1584:5ecf  PUSH DX
+  1584:5ed0  PUSH AX
+  1584:5ed1  CALLF 0x1000:d326 ; -> Inside
+  1584:5ed6  ADD SP,0xc
+  1584:5ed9  OR AL,AL
+  1584:5edb  JZ 0x1000:b77f ; -> LAB_1584_5f3f
+  1584:5edd  LES BX,[BP + -0x4]
+  1584:5ee0  MOV AX,word ptr ES:[BX] ; -> Trees
+  1584:5ee3  ADD AX,0xa
+  1584:5ee6  CWD
+  1584:5ee7  PUSH DX
+  1584:5ee8  PUSH AX
+  1584:5ee9  LES BX,[BP + -0x4]
+  1584:5eec  MOV AX,word ptr ES:[BX] ; -> Trees
+  1584:5eef  ADD AX,0xfffe
+  1584:5ef2  CWD
+  1584:5ef3  PUSH DX
+  1584:5ef4  PUSH AX
+  1584:5ef5  LES BX,[BP + -0x8]
+  1584:5ef8  MOV AX,word ptr ES:[BX]
+  1584:5efb  CWD
+  1584:5efc  PUSH DX
+  1584:5efd  PUSH AX
+  1584:5efe  CALLF 0x1000:d326 ; -> Inside
+  1584:5f03  ADD SP,0xc
+  1584:5f06  OR AL,AL
+  1584:5f08  JZ 0x1000:b77f ; -> LAB_1584_5f3f
+  1584:5f0a  LES BX,[BP + -0x4]
+  1584:5f0d  MOV AX,word ptr ES:[BX + 0x2] ; -> DAT_2729_26d1
+  1584:5f11  ADD AX,0x10
+  1584:5f14  CWD
+  1584:5f15  PUSH DX
+  1584:5f16  PUSH AX
+  1584:5f17  LES BX,[BP + -0x4]
+  1584:5f1a  MOV AX,word ptr ES:[BX + 0x2] ; -> DAT_2729_26d1
+  1584:5f1e  CWD
+  1584:5f1f  PUSH DX
+  1584:5f20  PUSH AX
+  1584:5f21  LES BX,[BP + -0x8]
+  1584:5f24  MOV AX,word ptr ES:[BX + 0x2]
+  1584:5f28  CWD
+  1584:5f29  PUSH DX
+  1584:5f2a  PUSH AX
+  1584:5f2b  CALLF 0x1000:d326 ; -> Inside
+  1584:5f30  ADD SP,0xc
+  1584:5f33  OR AL,AL
+  1584:5f35  JZ 0x1000:b77f ; -> LAB_1584_5f3f
+  1584:5f37  LES BX,[BP + -0x8]
+  1584:5f3a  MOV byte ptr ES:[BX + 0x12],0x1
+  1584:5f3f  ADD word ptr [BP + -0x4],0xa
+  1584:5f43  CMP word ptr [BP + -0x4],0x2797
+  1584:5f48  JNC 0x1000:b78d ; -> LAB_1584_5f4d
+  1584:5f4a  JMP 0x1000:b6f2 ; -> LAB_1584_5eb2
+  1584:5f4d  ADD word ptr [BP + -0x8],0x13
+  1584:5f51  MOV AX,word ptr [BP + 0xa]
+  1584:5f54  MOV DX,0x13
+  1584:5f57  IMUL DX
+  1584:5f59  MOV DX,word ptr [BP + 0x6]
+  1584:5f5c  ADD DX,AX
+  1584:5f5e  CMP DX,word ptr [BP + -0x8]
+  1584:5f61  JBE 0x1000:b7a6 ; -> LAB_1584_5f66
+  1584:5f63  JMP 0x1000:b6c6 ; -> LAB_1584_5e86
+  1584:5f66  LEAVE
+  1584:5f67  RETF
+;; ==== 1584:5f68 SetUpMen  ; SetUpMen(MANTYPE*, int, int, int, int, int, int, unsigned char)
+  1584:5f68  PUSH BP
+  1584:5f69  MOV BP,SP
+  1584:5f6b  SUB SP,0x4
+  1584:5f6e  PUSH SI
+  1584:5f6f  MOV AX,word ptr [BP + 0x8]
+  1584:5f72  MOV DX,word ptr [BP + 0x6]
+  1584:5f75  MOV word ptr [BP + -0x2],AX
+  1584:5f78  MOV word ptr [BP + -0x4],DX
+  1584:5f7b  JMP 0x1000:b856 ; -> LAB_1584_6016
+  1584:5f7e  MOV AX,word ptr [BP + 0x10]
+  1584:5f81  SUB AX,word ptr [BP + 0xe]
+  1584:5f84  PUSH AX
+  1584:5f85  NOP
+  1584:5f86  PUSH CS
+  1584:5f87  CALL 0x1000:cc2d ; -> random
+  1584:5f8a  ADD SP,0x2
+  1584:5f8d  MOV DX,word ptr [BP + 0xe]
+  1584:5f90  ADD DX,AX
+  1584:5f92  LES BX,[BP + -0x4]
+  1584:5f95  MOV word ptr ES:[BX],DX
+  1584:5f98  LES BX,[BP + -0x4]
+  1584:5f9b  MOV AX,word ptr [BP + 0x12]
+  1584:5f9e  MOV word ptr ES:[BX + 0x2],AX
+  1584:5fa2  LES BX,[BP + -0x4]
+  1584:5fa5  PUSH ES
+  1584:5fa6  LES SI,[BP + -0x4]
+  1584:5fa9  MOV AX,word ptr ES:[SI]
+  1584:5fac  POP ES
+  1584:5fad  MOV word ptr ES:[BX + 0x4],AX
+  1584:5fb1  PUSH 0x8
+  1584:5fb3  NOP
+  1584:5fb4  PUSH CS
+  1584:5fb5  CALL 0x1000:cc2d ; -> random
+  1584:5fb8  ADD SP,0x2
+  1584:5fbb  LES BX,[BP + -0x4]
+  1584:5fbe  MOV word ptr ES:[BX + 0x8],AX
+  1584:5fc2  LES BX,[BP + -0x4]
+  1584:5fc5  MOV AX,word ptr [BP + 0x14]
+  1584:5fc8  MOV word ptr ES:[BX + 0x6],AX
+  1584:5fcc  PUSH 0xa
+  1584:5fce  NOP
+  1584:5fcf  PUSH CS
+  1584:5fd0  CALL 0x1000:cc2d ; -> random
+  1584:5fd3  ADD SP,0x2
+  1584:5fd6  ADD AX,0x50
+  1584:5fd9  LES BX,[BP + -0x4]
+  1584:5fdc  MOV word ptr ES:[BX + 0xa],AX
+  1584:5fe0  LES BX,[BP + -0x4]
+  1584:5fe3  XOR AX,AX
+  1584:5fe5  MOV word ptr ES:[BX + 0xe],AX
+  1584:5fe9  LES BX,[BP + -0x4]
+  1584:5fec  MOV word ptr ES:[BX + 0xc],AX
+  1584:5ff0  CMP byte ptr [BP + 0x16],0x0
+  1584:5ff4  JZ 0x1000:b841 ; -> LAB_1584_6001
+  1584:5ff6  LES BX,[BP + -0x4]
+  1584:5ff9  MOV word ptr ES:[BX + 0x10],0x0
+  1584:5fff  JMP 0x1000:b84a ; -> LAB_1584_600a
+  1584:6001  LES BX,[BP + -0x4]
+  1584:6004  MOV word ptr ES:[BX + 0x10],0xffff
+  1584:600a  LES BX,[BP + -0x4]
+  1584:600d  MOV byte ptr ES:[BX + 0x12],0x0
+  1584:6012  ADD word ptr [BP + -0x4],0x13
+  1584:6016  MOV AX,word ptr [BP + 0xa]
+  1584:6019  MOV DX,0x13
+  1584:601c  IMUL DX
+  1584:601e  MOV DX,word ptr [BP + 0x6]
+  1584:6021  ADD DX,AX
+  1584:6023  CMP DX,word ptr [BP + -0x4]
+  1584:6026  JBE 0x1000:b86b ; -> LAB_1584_602b
+  1584:6028  JMP 0x1000:b7be ; -> LAB_1584_5f7e
+  1584:602b  LES BX,[BP + 0x6]
+  1584:602e  MOV AX,word ptr [BP + 0xc]
+  1584:6031  MOV word ptr ES:[BX + 0xa],AX
+  1584:6035  POP SI
+  1584:6036  LEAVE
+  1584:6037  RETF
+;; ==== 1584:6038 PlaceRock  ; PlaceRock(int, int)
+  1584:6038  PUSH BP
+  1584:6039  MOV BP,SP
+  1584:603b  SUB SP,0x4
+  1584:603e  PUSH 0x3
+  1584:6040  CALLF 0x1000:0308 ; -> LPage
+  1584:6045  ADD SP,0x2
+  1584:6048  PUSH 0x136
+  1584:604b  NOP
+  1584:604c  PUSH CS
+  1584:604d  CALL 0x1000:cc2d ; -> random
+  1584:6050  ADD SP,0x2
+  1584:6053  ADD AX,0x3
+  1584:6056  MOV word ptr [BP + -0x2],AX
+  1584:6059  MOV word ptr [BP + -0x4],0x0
+  1584:605e  JMP 0x1000:b8a3 ; -> LAB_1584_6063
+  1584:6060  INC word ptr [BP + -0x4]
+  1584:6063  PUSH 0x0
+  1584:6065  PUSH 0x84
+  1584:6068  PUSH 0x0
+  1584:606a  PUSH 0x7e
+  1584:606c  MOV AX,word ptr [BP + -0x4]
+  1584:606f  ADD AX,0x14
+  1584:6072  PUSH AX
+  1584:6073  PUSH word ptr [BP + -0x2]
+  1584:6076  CALLF 0x1000:02dd ; -> GPixA
+  1584:607b  ADD SP,0x4
+  1584:607e  MOV AH,0x0
+  1584:6080  CWD
+  1584:6081  PUSH DX
+  1584:6082  PUSH AX
+  1584:6083  CALLF 0x1000:d326 ; -> Inside
+  1584:6088  ADD SP,0xc
+  1584:608b  MOV AH,0x0
+  1584:608d  OR AX,AX
+  1584:608f  JZ 0x1000:b8a0 ; -> LAB_1584_6060
+  1584:6091  MOV AX,0x96
+  1584:6094  SUB AX,word ptr [BP + -0x4]
+  1584:6097  PUSH AX
+  1584:6098  NOP
+  1584:6099  PUSH CS
+  1584:609a  CALL 0x1000:cc2d ; -> random
+  1584:609d  ADD SP,0x2
+  1584:60a0  ADD AX,0x5
+  1584:60a3  ADD word ptr [BP + -0x4],AX
+  1584:60a6  PUSH 0x0
+  1584:60a8  PUSH 0x0
+  1584:60aa  PUSH word ptr [BP + 0x8]
+  1584:60ad  PUSH word ptr [BP + -0x4]
+  1584:60b0  PUSH word ptr [BP + -0x2]
+  1584:60b3  PUSH 0x2
+  1584:60b5  PUSH word ptr [BP + 0x6]
+  1584:60b8  PUSH CS
+  1584:60b9  CALL 0x1000:a125 ; -> NewRockOut
+  1584:60bc  ADD SP,0xe
+  1584:60bf  LEAVE
+  1584:60c0  RETF
+;; ==== 1584:60c1 SetUpIngr  ; SetUpIngr()
+  1584:60c1  PUSH BP
+  1584:60c2  MOV BP,SP
+  1584:60c4  SUB SP,0x8
+  1584:60c7  MOV word ptr [BP + -0x2],DS
+  1584:60ca  MOV word ptr [BP + -0x4],0x2797
+  1584:60cf  JMP 0x1000:b91e ; -> LAB_1584_60de
+  1584:60d1  LES BX,[BP + -0x4]
+  1584:60d4  MOV word ptr ES:[BX + 0x4],0xffff ; -> DAT_2729_279b
+  1584:60da  ADD word ptr [BP + -0x4],0xe
+  1584:60de  CMP word ptr [BP + -0x4],0x3543
+  1584:60e3  JC 0x1000:b911 ; -> LAB_1584_60d1
+  1584:60e5  MOV word ptr [BP + -0x6],0x0
+  1584:60ea  JMP 0x1000:b95c ; -> LAB_1584_611c
+  1584:60ec  MOV word ptr [BP + -0x8],0x0
+  1584:60f1  JMP 0x1000:b94b ; -> LAB_1584_610b
+  1584:60f3  PUSH 0x4
+  1584:60f5  NOP
+  1584:60f6  PUSH CS
+  1584:60f7  CALL 0x1000:cc2d ; -> random
+  1584:60fa  ADD SP,0x2
+  1584:60fd  PUSH AX
+  1584:60fe  PUSH word ptr [BP + -0x6]
+  1584:6101  PUSH CS
+  1584:6102  CALL 0x1000:b878 ; -> PlaceRock
+  1584:6105  ADD SP,0x4
+  1584:6108  INC word ptr [BP + -0x8]
+  1584:610b  MOV BX,word ptr [BP + -0x6]
+  1584:610e  SHL BX,0x1
+  1584:6110  MOV AX,word ptr [BX + 0x37b0]
+  1584:6114  CMP AX,word ptr [BP + -0x8]
+  1584:6117  JG 0x1000:b933 ; -> LAB_1584_60f3
+  1584:6119  INC word ptr [BP + -0x6]
+  1584:611c  CMP word ptr [BP + -0x6],0x6
+  1584:6120  JL 0x1000:b92c ; -> LAB_1584_60ec
+  1584:6122  LEAVE
+  1584:6123  RETF
+;; ==== 1584:6124 SetUpTrees  ; SetUpTrees(int, unsigned char)
+  1584:6124  PUSH BP
+  1584:6125  MOV BP,SP
+  1584:6127  SUB SP,0x6
+  1584:612a  MOV word ptr [BP + -0x2],0x0
+  1584:612f  JMP 0x1000:b984 ; -> LAB_1584_6144
+  1584:6131  MOV AX,word ptr [BP + -0x2]
+  1584:6134  MOV DX,0xa
+  1584:6137  IMUL DX
+  1584:6139  MOV BX,AX
+  1584:613b  MOV word ptr [BX + 0x26d3],0xffff
+  1584:6141  INC word ptr [BP + -0x2]
+  1584:6144  CMP word ptr [BP + -0x2],0x14
+  1584:6148  JL 0x1000:b971 ; -> LAB_1584_6131
+  1584:614a  MOV word ptr [BP + -0x2],0x0
+  1584:614f  JMP 0x1000:ba76 ; -> LAB_1584_6236
+  1584:6152  MOV AX,word ptr [BP + -0x2]
+  1584:6155  MOV DX,0xa
+  1584:6158  IMUL DX
+  1584:615a  MOV BX,AX
+  1584:615c  MOV word ptr [BX + 0x26d3],0x0
+  1584:6162  PUSH 0x2
+  1584:6164  NOP
+  1584:6165  PUSH CS
+  1584:6166  CALL 0x1000:cc2d ; -> random
+  1584:6169  ADD SP,0x2
+  1584:616c  PUSH AX
+  1584:616d  MOV AX,word ptr [BP + -0x2]
+  1584:6170  MOV DX,0xa
+  1584:6173  IMUL DX
+  1584:6175  MOV BX,AX
+  1584:6177  POP AX
+  1584:6178  MOV word ptr [BX + 0x26d5],AX
+  1584:617c  CMP byte ptr [BP + 0x8],0x0
+  1584:6180  JZ 0x1000:b9c7 ; -> LAB_1584_6187
+  1584:6182  MOV AX,0x1
+  1584:6185  JMP 0x1000:b9c9 ; -> LAB_1584_6189
+  1584:6187  XOR AX,AX
+  1584:6189  MOV DX,0x21
+  1584:618c  IMUL DX
+  1584:618e  MOV DX,0x42
+  1584:6191  SUB DX,AX
+  1584:6193  PUSH DX
+  1584:6194  NOP
+  1584:6195  PUSH CS
+  1584:6196  CALL 0x1000:cc2d ; -> random
+  1584:6199  ADD SP,0x2
+  1584:619c  PUSH AX
+  1584:619d  CMP byte ptr [BP + 0x8],0x2
+  1584:61a1  JNZ 0x1000:b9e8 ; -> LAB_1584_61a8
+  1584:61a3  MOV AX,0x1
+  1584:61a6  JMP 0x1000:b9ea ; -> LAB_1584_61aa
+  1584:61a8  XOR AX,AX
+  1584:61aa  MOV DX,0x21
+  1584:61ad  IMUL DX
+  1584:61af  POP DX
+  1584:61b0  ADD DX,AX
+  1584:61b2  SHL DX,0x2
+  1584:61b5  ADD DX,0x14
+  1584:61b8  MOV word ptr [BP + -0x4],DX
+  1584:61bb  MOV word ptr [BP + -0x6],0x0
+  1584:61c0  PUSH 0x3
+  1584:61c2  CALLF 0x1000:0308 ; -> LPage
+  1584:61c7  ADD SP,0x2
+  1584:61ca  JMP 0x1000:ba0f ; -> LAB_1584_61cf
+  1584:61cc  INC word ptr [BP + -0x6]
+  1584:61cf  PUSH 0x0
+  1584:61d1  PUSH 0x86
+  1584:61d4  PUSH 0x0
+  1584:61d6  PUSH 0x7e
+  1584:61d8  MOV AX,word ptr [BP + -0x6]
+  1584:61db  ADD AX,0x23
+  1584:61de  PUSH AX
+  1584:61df  MOV AX,word ptr [BP + -0x4]
+  1584:61e2  ADD AX,0x7
+  1584:61e5  PUSH AX
+  1584:61e6  CALLF 0x1000:02dd ; -> GPixA
+  1584:61eb  ADD SP,0x4
+  1584:61ee  MOV AH,0x0
+  1584:61f0  CWD
+  1584:61f1  PUSH DX
+  1584:61f2  PUSH AX
+  1584:61f3  CALLF 0x1000:d326 ; -> Inside
+  1584:61f8  ADD SP,0xc
+  1584:61fb  MOV AH,0x0
+  1584:61fd  OR AX,AX
+  1584:61ff  JZ 0x1000:ba0c ; -> LAB_1584_61cc
+  1584:6201  MOV AX,word ptr [BP + -0x2]
+  1584:6204  MOV DX,0xa
+  1584:6207  IMUL DX
+  1584:6209  MOV DX,word ptr [BP + -0x4]
+  1584:620c  MOV BX,AX
+  1584:620e  MOV word ptr [BX + 0x26cf],DX
+  1584:6212  MOV AX,word ptr [BP + -0x2]
+  1584:6215  MOV DX,0xa
+  1584:6218  IMUL DX
+  1584:621a  MOV DX,word ptr [BP + -0x6]
+  1584:621d  MOV BX,AX
+  1584:621f  MOV word ptr [BX + 0x26d1],DX
+  1584:6223  MOV AX,word ptr [BP + -0x2]
+  1584:6226  MOV DX,0xa
+  1584:6229  IMUL DX
+  1584:622b  MOV BX,AX
+  1584:622d  MOV word ptr [BX + 0x26d7],0x0
+  1584:6233  INC word ptr [BP + -0x2]
+  1584:6236  MOV AX,word ptr [BP + -0x2]
+  1584:6239  CMP AX,word ptr [BP + 0x6]
+  1584:623c  JGE 0x1000:ba81 ; -> LAB_1584_6241
+  1584:623e  JMP 0x1000:b992 ; -> LAB_1584_6152
+  1584:6241  LEAVE
+  1584:6242  RETF
+;; ==== 1584:6243 SetUpMonsters  ; SetUpMonsters(unsigned char)
+  1584:6243  PUSH BP
+  1584:6244  MOV BP,SP
+  1584:6246  SUB SP,0x2
+  1584:6249  MOV word ptr [BP + -0x2],0x0
+  1584:624e  JMP 0x1000:baa3 ; -> LAB_1584_6263
+  1584:6250  MOV AX,word ptr [BP + -0x2]
+  1584:6253  MOV DX,0x13
+  1584:6256  IMUL DX
+  1584:6258  MOV BX,AX
+  1584:625a  MOV word ptr [BX + 0x35f9],0xffff
+  1584:6260  INC word ptr [BP + -0x2]
+  1584:6263  CMP word ptr [BP + -0x2],0x5
+  1584:6267  JL 0x1000:ba90 ; -> LAB_1584_6250
+  1584:6269  MOV word ptr [BP + -0x2],0x0
+  1584:626e  JMP 0x1000:bb72 ; -> LAB_1584_6332
+  1584:6271  MOV AX,word ptr [BP + -0x2]
+  1584:6274  MOV DX,0x13
+  1584:6277  IMUL DX
+  1584:6279  MOV BX,AX
+  1584:627b  MOV word ptr [BX + 0x35f9],0x6
+  1584:6281  PUSH 0x32
+  1584:6283  NOP
+  1584:6284  PUSH CS
+  1584:6285  CALL 0x1000:cc2d ; -> random
+  1584:6288  ADD SP,0x2
+  1584:628b  SHL AX,0x2
+  1584:628e  ADD AX,0x30
+  1584:6291  PUSH AX
+  1584:6292  MOV AX,word ptr [BP + -0x2]
+  1584:6295  MOV DX,0x13
+  1584:6298  IMUL DX
+  1584:629a  MOV BX,AX
+  1584:629c  POP AX
+  1584:629d  MOV word ptr [BX + 0x35f3],AX
+  1584:62a1  MOV AX,word ptr [BP + -0x2]
+  1584:62a4  MOV DX,0x13
+  1584:62a7  IMUL DX
+  1584:62a9  MOV BX,AX
+  1584:62ab  MOV word ptr [BX + 0x35f5],0xfff1
+  1584:62b1  MOV AX,word ptr [BP + -0x2]
+  1584:62b4  MOV DX,0x13
+  1584:62b7  IMUL DX
+  1584:62b9  MOV BX,AX
+  1584:62bb  MOV word ptr [BX + 0x35fb],0x0
+  1584:62c1  MOV AX,word ptr [BP + -0x2]
+  1584:62c4  MOV DX,0x13
+  1584:62c7  IMUL DX
+  1584:62c9  MOV BX,AX
+  1584:62cb  MOV AX,word ptr [BX + 0x35f3]
+  1584:62cf  INC AX
+  1584:62d0  PUSH AX
+  1584:62d1  MOV AX,word ptr [BP + -0x2]
+  1584:62d4  MOV DX,0x13
+  1584:62d7  IMUL DX
+  1584:62d9  MOV BX,AX
+  1584:62db  POP AX
+  1584:62dc  MOV word ptr [BX + 0x35f7],AX
+  1584:62e0  MOV AX,word ptr [BP + -0x2]
+  1584:62e3  MOV DX,0x13
+  1584:62e6  IMUL DX
+  1584:62e8  MOV BX,AX
+  1584:62ea  MOV word ptr [BX + 0x35ff],0xffe2
+  1584:62f0  MOV AX,word ptr [BP + -0x2]
+  1584:62f3  MOV DX,0x13
+  1584:62f6  IMUL DX
+  1584:62f8  MOV BX,AX
+  1584:62fa  MOV word ptr [BX + 0x3601],0x0
+  1584:6300  MOV AX,word ptr [BP + -0x2]
+  1584:6303  MOV DX,0x13
+  1584:6306  IMUL DX
+  1584:6308  MOV BX,AX
+  1584:630a  MOV word ptr [BX + 0x35fd],0x64
+  1584:6310  MOV AX,word ptr [BP + -0x2]
+  1584:6313  MOV DX,0x13
+  1584:6316  IMUL DX
+  1584:6318  MOV BX,AX
+  1584:631a  MOV word ptr [BX + 0x3603],0xfff8
+  1584:6320  MOV AX,word ptr [BP + -0x2]
+  1584:6323  MOV DX,0x13
+  1584:6326  IMUL DX
+  1584:6328  MOV BX,AX
+  1584:632a  MOV byte ptr [BX + 0x3605],0x0
+  1584:632f  INC word ptr [BP + -0x2]
+  1584:6332  MOV AL,byte ptr [BP + 0x6]
+  1584:6335  MOV AH,0x0
+  1584:6337  CMP AX,word ptr [BP + -0x2]
+  1584:633a  JLE 0x1000:bb7f ; -> LAB_1584_633f
+  1584:633c  JMP 0x1000:bab1 ; -> LAB_1584_6271
+  1584:633f  LEAVE
+  1584:6340  RETF
+;; ==== 1584:6341 SetUpWipfs  ; SetUpWipfs(unsigned char, unsigned char)
+  1584:6341  PUSH BP
+  1584:6342  MOV BP,SP
+  1584:6344  SUB SP,0x4
+  1584:6347  PUSH 0x3
+  1584:6349  CALLF 0x1000:0308 ; -> LPage
+  1584:634e  ADD SP,0x2
+  1584:6351  MOV word ptr [BP + -0x2],0x0
+  1584:6356  JMP 0x1000:bbab ; -> LAB_1584_636b
+  1584:6358  MOV AX,word ptr [BP + -0x2]
+  1584:635b  MOV DX,0x13
+  1584:635e  IMUL DX
+  1584:6360  MOV BX,AX
+  1584:6362  MOV word ptr [BX + 0x3658],0xffff
+  1584:6368  INC word ptr [BP + -0x2]
+  1584:636b  CMP word ptr [BP + -0x2],0xf
+  1584:636f  JL 0x1000:bb98 ; -> LAB_1584_6358
+  1584:6371  MOV word ptr [BP + -0x2],0x0
+  1584:6376  JMP 0x1000:bd72 ; -> LAB_1584_6532
+  1584:6379  MOV AX,word ptr [BP + -0x2]
+  1584:637c  MOV DX,0x13
+  1584:637f  IMUL DX
+  1584:6381  MOV BX,AX
+  1584:6383  MOV word ptr [BX + 0x3658],0x0
+  1584:6389  PUSH 0x124
+  1584:638c  NOP
+  1584:638d  PUSH CS
+  1584:638e  CALL 0x1000:cc2d ; -> random
+  1584:6391  ADD SP,0x2
+  1584:6394  ADD AX,0xa
+  1584:6397  PUSH AX
+  1584:6398  MOV AX,word ptr [BP + -0x2]
+  1584:639b  MOV DX,0x13
+  1584:639e  IMUL DX
+  1584:63a0  MOV BX,AX
+  1584:63a2  POP AX
+  1584:63a3  MOV word ptr [BX + 0x3652],AX
+  1584:63a7  MOV AX,word ptr [BP + -0x2]
+  1584:63aa  MOV DX,0x13
+  1584:63ad  IMUL DX
+  1584:63af  MOV BX,AX
+  1584:63b1  MOV word ptr [BX + 0x3654],0x96
+  1584:63b7  JMP 0x1000:bc07 ; -> LAB_1584_63c7
+  1584:63b9  MOV AX,word ptr [BP + -0x2]
+  1584:63bc  MOV DX,0x13
+  1584:63bf  IMUL DX
+  1584:63c1  MOV BX,AX
+  1584:63c3  DEC word ptr [BX + 0x3654]
+  1584:63c7  PUSH 0x0
+  1584:63c9  PUSH 0x84
+  1584:63cc  PUSH 0x0
+  1584:63ce  PUSH 0x7e
+  1584:63d0  MOV AX,word ptr [BP + -0x2]
+  1584:63d3  MOV DX,0x13
+  1584:63d6  IMUL DX
+  1584:63d8  MOV BX,AX
+  1584:63da  MOV AX,word ptr [BX + 0x3654]
+  1584:63de  ADD AX,0x1d
+  1584:63e1  PUSH AX
+  1584:63e2  MOV AX,word ptr [BP + -0x2]
+  1584:63e5  MOV DX,0x13
+  1584:63e8  IMUL DX
+  1584:63ea  MOV BX,AX
+  1584:63ec  MOV AX,word ptr [BX + 0x3652]
+  1584:63f0  ADD AX,0x3
+  1584:63f3  PUSH AX
+  1584:63f4  CALLF 0x1000:02dd ; -> GPixA
+  1584:63f9  ADD SP,0x4
+  1584:63fc  MOV AH,0x0
+  1584:63fe  CWD
+  1584:63ff  PUSH DX
+  1584:6400  PUSH AX
+  1584:6401  CALLF 0x1000:d326 ; -> Inside
+  1584:6406  ADD SP,0xc
+  1584:6409  OR AL,AL
+  1584:640b  JNZ 0x1000:bbf9 ; -> LAB_1584_63b9
+  1584:640d  CMP byte ptr [BP + 0x8],0x0
+  1584:6411  JNZ 0x1000:bc56 ; -> LAB_1584_6416
+  1584:6413  JMP 0x1000:bce5 ; -> LAB_1584_64a5
+  1584:6416  PUSH 0x0
+  1584:6418  PUSH 0x91
+  1584:641b  MOV AX,word ptr [BP + -0x2]
+  1584:641e  MOV DX,0x13
+  1584:6421  IMUL DX
+  1584:6423  MOV DX,0x8c
+  1584:6426  MOV BX,AX
+  1584:6428  SUB DX,word ptr [BX + 0x3654]
+  1584:642c  PUSH DX
+  1584:642d  NOP
+  1584:642e  PUSH CS
+  1584:642f  CALL 0x1000:cc2d ; -> random
+  1584:6432  ADD SP,0x2
+  1584:6435  PUSH AX
+  1584:6436  MOV AX,word ptr [BP + -0x2]
+  1584:6439  MOV DX,0x13
+  1584:643c  IMUL DX
+  1584:643e  MOV BX,AX
+  1584:6440  MOV AX,word ptr [BX + 0x3654]
+  1584:6444  POP DX
+  1584:6445  ADD AX,DX
+  1584:6447  ADD AX,0x14
+  1584:644a  CWD
+  1584:644b  PUSH DX
+  1584:644c  PUSH AX
+  1584:644d  CALLF 0x1000:d3ee ; -> Min
+  1584:6452  ADD SP,0x8
+  1584:6455  PUSH AX
+  1584:6456  MOV AX,word ptr [BP + -0x2]
+  1584:6459  MOV DX,0x13
+  1584:645c  IMUL DX
+  1584:645e  MOV BX,AX
+  1584:6460  POP AX
+  1584:6461  MOV word ptr [BX + 0x3654],AX
+  1584:6465  MOV word ptr [BP + -0x4],0xfffb
+  1584:646a  JMP 0x1000:bcdf ; -> LAB_1584_649f
+  1584:646c  PUSH 0x5
+  1584:646e  MOV AX,word ptr [BP + -0x2]
+  1584:6471  MOV DX,0x13
+  1584:6474  IMUL DX
+  1584:6476  MOV BX,AX
+  1584:6478  MOV AX,word ptr [BX + 0x3654]
+  1584:647c  ADD AX,0x4
+  1584:647f  PUSH AX
+  1584:6480  MOV AX,word ptr [BP + -0x2]
+  1584:6483  MOV DX,0x13
+  1584:6486  IMUL DX
+  1584:6488  MOV BX,AX
+  1584:648a  MOV AX,word ptr [BX + 0x3652]
+  1584:648e  ADD AX,word ptr [BP + -0x4]
+  1584:6491  ADD AX,0x4
+  1584:6494  PUSH AX
+  1584:6495  PUSH CS
+  1584:6496  CALL 0x1000:7a84 ; -> DigFree
+  1584:6499  ADD SP,0x6
+  1584:649c  INC word ptr [BP + -0x4]
+  1584:649f  CMP word ptr [BP + -0x4],0x5
+  1584:64a3  JL 0x1000:bcac ; -> LAB_1584_646c
+  1584:64a5  MOV AX,word ptr [BP + -0x2]
+  1584:64a8  MOV DX,0x13
+  1584:64ab  IMUL DX
+  1584:64ad  MOV BX,AX
+  1584:64af  MOV word ptr [BX + 0x365a],0x0
+  1584:64b5  MOV AX,word ptr [BP + -0x2]
+  1584:64b8  MOV DX,0x13
+  1584:64bb  IMUL DX
+  1584:64bd  MOV BX,AX
+  1584:64bf  MOV AX,word ptr [BX + 0x3652]
+  1584:64c3  PUSH AX
+  1584:64c4  MOV AX,word ptr [BP + -0x2]
+  1584:64c7  MOV DX,0x13
+  1584:64ca  IMUL DX
+  1584:64cc  MOV BX,AX
+  1584:64ce  POP AX
+  1584:64cf  MOV word ptr [BX + 0x3656],AX
+  1584:64d3  MOV AX,word ptr [BP + -0x2]
+  1584:64d6  MOV DX,0x13
+  1584:64d9  IMUL DX
+  1584:64db  MOV BX,AX
+  1584:64dd  MOV word ptr [BX + 0x365e],0x0
+  1584:64e3  MOV AX,word ptr [BP + -0x2]
+  1584:64e6  MOV DX,0x13
+  1584:64e9  IMUL DX
+  1584:64eb  MOV BX,AX
+  1584:64ed  MOV word ptr [BX + 0x3660],0x0
+  1584:64f3  MOV AX,word ptr [BP + -0x2]
+  1584:64f6  MOV DX,0x13
+  1584:64f9  IMUL DX
+  1584:64fb  MOV BX,AX
+  1584:64fd  MOV word ptr [BX + 0x365c],0x32
+  1584:6503  MOV AX,word ptr [BP + -0x2]
+  1584:6506  MOV DX,0x13
+  1584:6509  IMUL DX
+  1584:650b  MOV BX,AX
+  1584:650d  MOV byte ptr [BX + 0x3664],0x0
+  1584:6512  PUSH 0x1e
+  1584:6514  NOP
+  1584:6515  PUSH CS
+  1584:6516  CALL 0x1000:cc2d ; -> random
+  1584:6519  ADD SP,0x2
+  1584:651c  ADD AX,0x1e
+  1584:651f  PUSH AX
+  1584:6520  MOV AX,word ptr [BP + -0x2]
+  1584:6523  MOV DX,0x13
+  1584:6526  IMUL DX
+  1584:6528  MOV BX,AX
+  1584:652a  POP AX
+  1584:652b  MOV word ptr [BX + 0x3662],AX
+  1584:652f  INC word ptr [BP + -0x2]
+  1584:6532  MOV AL,byte ptr [BP + 0x6]
+  1584:6535  MOV AH,0x0
+  1584:6537  CMP AX,word ptr [BP + -0x2]
+  1584:653a  JLE 0x1000:bd7f ; -> LAB_1584_653f
+  1584:653c  JMP 0x1000:bbb9 ; -> LAB_1584_6379
+  1584:653f  LEAVE
+  1584:6540  RETF
+;; ==== 1584:6541 SetUpWeather  ; SetUpWeather()
+  1584:6541  PUSH BP
+  1584:6542  MOV BP,SP
+  1584:6544  PUSH 0x64
+  1584:6546  NOP
+  1584:6547  PUSH CS
+  1584:6548  CALL 0x1000:cc2d ; -> random
+  1584:654b  ADD SP,0x2
+  1584:654e  ADD AX,0xffce
+  1584:6551  MOV [0x376f],AX ; -> Wind
+  1584:6554  MOV AL,[0x37c2] ; -> DAT_2729_37c2
+  1584:6557  MOV AH,0x0
+  1584:6559  MOV DX,0x14
+  1584:655c  IMUL DX
+  1584:655e  MOV DX,0xa
+  1584:6561  SUB DX,AX
+  1584:6563  MOV word ptr [0x3771],DX ; -> Temp
+  1584:6567  POP BP
+  1584:6568  RETF
+;; ==== 1584:6569 GameControl  ; GameControl(char, char)
+  1584:6569  PUSH BP
+  1584:656a  MOV BP,SP
+  1584:656c  SUB SP,0x2
+  1584:656f  MOV byte ptr [BP + -0x1],0x0
+  1584:6573  MOV AX,0x2729
+  1584:6576  MOV ES,AX
+  1584:6578  MOV AL,ES:[0x4d91] ; -> DAT_2729_4d91
+  1584:657c  CMP AL,byte ptr [BP + 0x6]
+  1584:657f  JNZ 0x1000:bdcc ; -> LAB_1584_658c
+  1584:6581  PUSH DS
+  1584:6582  PUSH 0x23b1
+  1584:6585  PUSH CS
+  1584:6586  CALL 0x1000:a208 ; -> CaptLeft
+  1584:6589  ADD SP,0x4
+  1584:658c  MOV AX,0x2729
+  1584:658f  MOV ES,AX
+  1584:6591  MOV AL,ES:[0x4d92] ; -> DAT_2729_4d92
+  1584:6595  CMP AL,byte ptr [BP + 0x6]
+  1584:6598  JNZ 0x1000:bde5 ; -> LAB_1584_65a5
+  1584:659a  PUSH DS
+  1584:659b  PUSH 0x23b1
+  1584:659e  PUSH CS
+  1584:659f  CALL 0x1000:a1cc ; -> CaptStop
+  1584:65a2  ADD SP,0x4
+  1584:65a5  MOV AX,0x2729
+  1584:65a8  MOV ES,AX
+  1584:65aa  MOV AL,ES:[0x4d93] ; -> DAT_2729_4d93
+  1584:65ae  CMP AL,byte ptr [BP + 0x6]
+  1584:65b1  JNZ 0x1000:bdfe ; -> LAB_1584_65be
+  1584:65b3  PUSH DS
+  1584:65b4  PUSH 0x23b1
+  1584:65b7  PUSH CS
+  1584:65b8  CALL 0x1000:a265 ; -> CaptRight
+  1584:65bb  ADD SP,0x4
+  1584:65be  MOV AX,0x2729
+  1584:65c1  MOV ES,AX
+  1584:65c3  MOV AL,ES:[0x4d94] ; -> DAT_2729_4d94
+  1584:65c7  CMP AL,byte ptr [BP + 0x6]
+  1584:65ca  JNZ 0x1000:be19 ; -> LAB_1584_65d9
+  1584:65cc  PUSH -0xa
+  1584:65ce  PUSH DS
+  1584:65cf  PUSH 0x23b1
+  1584:65d2  PUSH CS
+  1584:65d3  CALL 0x1000:a360 ; -> AllMenTo
+  1584:65d6  ADD SP,0x6
+  1584:65d9  MOV AX,0x2729
+  1584:65dc  MOV ES,AX
+  1584:65de  MOV AL,ES:[0x4d95] ; -> DAT_2729_4d95
+  1584:65e2  CMP AL,byte ptr [BP + 0x6]
+  1584:65e5  JNZ 0x1000:be32 ; -> LAB_1584_65f2
+  1584:65e7  PUSH DS
+  1584:65e8  PUSH 0x23b1
+  1584:65eb  PUSH CS
+  1584:65ec  CALL 0x1000:a3c1 ; -> AllMenStop
+  1584:65ef  ADD SP,0x4
+  1584:65f2  MOV AX,0x2729
+  1584:65f5  MOV ES,AX
+  1584:65f7  MOV AL,ES:[0x4d96] ; -> DAT_2729_4d96
+  1584:65fb  CMP AL,byte ptr [BP + 0x6]
+  1584:65fe  JNZ 0x1000:be4e ; -> LAB_1584_660e
+  1584:6600  PUSH 0x140
+  1584:6603  PUSH DS
+  1584:6604  PUSH 0x23b1
+  1584:6607  PUSH CS
+  1584:6608  CALL 0x1000:a360 ; -> AllMenTo
+  1584:660b  ADD SP,0x6
+  1584:660e  MOV AX,0x2729
+  1584:6611  MOV ES,AX
+  1584:6613  MOV AL,ES:[0x4d97] ; -> DAT_2729_4d97
+  1584:6617  CMP AL,byte ptr [BP + 0x6]
+  1584:661a  JNZ 0x1000:be67 ; -> LAB_1584_6627
+  1584:661c  PUSH DS
+  1584:661d  PUSH 0x23b1
+  1584:6620  PUSH CS
+  1584:6621  CALL 0x1000:a4ec ; -> AllMenJump
+  1584:6624  ADD SP,0x4
+  1584:6627  MOV AX,0x2729
+  1584:662a  MOV ES,AX
+  1584:662c  MOV AL,ES:[0x4d98] ; -> DAT_2729_4d98
+  1584:6630  CMP AL,byte ptr [BP + 0x6]
+  1584:6633  JNZ 0x1000:be80 ; -> LAB_1584_6640
+  1584:6635  PUSH DS
+  1584:6636  PUSH 0x23b1
+  1584:6639  PUSH CS
+  1584:663a  CALL 0x1000:a438 ; -> AllMenThrow
+  1584:663d  ADD SP,0x4
+  1584:6640  MOV AX,0x2729
+  1584:6643  MOV ES,AX
+  1584:6645  MOV AL,ES:[0x4d99] ; -> DAT_2729_4d99
+  1584:6649  CMP AL,byte ptr [BP + 0x6]
+  1584:664c  JNZ 0x1000:be99 ; -> LAB_1584_6659
+  1584:664e  PUSH DS
+  1584:664f  PUSH 0x23b1
+  1584:6652  PUSH CS
+  1584:6653  CALL 0x1000:a2c2 ; -> CaptDigBuild
+  1584:6656  ADD SP,0x4
+  1584:6659  MOV AX,0x2729
+  1584:665c  MOV ES,AX
+  1584:665e  MOV AL,ES:[0x4d9b] ; -> DAT_2729_4d9b
+  1584:6662  CMP AL,byte ptr [BP + 0x6]
+  1584:6665  JNZ 0x1000:beb2 ; -> LAB_1584_6672
+  1584:6667  PUSH DS
+  1584:6668  PUSH 0x2540
+  1584:666b  PUSH CS
+  1584:666c  CALL 0x1000:a208 ; -> CaptLeft
+  1584:666f  ADD SP,0x4
+  1584:6672  MOV AX,0x2729
+  1584:6675  MOV ES,AX
+  1584:6677  MOV AL,ES:[0x4d9c] ; -> DAT_2729_4d9c
+  1584:667b  CMP AL,byte ptr [BP + 0x6]
+  1584:667e  JNZ 0x1000:becb ; -> LAB_1584_668b
+  1584:6680  PUSH DS
+  1584:6681  PUSH 0x2540
+  1584:6684  PUSH CS
+  1584:6685  CALL 0x1000:a1cc ; -> CaptStop
+  1584:6688  ADD SP,0x4
+  1584:668b  MOV AX,0x2729
+  1584:668e  MOV ES,AX
+  1584:6690  MOV AL,ES:[0x4d9d] ; -> DAT_2729_4d9d
+  1584:6694  CMP AL,byte ptr [BP + 0x6]
+  1584:6697  JNZ 0x1000:bee4 ; -> LAB_1584_66a4
+  1584:6699  PUSH DS
+  1584:669a  PUSH 0x2540
+  1584:669d  PUSH CS
+  1584:669e  CALL 0x1000:a265 ; -> CaptRight
+  1584:66a1  ADD SP,0x4
+  1584:66a4  MOV AX,0x2729
+  1584:66a7  MOV ES,AX
+  1584:66a9  MOV AL,ES:[0x4d9e] ; -> DAT_2729_4d9e
+  1584:66ad  CMP AL,byte ptr [BP + 0x6]
+  1584:66b0  JNZ 0x1000:beff ; -> LAB_1584_66bf
+  1584:66b2  PUSH -0xa
+  1584:66b4  PUSH DS
+  1584:66b5  PUSH 0x2540
+  1584:66b8  PUSH CS
+  1584:66b9  CALL 0x1000:a360 ; -> AllMenTo
+  1584:66bc  ADD SP,0x6
+  1584:66bf  MOV AX,0x2729
+  1584:66c2  MOV ES,AX
+  1584:66c4  MOV AL,ES:[0x4d9f] ; -> DAT_2729_4d9f
+  1584:66c8  CMP AL,byte ptr [BP + 0x6]
+  1584:66cb  JNZ 0x1000:bf18 ; -> LAB_1584_66d8
+  1584:66cd  PUSH DS
+  1584:66ce  PUSH 0x2540
+  1584:66d1  PUSH CS
+  1584:66d2  CALL 0x1000:a3c1 ; -> AllMenStop
+  1584:66d5  ADD SP,0x4
+  1584:66d8  MOV AX,0x2729
+  1584:66db  MOV ES,AX
+  1584:66dd  MOV AL,ES:[0x4da0] ; -> DAT_2729_4da0
+  1584:66e1  CMP AL,byte ptr [BP + 0x6]
+  1584:66e4  JNZ 0x1000:bf34 ; -> LAB_1584_66f4
+  1584:66e6  PUSH 0x140
+  1584:66e9  PUSH DS
+  1584:66ea  PUSH 0x2540
+  1584:66ed  PUSH CS
+  1584:66ee  CALL 0x1000:a360 ; -> AllMenTo
+  1584:66f1  ADD SP,0x6
+  1584:66f4  MOV AX,0x2729
+  1584:66f7  MOV ES,AX
+  1584:66f9  MOV AL,ES:[0x4da1] ; -> DAT_2729_4da1
+  1584:66fd  CMP AL,byte ptr [BP + 0x6]
+  1584:6700  JNZ 0x1000:bf4d ; -> LAB_1584_670d
+  1584:6702  PUSH DS
+  1584:6703  PUSH 0x2540
+  1584:6706  PUSH CS
+  1584:6707  CALL 0x1000:a4ec ; -> AllMenJump
+  1584:670a  ADD SP,0x4
+  1584:670d  MOV AX,0x2729
+  1584:6710  MOV ES,AX
+  1584:6712  MOV AL,ES:[0x4da2] ; -> DAT_2729_4da2
+  1584:6716  CMP AL,byte ptr [BP + 0x6]
+  1584:6719  JNZ 0x1000:bf66 ; -> LAB_1584_6726
+  1584:671b  PUSH DS
+  1584:671c  PUSH 0x2540
+  1584:671f  PUSH CS
+  1584:6720  CALL 0x1000:a438 ; -> AllMenThrow
+  1584:6723  ADD SP,0x4
+  1584:6726  MOV AX,0x2729
+  1584:6729  MOV ES,AX
+  1584:672b  MOV AL,ES:[0x4da3] ; -> DAT_2729_4da3
+  1584:672f  CMP AL,byte ptr [BP + 0x6]
+  1584:6732  JNZ 0x1000:bf7f ; -> LAB_1584_673f
+  1584:6734  PUSH DS
+  1584:6735  PUSH 0x2540
+  1584:6738  PUSH CS
+  1584:6739  CALL 0x1000:a2c2 ; -> CaptDigBuild
+  1584:673c  ADD SP,0x4
+  1584:673f  MOV AL,byte ptr [BP + 0x8]
+  1584:6742  CBW
+  1584:6743  CMP AX,0x3f
+  1584:6746  JZ 0x1000:bf8f ; -> LAB_1584_674f
+  1584:6748  CMP AX,0x40
+  1584:674b  JZ 0x1000:bfac ; -> LAB_1584_676c
+  1584:674d  JMP 0x1000:bfc7 ; -> LAB_1584_6787
+  1584:674f  MOV AX,0x2729
+  1584:6752  MOV ES,AX
+  1584:6754  CMP word ptr ES:[0x4b96],0xa ; -> DAT_2729_4b96
+  1584:675a  JGE 0x1000:bfa6 ; -> LAB_1584_6766
+  1584:675c  MOV AX,0x2729
+  1584:675f  MOV ES,AX
+  1584:6761  INC word ptr ES:[0x4b96] ; -> DAT_2729_4b96
+  1584:6766  MOV byte ptr [BP + -0x1],0x1
+  1584:676a  JMP 0x1000:bfc7 ; -> LAB_1584_6787
+  1584:676c  MOV AX,0x2729
+  1584:676f  MOV ES,AX
+  1584:6771  CMP word ptr ES:[0x4b96],0x1 ; -> DAT_2729_4b96
+  1584:6777  JLE 0x1000:bfc3 ; -> LAB_1584_6783
+  1584:6779  MOV AX,0x2729
+  1584:677c  MOV ES,AX
+  1584:677e  DEC word ptr ES:[0x4b96] ; -> DAT_2729_4b96
+  1584:6783  MOV byte ptr [BP + -0x1],0x1
+  1584:6787  MOV AL,byte ptr [BP + -0x1]
+  1584:678a  LEAVE
+  1584:678b  RETF
+;; ==== 1584:678c SeqOptions  ; SeqOptions(unsigned char)
+  1584:678c  PUSH BP
+  1584:678d  MOV BP,SP
+  1584:678f  SUB SP,0x4
+  1584:6792  MOV byte ptr [BP + -0x3],0x0
+  1584:6796  MOV AX,0x2729
+  1584:6799  MOV ES,AX
+  1584:679b  MOV word ptr ES:[0x8124],DS ; -> HelpIndex+2
+  1584:67a0  MOV word ptr ES:[0x8122],0x430a ; -> HelpIndex
+  1584:67a7  MOV AL,byte ptr [BP + 0x6]
+  1584:67aa  PUSH AX
+  1584:67ab  CALLF 0x1000:0308 ; -> LPage
+  1584:67b0  ADD SP,0x2
+  1584:67b3  PUSH DS
+  1584:67b4  PUSH 0x4323
+  1584:67b7  PUSH 0xa7
+  1584:67ba  PUSH 0x10e
+  1584:67bd  PUSH 0x2d
+  1584:67bf  PUSH 0x32
+  1584:67c1  CALLF 0x1000:ef82 ; -> DrawWindowT
+  1584:67c6  ADD SP,0xc
+  1584:67c9  PUSH 0x0
+  1584:67cb  PUSH -0x1
+  1584:67cd  MOV AX,0x2729
+  1584:67d0  MOV ES,AX
+  1584:67d2  MOV AL,ES:[0x641d] ; -> WT1
+  1584:67d6  PUSH AX
+  1584:67d7  PUSH 0x3c
+  1584:67d9  PUSH 0x6e
+  1584:67db  PUSH DS
+  1584:67dc  PUSH 0x432b
+  1584:67df  CALLF 0x1000:e49d ; -> SOut
+  1584:67e4  ADD SP,0xe
+  1584:67e7  MOV word ptr [BP + -0x2],0x0
+  1584:67ec  JMP 0x1000:c172 ; -> LAB_1584_6932
+  1584:67ef  PUSH 0x2
+  1584:67f1  PUSH -0x1
+  1584:67f3  MOV AX,0x2729
+  1584:67f6  MOV ES,AX
+  1584:67f8  MOV AL,ES:[0x641d] ; -> WT1
+  1584:67fc  PUSH AX
+  1584:67fd  MOV AX,word ptr [BP + -0x2]
+  1584:6800  MOV DX,0x6
+  1584:6803  IMUL DX
+  1584:6805  ADD AX,0x46
+  1584:6808  PUSH AX
+  1584:6809  PUSH 0x8c
+  1584:680c  MOV BX,word ptr [BP + -0x2]
+  1584:680f  SHL BX,0x2
+  1584:6812  MOV AX,0x2729
+  1584:6815  MOV ES,AX
+  1584:6817  PUSH word ptr ES:[BX + 0x456a]
+  1584:681c  PUSH word ptr ES:[BX + 0x4568]
+  1584:6821  CALLF 0x1000:e49d ; -> SOut
+  1584:6826  ADD SP,0xe
+  1584:6829  PUSH -0x1
+  1584:682b  MOV AX,0x2729
+  1584:682e  MOV ES,AX
+  1584:6830  MOV AL,ES:[0x641d] ; -> WT1
+  1584:6834  PUSH AX
+  1584:6835  MOV AX,word ptr [BP + -0x2]
+  1584:6838  MOV DX,0x6
+  1584:683b  IMUL DX
+  1584:683d  ADD AX,0x46
+  1584:6840  PUSH AX
+  1584:6841  PUSH 0xaa
+  1584:6844  MOV AX,0x2729
+  1584:6847  MOV BX,word ptr [BP + -0x2]
+  1584:684a  MOV ES,AX
+  1584:684c  MOV AL,byte ptr ES:[BX + 0x4d91]
+  1584:6851  PUSH AX
+  1584:6852  CALLF 0x1000:e29c ; -> COut
+  1584:6857  ADD SP,0xa
+  1584:685a  MOV AH,0x0
+  1584:685c  OR AX,AX
+  1584:685e  JNZ 0x1000:c0ec ; -> LAB_1584_68ac
+  1584:6860  MOV AX,0x2729
+  1584:6863  MOV BX,word ptr [BP + -0x2]
+  1584:6866  MOV ES,AX
+  1584:6868  MOV AL,byte ptr ES:[BX + 0x4d91]
+  1584:686d  CBW
+  1584:686e  PUSH AX
+  1584:686f  PUSH DS
+  1584:6870  PUSH 0x434e
+  1584:6873  PUSH 0x2729
+  1584:6876  PUSH 0x4b98
+  1584:6879  CALLF 0x1000:4333 ; -> sprintf
+  1584:687e  ADD SP,0xa
+  1584:6881  PUSH 0x1
+  1584:6883  PUSH -0x1
+  1584:6885  MOV AX,0x2729
+  1584:6888  MOV ES,AX
+  1584:688a  MOV AL,ES:[0x641d] ; -> WT1
+  1584:688e  PUSH AX
+  1584:688f  MOV AX,word ptr [BP + -0x2]
+  1584:6892  MOV DX,0x6
+  1584:6895  IMUL DX
+  1584:6897  ADD AX,0x46
+  1584:689a  PUSH AX
+  1584:689b  PUSH 0xac
+  1584:689e  PUSH 0x2729
+  1584:68a1  PUSH 0x4b98
+  1584:68a4  CALLF 0x1000:e49d ; -> SOut
+  1584:68a9  ADD SP,0xe
+  1584:68ac  PUSH -0x1
+  1584:68ae  MOV AX,0x2729
+  1584:68b1  MOV ES,AX
+  1584:68b3  MOV AL,ES:[0x641d] ; -> WT1
+  1584:68b7  PUSH AX
+  1584:68b8  MOV AX,word ptr [BP + -0x2]
+  1584:68bb  MOV DX,0x6
+  1584:68be  IMUL DX
+  1584:68c0  ADD AX,0x46
+  1584:68c3  PUSH AX
+  1584:68c4  PUSH 0xde
+  1584:68c7  MOV AX,0x2729
+  1584:68ca  MOV BX,word ptr [BP + -0x2]
+  1584:68cd  MOV ES,AX
+  1584:68cf  MOV AL,byte ptr ES:[BX + 0x4d9b]
+  1584:68d4  PUSH AX
+  1584:68d5  CALLF 0x1000:e29c ; -> COut
+  1584:68da  ADD SP,0xa
+  1584:68dd  MOV AH,0x0
+  1584:68df  OR AX,AX
+  1584:68e1  JNZ 0x1000:c16f ; -> LAB_1584_692f
+  1584:68e3  MOV AX,0x2729
+  1584:68e6  MOV BX,word ptr [BP + -0x2]
+  1584:68e9  MOV ES,AX
+  1584:68eb  MOV AL,byte ptr ES:[BX + 0x4d9b]
+  1584:68f0  CBW
+  1584:68f1  PUSH AX
+  1584:68f2  PUSH DS
+  1584:68f3  PUSH 0x4355
+  1584:68f6  PUSH 0x2729
+  1584:68f9  PUSH 0x4b98
+  1584:68fc  CALLF 0x1000:4333 ; -> sprintf
+  1584:6901  ADD SP,0xa
+  1584:6904  PUSH 0x1
+  1584:6906  PUSH -0x1
+  1584:6908  MOV AX,0x2729
+  1584:690b  MOV ES,AX
+  1584:690d  MOV AL,ES:[0x641d] ; -> WT1
+  1584:6911  PUSH AX
+  1584:6912  MOV AX,word ptr [BP + -0x2]
+  1584:6915  MOV DX,0x6
+  1584:6918  IMUL DX
+  1584:691a  ADD AX,0x46
+  1584:691d  PUSH AX
+  1584:691e  PUSH 0xe0
+  1584:6921  PUSH 0x2729
+  1584:6924  PUSH 0x4b98
+  1584:6927  CALLF 0x1000:e49d ; -> SOut
+  1584:692c  ADD SP,0xe
+  1584:692f  INC word ptr [BP + -0x2]
+  1584:6932  CMP word ptr [BP + -0x2],0x9
+  1584:6936  JGE 0x1000:c17b ; -> LAB_1584_693b
+  1584:6938  JMP 0x1000:c02f ; -> LAB_1584_67ef
+  1584:693b  PUSH 0x1
+  1584:693d  PUSH -0x1
+  1584:693f  MOV AX,0x2729
+  1584:6942  MOV ES,AX
+  1584:6944  MOV AL,ES:[0x641d] ; -> WT1
+  1584:6948  PUSH AX
+  1584:6949  PUSH 0x81
+  1584:694c  PUSH 0xa0
+  1584:694f  PUSH DS
+  1584:6950  PUSH 0x435c
+  1584:6953  CALLF 0x1000:e49d ; -> SOut
+  1584:6958  ADD SP,0xe
+  1584:695b  PUSH 0x1
+  1584:695d  PUSH -0x1
+  1584:695f  MOV AX,0x2729
+  1584:6962  MOV ES,AX
+  1584:6964  MOV AL,ES:[0x641d] ; -> WT1
+  1584:6968  PUSH AX
+  1584:6969  PUSH 0x88
+  1584:696c  PUSH 0xa0
+  1584:696f  PUSH DS
+  1584:6970  PUSH 0x4373
+  1584:6973  CALLF 0x1000:e49d ; -> SOut
+  1584:6978  ADD SP,0xe
+  1584:697b  PUSH DS
+  1584:697c  PUSH 0x3788
+  1584:697f  CALLF 0x2000:7220 ; -> stub_Difficulty
+  1584:6984  ADD SP,0x4
+  1584:6987  PUSH AX
+  1584:6988  PUSH DS
+  1584:6989  PUSH 0x4391
+  1584:698c  PUSH 0x2729
+  1584:698f  PUSH 0x4b98
+  1584:6992  CALLF 0x1000:4333 ; -> sprintf
+  1584:6997  ADD SP,0xa
+  1584:699a  PUSH 0x1
+  1584:699c  PUSH -0x1
+  1584:699e  MOV AX,0x2729
+  1584:69a1  MOV ES,AX
+  1584:69a3  MOV AL,ES:[0x641d] ; -> WT1
+  1584:69a7  PUSH AX
+  1584:69a8  PUSH 0x8f
+  1584:69ab  PUSH 0xa0
+  1584:69ae  PUSH 0x2729
+  1584:69b1  PUSH 0x4b98
+  1584:69b4  CALLF 0x1000:e49d ; -> SOut
+  1584:69b9  ADD SP,0xe
+  1584:69bc  CALLF 0x2000:055e ; -> ClearIcons
+  1584:69c1  PUSH DS
+  1584:69c2  PUSH 0x43b3
+  1584:69c5  PUSH 0x2d
+  1584:69c7  PUSH 0x9b
+  1584:69ca  PUSH 0x55
+  1584:69cc  PUSH 0x0
+  1584:69ce  CALLF 0x1000:f38e ; -> CreateIcon
+  1584:69d3  ADD SP,0xc
+  1584:69d6  PUSH DS
+  1584:69d7  PUSH 0x43bc
+  1584:69da  PUSH 0x2d
+  1584:69dc  PUSH 0x9b
+  1584:69df  PUSH 0x8c
+  1584:69e2  PUSH 0x1
+  1584:69e4  CALLF 0x1000:f38e ; -> CreateIcon
+  1584:69e9  ADD SP,0xc
+  1584:69ec  PUSH DS
+  1584:69ed  PUSH 0x43c2
+  1584:69f0  PUSH 0x2d
+  1584:69f2  PUSH 0x9b
+  1584:69f5  PUSH 0xc3
+  1584:69f8  PUSH 0x2
+  1584:69fa  CALLF 0x1000:f38e ; -> CreateIcon
+  1584:69ff  ADD SP,0xc
+  1584:6a02  PUSH 0x0
+  1584:6a04  PUSH 0x0
+  1584:6a06  PUSH 0x0
+  1584:6a08  PUSH 0x0
+  1584:6a0a  CALLF 0x2000:0b12 ; -> EIcIncom
+  1584:6a0f  ADD SP,0x8
+  1584:6a12  INC AX
+  1584:6a13  MOV BX,AX
+  1584:6a15  CMP BX,0x3
+  1584:6a18  JA 0x1000:c272 ; -> LAB_1584_6a32
+  1584:6a1a  SHL BX,0x1
+  1584:6a1c  JMP word ptr CS:[BX + 0x6a61] ; -> caseD_0 ; -> caseD_1 ; -> caseD_2 ; -> caseD_3
+  1584:6a32  MOV AL,byte ptr [BP + -0x3]
+  1584:6a35  MOV AH,0x0
+  1584:6a37  OR AX,AX
+  1584:6a39  JNZ 0x1000:c27e ; -> LAB_1584_6a3e
+  1584:6a3b  JMP 0x1000:bff3 ; -> LAB_1584_67b3
+  1584:6a3e  CMP byte ptr [BP + -0x3],0x2
+  1584:6a42  JNZ 0x1000:c29d ; -> LAB_1584_6a5d
+  1584:6a44  PUSH DS
+  1584:6a45  PUSH 0x43c8
+  1584:6a48  CALLF 0x2000:190b ; -> Decision
+  1584:6a4d  ADD SP,0x4
+  1584:6a50  OR AL,AL
+  1584:6a52  JZ 0x1000:c29d ; -> LAB_1584_6a5d
+  1584:6a54  MOV byte ptr [0x3789],0x1 ; -> DAT_2729_3789
+  1584:6a59  MOV AL,0x1
+  1584:6a5b  JMP 0x1000:c29f ; -> LAB_1584_6a5f
+  1584:6a5d  MOV AL,0x0
+  1584:6a5f  LEAVE
+  1584:6a60  RETF
+;; ==== 1584:6a69 WaitSoundOff  ; WaitSoundOff()
+  1584:6a69  PUSH BP
+  1584:6a6a  MOV BP,SP
+  1584:6a6c  CMP byte ptr [0x3dd2],0x0 ; -> SNDLoaded
+  1584:6a71  JZ 0x1000:c2d4 ; -> LAB_1584_6a94
+  1584:6a73  MOV AX,0x2729
+  1584:6a76  MOV ES,AX
+  1584:6a78  CMP byte ptr ES:[0x4da5],0x1 ; -> DAT_2729_4da5
+  1584:6a7e  JNZ 0x1000:c2cb ; -> LAB_1584_6a8b
+  1584:6a80  CALLF 0x1000:507e ; -> CTVSoundCheck
+  1584:6a85  OR AL,AL
+  1584:6a87  JNZ 0x1000:c2c0 ; -> LAB_1584_6a80
+  1584:6a89  JMP 0x1000:c2d4 ; -> LAB_1584_6a94
+  1584:6a8b  CALLF 0x1000:5791 ; -> DSPSoundCheck
+  1584:6a90  OR AL,AL
+  1584:6a92  JNZ 0x1000:c2cb ; -> LAB_1584_6a8b
+  1584:6a94  POP BP
+  1584:6a95  RETF
+;; ==== 1584:6a96 PlayRound_1584  ; PlayRound()
+  1584:6a96  PUSH BP
+  1584:6a97  MOV BP,SP
+  1584:6a99  SUB SP,0xe
+  1584:6a9c  MOV byte ptr [BP + -0x9],0x0
+  1584:6aa0  MOV AX,0xffff
+  1584:6aa3  MOV [0x3549],AX ; -> Comet
+  1584:6aa6  MOV [0x3543],AX ; -> Expln
+  1584:6aa9  MOV [0x3551],AX ; -> Lgtn
+  1584:6aac  MOV AX,0xffff
+  1584:6aaf  MOV [0x377e],AX ; -> CarS2
+  1584:6ab2  MOV [0x377c],AX ; -> CarS1
+  1584:6ab5  MOV [0x3776],AX ; -> CatS2
+  1584:6ab8  MOV [0x3774],AX ; -> CatS1
+  1584:6abb  XOR AX,AX
+  1584:6abd  MOV [0x3782],AX ; -> CarL2
+  1584:6ac0  MOV [0x3780],AX ; -> CarL1
+  1584:6ac3  MOV [0x377a],AX ; -> CatL2
+  1584:6ac6  MOV [0x3778],AX ; -> CatL1
+  1584:6ac9  MOV word ptr [BP + -0xc],DS
+  1584:6acc  MOV word ptr [BP + -0xe],0x23b1
+  1584:6ad1  JMP 0x1000:c320 ; -> LAB_1584_6ae0
+  1584:6ad3  LES BX,[BP + -0xe]
+  1584:6ad6  MOV word ptr ES:[BX + 0x6],0xffff ; -> DAT_2729_23b7
+  1584:6adc  ADD word ptr [BP + -0xe],0x13
+  1584:6ae0  CMP word ptr [BP + -0xe],0x2540
+  1584:6ae5  JC 0x1000:c313 ; -> LAB_1584_6ad3
+  1584:6ae7  MOV word ptr [BP + -0xc],DS
+  1584:6aea  MOV word ptr [BP + -0xe],0x2540
+  1584:6aef  JMP 0x1000:c33e ; -> LAB_1584_6afe
+  1584:6af1  LES BX,[BP + -0xe]
+  1584:6af4  MOV word ptr ES:[BX + 0x6],0xffff ; -> DAT_2729_2546
+  1584:6afa  ADD word ptr [BP + -0xe],0x13
+  1584:6afe  CMP word ptr [BP + -0xe],0x26cf
+  1584:6b03  JC 0x1000:c331 ; -> LAB_1584_6af1
+  1584:6b05  PUSH CS
+  1584:6b06  CALL 0x1000:65f3 ; -> InitPXS
+  1584:6b09  LES BX,[0x378e] ; -> DAT_2729_378e
+  1584:6b0d  CMP byte ptr ES:[BX],0x0
+  1584:6b11  JZ 0x1000:c392 ; -> LAB_1584_6b52
+  1584:6b13  CMP byte ptr [0x37c4],0x0 ; -> DAT_2729_37c4
+  1584:6b18  JZ 0x1000:c360 ; -> LAB_1584_6b20
+  1584:6b1a  MOV word ptr [0x3774],0x0 ; -> CatS1
+  1584:6b20  CMP byte ptr [0x37c6],0x0 ; -> DAT_2729_37c6
+  1584:6b25  JZ 0x1000:c36d ; -> LAB_1584_6b2d
+  1584:6b27  MOV word ptr [0x377c],0x0 ; -> CarS1
+  1584:6b2d  PUSH 0x1
+  1584:6b2f  PUSH 0x0
+  1584:6b31  MOV AX,[0x37a4] ; -> DAT_2729_37a4
+  1584:6b34  ADD AX,0xfff7
+  1584:6b37  PUSH AX
+  1584:6b38  PUSH 0xc
+  1584:6b3a  PUSH 0x1
+  1584:6b3c  PUSH word ptr [0x3798] ; -> DAT_2729_3798
+  1584:6b40  MOV AX,[0x379c] ; -> DAT_2729_379c
+  1584:6b43  INC AX
+  1584:6b44  PUSH AX
+  1584:6b45  PUSH DS
+  1584:6b46  PUSH 0x23b1
+  1584:6b49  PUSH CS
+  1584:6b4a  CALL 0x1000:b7a8 ; -> SetUpMen
+  1584:6b4d  ADD SP,0x12
+  1584:6b50  JMP 0x1000:c397 ; -> LAB_1584_6b57
+  1584:6b52  MOV byte ptr [0x37c8],0x0 ; -> DAT_2729_37c8
+  1584:6b57  LES BX,[0x3792] ; -> DAT_2729_3792
+  1584:6b5b  CMP byte ptr ES:[BX],0x0
+  1584:6b5f  JZ 0x1000:c3e2 ; -> LAB_1584_6ba2
+  1584:6b61  CMP byte ptr [0x37c5],0x0 ; -> DAT_2729_37c5
+  1584:6b66  JZ 0x1000:c3ae ; -> LAB_1584_6b6e
+  1584:6b68  MOV word ptr [0x3776],0x0 ; -> CatS2
+  1584:6b6e  CMP byte ptr [0x37c7],0x0 ; -> DAT_2729_37c7
+  1584:6b73  JZ 0x1000:c3bb ; -> LAB_1584_6b7b
+  1584:6b75  MOV word ptr [0x377e],0x0 ; -> CarS2
+  1584:6b7b  PUSH 0x1
+  1584:6b7d  PUSH 0x1
+  1584:6b7f  MOV AX,[0x37a6] ; -> DAT_2729_37a6
+  1584:6b82  ADD AX,0xfff7
+  1584:6b85  PUSH AX
+  1584:6b86  PUSH 0x137
+  1584:6b89  PUSH 0x12f
+  1584:6b8c  PUSH word ptr [0x379a] ; -> DAT_2729_379a
+  1584:6b90  MOV AX,[0x379e] ; -> DAT_2729_379e
+  1584:6b93  INC AX
+  1584:6b94  PUSH AX
+  1584:6b95  PUSH DS
+  1584:6b96  PUSH 0x2540
+  1584:6b99  PUSH CS
+  1584:6b9a  CALL 0x1000:b7a8 ; -> SetUpMen
+  1584:6b9d  ADD SP,0x12
+  1584:6ba0  JMP 0x1000:c3e7 ; -> LAB_1584_6ba7
+  1584:6ba2  MOV byte ptr [0x37c9],0x0 ; -> DAT_2729_37c9
+  1584:6ba7  PUSH CS
+  1584:6ba8  CALL 0x1000:b901 ; -> SetUpIngr
+  1584:6bab  PUSH 0x0
+  1584:6bad  PUSH word ptr [0x37ae] ; -> DAT_2729_37ae
+  1584:6bb1  PUSH CS
+  1584:6bb2  CALL 0x1000:b964 ; -> SetUpTrees
+  1584:6bb5  ADD SP,0x4
+  1584:6bb8  MOV AL,[0x37be] ; -> DAT_2729_37be
+  1584:6bbb  PUSH AX
+  1584:6bbc  PUSH CS
+  1584:6bbd  CALL 0x1000:ba83 ; -> SetUpMonsters
+  1584:6bc0  ADD SP,0x2
+  1584:6bc3  MOV AL,[0x37c3] ; -> DAT_2729_37c3
+  1584:6bc6  PUSH AX
+  1584:6bc7  MOV AL,[0x37c0] ; -> DAT_2729_37c0
+  1584:6bca  PUSH AX
+  1584:6bcb  PUSH CS
+  1584:6bcc  CALL 0x1000:bb81 ; -> SetUpWipfs
+  1584:6bcf  ADD SP,0x4
+  1584:6bd2  PUSH CS
+  1584:6bd3  CALL 0x1000:bd81 ; -> SetUpWeather
+  1584:6bd6  PUSH DS
+  1584:6bd7  PUSH 0x37cc
+  1584:6bda  PUSH 0x100
+  1584:6bdd  PUSH 0x0
+  1584:6bdf  CALLF 0x1000:daca ; -> SetDAC
+  1584:6be4  ADD SP,0x8
+  1584:6be7  PUSH 0x4
+  1584:6be9  CALLF 0x1000:d7f1 ; -> RTCTime
+  1584:6bee  ADD SP,0x2
+  1584:6bf1  MOV AH,0x0
+  1584:6bf3  MOV DX,0xe10
+  1584:6bf6  IMUL DX
+  1584:6bf8  PUSH AX
+  1584:6bf9  PUSH 0x2
+  1584:6bfb  CALLF 0x1000:d7f1 ; -> RTCTime
+  1584:6c00  ADD SP,0x2
+  1584:6c03  MOV AH,0x0
+  1584:6c05  MOV DX,0x3c
+  1584:6c08  IMUL DX
+  1584:6c0a  POP DX
+  1584:6c0b  ADD DX,AX
+  1584:6c0d  PUSH DX
+  1584:6c0e  PUSH 0x0
+  1584:6c10  CALLF 0x1000:d7f1 ; -> RTCTime
+  1584:6c15  ADD SP,0x2
+  1584:6c18  MOV AH,0x0
+  1584:6c1a  POP DX
+  1584:6c1b  ADD DX,AX
+  1584:6c1d  MOV word ptr [BP + -0x2],DX
+  1584:6c20  MOV word ptr [BP + -0x4],0x0
+  1584:6c25  MOV AX,0x2729
+  1584:6c28  MOV ES,AX
+  1584:6c2a  MOV AL,ES:[0x4b96] ; -> DAT_2729_4b96
+  1584:6c2e  PUSH AX
+  1584:6c2f  PUSH word ptr [BP + -0x6]
+  1584:6c32  PUSH CS
+  1584:6c33  CALL 0x1000:6561 ; -> TimeSpeed
+  1584:6c36  ADD SP,0x4
+  1584:6c39  MOV AL,0x0
+  1584:6c3b  MOV [0x37cb],AL ; -> Tick3
+  1584:6c3e  MOV [0x37ca],AL ; -> Tick2
+  1584:6c41  PUSH 0x2729
+  1584:6c44  PUSH 0x4d8c
+  1584:6c47  CALLF 0x1000:d4b0 ; -> Toggle
+  1584:6c4c  ADD SP,0x4
+  1584:6c4f  PUSH CS
+  1584:6c50  CALL 0x1000:7619 ; -> DrawScr
+  1584:6c53  MOV AX,0x2729
+  1584:6c56  MOV ES,AX
+  1584:6c58  MOV AL,ES:[0x4d8c] ; -> CPGE
+  1584:6c5c  PUSH AX
+  1584:6c5d  CALLF 0x1000:0317 ; -> PPage
+  1584:6c62  ADD SP,0x2
+  1584:6c65  PUSH CS
+  1584:6c66  CALL 0x1000:7049 ; -> ExecPXS
+  1584:6c69  PUSH CS
+  1584:6c6a  CALL 0x1000:8b0f ; -> MoveMen
+  1584:6c6d  OR AL,AL
+  1584:6c6f  JZ 0x1000:c4ba ; -> LAB_1584_6c7a
+  1584:6c71  PUSH 0x3
+  1584:6c73  PUSH CS
+  1584:6c74  CALL 0x1000:6126 ; -> TitleBars
+  1584:6c77  ADD SP,0x2
+  1584:6c7a  PUSH CS
+  1584:6c7b  CALL 0x1000:8fc4 ; -> MoveRocks
+  1584:6c7e  PUSH CS
+  1584:6c7f  CALL 0x1000:9bcd ; -> MoveTrees
+  1584:6c82  CMP word ptr [0x37ac],0x0 ; -> DAT_2729_37ac
+  1584:6c87  JZ 0x1000:c4cd ; -> LAB_1584_6c8d
+  1584:6c89  PUSH CS
+  1584:6c8a  CALL 0x1000:9d0f ; -> MoveComet
+  1584:6c8d  PUSH CS
+  1584:6c8e  CALL 0x1000:ad10 ; -> MoveMonsters
+  1584:6c91  PUSH CS
+  1584:6c92  CALL 0x1000:af1a ; -> MoveWipfs
+  1584:6c95  PUSH DS
+  1584:6c96  PUSH 0x23b1
+  1584:6c99  PUSH CS
+  1584:6c9a  CALL 0x1000:a7de ; -> CheckRocks
+  1584:6c9d  ADD SP,0x4
+  1584:6ca0  PUSH DS
+  1584:6ca1  PUSH 0x2540
+  1584:6ca4  PUSH CS
+  1584:6ca5  CALL 0x1000:a7de ; -> CheckRocks
+  1584:6ca8  ADD SP,0x4
+  1584:6cab  CMP byte ptr [0x37c4],0x0 ; -> DAT_2729_37c4
+  1584:6cb0  JZ 0x1000:c512 ; -> LAB_1584_6cd2
+  1584:6cb2  CMP word ptr [0x3774],0x0 ; -> CatS1
+  1584:6cb7  JZ 0x1000:c512 ; -> LAB_1584_6cd2
+  1584:6cb9  PUSH word ptr [0x37a4] ; -> DAT_2729_37a4
+  1584:6cbd  PUSH word ptr [0x3778] ; -> CatL1
+  1584:6cc1  PUSH DS
+  1584:6cc2  PUSH 0x3774
+  1584:6cc5  MOV AL,[0x37c4] ; -> DAT_2729_37c4
+  1584:6cc8  PUSH AX
+  1584:6cc9  PUSH 0x0
+  1584:6ccb  PUSH CS
+  1584:6ccc  CALL 0x1000:b28f ; -> MoveCat
+  1584:6ccf  ADD SP,0xc
+  1584:6cd2  CMP byte ptr [0x37c5],0x0 ; -> DAT_2729_37c5
+  1584:6cd7  JZ 0x1000:c539 ; -> LAB_1584_6cf9
+  1584:6cd9  CMP word ptr [0x3776],0x0 ; -> CatS2
+  1584:6cde  JZ 0x1000:c539 ; -> LAB_1584_6cf9
+  1584:6ce0  PUSH word ptr [0x37a6] ; -> DAT_2729_37a6
+  1584:6ce4  PUSH word ptr [0x377a] ; -> CatL2
+  1584:6ce8  PUSH DS
+  1584:6ce9  PUSH 0x3776
+  1584:6cec  MOV AL,[0x37c5] ; -> DAT_2729_37c5
+  1584:6cef  PUSH AX
+  1584:6cf0  PUSH 0x1
+  1584:6cf2  PUSH CS
+  1584:6cf3  CALL 0x1000:b28f ; -> MoveCat
+  1584:6cf6  ADD SP,0xc
+  1584:6cf9  CMP byte ptr [0x37c6],0x0 ; -> DAT_2729_37c6
+  1584:6cfe  JZ 0x1000:c559 ; -> LAB_1584_6d19
+  1584:6d00  PUSH 0x0
+  1584:6d02  PUSH word ptr [0x37a4] ; -> DAT_2729_37a4
+  1584:6d06  PUSH DS
+  1584:6d07  PUSH 0x23b1
+  1584:6d0a  PUSH DS
+  1584:6d0b  PUSH 0x3780
+  1584:6d0e  PUSH DS
+  1584:6d0f  PUSH 0x377c
+  1584:6d12  PUSH CS
+  1584:6d13  CALL 0x1000:b583 ; -> CheckCar
+  1584:6d16  ADD SP,0x10
+  1584:6d19  CMP byte ptr [0x37c7],0x0 ; -> DAT_2729_37c7
+  1584:6d1e  JZ 0x1000:c579 ; -> LAB_1584_6d39
+  1584:6d20  PUSH 0x1
+  1584:6d22  PUSH word ptr [0x37a6] ; -> DAT_2729_37a6
+  1584:6d26  PUSH DS
+  1584:6d27  PUSH 0x2540
+  1584:6d2a  PUSH DS
+  1584:6d2b  PUSH 0x3782
+  1584:6d2e  PUSH DS
+  1584:6d2f  PUSH 0x377e
+  1584:6d32  PUSH CS
+  1584:6d33  CALL 0x1000:b583 ; -> CheckCar
+  1584:6d36  ADD SP,0x10
+  1584:6d39  CMP word ptr [0x37aa],0x0 ; -> DAT_2729_37aa
+  1584:6d3e  JZ 0x1000:c584 ; -> LAB_1584_6d44
+  1584:6d40  PUSH CS
+  1584:6d41  CALL 0x1000:9677 ; -> MoveLight
+  1584:6d44  CMP word ptr [0x3543],-0x1 ; -> Expln
+  1584:6d49  JLE 0x1000:c58f ; -> LAB_1584_6d4f
+  1584:6d4b  DEC word ptr [0x3543] ; -> Expln
+  1584:6d4f  INC byte ptr [0x3773] ; -> FPhase
+  1584:6d53  CMP byte ptr [0x3773],0x7 ; -> FPhase
+  1584:6d58  JBE 0x1000:c59f ; -> LAB_1584_6d5f
+  1584:6d5a  MOV byte ptr [0x3773],0x0 ; -> FPhase
+  1584:6d5f  MOV AL,[0x3dce] ; -> LowFPS
+  1584:6d62  MOV AH,0x0
+  1584:6d64  OR AX,AX
+  1584:6d66  JZ 0x1000:c5b8 ; -> LAB_1584_6d78
+  1584:6d68  CMP byte ptr [0x3dce],0x0 ; -> LowFPS
+  1584:6d6d  JZ 0x1000:c5c3 ; -> LAB_1584_6d83
+  1584:6d6f  MOV AL,[0x37ca] ; -> Tick2
+  1584:6d72  MOV AH,0x0
+  1584:6d74  OR AX,AX
+  1584:6d76  JNZ 0x1000:c5c3 ; -> LAB_1584_6d83
+  1584:6d78  CMP byte ptr [0x3788],0x1 ; -> BSA
+  1584:6d7d  JNZ 0x1000:c5c3 ; -> LAB_1584_6d83
+  1584:6d7f  PUSH CS
+  1584:6d80  CALL 0x1000:a5a6 ; -> CheckFight
+  1584:6d83  CMP byte ptr [0x37ca],0x0 ; -> Tick2
+  1584:6d88  JNZ 0x1000:c5cd ; -> LAB_1584_6d8d
+  1584:6d8a  JMP 0x1000:c6ab ; -> LAB_1584_6e6b
+  1584:6d8d  PUSH CS
+  1584:6d8e  CALL 0x1000:b206 ; -> MoveWeather
+  1584:6d91  CMP word ptr [0x37ae],0x0 ; -> DAT_2729_37ae
+  1584:6d96  JZ 0x1000:c5ff ; -> LAB_1584_6dbf
+  1584:6d98  PUSH 0x15
+  1584:6d9a  PUSH DS
+  1584:6d9b  PUSH 0x23b1
+  1584:6d9e  PUSH CS
+  1584:6d9f  CALL 0x1000:b6b1 ; -> CheckTrees
+  1584:6da2  ADD SP,0x6
+  1584:6da5  PUSH 0x15
+  1584:6da7  PUSH DS
+  1584:6da8  PUSH 0x2540
+  1584:6dab  PUSH CS
+  1584:6dac  CALL 0x1000:b6b1 ; -> CheckTrees
+  1584:6daf  ADD SP,0x6
+  1584:6db2  PUSH 0xf
+  1584:6db4  PUSH DS
+  1584:6db5  PUSH 0x3652
+  1584:6db8  PUSH CS
+  1584:6db9  CALL 0x1000:b6b1 ; -> CheckTrees
+  1584:6dbc  ADD SP,0x6
+  1584:6dbf  CMP byte ptr [0x37c4],0x0 ; -> DAT_2729_37c4
+  1584:6dc4  JZ 0x1000:c655 ; -> LAB_1584_6e15
+  1584:6dc6  CMP word ptr [0x3774],0x0 ; -> CatS1
+  1584:6dcb  JNZ 0x1000:c655 ; -> LAB_1584_6e15
+  1584:6dcd  PUSH word ptr [0x37a4] ; -> DAT_2729_37a4
+  1584:6dd1  PUSH DS
+  1584:6dd2  PUSH 0x3778
+  1584:6dd5  PUSH DS
+  1584:6dd6  PUSH 0x3774
+  1584:6dd9  PUSH DS
+  1584:6dda  PUSH 0x23b1
+  1584:6ddd  MOV AL,[0x37c4] ; -> DAT_2729_37c4
+  1584:6de0  PUSH AX
+  1584:6de1  PUSH 0x0
+  1584:6de3  PUSH CS
+  1584:6de4  CALL 0x1000:b340 ; -> CheckCat
+  1584:6de7  ADD SP,0x12
+  1584:6dea  CMP word ptr [0x3774],0x0 ; -> CatS1
+  1584:6def  JNZ 0x1000:c655 ; -> LAB_1584_6e15
+  1584:6df1  CMP byte ptr [0x3788],0x1 ; -> BSA
+  1584:6df6  JBE 0x1000:c655 ; -> LAB_1584_6e15
+  1584:6df8  PUSH word ptr [0x37a4] ; -> DAT_2729_37a4
+  1584:6dfc  PUSH DS
+  1584:6dfd  PUSH 0x3778
+  1584:6e00  PUSH DS
+  1584:6e01  PUSH 0x3774
+  1584:6e04  PUSH DS
+  1584:6e05  PUSH 0x2540
+  1584:6e08  MOV AL,[0x37c4] ; -> DAT_2729_37c4
+  1584:6e0b  PUSH AX
+  1584:6e0c  PUSH 0x0
+  1584:6e0e  PUSH CS
+  1584:6e0f  CALL 0x1000:b340 ; -> CheckCat
+  1584:6e12  ADD SP,0x12
+  1584:6e15  CMP byte ptr [0x37c5],0x0 ; -> DAT_2729_37c5
+  1584:6e1a  JZ 0x1000:c6ab ; -> LAB_1584_6e6b
+  1584:6e1c  CMP word ptr [0x3776],0x0 ; -> CatS2
+  1584:6e21  JNZ 0x1000:c6ab ; -> LAB_1584_6e6b
+  1584:6e23  PUSH word ptr [0x37a6] ; -> DAT_2729_37a6
+  1584:6e27  PUSH DS
+  1584:6e28  PUSH 0x377a
+  1584:6e2b  PUSH DS
+  1584:6e2c  PUSH 0x3776
+  1584:6e2f  PUSH DS
+  1584:6e30  PUSH 0x2540
+  1584:6e33  MOV AL,[0x37c5] ; -> DAT_2729_37c5
+  1584:6e36  PUSH AX
+  1584:6e37  PUSH 0x1
+  1584:6e39  PUSH CS
+  1584:6e3a  CALL 0x1000:b340 ; -> CheckCat
+  1584:6e3d  ADD SP,0x12
+  1584:6e40  CMP word ptr [0x3776],0x0 ; -> CatS2
+  1584:6e45  JNZ 0x1000:c6ab ; -> LAB_1584_6e6b
+  1584:6e47  CMP byte ptr [0x3788],0x1 ; -> BSA
+  1584:6e4c  JBE 0x1000:c6ab ; -> LAB_1584_6e6b
+  1584:6e4e  PUSH word ptr [0x37a6] ; -> DAT_2729_37a6
+  1584:6e52  PUSH DS
+  1584:6e53  PUSH 0x377a
+  1584:6e56  PUSH DS
+  1584:6e57  PUSH 0x3776
+  1584:6e5a  PUSH DS
+  1584:6e5b  PUSH 0x23b1
+  1584:6e5e  MOV AL,[0x37c5] ; -> DAT_2729_37c5
+  1584:6e61  PUSH AX
+  1584:6e62  PUSH 0x1
+  1584:6e64  PUSH CS
+  1584:6e65  CALL 0x1000:b340 ; -> CheckCat
+  1584:6e68  ADD SP,0x12
+  1584:6e6b  LES BX,[0x378e] ; -> DAT_2729_378e
+  1584:6e6f  CMP byte ptr ES:[BX],0x0
+  1584:6e73  JZ 0x1000:c6c0 ; -> LAB_1584_6e80
+  1584:6e75  CMP word ptr [0x23b7],0xb ; -> DAT_2729_23b7
+  1584:6e7a  JNZ 0x1000:c6c0 ; -> LAB_1584_6e80
+  1584:6e7c  MOV byte ptr [BP + -0x9],0x1
+  1584:6e80  LES BX,[0x3792] ; -> DAT_2729_3792
+  1584:6e84  CMP byte ptr ES:[BX],0x0
+  1584:6e88  JZ 0x1000:c6d5 ; -> LAB_1584_6e95
+  1584:6e8a  CMP word ptr [0x2546],0xb ; -> DAT_2729_2546
+  1584:6e8f  JNZ 0x1000:c6d5 ; -> LAB_1584_6e95
+  1584:6e91  MOV byte ptr [BP + -0x9],0x1
+  1584:6e95  PUSH DS
+  1584:6e96  PUSH 0x37ca
+  1584:6e99  CALLF 0x1000:d4b0 ; -> Toggle
+  1584:6e9e  ADD SP,0x4
+  1584:6ea1  INC byte ptr [0x37cb] ; -> Tick3
+  1584:6ea5  CMP byte ptr [0x37cb],0x3 ; -> Tick3
+  1584:6eaa  JNZ 0x1000:c6f1 ; -> LAB_1584_6eb1
+  1584:6eac  MOV byte ptr [0x37cb],0x0 ; -> Tick3
+  1584:6eb1  PUSH 0x4
+  1584:6eb3  CALLF 0x1000:d7f1 ; -> RTCTime
+  1584:6eb8  ADD SP,0x2
+  1584:6ebb  MOV AH,0x0
+  1584:6ebd  MOV DX,0xe10
+  1584:6ec0  IMUL DX
+  1584:6ec2  PUSH AX
+  1584:6ec3  PUSH 0x2
+  1584:6ec5  CALLF 0x1000:d7f1 ; -> RTCTime
+  1584:6eca  ADD SP,0x2
+  1584:6ecd  MOV AH,0x0
+  1584:6ecf  MOV DX,0x3c
+  1584:6ed2  IMUL DX
+  1584:6ed4  POP DX
+  1584:6ed5  ADD DX,AX
+  1584:6ed7  PUSH DX
+  1584:6ed8  PUSH 0x0
+  1584:6eda  CALLF 0x1000:d7f1 ; -> RTCTime
+  1584:6edf  ADD SP,0x2
+  1584:6ee2  MOV AH,0x0
+  1584:6ee4  POP DX
+  1584:6ee5  ADD DX,AX
+  1584:6ee7  SUB DX,word ptr [BP + -0x2]
+  1584:6eea  MOV word ptr [BP + -0x6],DX
+  1584:6eed  MOV AX,word ptr [BP + -0x6]
+  1584:6ef0  CMP AX,word ptr [BP + -0x4]
+  1584:6ef3  JZ 0x1000:c7a0 ; -> LAB_1584_6f60
+  1584:6ef5  MOV AX,0x2729
+  1584:6ef8  MOV ES,AX
+  1584:6efa  MOV AL,ES:[0x4b96] ; -> DAT_2729_4b96
+  1584:6efe  PUSH AX
+  1584:6eff  PUSH word ptr [BP + -0x6]
+  1584:6f02  PUSH CS
+  1584:6f03  CALL 0x1000:6561 ; -> TimeSpeed
+  1584:6f06  ADD SP,0x4
+  1584:6f09  MOV AX,word ptr [BP + -0x6]
+  1584:6f0c  MOV word ptr [BP + -0x4],AX
+  1584:6f0f  MOV AX,word ptr [BP + -0x4]
+  1584:6f12  MOV BX,0x5
+  1584:6f15  XOR DX,DX
+  1584:6f17  DIV BX
+  1584:6f19  OR DX,DX
+  1584:6f1b  JNZ 0x1000:c7a0 ; -> LAB_1584_6f60
+  1584:6f1d  MOV AL,[0x3788] ; -> BSA
+  1584:6f20  MOV AH,0x0
+  1584:6f22  CMP AX,0x2
+  1584:6f25  JZ 0x1000:c775 ; -> LAB_1584_6f35
+  1584:6f27  CMP AX,0x3
+  1584:6f2a  JZ 0x1000:c784 ; -> LAB_1584_6f44
+  1584:6f2c  CMP AX,0x4
+  1584:6f2f  JZ 0x1000:c793 ; -> LAB_1584_6f53
+  1584:6f31  JMP 0x1000:c7a0 ; -> LAB_1584_6f60
+  1584:6f35  CMP word ptr [0x37b2],0x0 ; -> DAT_2729_37b2
+  1584:6f3a  JNZ 0x1000:c7a0 ; -> LAB_1584_6f60
+  1584:6f3c  MOV byte ptr [BP + -0x9],0x1
+  1584:6f40  JMP 0x1000:c7a0 ; -> LAB_1584_6f60
+  1584:6f44  CMP word ptr [0x37be],0x0 ; -> DAT_2729_37be
+  1584:6f49  JNZ 0x1000:c7a0 ; -> LAB_1584_6f60
+  1584:6f4b  MOV byte ptr [BP + -0x9],0x1
+  1584:6f4f  JMP 0x1000:c7a0 ; -> LAB_1584_6f60
+  1584:6f53  CMP word ptr [0x37c0],0x0 ; -> DAT_2729_37c0
+  1584:6f58  JNZ 0x1000:c7a0 ; -> LAB_1584_6f60
+  1584:6f5a  MOV byte ptr [BP + -0x9],0x1
+  1584:6f5e  JMP 0x1000:c7a0 ; -> LAB_1584_6f60
+  1584:6f60  MOV AX,0x2729
+  1584:6f63  MOV ES,AX
+  1584:6f65  CMP word ptr ES:[0x4b96],0xa ; -> DAT_2729_4b96
+  1584:6f6b  JZ 0x1000:c7c4 ; -> LAB_1584_6f84
+  1584:6f6d  MOV AX,0x2729
+  1584:6f70  PUSH AX
+  1584:6f71  MOV AX,0xc8
+  1584:6f74  CWD
+  1584:6f75  POP ES
+  1584:6f76  IDIV word ptr ES:[0x4b96] ; -> DAT_2729_4b96
+  1584:6f7b  PUSH AX
+  1584:6f7c  CALLF 0x1000:24a3 ; -> delay
+  1584:6f81  ADD SP,0x2
+  1584:6f84  CMP byte ptr [0x3dd2],0x0 ; -> SNDLoaded
+  1584:6f89  JZ 0x1000:c83a ; -> LAB_1584_6ffa
+  1584:6f8b  PUSH 0x0
+  1584:6f8d  PUSH 0xe
+  1584:6f8f  PUSH 0x0
+  1584:6f91  PUSH 0x0
+  1584:6f93  MOV AX,[0x3dd0] ; -> STP
+  1584:6f96  CWD
+  1584:6f97  PUSH DX
+  1584:6f98  PUSH AX
+  1584:6f99  CALLF 0x1000:d326 ; -> Inside
+  1584:6f9e  ADD SP,0xc
+  1584:6fa1  OR AL,AL
+  1584:6fa3  JZ 0x1000:c83a ; -> LAB_1584_6ffa
+  1584:6fa5  MOV AX,0x2729
+  1584:6fa8  MOV ES,AX
+  1584:6faa  CMP byte ptr ES:[0x4da5],0x1 ; -> DAT_2729_4da5
+  1584:6fb0  JNZ 0x1000:c818 ; -> LAB_1584_6fd8
+  1584:6fb2  CALLF 0x1000:507e ; -> CTVSoundCheck
+  1584:6fb7  MOV AH,0x0
+  1584:6fb9  OR AX,AX
+  1584:6fbb  JNZ 0x1000:c83a ; -> LAB_1584_6ffa
+  1584:6fbd  MOV BX,word ptr [0x3dd0] ; -> STP
+  1584:6fc1  SHL BX,0x2
+  1584:6fc4  PUSH word ptr [BX + 0x3dd5] ; -> STP+1
+  1584:6fc8  PUSH word ptr [BX + 0x3dd3] ; -> LowMem
+  1584:6fcc  CALLF 0x1000:5064 ; -> CTVPlaySound
+  1584:6fd1  ADD SP,0x4
+  1584:6fd4  JMP 0x1000:c83a ; -> LAB_1584_6ffa
+  1584:6fd8  CALLF 0x1000:5791 ; -> DSPSoundCheck
+  1584:6fdd  MOV AH,0x0
+  1584:6fdf  OR AX,AX
+  1584:6fe1  JNZ 0x1000:c83a ; -> LAB_1584_6ffa
+  1584:6fe3  MOV BX,word ptr [0x3dd0] ; -> STP
+  1584:6fe7  SHL BX,0x2
+  1584:6fea  PUSH word ptr [BX + 0x3dd5] ; -> STP+1
+  1584:6fee  PUSH word ptr [BX + 0x3dd3] ; -> LowMem
+  1584:6ff2  CALLF 0x1000:56ab ; -> DSPPlaySound
+  1584:6ff7  ADD SP,0x4
+  1584:6ffa  MOV word ptr [0x3dd0],0xffff ; -> STP
+  1584:7000  CMP byte ptr [0x3dd2],0x0 ; -> SNDLoaded
+  1584:7005  JZ 0x1000:c859 ; -> LAB_1584_7019
+  1584:7007  MOV AX,0x2729
+  1584:700a  MOV ES,AX
+  1584:700c  CMP byte ptr ES:[0x4da5],0x2 ; -> DAT_2729_4da5
+  1584:7012  JNZ 0x1000:c859 ; -> LAB_1584_7019
+  1584:7014  CALLF 0x1000:5791 ; -> DSPSoundCheck
+  1584:7019  MOV AL,0x0
+  1584:701b  MOV byte ptr [BP + -0x8],AL
+  1584:701e  MOV byte ptr [BP + -0x7],AL
+  1584:7021  CALLF 0x1000:2d11 ; -> kbhit
+  1584:7026  OR AX,AX
+  1584:7028  JZ 0x1000:c882 ; -> LAB_1584_7042
+  1584:702a  CALLF 0x1000:2a9b ; -> getch
+  1584:702f  MOV byte ptr [BP + -0x7],AL
+  1584:7032  MOV AL,byte ptr [BP + -0x7]
+  1584:7035  CBW
+  1584:7036  OR AX,AX
+  1584:7038  JNZ 0x1000:c882 ; -> LAB_1584_7042
+  1584:703a  CALLF 0x1000:2a9b ; -> getch
+  1584:703f  MOV byte ptr [BP + -0x8],AL
+  1584:7042  CMP byte ptr [BP + -0x7],0x1b
+  1584:7046  JNZ 0x1000:c8a9 ; -> LAB_1584_7069
+  1584:7048  PUSH CS
+  1584:7049  CALL 0x1000:c2a9 ; -> WaitSoundOff
+  1584:704c  MOV AX,0x2729
+  1584:704f  MOV ES,AX
+  1584:7051  MOV AL,ES:[0x4d8c] ; -> CPGE
+  1584:7055  PUSH AX
+  1584:7056  PUSH CS
+  1584:7057  CALL 0x1000:bfcc ; -> SeqOptions
+  1584:705a  ADD SP,0x2
+  1584:705d  MOV byte ptr [BP + -0x9],AL
+  1584:7060  PUSH 0x3
+  1584:7062  PUSH CS
+  1584:7063  CALL 0x1000:6126 ; -> TitleBars
+  1584:7066  ADD SP,0x2
+  1584:7069  CMP byte ptr [BP + -0x8],0x3b
+  1584:706d  JNZ 0x1000:c8db ; -> LAB_1584_709b
+  1584:706f  MOV AX,0x2729
+  1584:7072  MOV ES,AX
+  1584:7074  MOV word ptr ES:[0x8124],DS ; -> HelpIndex+2
+  1584:7079  MOV word ptr ES:[0x8122],0x43db ; -> HelpIndex
+  1584:7080  MOV AX,0x2729
+  1584:7083  MOV ES,AX
+  1584:7085  MOV AL,ES:[0x4d8c] ; -> CPGE
+  1584:7089  PUSH AX
+  1584:708a  CALLF 0x1000:0308 ; -> LPage
+  1584:708f  ADD SP,0x2
+  1584:7092  PUSH CS
+  1584:7093  CALL 0x1000:c2a9 ; -> WaitSoundOff
+  1584:7096  CALLF 0x2000:2d37 ; -> Help
+  1584:709b  MOV AL,byte ptr [BP + -0x8]
+  1584:709e  PUSH AX
+  1584:709f  MOV AL,byte ptr [BP + -0x7]
+  1584:70a2  PUSH AX
+  1584:70a3  PUSH CS
+  1584:70a4  CALL 0x1000:bda9 ; -> GameControl
+  1584:70a7  ADD SP,0x4
+  1584:70aa  MOV byte ptr [BP + -0xa],AL
+  1584:70ad  CMP byte ptr [BP + -0xa],0x1
+  1584:70b1  JNZ 0x1000:c907 ; -> LAB_1584_70c7
+  1584:70b3  MOV AX,0x2729
+  1584:70b6  MOV ES,AX
+  1584:70b8  MOV AL,ES:[0x4b96] ; -> DAT_2729_4b96
+  1584:70bc  PUSH AX
+  1584:70bd  PUSH word ptr [BP + -0x6]
+  1584:70c0  PUSH CS
+  1584:70c1  CALL 0x1000:6561 ; -> TimeSpeed
+  1584:70c4  ADD SP,0x4
+  1584:70c7  CMP byte ptr [BP + -0xa],0x2
+  1584:70cb  JNZ 0x1000:c916 ; -> LAB_1584_70d6
+  1584:70cd  PUSH 0x3
+  1584:70cf  PUSH CS
+  1584:70d0  CALL 0x1000:6126 ; -> TitleBars
+  1584:70d3  ADD SP,0x2
+  1584:70d6  MOV AL,byte ptr [BP + -0x9]
+  1584:70d9  MOV AH,0x0
+  1584:70db  OR AX,AX
+  1584:70dd  JNZ 0x1000:c922 ; -> LAB_1584_70e2
+  1584:70df  JMP 0x1000:c481 ; -> LAB_1584_6c41
+  1584:70e2  PUSH CS
+  1584:70e3  CALL 0x1000:c2a9 ; -> WaitSoundOff
+  1584:70e6  JMP 0x1000:c92d ; -> LAB_1584_70ed
+  1584:70e8  CALLF 0x1000:2a9b ; -> getch
+  1584:70ed  CALLF 0x1000:2d11 ; -> kbhit
+  1584:70f2  OR AX,AX
+  1584:70f4  JNZ 0x1000:c928 ; -> LAB_1584_70e8
+  1584:70f6  PUSH DS
+  1584:70f7  PUSH 0x37cc
+  1584:70fa  PUSH 0x100
+  1584:70fd  PUSH 0x0
+  1584:70ff  CALLF 0x1000:daca ; -> SetDAC
+  1584:7104  ADD SP,0x8
+  1584:7107  MOV AX,0x2729
+  1584:710a  MOV ES,AX
+  1584:710c  MOV AL,ES:[0x4d8c] ; -> CPGE
+  1584:7110  PUSH AX
+  1584:7111  CALLF 0x1000:0308 ; -> LPage
+  1584:7116  ADD SP,0x2
+  1584:7119  MOV AX,0x2729
+  1584:711c  MOV ES,AX
+  1584:711e  MOV AL,ES:[0x4d8c] ; -> CPGE
+  1584:7122  PUSH AX
+  1584:7123  CALLF 0x1000:0317 ; -> PPage
+  1584:7128  ADD SP,0x2
+  1584:712b  PUSH CS
+  1584:712c  CALL 0x1000:664a ; -> DeInitPXS
+  1584:712f  MOV AX,word ptr [BP + -0x4]
+  1584:7132  MOV [0x378c],AX ; -> DAT_2729_378c
+  1584:7135  LEAVE
+  1584:7136  RETF
+;; ==== 1584:7137 InitBS  ; InitBS()
+  1584:7137  PUSH BP
+  1584:7138  MOV BP,SP
+  1584:713a  PUSH DS
+  1584:713b  PUSH 0x43f0
+  1584:713e  CALLF 0x2000:3244 ; -> IMsgOut
+  1584:7143  ADD SP,0x4
+  1584:7146  PUSH DS
+  1584:7147  PUSH 0x4413
+  1584:714a  PUSH 0x0
+  1584:714c  PUSH 0x0
+  1584:714e  PUSH 0x0
+  1584:7150  PUSH 0x0
+  1584:7152  PUSH 0x0
+  1584:7154  PUSH 0x0
+  1584:7156  PUSH 0x0
+  1584:7158  PUSH 0x0
+  1584:715a  PUSH 0x2
+  1584:715c  PUSH DS
+  1584:715d  PUSH 0x4406
+  1584:7160  CALLF 0x1000:51ce ; -> LoadAGC2PageOld
+  1584:7165  ADD SP,0x1a
+  1584:7168  OR AL,AL
+  1584:716a  JNZ 0x1000:c9c4 ; -> LAB_1584_7184
+  1584:716c  PUSH 0x2
+  1584:716e  PUSH DS
+  1584:716f  PUSH 0x37cc
+  1584:7172  PUSH DS
+  1584:7173  PUSH 0x4423
+  1584:7176  CALLF 0x1000:dc02 ; -> LoadCPal
+  1584:717b  ADD SP,0xa
+  1584:717e  MOV AH,0x0
+  1584:7180  OR AX,AX
+  1584:7182  JNZ 0x1000:c9c8 ; -> LAB_1584_7188
+  1584:7184  MOV AL,0x0
+  1584:7186  JMP 0x1000:c9d2 ; -> LAB_1584_7192
+  1584:7188  PUSH CS
+  1584:7189  CALL 0x1000:5a14 ; -> BatSeqSpriteGen
+  1584:718c  PUSH CS
+  1584:718d  CALL 0x1000:5849 ; -> Randomize3
+  1584:7190  MOV AL,0x1
+  1584:7192  POP BP
+  1584:7193  RETF
+;; ==== 1584:7194 DeInitBS  ; DeInitBS()
+  1584:7194  PUSH BP
+  1584:7195  MOV BP,SP
+  1584:7197  CMP byte ptr [0x3dd2],0x0 ; -> SNDLoaded
+  1584:719c  JZ 0x1000:c9e2 ; -> LAB_1584_71a2
+  1584:719e  PUSH CS
+  1584:719f  CALL 0x1000:59c8 ; -> BatSeqSoundDeGen
+  1584:71a2  PUSH CS
+  1584:71a3  CALL 0x1000:5d1a ; -> BatSeqSpriteDeGen
+  1584:71a6  POP BP
+  1584:71a7  RETF
+;; ==== 1584:71a8 BattleSequence  ; BattleSequence(BSSTATUS&)
+  1584:71a8  PUSH BP
+  1584:71a9  MOV BP,SP
+  1584:71ab  SUB SP,0x4
+  1584:71ae  MOV byte ptr [0x3dcf],0x0 ; -> LowMem
+  1584:71b3  PUSH 0x6a
+  1584:71b5  PUSH 0xe1
+  1584:71b8  PUSH 0x5c
+  1584:71ba  PUSH 0x5f
+  1584:71bc  CALLF 0x1000:eed1 ; -> DrawWindow
+  1584:71c1  ADD SP,0x8
+  1584:71c4  PUSH 0x1
+  1584:71c6  PUSH -0x1
+  1584:71c8  MOV AX,0x2729
+  1584:71cb  MOV ES,AX
+  1584:71cd  MOV AL,ES:[0x641d] ; -> WT1
+  1584:71d1  PUSH AX
+  1584:71d2  PUSH 0x61
+  1584:71d4  PUSH 0xa0
+  1584:71d7  PUSH 0x3
+  1584:71d9  NOP
+  1584:71da  PUSH CS
+  1584:71db  CALL 0x1000:cc2d ; -> random
+  1584:71de  ADD SP,0x2
+  1584:71e1  SHL AX,0x2
+  1584:71e4  MOV BX,AX
+  1584:71e6  PUSH word ptr [BX + 0x41fc]
+  1584:71ea  PUSH word ptr [BX + 0x41fa]
+  1584:71ee  CALLF 0x1000:e49d ; -> SOut
+  1584:71f3  ADD SP,0xe
+  1584:71f6  PUSH DS
+  1584:71f7  PUSH 0x3788
+  1584:71fa  PUSH word ptr [BP + 0x8]
+  1584:71fd  PUSH word ptr [BP + 0x6]
+  1584:7200  MOV CX,0x42
+  1584:7203  CALLF 0x1000:1516 ; -> SCOPY@
+  1584:7208  MOV word ptr [BP + -0x2],0x0
+  1584:720d  JMP 0x1000:cac2 ; -> LAB_1584_7282
+  1584:720f  PUSH 0x0
+  1584:7211  PUSH 0x18
+  1584:7213  MOV AX,word ptr [BP + -0x2]
+  1584:7216  MOV DX,0x300
+  1584:7219  IMUL DX
+  1584:721b  ADD AX,0x388c
+  1584:721e  PUSH DS
+  1584:721f  PUSH AX
+  1584:7220  MOV AL,[0x3796] ; -> DAT_2729_3796
+  1584:7223  MOV AH,0x0
+  1584:7225  SHL AX,0x3
+  1584:7228  MOV DX,AX
+  1584:722a  SHL DX,0x1
+  1584:722c  ADD DX,AX
+  1584:722e  MOV AX,word ptr [BP + -0x2]
+  1584:7231  MOV BX,0x300
+  1584:7234  PUSH DX
+  1584:7235  IMUL BX
+  1584:7237  POP DX
+  1584:7238  ADD AX,DX
+  1584:723a  ADD AX,0x382c
+  1584:723d  PUSH DS
+  1584:723e  PUSH AX
+  1584:723f  CALLF 0x1000:d640 ; -> MemCopy
+  1584:7244  ADD SP,0xc
+  1584:7247  PUSH 0x0
+  1584:7249  PUSH 0x18
+  1584:724b  MOV AX,word ptr [BP + -0x2]
+  1584:724e  MOV DX,0x300
+  1584:7251  IMUL DX
+  1584:7253  ADD AX,0x38a4
+  1584:7256  PUSH DS
+  1584:7257  PUSH AX
+  1584:7258  MOV AL,[0x3797] ; -> DAT_2729_3797
+  1584:725b  MOV AH,0x0
+  1584:725d  SHL AX,0x3
+  1584:7260  MOV DX,AX
+  1584:7262  SHL DX,0x1
+  1584:7264  ADD DX,AX
+  1584:7266  MOV AX,word ptr [BP + -0x2]
+  1584:7269  MOV BX,0x300
+  1584:726c  PUSH DX
+  1584:726d  IMUL BX
+  1584:726f  POP DX
+  1584:7270  ADD AX,DX
+  1584:7272  ADD AX,0x382c
+  1584:7275  PUSH DS
+  1584:7276  PUSH AX
+  1584:7277  CALLF 0x1000:d640 ; -> MemCopy
+  1584:727c  ADD SP,0xc
+  1584:727f  INC word ptr [BP + -0x2]
+  1584:7282  CMP word ptr [BP + -0x2],0x2
+  1584:7286  JL 0x1000:ca4f ; -> LAB_1584_720f
+  1584:7288  PUSH 0x3
+  1584:728a  PUSH CS
+  1584:728b  CALL 0x1000:6472 ; -> CreateBack
+  1584:728e  ADD SP,0x2
+  1584:7291  MOV AH,0x0
+  1584:7293  OR AX,AX
+  1584:7295  JNZ 0x1000:cadc ; -> LAB_1584_729c
+  1584:7297  MOV AL,0x0
+  1584:7299  JMP 0x1000:cc2b ; -> LAB_1584_73eb
+  1584:729c  MOV AX,0x2729
+  1584:729f  MOV ES,AX
+  1584:72a1  MOV AL,ES:[0x4da5] ; -> DAT_2729_4da5
+  1584:72a5  MOV AH,0x0
+  1584:72a7  CMP AX,0x1
+  1584:72aa  JZ 0x1000:caf7 ; -> LAB_1584_72b7
+  1584:72ac  CMP AX,0x2
+  1584:72af  JNZ 0x1000:caf4 ; -> LAB_1584_72b4
+  1584:72b1  JMP 0x1000:cb9b ; -> LAB_1584_735b
+  1584:72b4  JMP 0x1000:cbdd ; -> LAB_1584_739d
+  1584:72b7  MOV AX,0x2729
+  1584:72ba  MOV ES,AX
+  1584:72bc  MOV word ptr ES:[0x8124],DS ; -> HelpIndex+2
+  1584:72c1  MOV word ptr ES:[0x8122],0x4467 ; -> HelpIndex
+  1584:72c8  MOV AX,0x2729
+  1584:72cb  MOV ES,AX
+  1584:72cd  PUSH word ptr ES:[0x4da8] ; -> DAT_2729_4da8
+  1584:72d2  MOV AX,0x2729
+  1584:72d5  MOV ES,AX
+  1584:72d7  PUSH word ptr ES:[0x4da6] ; -> DAT_2729_4da6
+  1584:72dc  PUSH 0x2729
+  1584:72df  PUSH 0x4daa
+  1584:72e2  CALLF 0x1000:4fd4 ; -> InitCTVSound
+  1584:72e7  ADD SP,0x8
+  1584:72ea  MOV byte ptr [BP + -0x3],AL
+  1584:72ed  CMP byte ptr [BP + -0x3],0x0
+  1584:72f1  JZ 0x1000:cb8a ; -> LAB_1584_734a
+  1584:72f3  PUSH 0x64
+  1584:72f5  PUSH 0x2729
+  1584:72f8  PUSH 0x4b98
+  1584:72fb  MOV AL,byte ptr [BP + -0x3]
+  1584:72fe  MOV AH,0x0
+  1584:7300  SHL AX,0x2
+  1584:7303  MOV DX,0x2729
+  1584:7306  MOV BX,AX
+  1584:7308  MOV ES,DX
+  1584:730a  PUSH word ptr ES:[BX + 0xa2]
+  1584:730f  PUSH word ptr ES:[BX + 0xa0]
+  1584:7314  CALLF 0x1000:d6c9 ; -> SCopy
+  1584:7319  ADD SP,0xa
+  1584:731c  CMP byte ptr [BP + -0x3],0x1
+  1584:7320  JNZ 0x1000:cb7a ; -> LAB_1584_733a
+  1584:7322  PUSH 0x2729
+  1584:7325  PUSH 0x4daa
+  1584:7328  PUSH DS
+  1584:7329  PUSH 0x447e
+  1584:732c  PUSH 0x2729
+  1584:732f  PUSH 0x4b98
+  1584:7332  CALLF 0x1000:4333 ; -> sprintf
+  1584:7337  ADD SP,0xc
+  1584:733a  PUSH 0x2729
+  1584:733d  PUSH 0x4b98
+  1584:7340  CALLF 0x2000:1ca3 ; -> EmMessage
+  1584:7345  ADD SP,0x4
+  1584:7348  JMP 0x1000:cbdd ; -> LAB_1584_739d
+  1584:734a  MOV AL,[0x3dd2] ; -> SNDLoaded
+  1584:734d  MOV AH,0x0
+  1584:734f  OR AX,AX
+  1584:7351  JNZ 0x1000:cbdd ; -> LAB_1584_739d
+  1584:7353  PUSH CS
+  1584:7354  CALL 0x1000:5915 ; -> BatSeqSoundGen
+  1584:7357  JMP 0x1000:cbdd ; -> LAB_1584_739d
+  1584:735b  MOV AX,0x2729
+  1584:735e  MOV ES,AX
+  1584:7360  MOV word ptr ES:[0x8124],DS ; -> HelpIndex+2
+  1584:7365  MOV word ptr ES:[0x8122],0x44c8 ; -> HelpIndex
+  1584:736c  PUSH 0x2729
+  1584:736f  PUSH 0x4da6
+  1584:7372  CALLF 0x1000:57c9 ; -> InitDSPSound
+  1584:7377  ADD SP,0x4
+  1584:737a  MOV AH,0x0
+  1584:737c  OR AX,AX
+  1584:737e  JNZ 0x1000:cbce ; -> LAB_1584_738e
+  1584:7380  PUSH DS
+  1584:7381  PUSH 0x44df
+  1584:7384  CALLF 0x2000:1ca3 ; -> EmMessage
+  1584:7389  ADD SP,0x4
+  1584:738c  JMP 0x1000:cbdd ; -> LAB_1584_739d
+  1584:738e  MOV AL,[0x3dd2] ; -> SNDLoaded
+  1584:7391  MOV AH,0x0
+  1584:7393  OR AX,AX
+  1584:7395  JNZ 0x1000:cbdd ; -> LAB_1584_739d
+  1584:7397  PUSH CS
+  1584:7398  CALL 0x1000:5915 ; -> BatSeqSoundGen
+  1584:739b  JMP 0x1000:cbdd ; -> LAB_1584_739d
+  1584:739d  PUSH CS
+  1584:739e  CALL 0x1000:c2d6 ; -> PlayRound_1584
+  1584:73a1  MOV AX,0x2729
+  1584:73a4  MOV ES,AX
+  1584:73a6  MOV AL,ES:[0x4da5] ; -> DAT_2729_4da5
+  1584:73aa  MOV AH,0x0
+  1584:73ac  CMP AX,0x1
+  1584:73af  JZ 0x1000:cbf8 ; -> LAB_1584_73b8
+  1584:73b1  CMP AX,0x2
+  1584:73b4  JZ 0x1000:cbff ; -> LAB_1584_73bf
+  1584:73b6  JMP 0x1000:cc04 ; -> LAB_1584_73c4
+  1584:73b8  CALLF 0x1000:504e ; -> DeInitCTVSound
+  1584:73bd  JMP 0x1000:cc04 ; -> LAB_1584_73c4
+  1584:73bf  CALLF 0x1000:5825 ; -> DeInitDSPSound
+  1584:73c4  CMP byte ptr [0x3dcf],0x0 ; -> LowMem
+  1584:73c9  JZ 0x1000:cc17 ; -> LAB_1584_73d7
+  1584:73cb  PUSH DS
+  1584:73cc  PUSH 0x44f0
+  1584:73cf  CALLF 0x2000:1ca3 ; -> EmMessage
+  1584:73d4  ADD SP,0x4
+  1584:73d7  PUSH word ptr [BP + 0x8]
+  1584:73da  PUSH word ptr [BP + 0x6]
+  1584:73dd  PUSH DS
+  1584:73de  PUSH 0x3788
+  1584:73e1  MOV CX,0x42
+  1584:73e4  CALLF 0x1000:1516 ; -> SCOPY@
+  1584:73e9  MOV AL,0x1
+  1584:73eb  LEAVE
+  1584:73ec  RETF
+;; ==== 1584:73ed random  ; random(int)
+  1584:73ed  PUSH BP
+  1584:73ee  MOV BP,SP
+  1584:73f0  PUSH 0x0
+  1584:73f2  PUSH -0x8000
+  1584:73f5  CALLF 0x1000:197f ; -> rand
+  1584:73fa  CWD
+  1584:73fb  PUSH AX
+  1584:73fc  MOV AX,word ptr [BP + 0x6]
+  1584:73ff  PUSH DX
+  1584:7400  CWD
+  1584:7401  POP CX
+  1584:7402  POP BX
+  1584:7403  CALLF 0x1000:14ff ; -> LXMUL@
+  1584:7408  PUSH DX
+  1584:7409  PUSH AX
+  1584:740a  CALLF 0x1000:157b ; -> LDIV@
+  1584:740f  POP BP
+  1584:7410  RETF
+;; ==== 1584:7411 DrawSkyPix  ; DrawSkyPix(int, int)
+  1584:7411  PUSH BP
+  1584:7412  MOV BP,SP
+  1584:7414  PUSH 0x5
+  1584:7416  NOP
+  1584:7417  PUSH CS
+  1584:7418  CALL 0x1000:cc2d ; -> random
+  1584:741b  ADD SP,0x2
+  1584:741e  PUSH AX
+  1584:741f  MOV AX,word ptr [BP + 0x8]
+  1584:7422  ADD AX,0xffec
+  1584:7425  MOV BX,0x5
+  1584:7428  CWD
+  1584:7429  IDIV BX
+  1584:742b  POP AX
+  1584:742c  CMP AX,DX
+  1584:742e  JGE 0x1000:cc75 ; -> LAB_1584_7435
+  1584:7430  MOV AX,0x1
+  1584:7433  JMP 0x1000:cc77 ; -> LAB_1584_7437
+  1584:7435  XOR AX,AX
+  1584:7437  PUSH AX
+  1584:7438  MOV AX,word ptr [BP + 0x8]
+  1584:743b  ADD AX,0xffec
+  1584:743e  MOV BX,0x5
+  1584:7441  CWD
+  1584:7442  IDIV BX
+  1584:7444  POP DX
+  1584:7445  ADD AL,DL
+  1584:7447  ADD AL,0xc0
+  1584:7449  PUSH AX
+  1584:744a  PUSH word ptr [BP + 0x8]
+  1584:744d  PUSH word ptr [BP + 0x6]
+  1584:7450  CALLF 0x1000:02ad ; -> SPixA
+  1584:7455  ADD SP,0x6
+  1584:7458  POP BP
+  1584:7459  RETF
+;; ==== 1584:745a DrawGroundPix  ; DrawGroundPix(int, int)
+  1584:745a  PUSH BP
+  1584:745b  MOV BP,SP
+  1584:745d  PUSH 0x4
+  1584:745f  NOP
+  1584:7460  PUSH CS
+  1584:7461  CALL 0x1000:cc2d ; -> random
+  1584:7464  ADD SP,0x2
+  1584:7467  ADD AL,0x81
+  1584:7469  PUSH AX
+  1584:746a  PUSH word ptr [BP + 0x8]
+  1584:746d  PUSH word ptr [BP + 0x6]
+  1584:7470  CALLF 0x1000:02ad ; -> SPixA
+  1584:7475  ADD SP,0x6
+  1584:7478  POP BP
+  1584:7479  RETF
+;; ==== 1584:747a PXSPixFree  ; PXSPixFree(int, int)
+  1584:747a  PUSH BP
+  1584:747b  MOV BP,SP
+  1584:747d  PUSH 0x0
+  1584:747f  PUSH 0x86
+  1584:7482  PUSH 0x0
+  1584:7484  PUSH 0x7e
+  1584:7486  MOV AX,word ptr [BP + 0x8]
+  1584:7489  ADD AX,0x14
+  1584:748c  PUSH AX
+  1584:748d  PUSH word ptr [BP + 0x6]
+  1584:7490  CALLF 0x1000:02dd ; -> GPixA
+  1584:7495  ADD SP,0x4
+  1584:7498  MOV AH,0x0
+  1584:749a  CWD
+  1584:749b  PUSH DX
+  1584:749c  PUSH AX
+  1584:749d  CALLF 0x1000:d326 ; -> Inside
+  1584:74a2  ADD SP,0xc
+  1584:74a5  MOV AH,0x0
+  1584:74a7  NEG AX
+  1584:74a9  SBB AX,AX
+  1584:74ab  INC AX
+  1584:74ac  POP BP
+  1584:74ad  RETF
+;; ==== 1584:74ae Rnd3  ; Rnd3()
+  1584:74ae  PUSH BP
+  1584:74af  MOV BP,SP
+  1584:74b1  INC word ptr [0x41f7] ; -> FRndPtr
+  1584:74b5  CMP word ptr [0x41f7],0x1f4 ; -> FRndPtr
+  1584:74bb  JNZ 0x1000:cd03 ; -> LAB_1584_74c3
+  1584:74bd  MOV word ptr [0x41f7],0x0 ; -> FRndPtr
+  1584:74c3  MOV BX,word ptr [0x41f7] ; -> FRndPtr
+  1584:74c7  SHL BX,0x1
+  1584:74c9  MOV AX,word ptr [BX + 0x3e0f] ; -> FRndBuf
+  1584:74cd  POP BP
+  1584:74ce  RETF
+;; ==== 1584:74cf DrawTree  ; DrawTree(TREETYPE*)
+  1584:74cf  PUSH BP
+  1584:74d0  MOV BP,SP
+  1584:74d2  LES BX,[BP + 0x6]
+  1584:74d5  MOV AX,word ptr ES:[BX + 0x2]
+  1584:74d9  ADD AX,0x14
+  1584:74dc  PUSH AX
+  1584:74dd  LES BX,[BP + 0x6]
+  1584:74e0  PUSH word ptr ES:[BX]
+  1584:74e3  MOV AX,0x2729
+  1584:74e6  MOV ES,AX
+  1584:74e8  MOV AL,ES:[0x4d8c] ; -> CPGE
+  1584:74ec  PUSH AX
+  1584:74ed  LES BX,[BP + 0x6]
+  1584:74f0  MOV AX,word ptr ES:[BX + 0x6]
+  1584:74f4  MOV DX,0xd
+  1584:74f7  IMUL DX
+  1584:74f9  ADD AX,0x7b6
+  1584:74fc  PUSH DS
+  1584:74fd  PUSH AX
+  1584:74fe  CALLF 0x2000:3858 ; -> BSprite
+  1584:7503  ADD SP,0xa
+  1584:7506  POP BP
+  1584:7507  RETF
+;; ==== 1584:7508 DrawComet  ; DrawComet()
+  1584:7508  PUSH BP
+  1584:7509  MOV BP,SP
+  1584:750b  CMP word ptr [0x3549],-0x1 ; -> Comet
+  1584:7510  JLE 0x1000:cda7 ; -> LAB_1584_7567
+  1584:7512  MOV AX,[0x354d] ; -> DAT_2729_354d
+  1584:7515  ADD AX,0xe
+  1584:7518  PUSH AX
+  1584:7519  MOV AX,[0x354b] ; -> DAT_2729_354b
+  1584:751c  ADD AX,0xfffe
+  1584:751f  PUSH AX
+  1584:7520  MOV AX,0x2729
+  1584:7523  MOV ES,AX
+  1584:7525  MOV AL,ES:[0x4d8c] ; -> CPGE
+  1584:7529  PUSH AX
+  1584:752a  PUSH 0x4
+  1584:752c  NOP
+  1584:752d  PUSH CS
+  1584:752e  CALL 0x1000:cc2d ; -> random
+  1584:7531  ADD SP,0x2
+  1584:7534  MOV DX,0x34
+  1584:7537  IMUL DX
+  1584:7539  ADD AX,0x1c61
+  1584:753c  PUSH DS
+  1584:753d  PUSH AX
+  1584:753e  CALLF 0x2000:381a ; -> ASprite
+  1584:7543  ADD SP,0xa
+  1584:7546  MOV AX,[0x354d] ; -> DAT_2729_354d
+  1584:7549  ADD AX,0x14
+  1584:754c  PUSH AX
+  1584:754d  PUSH word ptr [0x354b] ; -> DAT_2729_354b
+  1584:7551  MOV AX,0x2729
+  1584:7554  MOV ES,AX
+  1584:7556  MOV AL,ES:[0x4d8c] ; -> CPGE
+  1584:755a  PUSH AX
+  1584:755b  PUSH DS
+  1584:755c  PUSH 0x1ed1
+  1584:755f  CALLF 0x2000:381a ; -> ASprite
+  1584:7564  ADD SP,0xa
+  1584:7567  POP BP
+  1584:7568  RETF
+;; ==== 1584:7569 DrawMan  ; DrawMan(MANTYPE*, unsigned char)
+  1584:7569  PUSH BP
+  1584:756a  MOV BP,SP
+  1584:756c  LES BX,[BP + 0x6]
+  1584:756f  CMP byte ptr ES:[BX + 0x12],0x0
+  1584:7574  JZ 0x1000:cdf5 ; -> LAB_1584_75b5
+  1584:7576  LES BX,[BP + 0x6]
+  1584:7579  MOV AX,word ptr ES:[BX + 0x2]
+  1584:757d  ADD AX,0x12
+  1584:7580  PUSH AX
+  1584:7581  MOV AL,[0x37ca] ; -> Tick2
+  1584:7584  MOV AH,0x0
+  1584:7586  LES BX,[BP + 0x6]
+  1584:7589  MOV DX,word ptr ES:[BX]
+  1584:758c  ADD DX,AX
+  1584:758e  PUSH DX
+  1584:758f  MOV AX,0x2729
+  1584:7592  MOV ES,AX
+  1584:7594  MOV AL,ES:[0x4d8c] ; -> CPGE
+  1584:7598  PUSH AX
+  1584:7599  PUSH 0x4
+  1584:759b  NOP
+  1584:759c  PUSH CS
+  1584:759d  CALL 0x1000:cc2d ; -> random
+  1584:75a0  ADD SP,0x2
+  1584:75a3  MOV DX,0x34
+  1584:75a6  IMUL DX
+  1584:75a8  ADD AX,0x1c61
+  1584:75ab  PUSH DS
+  1584:75ac  PUSH AX
+  1584:75ad  CALLF 0x2000:381a ; -> ASprite
+  1584:75b2  ADD SP,0xa
+  1584:75b5  LES BX,[BP + 0x6]
+  1584:75b8  MOV AX,word ptr ES:[BX + 0x2]
+  1584:75bc  ADD AX,0x14
+  1584:75bf  PUSH AX
+  1584:75c0  LES BX,[BP + 0x6]
+  1584:75c3  PUSH word ptr ES:[BX]
+  1584:75c6  MOV AX,0x2729
+  1584:75c9  MOV ES,AX
+  1584:75cb  MOV AL,ES:[0x4d8c] ; -> CPGE
+  1584:75cf  PUSH AX
+  1584:75d0  MOV AL,byte ptr [BP + 0xa]
+  1584:75d3  MOV AH,0x0
+  1584:75d5  SHL AX,0x2
+  1584:75d8  LES BX,[BP + 0x6]
+  1584:75db  PUSH AX
+  1584:75dc  MOV AX,word ptr ES:[BX + 0x6]
+  1584:75e0  SHL AX,0x3
+  1584:75e3  POP DX
+  1584:75e4  ADD AX,DX
+  1584:75e6  LES BX,[BP + 0x6]
+  1584:75e9  MOV DX,word ptr ES:[BX + 0x8]
+  1584:75ed  SAR DX,0x1
+  1584:75ef  ADD AX,DX
+  1584:75f1  MOV DX,0x34
+  1584:75f4  IMUL DX
+  1584:75f6  ADD AX,0x8e1
+  1584:75f9  PUSH DS
+  1584:75fa  PUSH AX
+  1584:75fb  CALLF 0x2000:381a ; -> ASprite
+  1584:7600  ADD SP,0xa
+  1584:7603  POP BP
+  1584:7604  RETF
+;; ==== 1584:7605 DrawRock  ; DrawRock(ROCKTYPE*)
+  1584:7605  PUSH BP
+  1584:7606  MOV BP,SP
+  1584:7608  SUB SP,0x4
+  1584:760b  LES BX,[BP + 0x6]
+  1584:760e  MOV AX,word ptr ES:[BX + 0xc]
+  1584:7612  MOV word ptr [BP + -0x2],AX
+  1584:7615  LES BX,[BP + 0x6]
+  1584:7618  MOV AX,word ptr ES:[BX + 0x6]
+  1584:761c  MOV word ptr [BP + -0x4],AX
+  1584:761f  CMP word ptr [BP + -0x2],0x2
+  1584:7623  JLE 0x1000:ce73 ; -> LAB_1584_7633
+  1584:7625  MOV AX,word ptr [BP + -0x2]
+  1584:7628  ADD AX,0xfffd
+  1584:762b  MOV word ptr [BP + -0x4],AX
+  1584:762e  MOV word ptr [BP + -0x2],0x3
+  1584:7633  LES BX,[BP + 0x6]
+  1584:7636  MOV AX,word ptr ES:[BX + 0x2]
+  1584:763a  ADD AX,0x14
+  1584:763d  PUSH AX
+  1584:763e  LES BX,[BP + 0x6]
+  1584:7641  PUSH word ptr ES:[BX]
+  1584:7644  MOV AX,0x2729
+  1584:7647  MOV ES,AX
+  1584:7649  MOV AL,ES:[0x4d8c] ; -> CPGE
+  1584:764d  PUSH AX
+  1584:764e  MOV AX,word ptr [BP + -0x2]
+  1584:7651  SHL AX,0x2
+  1584:7654  PUSH AX
+  1584:7655  MOV AX,word ptr [BP + -0x4]
+  1584:7658  POP DX
+  1584:7659  ADD AX,DX
+  1584:765b  MOV DX,0x34
+  1584:765e  IMUL DX
+  1584:7660  ADD AX,0x1d31
+  1584:7663  PUSH DS
+  1584:7664  PUSH AX
+  1584:7665  CALLF 0x2000:381a ; -> ASprite
+  1584:766a  ADD SP,0xa
+  1584:766d  LEAVE
+  1584:766e  RETF
+;; ==== 1584:766f DrawMonster  ; DrawMonster(int)
+  1584:766f  PUSH BP
+  1584:7670  MOV BP,SP
+  1584:7672  SUB SP,0x4
+  1584:7675  PUSH 0x0
+  1584:7677  PUSH 0xa
+  1584:7679  PUSH 0x0
+  1584:767b  PUSH 0x0
+  1584:767d  MOV AX,word ptr [BP + 0x6]
+  1584:7680  MOV DX,0x13
+  1584:7683  IMUL DX
+  1584:7685  MOV BX,AX
+  1584:7687  MOV AX,word ptr [BX + 0x35f9]
+  1584:768b  CWD
+  1584:768c  PUSH DX
+  1584:768d  PUSH AX
+  1584:768e  CALLF 0x1000:d326 ; -> Inside
+  1584:7693  ADD SP,0xc
+  1584:7696  OR AL,AL
+  1584:7698  JNZ 0x1000:cedd ; -> LAB_1584_769d
+  1584:769a  JMP 0x1000:d12c ; -> LAB_1584_78ec
+  1584:769d  MOV AX,word ptr [BP + 0x6]
+  1584:76a0  MOV DX,0x13
+  1584:76a3  IMUL DX
+  1584:76a5  MOV BX,AX
+  1584:76a7  CMP word ptr [BX + 0x3603],0x0
+  1584:76ac  JGE 0x1000:cf44 ; -> LAB_1584_7704
+  1584:76ae  MOV AX,word ptr [BP + 0x6]
+  1584:76b1  MOV DX,0x13
+  1584:76b4  IMUL DX
+  1584:76b6  MOV BX,AX
+  1584:76b8  MOV AX,word ptr [BX + 0x35f5]
+  1584:76bc  ADD AX,0x14
+  1584:76bf  PUSH AX
+  1584:76c0  MOV AX,word ptr [BP + 0x6]
+  1584:76c3  MOV DX,0x13
+  1584:76c6  IMUL DX
+  1584:76c8  MOV BX,AX
+  1584:76ca  MOV AX,word ptr [BX + 0x35f3]
+  1584:76ce  ADD AX,0x2
+  1584:76d1  PUSH AX
+  1584:76d2  MOV AX,0x2729
+  1584:76d5  MOV ES,AX
+  1584:76d7  MOV AL,ES:[0x4d8c] ; -> CPGE
+  1584:76db  PUSH AX
+  1584:76dc  MOV AX,word ptr [BP + 0x6]
+  1584:76df  MOV DX,0x13
+  1584:76e2  IMUL DX
+  1584:76e4  MOV BX,AX
+  1584:76e6  MOV AX,word ptr [BX + 0x3603]
+  1584:76ea  ADD AX,0x8
+  1584:76ed  SAR AX,0x1
+  1584:76ef  MOV DX,0xd
+  1584:76f2  IMUL DX
+  1584:76f4  ADD AX,0x8ad
+  1584:76f7  PUSH DS
+  1584:76f8  PUSH AX
+  1584:76f9  CALLF 0x2000:3858 ; -> BSprite
+  1584:76fe  ADD SP,0xa
+  1584:7701  JMP 0x1000:d12c ; -> LAB_1584_78ec
+  1584:7704  MOV AX,word ptr [BP + 0x6]
+  1584:7707  MOV DX,0x13
+  1584:770a  IMUL DX
+  1584:770c  MOV BX,AX
+  1584:770e  MOV AX,word ptr [BX + 0x35f9]
+  1584:7712  MOV word ptr [BP + -0x2],AX
+  1584:7715  CMP word ptr [BP + -0x2],0x6
+  1584:7719  JLE 0x1000:cf5e ; -> LAB_1584_771e
+  1584:771b  INC word ptr [BP + -0x2]
+  1584:771e  CMP word ptr [BP + -0x2],0x6
+  1584:7722  JNZ 0x1000:cf89 ; -> LAB_1584_7749
+  1584:7724  MOV AX,word ptr [BP + 0x6]
+  1584:7727  MOV DX,0x13
+  1584:772a  IMUL DX
+  1584:772c  MOV BX,AX
+  1584:772e  MOV AX,word ptr [BX + 0x35f7]
+  1584:7732  PUSH AX
+  1584:7733  MOV AX,word ptr [BP + 0x6]
+  1584:7736  MOV DX,0x13
+  1584:7739  IMUL DX
+  1584:773b  MOV BX,AX
+  1584:773d  POP AX
+  1584:773e  CMP AX,word ptr [BX + 0x35f3]
+  1584:7742  JGE 0x1000:cf89 ; -> LAB_1584_7749
+  1584:7744  MOV word ptr [BP + -0x2],0x7
+  1584:7749  INC word ptr [BP + -0x2]
+  1584:774c  MOV AX,word ptr [BP + -0x2]
+  1584:774f  MOV BX,0x2
+  1584:7752  CWD
+  1584:7753  IDIV BX
+  1584:7755  MOV word ptr [BP + -0x2],DX
+  1584:7758  MOV AX,word ptr [BP + 0x6]
+  1584:775b  MOV DX,0x13
+  1584:775e  IMUL DX
+  1584:7760  MOV BX,AX
+  1584:7762  MOV AX,word ptr [BX + 0x35fb]
+  1584:7766  SAR AX,0x2
+  1584:7769  MOV word ptr [BP + -0x4],AX
+  1584:776c  CMP word ptr [BP + -0x4],0x3
+  1584:7770  JNZ 0x1000:cfb7 ; -> LAB_1584_7777
+  1584:7772  MOV word ptr [BP + -0x4],0x1
+  1584:7777  DEC word ptr [BP + -0x4]
+  1584:777a  CMP word ptr [BP + -0x2],0x0
+  1584:777e  JZ 0x1000:cfcb ; -> LAB_1584_778b
+  1584:7780  MOV DX,0xffff
+  1584:7783  MOV AX,word ptr [BP + -0x4]
+  1584:7786  IMUL DX
+  1584:7788  MOV word ptr [BP + -0x4],AX
+  1584:778b  MOV AX,word ptr [BP + 0x6]
+  1584:778e  MOV DX,0x13
+  1584:7791  IMUL DX
+  1584:7793  MOV BX,AX
+  1584:7795  MOV AX,word ptr [BX + 0x35f5]
+  1584:7799  ADD AX,0x16
+  1584:779c  PUSH AX
+  1584:779d  MOV AX,word ptr [BP + 0x6]
+  1584:77a0  MOV DX,0x13
+  1584:77a3  IMUL DX
+  1584:77a5  MOV BX,AX
+  1584:77a7  MOV AX,word ptr [BX + 0x35f3]
+  1584:77ab  ADD AX,0x8
+  1584:77ae  MOV DX,word ptr [BP + -0x2]
+  1584:77b1  SHL DX,0x3
+  1584:77b4  SUB AX,DX
+  1584:77b6  ADD AX,0xfffa
+  1584:77b9  PUSH AX
+  1584:77ba  MOV AX,0x2729
+  1584:77bd  MOV ES,AX
+  1584:77bf  MOV AL,ES:[0x4d8c] ; -> CPGE
+  1584:77c3  PUSH AX
+  1584:77c4  MOV AX,word ptr [BP + -0x2]
+  1584:77c7  MOV DX,0x9c
+  1584:77ca  IMUL DX
+  1584:77cc  ADD AX,0x20a5
+  1584:77cf  PUSH DS
+  1584:77d0  PUSH AX
+  1584:77d1  CALLF 0x2000:381a ; -> ASprite
+  1584:77d6  ADD SP,0xa
+  1584:77d9  MOV AX,word ptr [BP + 0x6]
+  1584:77dc  MOV DX,0x13
+  1584:77df  IMUL DX
+  1584:77e1  MOV BX,AX
+  1584:77e3  MOV AX,word ptr [BX + 0x35f5]
+  1584:77e7  PUSH AX
+  1584:77e8  MOV AX,word ptr [BP + 0x6]
+  1584:77eb  MOV DX,0x13
+  1584:77ee  IMUL DX
+  1584:77f0  MOV BX,AX
+  1584:77f2  MOV AX,word ptr [BX + 0x35fb]
+  1584:77f6  MOV BX,0x4
+  1584:77f9  CWD
+  1584:77fa  IDIV BX
+  1584:77fc  POP DX
+  1584:77fd  ADD DX,AX
+  1584:77ff  ADD DX,0x11
+  1584:7802  PUSH DX
+  1584:7803  MOV AX,word ptr [BP + 0x6]
+  1584:7806  MOV DX,0x13
+  1584:7809  IMUL DX
+  1584:780b  MOV BX,AX
+  1584:780d  MOV AX,word ptr [BX + 0x35f3]
+  1584:7811  MOV DX,word ptr [BP + -0x2]
+  1584:7814  SHL DX,0x3
+  1584:7817  ADD AX,DX
+  1584:7819  ADD AX,0xfffa
+  1584:781c  PUSH AX
+  1584:781d  MOV AX,0x2729
+  1584:7820  MOV ES,AX
+  1584:7822  MOV AL,ES:[0x4d8c] ; -> CPGE
+  1584:7826  PUSH AX
+  1584:7827  MOV AX,word ptr [BP + -0x2]
+  1584:782a  MOV DX,0x9c
+  1584:782d  IMUL DX
+  1584:782f  ADD AX,0x2071
+  1584:7832  PUSH DS
+  1584:7833  PUSH AX
+  1584:7834  CALLF 0x2000:381a ; -> ASprite
+  1584:7839  ADD SP,0xa
+  1584:783c  MOV AX,word ptr [BP + 0x6]
+  1584:783f  MOV DX,0x13
+  1584:7842  IMUL DX
+  1584:7844  MOV BX,AX
+  1584:7846  CMP word ptr [BX + 0x35f9],0x6
+  1584:784b  JNZ 0x1000:d0ce ; -> LAB_1584_788e
+  1584:784d  MOV AX,word ptr [BP + 0x6]
+  1584:7850  MOV DX,0x13
+  1584:7853  IMUL DX
+  1584:7855  MOV BX,AX
+  1584:7857  MOV AX,word ptr [BX + 0x35f5]
+  1584:785b  ADD AX,0x18
+  1584:785e  PUSH AX
+  1584:785f  MOV AX,word ptr [BP + 0x6]
+  1584:7862  MOV DX,0x13
+  1584:7865  IMUL DX
+  1584:7867  MOV BX,AX
+  1584:7869  PUSH word ptr [BX + 0x35f3]
+  1584:786d  MOV AX,0x2729
+  1584:7870  MOV ES,AX
+  1584:7872  MOV AL,ES:[0x4d8c] ; -> CPGE
+  1584:7876  PUSH AX
+  1584:7877  MOV AX,word ptr [BP + -0x2]
+  1584:787a  MOV DX,0x9c
+  1584:787d  IMUL DX
+  1584:787f  ADD AX,0x20d9
+  1584:7882  PUSH DS
+  1584:7883  PUSH AX
+  1584:7884  CALLF 0x2000:381a ; -> ASprite
+  1584:7889  ADD SP,0xa
+  1584:788c  JMP 0x1000:d12c ; -> LAB_1584_78ec
+  1584:788e  MOV AX,word ptr [BP + 0x6]
+  1584:7891  MOV DX,0x13
+  1584:7894  IMUL DX
+  1584:7896  MOV BX,AX
+  1584:7898  MOV AX,word ptr [BX + 0x35f5]
+  1584:789c  ADD AX,0xa
+  1584:789f  PUSH AX
+  1584:78a0  MOV AX,word ptr [BP + 0x6]
+  1584:78a3  MOV DX,0x13
+  1584:78a6  IMUL DX
+  1584:78a8  MOV BX,AX
+  1584:78aa  MOV AX,word ptr [BX + 0x35fb]
+  1584:78ae  MOV BX,0x4
+  1584:78b1  CWD
+  1584:78b2  IDIV BX
+  1584:78b4  POP DX
+  1584:78b5  SUB DX,AX
+  1584:78b7  ADD DX,0x11
+  1584:78ba  PUSH DX
+  1584:78bb  MOV AX,word ptr [BP + 0x6]
+  1584:78be  MOV DX,0x13
+  1584:78c1  IMUL DX
+  1584:78c3  MOV BX,AX
+  1584:78c5  MOV AX,word ptr [BX + 0x35f3]
+  1584:78c9  ADD AX,word ptr [BP + -0x4]
+  1584:78cc  PUSH AX
+  1584:78cd  MOV AX,0x2729
+  1584:78d0  MOV ES,AX
+  1584:78d2  MOV AL,ES:[0x4d8c] ; -> CPGE
+  1584:78d6  PUSH AX
+  1584:78d7  MOV AX,word ptr [BP + -0x2]
+  1584:78da  MOV DX,0x9c
+  1584:78dd  IMUL DX
+  1584:78df  ADD AX,0x20d9
+  1584:78e2  PUSH DS
+  1584:78e3  PUSH AX
+  1584:78e4  CALLF 0x2000:381a ; -> ASprite
+  1584:78e9  ADD SP,0xa
+  1584:78ec  MOV AX,word ptr [BP + 0x6]
+  1584:78ef  MOV DX,0x13
+  1584:78f2  IMUL DX
+  1584:78f4  MOV BX,AX
+  1584:78f6  CMP word ptr [BX + 0x35f9],0xb
+  1584:78fb  JNZ 0x1000:d173 ; -> LAB_1584_7933
+  1584:78fd  MOV AX,word ptr [BP + 0x6]
+  1584:7900  MOV DX,0x13
+  1584:7903  IMUL DX
+  1584:7905  MOV BX,AX
+  1584:7907  MOV AX,word ptr [BX + 0x35f5]
+  1584:790b  ADD AX,0x18
+  1584:790e  PUSH AX
+  1584:790f  MOV AX,word ptr [BP + 0x6]
+  1584:7912  MOV DX,0x13
+  1584:7915  IMUL DX
+  1584:7917  MOV BX,AX
+  1584:7919  PUSH word ptr [BX + 0x35f3]
+  1584:791d  MOV AX,0x2729
+  1584:7920  MOV ES,AX
+  1584:7922  MOV AL,ES:[0x4d8c] ; -> CPGE
+  1584:7926  PUSH AX
+  1584:7927  PUSH DS
+  1584:7928  PUSH 0x21a9
+  1584:792b  CALLF 0x2000:381a ; -> ASprite
+  1584:7930  ADD SP,0xa
+  1584:7933  LEAVE
+  1584:7934  RETF
+;; ==== 1584:7935 DrawCat  ; DrawCat(unsigned char, int, int, int)
+  1584:7935  PUSH BP
+  1584:7936  MOV BP,SP
+  1584:7938  SUB SP,0x2
+  1584:793b  MOV byte ptr [BP + -0x1],0x0
+  1584:793f  PUSH 0x0
+  1584:7941  PUSH 0x3b
+  1584:7943  PUSH 0x0
+  1584:7945  PUSH 0x0
+  1584:7947  MOV AX,word ptr [BP + 0x8]
+  1584:794a  CWD
+  1584:794b  PUSH DX
+  1584:794c  PUSH AX
+  1584:794d  CALLF 0x1000:d326 ; -> Inside
+  1584:7952  ADD SP,0xc
+  1584:7955  OR AL,AL
+  1584:7957  JZ 0x1000:d1ab ; -> LAB_1584_796b
+  1584:7959  MOV AX,word ptr [BP + 0x8]
+  1584:795c  MOV BX,0xa
+  1584:795f  CWD
+  1584:7960  IDIV BX
+  1584:7962  MOV DL,0x5
+  1584:7964  SUB DL,AL
+  1584:7966  MOV byte ptr [BP + -0x1],DL
+  1584:7969  JMP 0x1000:d1cd ; -> LAB_1584_798d
+  1584:796b  PUSH 0x0
+  1584:796d  PUSH 0x41
+  1584:796f  PUSH 0x0
+  1584:7971  PUSH 0x3c
+  1584:7973  MOV AX,word ptr [BP + 0x8]
+  1584:7976  CWD
+  1584:7977  PUSH DX
+  1584:7978  PUSH AX
+  1584:7979  CALLF 0x1000:d326 ; -> Inside
+  1584:797e  ADD SP,0xc
+  1584:7981  OR AL,AL
+  1584:7983  JZ 0x1000:d1cd ; -> LAB_1584_798d
+  1584:7985  MOV AL,byte ptr [BP + 0x8]
+  1584:7988  ADD AL,0xc4
+  1584:798a  MOV byte ptr [BP + -0x1],AL
+  1584:798d  PUSH word ptr [BP + 0xc]
+  1584:7990  PUSH word ptr [BP + 0xa]
+  1584:7993  MOV AX,0x2729
+  1584:7996  MOV ES,AX
+  1584:7998  MOV AL,ES:[0x4d8c] ; -> CPGE
+  1584:799c  PUSH AX
+  1584:799d  MOV AL,byte ptr [BP + 0x6]
+  1584:79a0  MOV AH,0x0
+  1584:79a2  MOV DX,0x4e
+  1584:79a5  IMUL DX
+  1584:79a7  MOV DL,byte ptr [BP + -0x1]
+  1584:79aa  MOV DH,0x0
+  1584:79ac  MOV BX,0xd
+  1584:79af  PUSH AX
+  1584:79b0  MOV AX,DX
+  1584:79b2  IMUL BX
+  1584:79b4  POP DX
+  1584:79b5  ADD DX,AX
+  1584:79b7  ADD DX,0x804
+  1584:79bb  PUSH DS
+  1584:79bc  PUSH DX
+  1584:79bd  CALLF 0x2000:3858 ; -> BSprite
+  1584:79c2  ADD SP,0xa
+  1584:79c5  LEAVE
+  1584:79c6  RETF
+;; ==== 1584:79c7 DrawCar  ; DrawCar(unsigned char, int, int)
+  1584:79c7  PUSH BP
+  1584:79c8  MOV BP,SP
+  1584:79ca  PUSH 0x0
+  1584:79cc  PUSH 0xe
+  1584:79ce  PUSH 0x0
+  1584:79d0  PUSH 0x0
+  1584:79d2  MOV AX,word ptr [BP + 0x8]
+  1584:79d5  CWD
+  1584:79d6  PUSH DX
+  1584:79d7  PUSH AX
+  1584:79d8  CALLF 0x1000:d326 ; -> Inside
+  1584:79dd  ADD SP,0xc
+  1584:79e0  OR AL,AL
+  1584:79e2  JZ 0x1000:d270 ; -> LAB_1584_7a30
+  1584:79e4  PUSH 0x1
+  1584:79e6  PUSH 0xa
+  1584:79e8  PUSH 0xc
+  1584:79ea  MOV AX,word ptr [BP + 0xa]
+  1584:79ed  ADD AX,0xb
+  1584:79f0  PUSH AX
+  1584:79f1  MOV AL,byte ptr [BP + 0x6]
+  1584:79f4  MOV AH,0x0
+  1584:79f6  MOV DX,0x134
+  1584:79f9  IMUL DX
+  1584:79fb  PUSH AX
+  1584:79fc  CMP byte ptr [BP + 0x6],0x0
+  1584:7a00  JZ 0x1000:d247 ; -> LAB_1584_7a07
+  1584:7a02  MOV AX,0xffff
+  1584:7a05  JMP 0x1000:d24a ; -> LAB_1584_7a0a
+  1584:7a07  MOV AX,0x1
+  1584:7a0a  PUSH AX
+  1584:7a0b  MOV AX,word ptr [BP + 0x8]
+  1584:7a0e  ADD AX,0xfff3
+  1584:7a11  POP DX
+  1584:7a12  IMUL DX
+  1584:7a14  POP DX
+  1584:7a15  ADD AX,DX
+  1584:7a17  PUSH AX
+  1584:7a18  MOV AX,0x2729
+  1584:7a1b  MOV ES,AX
+  1584:7a1d  MOV AL,ES:[0x4d8c] ; -> CPGE
+  1584:7a21  PUSH AX
+  1584:7a22  PUSH 0x14
+  1584:7a24  PUSH 0x2
+  1584:7a26  PUSH 0x2
+  1584:7a28  CALLF 0x2000:3317 ; -> RWCopy
+  1584:7a2d  ADD SP,0x12
+  1584:7a30  CMP word ptr [BP + 0x8],0xf
+  1584:7a34  JNZ 0x1000:d29e ; -> LAB_1584_7a5e
+  1584:7a36  MOV AX,word ptr [BP + 0xa]
+  1584:7a39  ADD AX,0xb
+  1584:7a3c  PUSH AX
+  1584:7a3d  MOV AL,byte ptr [BP + 0x6]
+  1584:7a40  MOV AH,0x0
+  1584:7a42  MOV DX,0x130
+  1584:7a45  IMUL DX
+  1584:7a47  PUSH AX
+  1584:7a48  MOV AX,0x2729
+  1584:7a4b  MOV ES,AX
+  1584:7a4d  MOV AL,ES:[0x4d8c] ; -> CPGE
+  1584:7a51  PUSH AX
+  1584:7a52  PUSH DS
+  1584:7a53  PUSH 0x8a0
+  1584:7a56  CALLF 0x2000:3858 ; -> BSprite
+  1584:7a5b  ADD SP,0xa
+  1584:7a5e  PUSH 0x0
+  1584:7a60  PUSH 0x21
+  1584:7a62  PUSH 0x0
+  1584:7a64  PUSH 0x10
+  1584:7a66  MOV AX,word ptr [BP + 0x8]
+  1584:7a69  CWD
+  1584:7a6a  PUSH DX
+  1584:7a6b  PUSH AX
+  1584:7a6c  CALLF 0x1000:d326 ; -> Inside
+  1584:7a71  ADD SP,0xc
+  1584:7a74  OR AL,AL
+  1584:7a76  JZ 0x1000:d304 ; -> LAB_1584_7ac4
+  1584:7a78  PUSH 0x1
+  1584:7a7a  PUSH 0xa
+  1584:7a7c  PUSH 0xc
+  1584:7a7e  MOV AX,word ptr [BP + 0xa]
+  1584:7a81  ADD AX,0xb
+  1584:7a84  PUSH AX
+  1584:7a85  MOV AL,byte ptr [BP + 0x6]
+  1584:7a88  MOV AH,0x0
+  1584:7a8a  MOV DX,0x134
+  1584:7a8d  IMUL DX
+  1584:7a8f  PUSH AX
+  1584:7a90  CMP byte ptr [BP + 0x6],0x0
+  1584:7a94  JZ 0x1000:d2db ; -> LAB_1584_7a9b
+  1584:7a96  MOV AX,0x1
+  1584:7a99  JMP 0x1000:d2de ; -> LAB_1584_7a9e
+  1584:7a9b  MOV AX,0xffff
+  1584:7a9e  PUSH AX
+  1584:7a9f  MOV AX,word ptr [BP + 0x8]
+  1584:7aa2  ADD AX,0xffee
+  1584:7aa5  POP DX
+  1584:7aa6  IMUL DX
+  1584:7aa8  POP DX
+  1584:7aa9  ADD AX,DX
+  1584:7aab  PUSH AX
+  1584:7aac  MOV AX,0x2729
+  1584:7aaf  MOV ES,AX
+  1584:7ab1  MOV AL,ES:[0x4d8c] ; -> CPGE
+  1584:7ab5  PUSH AX
+  1584:7ab6  PUSH 0x14
+  1584:7ab8  PUSH 0x2
+  1584:7aba  PUSH 0x2
+  1584:7abc  CALLF 0x2000:3317 ; -> RWCopy
+  1584:7ac1  ADD SP,0x12
+  1584:7ac4  POP BP
+  1584:7ac5  RETF
+;; ==== 1584:7ac6 DrawLoamPix  ; DrawLoamPix(int, int)
+  1584:7ac6  PUSH BP
+  1584:7ac7  MOV BP,SP
+  1584:7ac9  PUSH 0x2
+  1584:7acb  NOP
+  1584:7acc  PUSH CS
+  1584:7acd  CALL 0x1000:cc2d ; -> random
+  1584:7ad0  ADD SP,0x2
+  1584:7ad3  ADD AL,0x83
+  1584:7ad5  PUSH AX
+  1584:7ad6  PUSH word ptr [BP + 0x8]
+  1584:7ad9  PUSH word ptr [BP + 0x6]
+  1584:7adc  CALLF 0x1000:02ad ; -> SPixA
+  1584:7ae1  ADD SP,0x6
+  1584:7ae4  POP BP
+  1584:7ae5  RETF
