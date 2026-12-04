@@ -2138,10 +2138,13 @@ struct EDITSTREAM
 #define PSNRET_NOERROR              0
 #define PSNRET_INVALID              1
 #define PSNRET_INVALID_NOCHANGEPAGE 2
-#define PSBTN_OK       1
-#define PSBTN_APPLYNOW 2
-#define PSBTN_CANCEL   3
-#define PSBTN_HELP     4
+#define PSBTN_BACK     0
+#define PSBTN_NEXT     1
+#define PSBTN_FINISH   2
+#define PSBTN_OK       3
+#define PSBTN_APPLYNOW 4
+#define PSBTN_CANCEL   5
+#define PSBTN_HELP     6
 #define ID_PSRESTARTWINDOWS 0x2
 #define ID_PSREBOOTSYSTEM   (ID_PSRESTARTWINDOWS | 0x1)
 
@@ -2597,6 +2600,7 @@ typedef CHOOSEFONT *LPCHOOSEFONT;
 #define ERROR_FILE_NOT_FOUND 2L
 #define ERROR_PATH_NOT_FOUND 3L
 #define ERROR_ACCESS_DENIED  5L
+#define ERROR_INVALID_HANDLE 6L
 #define ERROR_NO_MORE_FILES  18L
 #define ERROR_ALREADY_EXISTS 183L
 #define NO_ERROR             0L

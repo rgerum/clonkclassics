@@ -407,7 +407,7 @@ int StatusRedraw;                               // 4.07: 0x494338
 //========================= Game, random, sound, music, engine =========================
 // F7 globals: C4Game, C4Random, C4MusicSystem, C4SoundSystem, C4Engine
 
-int WinMainExitCode;            // 4.07: 0x447050
+int WinMainExitCode=2;          // 4.07: 0x447050 (initialized data: 2 = round ended normally)
 int iTick10;                    // 4.07: 0x44b7b0
 int iTick35;                    // 4.07: 0x44b7b4
 int iTick255;                   // 4.07: 0x44b7b8

@@ -122,6 +122,16 @@ static const CFontGlyph *FontGetGlyph(char cChar)
   return &FontGlyphs[(BYTE) '?'];
   }
 
+// Port: the glyph table for the frontend's GDI (StdDDrawPort.h)
+BOOL FontGetGlyph(BYTE byChar, int *piWdt, const WORD **ppRows)
+  {
+  const CFontGlyph *pGlyph=FontGetGlyph((char) byChar);
+  if (!pGlyph) return FALSE;
+  if (piWdt) *piWdt=pGlyph->Wdt;
+  if (ppRows) *ppRows=pGlyph->Rows;
+  return TRUE;
+  }
+
 //------------------------------- 4.07 CreateFont ------------------------------
 
 // 4.07: 0x401380

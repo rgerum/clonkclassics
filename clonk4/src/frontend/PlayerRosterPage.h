@@ -43,12 +43,16 @@ class CPlayerRosterPage : public CDialog
     CListCtrl        m_ctlPlayerList;    // +0x1bc 1283 PlayerList (Name, Rank, Score, Rounds, Won, Lost, Playing time, Comment)
     //}}AFX_DATA
   public:
-    void EditPlayer(CPlayerInfo *pPlayer); // 4.07: 0x41522e finds the entry's index, DoPlayerProperties (round evaluation)
+    // 4.07: 0x41522e finds the entry's index and runs DoPlayerProperties on it
+    // (CRoundEvaluationDlg passes itself as the sheet's parent); m_iSelected is restored
+    void EditPlayer(CPlayerInfo *pPlayer, CWnd *pParentWnd=NULL);
     void Refresh(bool bReload);            // 4.07: 0x415eaa optionally CClonkApp::LoadPlayers, then FillPlayerList
     void FillPlayerList();                 // 4.07: 0x4159cc
     void SetPlayerListItem(int iPlayer);   // 4.07: 0x415aef
     void MakeUniquePlayerName(CString &rName); // 4.07: 0x415dcb appends " (%i)" (2, 3, ...) while another player has the name
-    void DoPlayerProperties(int iPlayer);  // 4.07: 0x41527f CPlayerSheet; renames the .c4p on a name change, saves; restores the crew on Cancel
+    // 4.07: 0x41527f CPlayerSheet for player m_iSelected (parent pParentWnd); renames the
+    // .c4p on a name change, saves; restores the crew on Cancel
+    void DoPlayerProperties(CWnd *pParentWnd=NULL);
     // 4.07: 0x4156da LVM_SORTITEMS callback (lParam1, lParam2 = player
     // indices, lParamSort = column)
     static int CALLBACK ComparePlayers(LPARAM lParam1, LPARAM lParam2, LPARAM lParamSort);

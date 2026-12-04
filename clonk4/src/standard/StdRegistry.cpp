@@ -27,13 +27,13 @@
 
 namespace
   {
-  const DWORD REG_SZ = 1, REG_DWORD = 4;
+  const DWORD REG_SZ = 1, REG_BINARY = 3, REG_DWORD = 4;
 
   struct RegValue
     {
     std::string Name;
     DWORD Type;
-    std::string String;
+    std::string String; // REG_SZ; REG_BINARY: the bytes
     DWORD DWord;
     };
 
@@ -101,6 +101,14 @@ namespace
       for (const RegValue &val : key.Values)
         if (val.Type==REG_DWORD)
           fprintf(fh,"\"%s\"=dword:%08x\n",Escape(val.Name).c_str(),(unsigned)val.DWord);
+        else if (val.Type==REG_BINARY)
+          {
+          // Port: binary values (the frontend's WriteProfileBinary)
+          fprintf(fh,"\"%s\"=hex:",Escape(val.Name).c_str());
+          for (size_t i=0; i<val.String.size(); i++)
+            fprintf(fh,"%s%02x",i ? "," : "",(unsigned)(BYTE)val.String[i]);
+          fprintf(fh,"\n");
+          }
         else
           fprintf(fh,"\"%s\"=\"%s\"\n",Escape(val.Name).c_str(),Escape(val.String).c_str());
       }
@@ -181,6 +189,17 @@ namespace
           { val->Type=REG_SZ; ReadQuoted(p+1,val->String); }
         else if (!strncmp(p,"dword:",6))
           { val->Type=REG_DWORD; val->DWord=(DWORD)strtoul(p+6,NULL,16); }
+        else if (!strncmp(p,"hex:",4))
+          {
+          val->Type=REG_BINARY; val->String.clear();
+          for (p+=4; *p; )
+            {
+            char *pEnd; unsigned long b=strtoul(p,&pEnd,16);
+            if (pEnd==p) break;
+            val->String+=(char)(BYTE)b;
+            p=pEnd; while (*p==',' || *p==' ') p++;
+            }
+          }
         }
       }
     fclose(fh);
@@ -229,4 +248,116 @@ BOOL SetRegistryString(const char *szSubKey, const char *szValueName, const char
   RegValue *val=FindValue(*key,szValueName,TRUE);
   val->Type=REG_SZ; val->String=szValue;
   return SaveRegFile(reg);
+  }
+
+//------------------------- Port: the registry API of the frontend -------------------------
+
+// Port: the frontend's RegOpenKeyEx/RegQueryValueEx/... (src/frontend/afx)
+// work on the same file. Keys are full paths below HKEY_CURRENT_USER.
+
+static bool KeyPrefixOf(const std::string &strKey, const char *szSubKey)
+  {
+  size_t len=SLen(szSubKey);
+  return (strKey.size()>len) && strKey[len]=='\\' && SEqualNoCase(strKey.substr(0,len).c_str(),szSubKey);
+  }
+
+BOOL StdRegKeyExists(const char *szSubKey)
+  {
+  RegFile reg; LoadRegFile(reg);
+  for (const RegKey &key : reg)
+    if (NoCaseEqual(key.Name,szSubKey) || KeyPrefixOf(key.Name,szSubKey)) return TRUE;
+  return FALSE;
+  }
+
+BOOL StdRegCreateKey(const char *szSubKey)
+  {
+  RegFile reg; LoadRegFile(reg);
+  if (FindKey(reg,szSubKey,FALSE)) return TRUE;
+  FindKey(reg,szSubKey,TRUE);
+  return SaveRegFile(reg);
+  }
+
+BOOL StdRegQueryValue(const char *szSubKey, const char *szValueName, DWORD *pdwType, BYTE *pData, DWORD *pdwSize, BOOL *pfMoreData)
+  {
+  if (pfMoreData) *pfMoreData=FALSE;
+  RegFile reg; LoadRegFile(reg);
+  RegKey *key=FindKey(reg,szSubKey,FALSE);
+  if (!key) return FALSE;
+  RegValue *val=FindValue(*key,szValueName ? szValueName : "",FALSE);
+  if (!val) return FALSE;
+  if (pdwType) *pdwType=val->Type;
+  std::string data;
+  if (val->Type==REG_DWORD) data.assign((const char*)&val->DWord,4);
+  else if (val->Type==REG_SZ) data.assign(val->String.c_str(),val->String.size()+1);
+  else data=val->String;
+  if (pData && pdwSize && data.size()>*pdwSize)
+    { *pdwSize=(DWORD)data.size(); if (pfMoreData) *pfMoreData=TRUE; return FALSE; }
+  if (pData) memcpy(pData,data.data(),data.size());
+  if (pdwSize) *pdwSize=(DWORD)data.size();
+  return TRUE;
+  }
+
+BOOL StdRegSetValue(const char *szSubKey, const char *szValueName, DWORD dwType, const BYTE *pData, DWORD dwSize)
+  {
+  RegFile reg; LoadRegFile(reg);
+  RegKey *key=FindKey(reg,szSubKey,TRUE);
+  RegValue *val=FindValue(*key,szValueName ? szValueName : "",TRUE);
+  val->Type=dwType;
+  if (dwType==REG_DWORD)
+    { val->DWord=0; memcpy(&val->DWord,pData,Min((int)dwSize,4)); val->String.clear(); }
+  else if (dwType==REG_SZ || dwType==2) // REG_EXPAND_SZ is kept as a string
+    {
+    val->Type=REG_SZ;
+    // the size includes the terminating zero
+    size_t len=0; while (len<dwSize && pData[len]) len++;
+    val->String.assign((const char*)pData,len);
+    }
+  else
+    { val->Type=REG_BINARY; val->String.assign((const char*)pData,dwSize); }
+  return SaveRegFile(reg);
+  }
+
+BOOL StdRegDeleteValue(const char *szSubKey, const char *szValueName)
+  {
+  RegFile reg; LoadRegFile(reg);
+  RegKey *key=FindKey(reg,szSubKey,FALSE);
+  if (!key) return FALSE;
+  for (size_t i=0; i<key->Values.size(); i++)
+    if (NoCaseEqual(key->Values[i].Name,szValueName ? szValueName : ""))
+      { key->Values.erase(key->Values.begin()+i); return SaveRegFile(reg); }
+  return FALSE;
+  }
+
+// Win95's RegDeleteKey: the key with its subkeys
+BOOL StdRegDeleteKey(const char *szSubKey)
+  {
+  RegFile reg; LoadRegFile(reg);
+  BOOL fFound=FALSE;
+  for (size_t i=0; i<reg.size(); )
+    if (NoCaseEqual(reg[i].Name,szSubKey) || KeyPrefixOf(reg[i].Name,szSubKey))
+      { reg.erase(reg.begin()+i); fFound=TRUE; }
+    else i++;
+  if (!fFound) return FALSE;
+  return SaveRegFile(reg);
+  }
+
+BOOL StdRegEnumKey(const char *szSubKey, DWORD dwIndex, char *szName, DWORD dwNameSize)
+  {
+  RegFile reg; LoadRegFile(reg);
+  std::vector<std::string> names;
+  size_t len=SLen(szSubKey);
+  for (const RegKey &key : reg)
+    {
+    if (!KeyPrefixOf(key.Name,szSubKey)) continue;
+    std::string name=key.Name.substr(len+1);
+    size_t sep=name.find('\\');
+    if (sep!=std::string::npos) name.erase(sep);
+    bool fKnown=false;
+    for (const std::string &n : names) if (NoCaseEqual(n,name.c_str())) fKnown=true;
+    if (!fKnown) names.push_back(name);
+    }
+  if (dwIndex>=names.size()) return FALSE;
+  if (names[dwIndex].size()+1>dwNameSize) return FALSE;
+  memcpy(szName,names[dwIndex].c_str(),names[dwIndex].size()+1);
+  return TRUE;
   }

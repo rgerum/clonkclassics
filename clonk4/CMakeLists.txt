@@ -85,12 +85,7 @@ else()
     -Wno-tautological-undefined-compare -Wno-undefined-bool-conversion
     -Wno-inconsistent-missing-override -Wno-nonnull-compare)
 endif()
-# The frontend's sources compile in every build (clonk4fe, so that broken
-# code shows at once). The executable links them; while the six work
-# packages (docs/frontend/PACKAGES.md) are not all in, it does not link yet
-# and is built only on request (cmake --build <dir> --target clonk4) unless
-# CLONK4_FRONTEND_IN_ALL is ON.
-option(CLONK4_FRONTEND_IN_ALL "Build the clonk4 frontend executable by default" OFF)
+# The frontend: its sources (an object library) and the clonk4 executable.
 file(GLOB_RECURSE FRONTEND_SOURCES CONFIGURE_DEPENDS src/frontend/*.cpp)
 if(FRONTEND_SOURCES)
   add_library(clonk4fe OBJECT ${FRONTEND_SOURCES})
@@ -98,11 +93,7 @@ if(FRONTEND_SOURCES)
     src/platform src/standard src/engine)
   target_compile_options(clonk4fe PRIVATE ${FRONTEND_OPTIONS})
   target_link_libraries(clonk4fe PRIVATE SDL2::SDL2)
-  if(CLONK4_FRONTEND_IN_ALL)
-    add_executable(clonk4 $<TARGET_OBJECTS:clonk4fe>)
-  else()
-    add_executable(clonk4 EXCLUDE_FROM_ALL $<TARGET_OBJECTS:clonk4fe>)
-  endif()
+  add_executable(clonk4 $<TARGET_OBJECTS:clonk4fe>)
   target_link_libraries(clonk4 PRIVATE c4engine)
   if(TARGET SDL2::SDL2main)
     target_link_libraries(clonk4 PRIVATE SDL2::SDL2main)

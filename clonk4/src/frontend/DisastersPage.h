@@ -62,8 +62,8 @@ class CDisastersPage : public CDialog
   protected:
     //{{AFX_MSG(CDisastersPage)
     virtual BOOL OnInitDialog(); // 4.07: 0x406ae0 fonts
-    virtual void OnOK();     // 4.07: 0x40c2cc (empty, shared) 4.07?: not listed for this page in CLASSES.md
-    virtual void OnCancel(); // 4.07: 0x40c2cc (empty, shared)
+    // 4.07: no OnOK/OnCancel override; vtable 0x456b70 slots 51/52 are
+    // CDialog's (0x43f128/0x43f141), unlike the other six pages
     afx_msg void OnPaint(); // 4.07: 0x406b56 the three bitmaps into the icon statics
     afx_msg BOOL OnEraseBkgnd(CDC* pDC); // 4.07: 0x406c77 tiles m_pBackground (CDib::Tile), TRUE
     //}}AFX_MSG

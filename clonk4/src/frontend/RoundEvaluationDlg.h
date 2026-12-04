@@ -58,7 +58,7 @@ class CRoundEvaluationDlg : public CDialog
     virtual BOOL OnInitDialog();         // 4.07: 0x417ac3
     afx_msg void OnPaint();              // 4.07: 0x417e56 portraits
     afx_msg BOOL OnEraseBkgnd(CDC* pDC); // 4.07: 0x417f44
-    afx_msg void OnProperties1();        // 4.07: 0x417f5a BN_CLICKED 1110: m_pRoster->EditPlayer(m_pPlayer[0])
+    afx_msg void OnProperties1();        // 4.07: 0x417f5a BN_CLICKED 1110: m_pRoster->EditPlayer(m_pPlayer[0], this)
     afx_msg void OnProperties2();        // 4.07: 0x417f6d BN_CLICKED 1113
     afx_msg void OnProperties3();        // 4.07: 0x417f80 BN_CLICKED 1116
     afx_msg void OnProperties4();        // 4.07: 0x417f93 BN_CLICKED 1119

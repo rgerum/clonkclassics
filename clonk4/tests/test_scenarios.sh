@@ -12,7 +12,7 @@
 # SDL's dummy video and audio drivers, as fast as it can, with the test
 # harness's frame limit (CLONK4_MAX_FRAMES). A run passes when the engine
 # reports that it reached the frame limit or a game over message, exits
-# normally, and the sanitizers (if any) report nothing. The last picture of
+# with code 2 (4.07's "round ended normally", which the frontend expects), and the sanitizers (if any) report nothing. The last picture of
 # each run is saved in <build dir>/shots/scn/, the log in
 # <build dir>/scn-logs/.
 #
@@ -56,7 +56,7 @@ for folder in $FOLDERS; do
 			timeout 600 ./clonk4-engine "$folder.c4f\\$scn" $players >"$log" 2>&1
 		code=$?
 		result=$(grep -E '^\[test\] (quit|game over) at frame' "$log" | head -1)
-		if [ $code -eq 0 ] && [ -n "$result" ] && ! grep -qE 'runtime error|ERROR: AddressSanitizer' "$log"; then
+		if [ $code -eq 2 ] && [ -n "$result" ] && ! grep -qE 'runtime error|ERROR: AddressSanitizer' "$log"; then
 			pass=$((pass+1))
 			printf '%-28s ok   %s\n' "$name" "${result#\[test\] }"
 		else

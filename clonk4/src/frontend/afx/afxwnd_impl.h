@@ -111,6 +111,21 @@ AfxBitmap *AfxBitmapFromHandle(HBITMAP hbm);
 // 1/4/8/24 bit, BI_RGB or BI_RLE8): LoadBitmap, CreateDIBitmap, (B) image lists
 AfxBitmap *AfxBitmapFromDIB(const BITMAPINFO *pbmi, const void *pBits);
 
+// An icon or cursor (LoadIcon, LoadCursor, LoadImage, ImageList_GetIcon).
+// pImage holds the picture; a pixel with a non-zero high byte
+// (AFX_PIXEL_TRANSPARENT) is transparent. Icons and cursors that LoadIcon/
+// LoadCursor give for a NULL instance have nStockId (IDI_*/IDC_* number).
+#define AFX_PIXEL_TRANSPARENT 0xFF000000
+struct HICON__
+  {
+  int cx, cy;
+  BOOL fCursor;
+  POINT ptHotspot;
+  UINT nStockId;
+  BOOL fShared;          // from a resource or stock: DestroyIcon does nothing
+  AfxSurface *pImage;
+  };
+
 // A device context
 struct HDC__
   {

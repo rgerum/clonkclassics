@@ -101,7 +101,11 @@ void Clonk3CapitalizeName(char *szText);
 // C4PlayerInfoCore (Default with pRanks, C4RankSystem::Check of the rank
 // names), the crew as C4ObjectInfoCore (*.c4o), Portrait.bmp; asks
 // szOverwriteQuestion ("Overwrite player %s?", 57417) for existing players.
-// Caller: CMainDlg::OnImportClonk3Players (pRanks = app+0x1d8). FALSE on
-// errors (the caller shows 57416).
+// Caller: CMainDlg::OnImportClonk3Players (pRanks = app+0x1d8, pDefs =
+// app+0x1cc, the definitions for the crew's C4ObjectInfoCore::Default; the
+// disassembly has five parameters). FALSE on errors (the caller shows
+// 57416). Port: pDefs NULL means &theApp.m_Defs.
+class C4DefList;
 BOOL ImportClonk3Players(const char *szDatFile, const char *szPlayerPath,
-                         const char *szOverwriteQuestion, C4RankSystem *pRanks);
+                         const char *szOverwriteQuestion, C4RankSystem *pRanks,
+                         C4DefList *pDefs=NULL);

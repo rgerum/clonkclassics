@@ -83,7 +83,9 @@ class CLandscapePage : public CDialog
     void UpdateComplexity(); // 4.07: 0x40b0a0 zoom, layers, scale width, details from Advanced; load/clear map from Pro
     void EnablePlayerRadios(bool fEnable); // 4.07: 0x40ad92 the four 'n Player' radios
     void EnableDynamicMapControls(bool fEnable); // 4.07: 0x40add0 the 7 dynamic-map sliders, 'Scale width', 'Layers'
-    void SetStaticMap(); // 4.07: 0x40b432 dynamic controls off, 'Clear map' on, label 'Static landscape:'
+    // 4.07: 0x40b432 (fLoad: preview LoadStaticMap first) dynamic controls off,
+    // 'Clear map' on, label 'Static landscape:'
+    void SetStaticMap(bool fLoad);
     void SetDynamicMap(); // 4.07: 0x40b4c3 dynamic controls on, 'Clear map' off, preview cleared, 'Dynamic landscape:'
 
   // Overrides
@@ -96,7 +98,7 @@ class CLandscapePage : public CDialog
   protected:
     //{{AFX_MSG(CLandscapePage)
     afx_msg BOOL OnEraseBkgnd(CDC* pDC); // 4.07: 0x40a84b
-    // 4.07: 0x40a861 random band off on zoom, width and water; slider colours
+    // 4.07: 0x40a861 random band off on zoom, width and height; slider colours
     virtual BOOL OnInitDialog();
     virtual void OnOK();     // 4.07: 0x40c2cc (empty, shared)
     virtual void OnCancel(); // 4.07: 0x40c2cc (empty, shared)

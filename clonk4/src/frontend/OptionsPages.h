@@ -149,7 +149,7 @@ class CKeyboardPage : public CPropertyPage
 
     //{{AFX_VIRTUAL(CKeyboardPage)
   public:
-    virtual void OnOK(); // 4.07: 0x412230 OnKeyboardBlock(1211+m_nBlock) to store the shown block, then CPropertyPage::OnOK
+    virtual void OnOK(); // 4.07: 0x412230 OnKeyboardBlock(1212) to store the shown block, then CPropertyPage::OnOK
   protected:
     virtual void DoDataExchange(CDataExchange* pDX); // 4.07: 0x411ba3 (DDX_Control only)
     //}}AFX_VIRTUAL
@@ -168,7 +168,7 @@ class CKeyboardPage : public CPropertyPage
     // loads the new block's keys (HKM_SETHOTKEY, low byte); m_bNoSave=0
     afx_msg void OnKeyboardBlock(UINT nID);
     // 4.07: 0x412305 BN_CLICKED 1216: AfxMessageBox(57438, MB_OKCANCEL|
-    // MB_ICONQUESTION); on IDOK CClonkApp::SetDefaultKeys, m_bNoSave=1,
+    // MB_ICONEXCLAMATION, 0); on IDOK CClonkApp::SetDefaultKeys, m_bNoSave=1,
     // OnKeyboardBlock(1212), CheckRadioButton(1212, 1215, 1212)
     afx_msg void OnSetToDefault();
     afx_msg void OnPaint(); // 4.07: 0x41234c DrawControlIcon for the ten icon statics

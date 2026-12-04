@@ -33,8 +33,8 @@ class CRoundSelectPage : public CDialog
     CImageList m_imlTree;        // +0x6c
     CDib *m_pBackground;         // +0x74 &app->m_dibTab (+0x14c)
     BYTE m_bUpdating;            // +0x78 the tree is being rebuilt: ignore its notifications
-    RECT m_rcDescription;        // +0x7c description rect without the title picture
-    RECT m_rcDescriptionTitle;   // +0x8c description rect next to the title picture
+    RECT m_rcDescription;        // +0x7c the RichEdit's own rect (next to the title picture)
+    RECT m_rcDescriptionTitle;   // +0x8c frame 1323: the description rect when there is no title picture
   public:
     //{{AFX_DATA(CRoundSelectPage)
     enum { IDD = IDD_ROUNDSELECT };
@@ -48,17 +48,18 @@ class CRoundSelectPage : public CDialog
     CRoundTreeCtrl  m_ctlRoundTree;   // +0x248 1330 RoundTree
     //}}AFX_DATA
   public:
-    // 4.07: 0x418587 resizes the RichEdit (with or without title
-    // picture), EM_STREAMIN SF_RTF, font FEFontName
-    void ShowDescription(DWORD dwCookie, EDITSTREAMCALLBACK pfnCallback, bool bFolder);
+    // 4.07: 0x418587 resizes the RichEdit (bNoTitle: the round or folder
+    // has no title picture, which is then hidden), EM_STREAMIN SF_RTF, font
+    // FEFontName. dwCookie is the CRoundInfo* or CFolderInfo* (Port: DWORD_PTR).
+    void ShowDescription(DWORD_PTR dwCookie, EDITSTREAMCALLBACK pfnCallback, bool bNoTitle);
     void FillRoundTree();   // 4.07: 0x418847
     void RefillRoundTree(); // 4.07: 0x418ef6 ClearRoundTree + FillRoundTree
     void ClearRoundTree();  // 4.07: 0x418f1d m_bUpdating=1, WM_SETREDRAW off, TVM_DELETEITEM(TVI_ROOT)
-    // 4.07: 0x418bc7 reads CRoundInfo::m_pDesc of the round dwCookie;
-    // position in the global 0x472af8
-    static DWORD CALLBACK StreamScenarioDesc(DWORD dwCookie, LPBYTE pbBuff, LONG cb, LONG *pcb);
-    // 4.07: 0x418c34 reads CFolderInfo::m_pDesc; position in the global 0x472af4
-    static DWORD CALLBACK StreamFolderDesc(DWORD dwCookie, LPBYTE pbBuff, LONG cb, LONG *pcb);
+    // 4.07: 0x418bc7 reads CRoundInfo::m_pDesc of the round dwCookie
+    // (a CRoundInfo*); position in the global 0x472af8
+    static DWORD CALLBACK StreamScenarioDesc(DWORD_PTR dwCookie, LPBYTE pbBuff, LONG cb, LONG *pcb);
+    // 4.07: 0x418c34 reads CFolderInfo::m_pDesc (dwCookie: a CFolderInfo*); position in the global 0x472af4
+    static DWORD CALLBACK StreamFolderDesc(DWORD_PTR dwCookie, LPBYTE pbBuff, LONG cb, LONG *pcb);
   //{{AFX_VIRTUAL(CRoundSelectPage)
   protected:
     virtual void DoDataExchange(CDataExchange* pDX); // 4.07: 0x41818b

@@ -38,7 +38,7 @@ class CPromotionDlg : public CDialog
   protected:
     //{{AFX_MSG(CPromotionDlg)
     virtual BOOL OnInitDialog();         // 4.07: 0x4160aa fonts, EM_SETMARGINS
-    afx_msg BOOL OnEraseBkgnd(CDC* pDC); // 4.07: 0x41614f tiles m_dibBackground
+    afx_msg BOOL OnEraseBkgnd(CDC* pDC); // 4.07: 0x41614f stretches m_dibBackground over the dialog
     //}}AFX_MSG
     DECLARE_MESSAGE_MAP() // 4.07: map 0x458d30, GetMessageMap 0x4160a4
   };

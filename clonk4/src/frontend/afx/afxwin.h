@@ -646,6 +646,7 @@ struct AFX_MSGMAP
     { \
     typedef theClass ThisClass; \
     typedef baseClass TheBaseClass; \
+    (void)sizeof(ThisClass); /* an empty map does not use it */ \
     static const AFX_MSGMAP_ENTRY _messageEntries[] = \
       {
 

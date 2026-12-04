@@ -32,6 +32,17 @@ void FreeResourceModule(HINSTANCE hModule);
 // integer id in the MAKEINTRESOURCE form ((const char*)(uintptr_t)id) or a
 // name compared without case ("WAVE"). The first language entry is taken.
 // NULL if there is none; *pdwSize gets the size. The data stays valid
-// until FreeResourceModule. (To be implemented with the frontend's package
-// A: LoadResourceModule then keeps every resource, not only RT_STRING.)
+// until FreeResourceModule. LoadResourceModule keeps every resource.
 const BYTE *StdFindResource(HINSTANCE hModule, const char *szName, const char *szType, DWORD *pdwSize);
+
+// Port: LoadStringA for a module from LoadResourceModule: copies string
+// uID (Windows-1252) into lpBuffer, at most nBufferMax-1 characters, and
+// returns the number copied (0 and an empty string if there is none).
+int StdLoadString(HINSTANCE hInstance, unsigned uID, char *lpBuffer, int nBufferMax);
+
+// Port: for the frontend's GetProcAddress on the language DLLs (their
+// GetLangName/GetVersion exports): the virtual address of an exported
+// function (0 if none), and reading the module's image at a virtual
+// address (returns the number of bytes read).
+DWORD StdFindExport(HINSTANCE hModule, const char *szName);
+DWORD StdReadModuleMemory(HINSTANCE hModule, DWORD dwVA, void *pBuffer, DWORD dwSize);
