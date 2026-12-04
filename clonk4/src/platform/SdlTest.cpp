@@ -14,7 +14,9 @@
        shot:FILE     save the primary surface as an 8-bit BMP
        log:TEXT      write TEXT to the log
        quit          end the round (as the abort query does)
-   CLONK4_MAX_FRAMES   quit after N frames
+   CLONK4_MAX_FRAMES   quit after N frames, or at the game over message
+   CLONK4_FINAL_SHOT   with CLONK4_MAX_FRAMES: save a screenshot there
+                       before quitting
    CLONK4_FAST         1: run frames as fast as possible instead of every
                        28 ms. The default is 1 when a script or a frame
                        limit is set.
@@ -112,8 +114,12 @@ static BOOL TestShot(const std::string &strFile)
   return fOK;
   }
 
+static BOOL TestShot(const std::string &strFile);
+
 static void TestQuit()
   {
+  const char *szFinal=getenv("CLONK4_FINAL_SHOT");
+  if (szFinal && szFinal[0]) TestShot(szFinal);
   TestLog("quit at frame "+std::to_string(Game.FrameCounter));
   // As the confirmed abort query: the engine clears and quits
   AppState=C4AS_Quit;
@@ -182,6 +188,14 @@ void PlatformTestExecute()
     extern void PlatformTestMouseEvent(DWORD dwOfs, DWORD dwData);
     PlatformTestMouseEvent(DIMOFS_BUTTON0,0x00);
     TestReleaseFrame=-1;
+    }
+  // Game over message: frames stop. With a frame limit, end here.
+  static BOOL fGameOverLogged=FALSE;
+  if (AppState==C4AS_GameOver && !fGameOverLogged)
+    {
+    fGameOverLogged=TRUE;
+    TestLog("game over at frame "+std::to_string(iFrame));
+    if (TestMaxFrames>0) { TestMaxFrames=0; TestQuit(); return; }
     }
   // Frame limit
   if (TestMaxFrames>0 && iFrame>=TestMaxFrames)

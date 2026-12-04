@@ -2,7 +2,7 @@
    (C4Engine.cpp, 4.07: 0x42e760) with the module handle and the command
    line. The frontend (Clonk4.exe) started the engine as
 
-     Clonk.c4x "<scenario>" "<player>.c4p" ... [/Record:<file>] [/Replay]
+     Clonk.c4x "<scenario>" "<player>.c4p" ... ["/Record:<file>"] ["/Replay"]
 
    main() rebuilds that command line from argv, changes into the data
    directory (as 4.07 ran in its install directory) and loads Clonk.c4x's
@@ -37,9 +37,11 @@ static std::string CmdLineArg(const char *szArg, const std::string &strStartDir)
   if (arg.empty()) return "\"\"";
   if (arg[0]=='/' && !PathExists(arg))
     {
-    // A switch (/Record:..., /Replay): quote only if needed
-    if (arg.find(' ')!=std::string::npos) return "\""+arg+"\"";
-    return arg;
+    // A switch (/Record:..., /Replay): in quotes, as the frontend passed
+    // them (' "/Replay"'). C4Game::Init splits a command line with quotes
+    // at the quotes only, so an unquoted switch after a quoted file would
+    // keep its leading space and not be recognized.
+    return "\""+arg+"\"";
     }
   // A file: relative to the data directory as the frontend passed them; a
   // name that only exists relative to the start directory becomes absolute
