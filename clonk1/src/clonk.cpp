@@ -163,8 +163,14 @@ BYTE SaveConfig(void)
   return 1;
   }
 
+// Port: the game is free now and starts registered. With --shareware it
+// behaves like the 1994 shareware version (notice at start, nag messages,
+// only the two player mode until the password is entered).
+BYTE Shareware=0;
+
 BYTE Registered(void)
   {
+  if (!Shareware) return 1;
   char suckers[]={"In here looking for the password? Register, you sucker!"};
   if (suckers[0]!='I') EmMessage("something's wrong...");
   return (conf.regd==4199887021);
@@ -1852,7 +1858,10 @@ void SaveOnQuit(void) // Port: the window can be closed at any time
 int main(int argc, char **argv) // Port: was void main(void)
   {
   BYTE bexit=0;
-  (void) argc; (void) argv;
+  for (int cnt=1; cnt<argc; cnt++) // Port: command line
+    if (DLSEqual(argv[cnt],"--shareware") && !argv[cnt][11]) Shareware=1;
+    else if (DLSEqual(argv[cnt],"-psn")) ; // macOS Finder process serial number
+    else { printf("Usage: clonk [--shareware]\n  --shareware  play the original shareware version\n"); return 1; }
   printf("DynaLogic CLONK Version 1.0 by M.Bender\n");
   InitMouse();
   if (!IsVGA())

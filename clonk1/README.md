@@ -54,9 +54,13 @@ bottom row. To change the keys, run `clonk-setup`.
 Other keys: **Esc** opens the game menu. **F5/F6** change the game speed.
 **Alt+Enter** or **F11** toggles fullscreen.
 
-The 1994 game was shareware. Challenge, tournament and custom modes asked for
-a registration password, which is checked in plain sight in `RegisterCheck()`:
-**YAHOODYNACLONK**. Once you enter it, it is saved.
+The 1994 game was shareware, but this port starts registered because Clonk is
+free now: all modes (two player, challenge, tournament, custom) are open.
+`./build/clonk --shareware` plays the historic shareware version, with the
+notice at start, the nag messages and only the two player mode. The locked
+modes ask for the password, which is checked in plain sight in
+`RegisterCheck()`: **YAHOODYNACLONK**. Entering it stores the registration in
+`CLONK.CFG`, so later `--shareware` runs count as registered too.
 
 Settings are saved to `CLONK.CFG` in the per-user data directory:
 `~/Library/Application Support/DynaLogic/Clonk1/` on macOS,

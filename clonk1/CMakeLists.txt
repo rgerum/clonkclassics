@@ -67,7 +67,7 @@ add_custom_command(TARGET clonk POST_BUILD
 enable_testing()
 add_test(NAME smoke COMMAND clonk)
 set_tests_properties(smoke PROPERTIES TIMEOUT 60 ENVIRONMENT
-  "SDL_VIDEODRIVER=dummy;SDL_AUDIODRIVER=dummy;CLONK_TEST_SCRIPT=key:x wait:300 enter wait:300 enter wait:300 key:Ann enter wait:200 key:Bob enter wait:500 enter wait:3000 esc wait:300 quit")
+  "SDL_VIDEODRIVER=dummy;SDL_AUDIODRIVER=dummy;CLONK_TEST_SCRIPT=key:x wait:300 enter wait:300 key:Ann enter wait:200 key:Bob enter wait:500 enter wait:3000 esc wait:300 quit")
 
 include(GNUInstallDirs)
 install(TARGETS clonk clonk-setup RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
