@@ -48,7 +48,7 @@ extern void DrawTitleBack(BYTE tpge, BYTE design);
 extern BYTE LoadMenuPages(void);
 extern int DrawSurfacePreview(int dummy);
 extern int SoundSetup(int dummy);
-//extern BYTE Registered(void);
+extern BYTE Registered(void);
 extern BYTE LoadConfigSystem(void);
 extern BYTE SaveConfigSystem(void);
 extern int PlayerImport(int dummy);
@@ -97,6 +97,10 @@ char DatImportName[46]="\\CLONK.DAT";
 const int DefFaceNum=8;
 
 BYTE InRound=0,FirstTimeRun,SBDetected;
+
+// --shareware: the limits of the unregistered shareware versions (3.0-3.4),
+// which RedWolf commented out for the 3.5 retail release, are active again.
+BYTE Shareware=0;
 
 //---------------------------- Local Definitions -----------------------------
 
@@ -1591,8 +1595,8 @@ int SetGameMode(int dummy)
 int OpenCheatMenu(int dummy)
   {
   WINDOW *cwin;
-  /*if (!Registered())
-    { Message("There are some fun extra options|in the cheat menu. However, this is|available to registered players only.","Cheat-Menu"); return dummy; }*/
+  if (!Registered())
+    { Message("There are some fun extra options|in the cheat menu. However, this is|available to registered players only.","Cheat-Menu"); return dummy; }
 
   cwin=NewWindow("Cheat-Menu",STANDARD,1, -1,-1,200,100, 1,0,XRVCLOSE,"Contents");
 
@@ -1983,12 +1987,16 @@ BYTE InitRosterMenuPages(void)
     NewObject("SessionMode",SELECTBOX,1,0, 13,15,199,37, FacePage,65,35, 0,2,0,100,0, NULL,&BSA.SMode),
       NULL,&AdjustBSA2SMode,0);
 
-  CTextObject(PrgInfoLine,3,154,CGray4);
-  /*if (Registered())
-    sprintf(OSTR,"Ç%cThis CLONK game is registered for Ç%c%s",CGray3,CGray2,Config.RegName);
+  if (!Shareware)
+    CTextObject(PrgInfoLine,3,154,CGray4);
   else
-    SCopy("This is an unregistered shareware version!",OSTR);
-  TextObject(OSTR,3,154,CRed);*/
+    {
+    if (Registered())
+      sprintf(OSTR,"\200%cThis CLONK game is registered for \200%c%s",CGray3,CGray2,Config.RegName);
+    else
+      SCopy("This is an unregistered shareware version!",OSTR);
+    TextObject(OSTR,3,154,CRed);
+    }
 
 //  NewButton("Help",0, 273,147,30,9, XRVHELP,1);
 
@@ -2420,11 +2428,11 @@ void RoundErrorMessage(void)
 
 BYTE ExecRoundOkay(void)
   {
-  /*if (!Registered() && (BSA.RuleSet>R_EASY) && (BSA.SMode!=S_MISSION))
+  if (!Registered() && (BSA.RuleSet>R_EASY) && (BSA.SMode!=S_MISSION))
     {
     ConfirmedCall("In the unregistered version, you can play|by the easy rule set (einfach) only.|Enter registration password now?",2,&Registration,0,"Registration");
     if (!Registered()) return 0;
-    }*/
+    }
 
   switch (BSA.SMode)
     {
@@ -2614,10 +2622,10 @@ void GameSession(void)
 	NewPlayersInRnd(&oldestp,winnerp);
       GetPlayers2BSA();
 
-      /*if (!Registered())
+      if (!Registered())
 	if (Config.RoundEndCount>150)
 	  if (!random(2))
-	    Message("You've been playing Clonk for quite a while now!|You should definitely your copy of the game.");*/
+	    Message("You've been playing Clonk for quite a while now!|You should definitely register your copy of the game.");
       }
 
   if (BSA.SMode==S_MISSION) DefaultBSA(0); // Reset from extremes
@@ -2626,10 +2634,10 @@ void GameSession(void)
 
   ClearBSAPlrPtrs();
 
-  /*if (!Registered())
+  if (!Registered())
     if (Config.RoundEndCount>70)
       if (!random(4))
-	Message("And don't forget: Clonk is Shareware.|If you like the game you should register.");*/
+	Message("And don't forget: Clonk is Shareware.|If you like the game you should register.");
   }
 
 void MainGameLoop(void)
@@ -2733,7 +2741,21 @@ static void QuitByWindowClose(void)
 
 int main(int argc, char *argv[])
   {
-  if (!PlatformEnterDataDir(argc>1 ? argv[1] : NULL))
+  const char *datadir=NULL;
+  for (int cnt=1; cnt<argc; cnt++)
+    {
+    if (!strcmp(argv[cnt],"--shareware")) Shareware=1;
+    else if (!strcmp(argv[cnt],"--help") || !strcmp(argv[cnt],"-h"))
+      {
+      printf("Usage: clonk3 [--shareware] [DATADIR]\n"
+             "  --shareware  play with the limits of the unregistered shareware version\n"
+             "  DATADIR      directory with the game data (default: $CLONK3_DATA,\n"
+             "               the current directory or the executable's directory)\n");
+      return 0;
+      }
+    else datadir=argv[cnt];
+    }
+  if (!PlatformEnterDataDir(datadir))
     {
     fprintf(stderr,"Cannot find the Clonk 3 data files (C3RGRAFX.GRP and friends).\n"
                    "Run the game from the data directory or pass it as an argument.\n");

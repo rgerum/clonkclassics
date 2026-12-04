@@ -295,40 +295,25 @@ int SoundSetup(int dummy)
 
 //----------------------- Registration Handling & Menus ----------------------
 
-/*BYTE Registered(void)
+// Only the --shareware mode asks for registration. The key check used
+// bp() from Brian Pirie's BPL.LIB, which exists only as a DOS binary, so
+// keys cannot be verified any more and the game stays unregistered.
+
+extern BYTE Shareware;
+
+BYTE Registered(void)
   {
+  if (!Shareware) return 1;
   if (Config.RegVal==4111784121L) return 1;
   return 0;
-  }
-
-void ScrambleString(BYTE *cstr, BYTE sval)
-  {
-  for (cstr; *cstr; cstr++) *cstr=*cstr ^ sval;
-  }
-
-void ScrambleConfigRegName(void)
-  {
-  ScrambleString(Config.RegName,238);
   }
 
 BYTE RRegName[31],RRegKey[31];
 
 int CheckRegistration(int dummy)
   {
-  DWRD rregval;
   if (RRegName[0] && RRegKey[0])
-    {
-    Capitalize(RRegName);
-    rregval=strtoul(RRegKey,NULL,10);
-    if (rregval==bp(RRegName,56442))
-      {
-      SCopy(RRegName,Config.RegName);
-      Config.RegVal=4111784121L;          // ->msg how to unreg
-      Message("Thank you very much for registering!|This copy of clonk is now registered to your name|and must not be distributed any further.");
-      }
-    else
-      Message("Nice try. Player name and code do not match.");
-    }
+    Message("Registration codes cannot be checked|in this version of the game.|Start it without --shareware to play|the full version.");
   return dummy;
   }
 
@@ -348,7 +333,7 @@ int Registration(int dummy)
   NewObject("Player Name:",     TEXTBOX,1,0, 15,20,123,9, 1,XRVTAB_O,0, 30,0,0,0,0, RRegName,NULL);
 
   return dummy;
-  }*/
+  }
 
 //-------------------------- LoadSave Config & UP ------------------------------
 

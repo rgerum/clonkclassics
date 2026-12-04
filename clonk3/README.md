@@ -22,7 +22,25 @@ cmake --build build
 The build copies the game data (`*.GRP`, `*.AGC`, `C3HTITLE.PCX`, `CLONK3.HLP`,
 `MISSIONS.SCR`, `NAMES.TXT`) next to the executable. The game writes its
 configuration and players to `CLONK.DAT` in that directory. To use another
-data directory, pass it as the first argument or set `CLONK3_DATA`.
+data directory, pass it as an argument or set `CLONK3_DATA`.
+
+### Shareware mode
+
+`./build/clonk3 --shareware` shows how the unregistered shareware versions
+(3.0 to 3.4) restricted the game. RedWolf commented these checks out for
+the 3.5 retail release instead of deleting them; this option turns them
+back on unchanged:
+
+- the main menu reads "This is an unregistered shareware version!",
+- rounds outside the missions can only use the Easy rule set,
+- the cheat menu is for registered players only,
+- after enough rounds the game reminds you to register.
+
+It is still the 3.5 game underneath, not a recreation of the 3.4 release.
+Registering is not possible: the key check called `bp()` from a library
+that only exists as a DOS binary (`BPL.LIB`), so the registration dialog
+explains this instead. One nag message that had lost the word "register"
+in the 3.5 source has it back.
 
 It has only been built and played on macOS (Apple Silicon) so far.
 Linux and Windows builds should need little or no change, but nobody has
