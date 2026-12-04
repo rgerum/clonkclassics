@@ -376,6 +376,30 @@ static void (*QuitHandler)(void)=nullptr;
 
 void PlatformSetQuitHandler(void (*handler)(void)) { QuitHandler=handler; }
 
+void PlatformSetIcon(const uint8_t *pixels, int wdt, int hgt, const uint8_t *pal, int transparent)
+  {
+  // Center the image in a square and enlarge it without smoothing, so the
+  // system shows pixel art instead of a blurred 40x50 sprite.
+  const int scale=4, side=(wdt>hgt ? wdt : hgt)*scale;
+  SDL_Surface *icon=SDL_CreateRGBSurfaceWithFormat(0,side,side,32,SDL_PIXELFORMAT_RGBA32);
+  if (!icon) return;
+  SDL_FillRect(icon,NULL,0);
+  int ox=(side-wdt*scale)/2, oy=(side-hgt*scale)/2;
+  for (int y=0; y<hgt*scale; y++)
+    {
+    uint8_t *row=(uint8_t*)icon->pixels+(oy+y)*icon->pitch+ox*4;
+    for (int x=0; x<wdt*scale; x++, row+=4)
+      {
+      int c=pixels[(y/scale)*wdt+x/scale];
+      if (c==transparent) continue;
+      for (int i=0; i<3; i++) row[i]=(uint8_t)((pal[c*3+i]&63)*255/63);
+      row[3]=255;
+      }
+    }
+  SDL_SetWindowIcon(Win,icon);
+  SDL_FreeSurface(icon);
+  }
+
 void PlatformPump(void)
   {
   SDL_Event ev;

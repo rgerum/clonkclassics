@@ -2739,6 +2739,19 @@ static void QuitByWindowClose(void)
   if (!InRound) SaveConfigSystem();
   }
 
+// The window icon is the first default player face (red shirt) from
+// C3DEFACE.AGC: a 320x50 strip of 40x50 faces on color 0.
+static void SetWindowIcon(void)
+  {
+  BYTE head[9+768],strip[320*50],face[40*50];
+  if (InitBFI("C3RGRAFX.GRP|C3DEFACE.AGC")) return;
+  if (GetBFI(head,sizeof(head)) || GetBFI(strip,sizeof(strip))) return; // deinits on error
+  DeInitBFI();
+  if (!SEqual((char*)head,"AGC") || (head[5]+head[6]*256!=320) || (head[7]+head[8]*256!=50)) return;
+  for (int y=0; y<50; y++) MemCopy(strip+y*320+40,face+y*40,40);
+  PlatformSetIcon(face,40,50,head+9,0);
+  }
+
 int main(int argc, char *argv[])
   {
   const char *datadir=NULL;
@@ -2763,6 +2776,7 @@ int main(int argc, char *argv[])
     }
   PlatformInit();
   PlatformSetQuitHandler(&QuitByWindowClose);
+  SetWindowIcon();
   if (InitSVI(MainPage,"CLONK3.HLP"))
     {
     InitMsg(PrgInfoLine,CRed); InitMsg("");

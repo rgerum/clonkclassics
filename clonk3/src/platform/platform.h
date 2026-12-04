@@ -14,6 +14,9 @@ int  PlatformEnterDataDir(const char *hint);
 void PlatformInit(void);      // window, renderer, audio; exits on failure
 void PlatformShutdown(void);
 void PlatformSetQuitHandler(void (*handler)(void)); // called when the window is closed
+// Sets the window (and dock/taskbar) icon from an 8 bit image with a 6 bit
+// VGA palette; pixels of color index 'transparent' are left out.
+void PlatformSetIcon(const uint8_t *pixels, int wdt, int hgt, const uint8_t *pal, int transparent);
 
 //-------------------------------- Events ------------------------------------
 
