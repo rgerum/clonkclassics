@@ -14,6 +14,8 @@
 #include <Standard.h>
 #include <StdFile.h>
 #include <CStdFile.h>
+#include <StdWindows.h>
+#include <C4Prototypes.h>
 
 const int C4GroupFileVer1=1, C4GroupFileVer2=1;
 
@@ -23,10 +25,13 @@ const int C4GroupMaxMaker    = 30,
 
 #define C4GroupFileID "RedWolf Design GrpFolder"
 
-BOOL C4Group_IsGroup(const char *szFilename);
-BOOL C4Group_CopyItem(const char *szSource, const char *szTarget);
+BOOL C4Group_IsGroup(const char *szFilename); // 4.07: 0x403350
+BOOL C4Group_CopyItem(const char *szSource, const char *szTarget); // 4.07: 0x403160
 
-void MemScramble(BYTE *bypBuffer, int iSize);
+void MemScramble(BYTE *bypBuffer, int iSize); // 4.07: 0x403110
+
+// 4.07: 0x403340 DeleteObject (C4Def::Clear frees Picture and Image with it)
+void DeleteBitmap(HBITMAP hbmp);
 
 // On disk (scrambled with MemScramble)
 class C4GroupHeader
@@ -41,7 +46,7 @@ class C4GroupHeader
     // and 0x6c. The original files hold leftover memory here.
     BYTE fbuf[102];
   public:
-    void Init();
+    void Init(); // 4.07: 0x403400
   };
 
 CHECK_OFFSET(C4GroupHeader, Ver1, 0x1c);
@@ -81,7 +86,7 @@ const int C4GRES_InGroup  = 0,
 class C4GroupEntry: public C4GroupEntryCore
   {
   public:
-    C4GroupEntry();
+    C4GroupEntry(); // 4.07: 0x403440
   public:
     char DiskPath[StdMaxPath+1];
     int Status;
@@ -89,7 +94,7 @@ class C4GroupEntry: public C4GroupEntryCore
     BYTE *bpMemBuf;
     C4GroupEntry *Next;
   public:
-    void Set(_finddata_t &Fdt, const char *szPath);
+    void Set(_finddata_t &Fdt, const char *szPath); // 4.07: 0x403460
   };
 
 const int GRPF_Inactive=0,
@@ -100,8 +105,8 @@ const int GRPF_Inactive=0,
 class C4Group
   {
   public:
-    C4Group();
-    ~C4Group();
+    C4Group(); // 4.07: 0x4034e0
+    ~C4Group(); // 4.07: 0x4035c0
 
   protected:
     int Status;
@@ -130,40 +135,45 @@ class C4Group
 
   public:
 
-    BOOL Open(const char *szGroupName, BOOL fCreate=FALSE);
-    BOOL Close();
+    BOOL Open(const char *szGroupName, BOOL fCreate=FALSE); // 4.07: 0x403640
+    BOOL Close(); // 4.07: 0x403df0
     BOOL OpenAsChild(C4Group *pMother, const char *szEntryName,
-                     BOOL fExclusive=FALSE);
-    BOOL Add(const char *szFiles);
+                     BOOL fExclusive=FALSE); // 4.07: 0x404f40
+    BOOL Add(const char *szFiles); // 4.07: 0x404940
     BOOL Add(const char *szName, void *pBuffer, int iSize,
-						 BOOL fChild=FALSE);
-    BOOL ExtractEntry(const char *szFiles, const char *szExtractTo=NULL);
-    BOOL Delete(const char *szFiles);
+						 BOOL fChild=FALSE); // 4.07: 0x4054b0
+    BOOL ExtractEntry(const char *szFiles, const char *szExtractTo=NULL); // 4.07: 0x404c20
+    BOOL Delete(const char *szFiles); // 4.07: 0x404b00
     BOOL AccessEntry(const char *szWildCard,
-                     int *iSize=NULL, char *sFileName=NULL);
+                     int *iSize=NULL, char *sFileName=NULL); // 4.07: 0x405240
     BOOL AccessNextEntry(const char *szWildCard,
-                     int *iSize=NULL, char *sFileName=NULL);
+                     int *iSize=NULL, char *sFileName=NULL); // 4.07: 0x4052c0
     BOOL LoadEntry(const char *szEntryName, BYTE **lpbpBuf,
-                   int *ipSize=NULL);
+                   int *ipSize=NULL); // 4.07: 0x4058f0
     // 4.07 requires sFileName (Planet allows NULL).
     BOOL FindEntry(const char *szWildCard,
                    char *sFileName,
 									 int *iSize=NULL,
-									 BOOL *fChild=NULL);
+									 BOOL *fChild=NULL); // 4.07: 0x405420
     BOOL FindNextEntry(const char *szWildCard,
                        char *sFileName,
 											 int *iSize=NULL,
-											 BOOL *fChild=NULL);
-    BOOL Read(void *pBuffer, int iSize);
-		BOOL Advance(int iOffset);
-		void SetMaker(const char *szMaker);
-		void SetPassword(const char *szPassword);
-    void SetStdOutput(BOOL fStatus);
-    void ResetSearch();
-    const char *GetMaker();
-    const char *GetName();
-    int EntryCount(const char *szWildCard=NULL);
-    int EntrySize(const char *szWildCard=NULL);
+											 BOOL *fChild=NULL); // 4.07: 0x405450
+    BOOL Read(void *pBuffer, int iSize); // 4.07: 0x4047a0
+		BOOL Advance(int iOffset); // 4.07: 0x404760
+		void SetMaker(const char *szMaker); // 4.07: 0x4059a0
+		void SetPassword(const char *szPassword); // 4.07: 0x4059e0
+    void SetStdOutput(BOOL fStatus); // 4.07: 0x403630
+    void ResetSearch(); // 4.07: 0x4044f0
+    const char *GetMaker(); // 4.07: 0x405a20
+    const char *GetName(); // 4.07: 0x405850
+    int EntryCount(const char *szWildCard=NULL); // 4.07: 0x405860
+    int EntrySize(const char *szWildCard=NULL); // 4.07: 0x4058a0
+    // 4.07: 0x4057d0 4.07 has no plain ReadDDB. GetDC(NULL) if hdc is NULL.
+    BOOL ReadDDBSection(HBITMAP *lphBitmap, HDC hdc,
+                        int iSecX, int iSecY, int iSecWdt, int iSecHgt,
+                        int iImgWdt=-1, int iImgHgt=-1,
+                        BOOL fTransCol = FALSE);
 
     // Port: Planet's accessors, not present in the 4.07 binary. The c4group
     // tool needs them.
@@ -174,23 +184,34 @@ class C4Group
     int GetStatus() { return Status; }
 
   protected:
-    void Init();
-    void Clear();
-    BOOL Error(const char *szStatus);
-    BOOL OpenReal(const char *szGroupName);
-    BOOL OpenRealGrpFile();
-    BOOL SetFilePtr(int iOffset);
-    BOOL RewindFilePtr();
-    BOOL AdvanceFilePtr(int iOffset);
+    void Init(); // 4.07: 0x403560
+    void Clear(); // 4.07: 0x404200
+    BOOL Error(const char *szStatus); // 4.07: 0x403610
+    BOOL OpenReal(const char *szGroupName); // 4.07: 0x403840
+    BOOL OpenRealGrpFile(); // 4.07: 0x403900
+    BOOL SetFilePtr(int iOffset); // 4.07: 0x404700
+    BOOL RewindFilePtr(); // 4.07: 0x4048c0
+    BOOL AdvanceFilePtr(int iOffset); // 4.07: 0x404860
     BOOL AddEntry(int status, BOOL childgroup,
                   const char *fname, int size, time32_t time,
                   const char *entryname=NULL,
-                  BYTE *membuf=NULL, BOOL fDeleteOnDisk=FALSE);
-    BOOL AddEntryOnDisk(const char *szFilename, const char *szAddAs=NULL, BOOL fMove=FALSE);
-    BOOL SetFilePtr2Entry(const char *szName);
-    BOOL AppendEntry2StdFile(C4GroupEntry *centry, CStdFile &stdfile);
-    C4GroupEntry *GetEntry(const char *szName);
-    C4GroupEntry *SearchNextEntry(const char *szName);
-    C4GroupEntry *GetNextFolderEntry();
+                  BYTE *membuf=NULL, BOOL fDeleteOnDisk=FALSE); // 4.07: 0x403a90
+    BOOL AddEntryOnDisk(const char *szFilename, const char *szAddAs=NULL, BOOL fMove=FALSE); // 4.07: 0x404aa0
+    BOOL SetFilePtr2Entry(const char *szName); // 4.07: 0x405340
+    BOOL AppendEntry2StdFile(C4GroupEntry *centry, CStdFile &stdfile); // 4.07: 0x404290
+    C4GroupEntry *GetEntry(const char *szName); // 4.07: 0x403d90
+    C4GroupEntry *SearchNextEntry(const char *szName); // 4.07: 0x4045f0
+    C4GroupEntry *GetNextFolderEntry(); // 4.07: 0x4045a0
+    // 4.07: 0x4054f0 transcol makes colour 0 (255,0,255); the section is scaled with BufferBlitAspect
+    HBITMAP SubReadDDB(HDC hdc,
+                       int sx=-1, int sy=-1, int swdt=-1, int shgt=-1,
+                       int twdt=-1, int thgt=-1,
+                       BOOL transcol=FALSE);
 
   };
+
+// Planet's C4SurfaceFile.h. Reads an 8-bit BMP from the current entry of
+// hGroup into a new surface; copies its palette (256 RGB triplets) to
+// bpPalette if that is set.
+// 4.07: 0x405a30
+SURFACE GroupReadSurface(C4Group &hGroup, BYTE *bpPalette=NULL);

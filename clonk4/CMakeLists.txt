@@ -31,10 +31,18 @@ target_link_libraries(c4standard PUBLIC ZLIB::ZLIB)
 
 # Engine code that does not need SDL (cores, groups, game logic).
 file(GLOB ENGINE_SOURCES CONFIGURE_DEPENDS src/engine/*.cpp)
+# The globals need the whole engine to link; until the engine .cpp files
+# exist they are only compiled (see c4headers below).
+list(REMOVE_ITEM ENGINE_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/engine/C4Globals.cpp)
 if(ENGINE_SOURCES)
   add_library(c4engine STATIC ${ENGINE_SOURCES})
   target_link_libraries(c4engine PUBLIC c4standard)
 endif()
+
+# Header check: every engine header (C4Include.h) and the global
+# definitions must compile. An object library, so nothing is linked.
+add_library(c4headers OBJECT tests/headers_compile.cpp src/engine/C4Globals.cpp)
+target_include_directories(c4headers PRIVATE src/platform src/standard src/engine)
 
 # Command line tools.
 file(GLOB TOOL_SOURCES CONFIGURE_DEPENDS src/tools/*.cpp)

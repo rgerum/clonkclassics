@@ -44,7 +44,7 @@ class C4PhysicalInfo
 		int32_t Float;
 		int32_t fbuf[22];
 	public:
-		void PromotionUpdate(int iRank);
+		void PromotionUpdate(int iRank); // 4.07: 0x41d3b0
   };
 
 CHECK_OFFSET(C4PhysicalInfo, Energy,          0x00);
@@ -66,7 +66,7 @@ CHECK_SIZE(C4PhysicalInfo, 0xac);
 class C4ObjectInfoCore
   {
   public:
-    C4ObjectInfoCore();
+    C4ObjectInfoCore(); // 4.07: 0x41d430
   public:
     int32_t Ver1,Ver2;
     C4ID id;
@@ -79,10 +79,10 @@ class C4ObjectInfoCore
     int32_t fbuf[50]; // Always zero in 4.07 (Default clears it); Planet's TypeName, Birthday and TotalPlayingTime came later
     C4PhysicalInfo Physical;
   public:
-    void Default(C4ID n_id, C4DefList *pDefs, const char *cpNames);
-		void Promote(int iRank, C4RankSystem &rRanks);
-    BOOL LoadNext(C4Group &hGroup);
-    BOOL Add(C4Group &hGroup);
+    void Default(C4ID n_id, C4DefList *pDefs, const char *cpNames); // 4.07: 0x41d460
+		void Promote(int iRank, C4RankSystem &rRanks); // 4.07: 0x41d580
+    BOOL LoadNext(C4Group &hGroup); // 4.07: 0x41d510
+    BOOL Add(C4Group &hGroup); // 4.07: 0x41d5c0
 		// Port: loads the core from a memory copy of a *.c4o file (LoadNext's checks)
 		BOOL LoadFromBuffer(const BYTE *bpBuf, size_t iSize);
 		BOOL Valid();
@@ -105,7 +105,7 @@ CHECK_SIZE(C4ObjectInfoCore, 0x1d4);
 class C4RoundResult
   {
 	public:
-		C4RoundResult();
+		C4RoundResult(); // 4.07: 0x41d610
   public:
     char Title[C4MaxTitle+1];
     time32_t Date;
@@ -116,7 +116,7 @@ class C4RoundResult
 		int32_t Level;
 		int32_t fbuf[10];
 	public:
-		void Default();
+		void Default(); // 4.07: 0x41d620
   };
 
 CHECK_OFFSET(C4RoundResult, Title,      0x000);
@@ -133,7 +133,7 @@ CHECK_SIZE(C4RoundResult, 0x24c);
 class C4PlayerInfoCore
   {
   public:
-    C4PlayerInfoCore();
+    C4PlayerInfoCore(); // 4.07: 0x41d2f0
   public:
     // Version
     int32_t Ver1,Ver2;
@@ -152,8 +152,8 @@ class C4PlayerInfoCore
     int32_t PrefControl;
     int32_t PrefPosition;
   public:
-    BOOL Load(C4Group &hGroup);
-		BOOL Save(C4Group &hGroup);
+    BOOL Load(C4Group &hGroup); // 4.07: 0x41d320
+		BOOL Save(C4Group &hGroup); // 4.07: 0x41d390
 		// Port: loads the core from a memory copy of C4Player.c4b (Load's checks)
 		BOOL LoadFromBuffer(const BYTE *bpBuf, size_t iSize);
 		BOOL Valid();
@@ -177,4 +177,6 @@ CHECK_OFFSET(C4PlayerInfoCore, PrefControl,      0x3dc);
 CHECK_OFFSET(C4PlayerInfoCore, PrefPosition,     0x3e0);
 CHECK_SIZE(C4PlayerInfoCore, 0x3e4);
 
+// 4.07: 0x41c010
 const char *GetAName(const char *szNameFile);
+extern char GetANameBuffer[C4MaxName+1]; // 4.07: 0x494340 (static buffer of GetAName)

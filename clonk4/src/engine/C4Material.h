@@ -8,6 +8,7 @@
 
 #pragma once
 
+#include <C4Prototypes.h>
 #include <C4Id.h>
 
 class C4MaterialCore
@@ -94,7 +95,7 @@ CHECK_SIZE(C4MaterialCore, 0x278);
 class C4Material: public C4MaterialCore
   {
   public:
-    C4Material();
+    C4Material(); // 4.07: 0x41e2e0
   public:
     int32_t BlastShiftTo;    // Cross-mapped material values
     int32_t InMatConvert;    // mapped by C4MaterialMap::Load()
@@ -120,8 +121,30 @@ CHECK_SIZE(C4Material, 0x28c);
 #pragma GCC diagnostic pop
 #endif
 
-// TODO: C4MaterialMap (Default 0x41e310, Clear 0x41e330, Load 0x41e360,
-// Get 0x41e4a0, CrossMapMaterials 0x41e500) and the texture map come later.
+// 4.07: sizeof 0x8 (Game+0xbe4 = 0x44d584: Num at 0x44d584, Map at 0x44d588)
+class C4MaterialMap
+  {
+  public:
+    int Num;          // +0x0
+    C4Material *Map;  // +0x4 new C4Material[Num], stride 0x28c
+  public:
+    // 4.07: 0x41e310
+    // The same (folded) code also serves as C4TextureMap::Default; the Game
+    // ctor calls it for Game.Material and Game.TextureMap.
+    void Default();
+    // 4.07: 0x41e330
+    void Clear();
+    // 4.07: 0x41e360
+    // Reads every *.c4m as a binary C4MaterialCore (0x278 bytes, version
+    // 0.5), then CrossMapMaterials. Returns the number of materials, 0 on
+    // failure (4.07? the return value).
+    int Load(C4Group &hGroup);
+    // 4.07: 0x41e4a0
+    int Get(const char *szMaterial); // SEqualNoCase on Name, MNone if not found
+  protected:
+    // 4.07: 0x41e500
+    void CrossMapMaterials();
+  };
 
 const int C4M_Flat    = 0,
           C4M_TopFlat = 1,
@@ -135,3 +158,20 @@ const int C4M_Flat    = 0,
           C4M_Liquid    = 25;
 
 const int MNone = -1;
+
+// Material indices looked up by name in C4Game::EnumerateMaterials (0x4126c0).
+// Initialized data in the 1998 image (-1 until the materials are loaded).
+extern int MVehic,   // 4.07: 0x445f94 "Vehicle"
+           MTunnel,  // 4.07: 0x445f98 "Tunnel"
+           MWater,   // 4.07: 0x445f9c "Water"
+           MSnow,    // 4.07: 0x445fa0 "Snow"
+           MEarth,   // 4.07: 0x445fa4 "Earth"
+           MGranite, // 4.07: 0x445fa8 "Granite"
+           MSand;    // 4.07: 0x445fac "Sand" (4.07? set but never read)
+
+// Not out of line in 4.07: the decompile inlines Planet's MatValid, MatDensity
+// and Mat2PixCol everywhere as
+//   MatValid(m):   (m>=0) && (m<=Game.Material.Num-1)
+//   Mat2PixCol(m): MatValid(m) ? m*C4M_ColsPerMat+GBM : 0  (C4Landscape.h)
+//   MatDensity(m): MatValid(m) ? Game.Material.Map[m].Density : 0
+// They need C4Game, so they are left to the implementation (C4Wrappers style).

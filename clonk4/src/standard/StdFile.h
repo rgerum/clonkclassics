@@ -59,32 +59,32 @@ const char *StdOSPath(const char *szPath, char *sBuffer);
 
 //---------------------------------- 4.07 functions ------------------------------------
 
-const char *GetWorkingDirectory();
-bool SetWorkingDirectory(const char *szPath);
-char *GetFilename(const char *path);
-void TruncateFilename(char *szPath);
-char *GetExtension(const char *fname);
-void DefaultExtension(char *szFileName, const char *szExtension);
-void AppendBackslash(char *szFileName);
-void MakeTempFilename(char *szFileName);
-BOOL WildcardMatch(const char *szFName1, const char *szFName2);
-BOOL TruncatePath(char *szPath);
+const char *GetWorkingDirectory(); // 4.07: 0x4067b0
+bool SetWorkingDirectory(const char *szPath); // 4.07: 0x4067d0
+char *GetFilename(const char *path); // 4.07: 0x4067f0
+void TruncateFilename(char *szPath); // 4.07: 0x406820
+char *GetExtension(const char *fname); // 4.07: 0x406850
+void DefaultExtension(char *szFileName, const char *szExtension); // 4.07: 0x406900
+void AppendBackslash(char *szFileName); // 4.07: 0x4068d0
+void MakeTempFilename(char *szFileName); // 4.07: 0x406940
+BOOL WildcardMatch(const char *szFName1, const char *szFName2); // 4.07: 0x406990
+BOOL TruncatePath(char *szPath); // 4.07: 0x4068a0
 
-int FileAttributes(const char *szFileName);
-BOOL FileExists(const char *szFileName, int *lpAttr=NULL);
-int FileSize(const char *fname);
-int FileTime(const char *fname);
-BOOL EraseFile(const char *szFileName);
-bool RenameFile(const char *szFileName, const char *szNewFileName);
+int FileAttributes(const char *szFileName); // 4.07: 0x406ab0
+BOOL FileExists(const char *szFileName, int *lpAttr=NULL); // 4.07: 0x406b00
+int FileSize(const char *fname); // 4.07: 0x406b50
+int FileTime(const char *fname); // 4.07: 0x406b90
+BOOL EraseFile(const char *szFileName); // 4.07: 0x406bd0
+bool RenameFile(const char *szFileName, const char *szNewFileName); // 4.07: 0x406be0
 
-BOOL CopyDirectory(const char *szSource, const char *szTarget);
-BOOL EraseDirectory(const char *szDirName);
+BOOL CopyDirectory(const char *szSource, const char *szTarget); // 4.07: 0x406c00
+BOOL EraseDirectory(const char *szDirName); // 4.07: 0x406de0
 
-BOOL ItemExists(const char *szItemName, int *lpAttr=NULL);
-BOOL EraseItem(const char *szItemName);
-BOOL CopyItem(const char *szSource, const char *szTarget);
+BOOL ItemExists(const char *szItemName, int *lpAttr=NULL); // 4.07: 0x406ef0
+BOOL EraseItem(const char *szItemName); // 4.07: 0x406f10
+BOOL CopyItem(const char *szSource, const char *szTarget); // 4.07: 0x406f40
 
-int ForEachFile(const char *szPath, int lAttrib, BOOL (*fnCallback)(const char *));
+int ForEachFile(const char *szPath, int lAttrib, BOOL (*fnCallback)(const char *)); // 4.07: 0x406f90
 
-BOOL ReadFileLine(FILE *fhnd, char *tobuf, int maxlen);
-void AdvanceFileLine(FILE *fhnd);
+BOOL ReadFileLine(FILE *fhnd, char *tobuf, int maxlen); // 4.07: 0x407060
+void AdvanceFileLine(FILE *fhnd); // 4.07: 0x4070f0

@@ -5,6 +5,7 @@
 #pragma once
 
 #include <Standard.h>
+#include <C4Constants.h>
 
 typedef DWORD C4ID;
 
@@ -26,30 +27,10 @@ const C4ID C4ID_None       = 0x0,
 					 C4ID_Monster		 = 0x534E4F4D, // MONS
 					 C4ID_Shark 		 = 0x4B524853; // SHRK
 
-C4ID C4Id(const char *szId);
-void GetC4IdText(C4ID id, char *sBuf);
+C4ID C4Id(const char *szId); // 4.07: 0x41c0c0
+void GetC4IdText(C4ID id, char *sBuf); // 4.07: 0x41c0f0
 const char *C4IdText(C4ID id);
-BOOL LooksLikeID(const char *szText);
-
-//------------------------------------------------------------------------------------------
-// Constants from Planet's C4Constants.h that size the binary cores.
-// TODO: move into C4Constants.h once that file exists.
-
-const int C4MaxNameList   =  10,
-          C4MaxName       =  30,
-          C4MaxComment    = 100,
-          C4MaxDefString  = 100,
-          C4MaxTitle      = 512;
-
-const int C4M_MaxName     = 15,
-          C4M_MaxDefName  = 2*C4M_MaxName+1,
-					C4M_ColsPerMat  = 3;
-
-const int C4S_MaxPlayer		= 4;
-
-const int C4D_MaxName     = C4MaxName,
-          C4D_MaxVertex   = 30,
-          C4D_MaxIDLen    = C4D_MaxName;
+BOOL LooksLikeID(const char *szText); // 4.07: 0x42b710
 
 // Port: the binary cores are read with a plain memory copy, which needs a
 // little-endian host like the 1998 x86 original.

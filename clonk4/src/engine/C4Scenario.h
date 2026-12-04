@@ -20,13 +20,13 @@ class C4DefList;
 class C4SVal
   {
   public:
-    C4SVal();
+    C4SVal(); // 4.07: 0x41c5c0
   public:
     int32_t Std,Rnd,Min,Max;
   public:
-    void Set(int std=0, int rnd=0, int min=0, int max=100);
-    int Evaluate();
-		int GetPercent();
+    void Set(int std=0, int rnd=0, int min=0, int max=100); // 4.07: 0x41c5e0
+    int Evaluate(); // 4.07: 0x41c600
+		int GetPercent(); // 4.07: 0x41c640
   };
 
 CHECK_OFFSET(C4SVal, Std, 0x0);
@@ -57,9 +57,9 @@ class C4SHead
 		int32_t C4XVer1,C4XVer2,C4XVer3;
 		int32_t fbuf[43]; // Reserve, cleared by Default
   public:
-    void Default();
-		BOOL NoMissionAccess(const char *szMissionAccess);
-		BOOL IsUnregisteredExtension(const char *szRegName, const char *szKeyList);
+    void Default(); // 4.07: 0x41caa0
+		BOOL NoMissionAccess(const char *szMissionAccess); // 4.07: 0x41cb10
+		BOOL IsUnregisteredExtension(const char *szRegName, const char *szKeyList); // 4.07: 0x41cbc0
   };
 
 CHECK_OFFSET(C4SHead, Ver1,                     0x000);
@@ -98,7 +98,9 @@ class C4SGame
 		int32_t CooperativeGoal; // Master selection for Frontend
 		int32_t fbuf2[99]; // Reserve, cleared by Default
   public:
-    void Default();
+    void Default(); // 4.07: 0x41cc90
+		// 4.07: 0x41ccf0 (returns 0; the same COMDAT-folded stub serves as C4SLandscape::GetDifficulty)
+		int GetDifficulty();
   };
 
 CHECK_OFFSET(C4SGame, Mode,             0x000);
@@ -149,7 +151,8 @@ class C4SPlrStart
 		C4IDList Magic;
 		int32_t fbuf[40]; // Reserve, cleared by Default
   public:
-    void Default();
+    void Default(); // 4.07: 0x41cd00
+		int GetDifficulty(C4DefList &rDefs); // 4.07: 0x41cd50
   };
 
 CHECK_OFFSET(C4SPlrStart, Crew,               0x000);
@@ -187,8 +190,8 @@ class C4SLandscape
 		char Liquid[C4M_MaxDefName+1];
 		int32_t fbuf[92]; // Reserve (0x170 bytes); Default clears 0x180 bytes from here, see C4Scenario::Default
   public:
-    void Default();
-		void GetMapSize(int &rWdt, int &rHgt, int iPlayerNum);
+    void Default(); // 4.07: 0x41ce30
+		void GetMapSize(int &rWdt, int &rHgt, int iPlayerNum); // 4.07: 0x41cf40
   };
 
 CHECK_OFFSET(C4SLandscape, VegLevel,         0x000);
@@ -225,7 +228,8 @@ class C4SWeather
 		char Precipitation[C4M_MaxName+1];
 		int32_t fbuf[100]; // Reserve, cleared by Default
   public:
-    void Default();
+    void Default(); // 4.07: 0x41cf90
+		int GetDifficulty(); // 4.07: 0x41d000
   };
 
 CHECK_OFFSET(C4SWeather, Climate,       0x00);
@@ -245,7 +249,8 @@ class C4SAnimals
 		C4IDList EarthNest;
 		int32_t fbuf[100]; // Reserve, cleared by Default
   public:
-    void Default();
+    void Default(); // 4.07: 0x41d0e0
+		int GetDifficulty(C4DefList &rDefs); // 4.07: 0x41d100
   };
 
 CHECK_OFFSET(C4SAnimals, FreeLife,  0x000);
@@ -261,7 +266,8 @@ class C4SDisasters
     C4SVal Meteorite;
 		int32_t fbuf[100]; // Reserve, cleared by Default
   public:
-    void Default();
+    void Default(); // 4.07: 0x41d230
+		int GetDifficulty(); // 4.07: 0x41d250
   };
 
 CHECK_OFFSET(C4SDisasters, Volcano,    0x00);
@@ -279,7 +285,8 @@ class C4SRealism
 		int32_t StructuresSnowIn; // 4.07: if 0, structures dig free Snow and FlyAshes inside their shape (C4Object::Execute). Name invented
 		int32_t fbuf[100]; // Reserve, cleared by Default
   public:
-    void Default();
+    void Default(); // 4.07: 0x41d130
+		int GetDifficulty(); // 4.07: 0x41d160
   };
 
 CHECK_OFFSET(C4SRealism, ConstructionNeedsMaterial, 0x00);
@@ -292,7 +299,7 @@ CHECK_SIZE(C4SRealism, 0x1a0);
 class C4Scenario
   {
   public:
-    C4Scenario();
+    C4Scenario(); // 4.07: 0x41c670
   public:
     C4SHead					Head;
     C4SGame					Game;
@@ -303,14 +310,15 @@ class C4Scenario
     C4SDisasters		Disasters;
     C4SRealism			Realism;
   public:
-    void Default();
-    BOOL Load(C4Group &hGroup);
-		BOOL Save(C4Group &hGroup);
+    void Default(); // 4.07: 0x41c820
+    BOOL Load(C4Group &hGroup); // 4.07: 0x41ca10
+		BOOL Save(C4Group &hGroup); // 4.07: 0x41ca80
 		// Port: loads the core from a memory copy of C4Scenario.c4b (Load's checks)
 		BOOL LoadFromBuffer(const BYTE *bpBuf, size_t iSize);
 		BOOL Valid();
-		// TODO: GetDifficulty (0x41c890) and the section GetDifficulty
-		// functions need C4DefList and the floating point weights.
+		// 4.07 only: difficulty rating 0..100 of one player's start (iPlayer
+		// 0..3) or of all four (other values), for the frontend's scenario list
+		int GetDifficulty(int iPlayer, C4DefList &rDefs); // 4.07: 0x41c890
   };
 
 CHECK_OFFSET(C4Scenario, Head,      0x0000);
@@ -322,3 +330,8 @@ CHECK_OFFSET(C4Scenario, Weather,   0x2fa0);
 CHECK_OFFSET(C4Scenario, Disasters, 0x31a0);
 CHECK_OFFSET(C4Scenario, Realism,   0x3360);
 CHECK_SIZE(C4Scenario, 0x3500);
+
+// 4.07 only: helpers of C4Scenario::GetDifficulty. The parameter types
+// are read from the stack use (an int, a double weight, two sums). 4.07?
+void AddWeightedRating(int iRating, double dWeight, int *ipSum, int *ipWeightSum); // 4.07: 0x41bfb0
+int RatingPercent(int iSum, int iWeightSum); // 4.07: 0x41bfe0

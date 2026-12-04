@@ -12,12 +12,12 @@
 class C4NameList
   {
   public:
-    C4NameList();
+    C4NameList(); // 4.07: 0x41c5a0
   public:
     char Name[C4MaxNameList][C4MaxName+1];
     int32_t Count[C4MaxNameList];
   public:
-    void Default();
+    void Default(); // 4.07: 0x41c5b0
   };
 
 CHECK_OFFSET(C4NameList, Name, 0x000);

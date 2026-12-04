@@ -297,7 +297,7 @@ address	name	comment
 0040e7d0	C4DefList::GetDef	[high] (iIndex,dwCategory)
 0040e810	C4DefList::CheckEngineVersion	[high] ver at def+0x600/0x604/0x608
 0040e8b0	C4DefList::ColorizeByMaterial	[high] 
-0040e8f0	C4PXSSystem::C4PXSSystem	[low] start of next file; clears first byte of 3000 16-byte entries, Count=0; called from C4Game ctor at Game+0x21708
+0040e8f0	C4EffectList::C4EffectList	[medium] constructor of Game.Effects (Game+0x21708), the particle list; clears first byte of 3000 16-byte entries, Count=0; called from C4Game ctor at Game+0x21708
 0040e920	C4EffectList::Clear	[medium] 4.07-only particle list (Game+0x21708, 3000 x 16-byte entries + count). Zeroes Status of every entry and Count. Called through thunk from ~C4Game. Planet replaced these particles with FXS1/FXU1/FXB1 objects.
 0040e940	C4EffectList::Execute	[medium] 4.07-only. Counts active entries and calls C4EffectParticle::Execute on each; called from C4Game::Execute after MassMover.
 0040e970	C4EffectList::Draw	[medium] 4.07-only. Draws every active particle; called from C4Game::Draw (0x411690).

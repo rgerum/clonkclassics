@@ -18,7 +18,7 @@ typedef struct gzFile_s *gzFile;
 class CStdFile
   {
   public:
-    CStdFile();
+    CStdFile(); // 4.07: 0x407130
     ~CStdFile();
   public:
     BOOL Status;
@@ -31,17 +31,17 @@ class CStdFile
   public:
 		char Name[StdMaxPath+1];
   public:
-    BOOL Create(const char *szFileName, BOOL fCompressed=FALSE);
-    BOOL Open(const char *szFileName, BOOL fCompressed=FALSE);
-    BOOL Close();
-    BOOL Read(void *pBuffer, int iSize);
-    BOOL Write(const void *pBuffer, int iSize);
-    BOOL Rewind();
-    BOOL Advance(int iOffset, BOOL fPacked=FALSE);
+    BOOL Create(const char *szFileName, BOOL fCompressed=FALSE); // 4.07: 0x407170
+    BOOL Open(const char *szFileName, BOOL fCompressed=FALSE); // 4.07: 0x4071f0
+    BOOL Close(); // 4.07: 0x407270
+    BOOL Read(void *pBuffer, int iSize); // 4.07: 0x4072e0
+    BOOL Write(const void *pBuffer, int iSize); // 4.07: 0x407480
+    BOOL Rewind(); // 4.07: 0x407540
+    BOOL Advance(int iOffset, BOOL fPacked=FALSE); // 4.07: 0x4075b0
   protected:
-    void ClearBuffer();
-    int LoadBuffer();
-    BOOL SaveBuffer();
+    void ClearBuffer(); // 4.07: 0x407470
+    int LoadBuffer(); // 4.07: 0x4073a0
+    BOOL SaveBuffer(); // 4.07: 0x407400
   };
 
-int UncompressedFileSize(const char *szFileName);
+int UncompressedFileSize(const char *szFileName); // 4.07: 0x407600

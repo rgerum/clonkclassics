@@ -7,72 +7,26 @@
    dumps. Planet's DefCore.txt and ActMap.txt came later; their field names
    are used here where the 4.07 meaning matches.
 
-   TODO: this file holds only the cores so far. The runtime classes C4Def
-   (sizeof 0x814, C4Def::Load 0x40def0) and C4DefList come later. */
+   C4Def (sizeof 0x814) adds the graphics, script and action map; C4DefList
+   is a single linked list (Game.Defs at 0x44d580). */
 
 #pragma once
 
+#include <C4Prototypes.h>
 #include <C4Id.h>
 #include <C4IDList.h>
 #include <C4InfoCore.h>
+#include <C4Facet.h>
+#include <C4Shape.h>
 
 class C4Group;
 
-// C4Rect/C4Shape have members in base and derived class, so the cores are
-// not "standard layout"; offsetof still gives the plain layout.
+// C4DefCore embeds C4Rect/C4Shape (members in base and derived class), so it
+// is not "standard layout"; offsetof still gives the plain layout.
 #if defined(__GNUC__)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 #endif
-
-#if __has_include(<C4Shape.h>)
-#include <C4Shape.h>
-#else
-// TODO: C4Shape.h. Until it exists, the data part of C4Rect, C4TargetRect
-// and C4Shape is declared here so that C4DefCore has its layout.
-class C4Rect
-  {
-  public:
-    int32_t x,y,Wdt,Hgt;
-  };
-
-class C4TargetRect: public C4Rect
-  {
-  public:
-    int32_t tx,ty;
-  };
-
-class C4Shape: public C4Rect
-  {
-  public:
-    int32_t FireTop;
-    int32_t VtxNum;
-    int32_t VtxX[C4D_MaxVertex];
-    int32_t VtxY[C4D_MaxVertex];
-    int32_t VtxCNAT[C4D_MaxVertex];
-    int32_t VtxFriction[C4D_MaxVertex];
-		int32_t ContactCNAT;
-		int32_t ContactCount;
-		int32_t AttachMat;
-    int32_t VtxContactCNAT[C4D_MaxVertex];
-    int32_t VtxContactMat[C4D_MaxVertex];
-  };
-#endif
-
-CHECK_SIZE(C4Rect, 0x10);
-CHECK_SIZE(C4TargetRect, 0x18);
-CHECK_OFFSET(C4Shape, FireTop,        0x010);
-CHECK_OFFSET(C4Shape, VtxNum,         0x014);
-CHECK_OFFSET(C4Shape, VtxX,           0x018);
-CHECK_OFFSET(C4Shape, VtxY,           0x090);
-CHECK_OFFSET(C4Shape, VtxCNAT,        0x108);
-CHECK_OFFSET(C4Shape, VtxFriction,    0x180);
-CHECK_OFFSET(C4Shape, ContactCNAT,    0x1f8);
-CHECK_OFFSET(C4Shape, ContactCount,   0x1fc);
-CHECK_OFFSET(C4Shape, AttachMat,      0x200);
-CHECK_OFFSET(C4Shape, VtxContactCNAT, 0x204);
-CHECK_OFFSET(C4Shape, VtxContactMat,  0x27c);
-CHECK_SIZE(C4Shape, 0x2f4);
 
 // Category bits. 4.07 uses Planet's values (C4ObjectList sorts by
 // Category & C4D_SortLimit); the data uses all of these. Planet's Goal,
@@ -128,7 +82,7 @@ class C4ActionDef
 		int32_t EnergyUsage;
 		int32_t fbuf[25]; // Reserve; zero in all data. Planet's Reverse, EndCall and PhaseCall came later
 	public:
-		void ResolveProcedure();
+		void ResolveProcedure(); // 4.07: 0x40dd40
   };
 
 CHECK_OFFSET(C4ActionDef, Name,               0x000);
@@ -160,7 +114,7 @@ C4ActionDef *LoadActMapFromBuffer(const BYTE *bpBuf, size_t iSize, int &rActNum)
 class C4DefCore
   {
 	public:
-		C4DefCore();
+		C4DefCore(); // 4.07: 0x40dd80
   public:
 		int32_t Ver1,Ver2; // Core version, 1.6
     C4ID id;
@@ -218,7 +172,7 @@ class C4DefCore
 		int32_t AttractLightning;
 		int32_t fbuf[88]; // Reserve; zero in all data
 	public:
-		void Default();
+		void Default(); // 4.07: 0x40dda0
 		BOOL Load(C4Group &hGroup);
 		// Port: loads the core from a memory copy of C4DefCore.c4b (C4Def::Load's checks)
 		BOOL LoadFromBuffer(const BYTE *bpBuf, size_t iSize);
@@ -309,6 +263,66 @@ CHECK_SIZE(C4DefCore, 0x774);
 const int C4D_MaxDFA = 17;
 
 extern const char *ProcedureName[C4D_MaxDFA];
+
+//------------------------------- Runtime definition ---------------------------------------
+
+// Load flags (C4Def::Load). 4.07 tests 1, 2, 4, 8, 0x10, 0x20 and 0x40 with
+// Planet's meanings; 0x40 only sets C4Def::LoadFlag40.
+const DWORD C4D_Load_None      =  0,
+            C4D_Load_Picture   =  1,
+            C4D_Load_Bitmap    =  2,
+            C4D_Load_Script    =  4,
+            C4D_Load_Desc      =  8,
+            C4D_Load_ActMap    = 16,
+            C4D_Load_Image     = 32,
+            C4D_Load_Flag40    = 64; // 4.07?: Planet's C4D_Load_Sounds
+
+// 4.07: sizeof 0x814 (operator new in C4DefList::Load)
+class C4Def: public C4DefCore
+  {
+  friend class C4DefList;
+  public:
+    C4Def(); // 4.07: 0x40ddf0
+  public:
+    HBITMAP Picture;               // +0x774 (ReadDDBSection of the PictureRect, flag Picture)
+    HBITMAP Image;                 // +0x778 (32x32 image, flag Image)
+    SURFACE Bitmap[C4MaxColor];    // +0x77c Graphics.bmp; [1..3] are duplicates color-shifted for each player color
+    C4Facet MainFace[C4MaxColor];  // +0x78c (stride 0x14): whole Bitmap[n], Shape.Wdt x Shape.Hgt
+    char *Script;                  // +0x7dc C4Script.c text (the 4.07 script is plain text; no C4ScriptHost)
+    char *Desc;                    // +0x7e0 Desc%s.txt
+    int ActNum;                    // +0x7e4
+    C4ActionDef *ActMap;           // +0x7e8 (stride 0x16c)
+    char Maker[C4MaxName+1];       // +0x7ec (the group's maker)
+  protected:
+    C4Def *Next;                   // +0x80c
+  public:
+    BOOL LoadFlag40;               // +0x810 4.07?: set if dwLoadWhat & 0x40; not seen read
+  public:
+    void Clear(); // 4.07: 0x40de60
+    // 4.07: opens szName as a child of hGroup. The parameter order is read
+    // from the stack use (Ghidra lost the parameters). 4.07?
+    BOOL Load(C4Group &hGroup, const char *szName, DWORD dwLoadWhat, const char *szLanguage); // 4.07: 0x40def0
+    BOOL ColorizeByMaterial(C4MaterialMap &rMats, BYTE bGBM); // 4.07: 0x40e460
+  };
+
+// 4.07: sizeof 4 (Game.Defs, Game+0xbe0)
+class C4DefList
+  {
+  public:
+    C4DefList(); // 4.07: 0x40e4d0
+  protected:
+    C4Def *FirstDef; // +0x0
+  public:
+    int Load(C4Group &hGroup); // 4.07: 0x40e4f0 (every *.c4d in the group)
+    int Load(const char *szFilename); // 4.07: 0x40e600 (opens the group, then Load(hGroup))
+    void Add(C4Def *pDef); // 4.07: 0x40e6c0 (replaces a def of the same id)
+    BOOL Remove(C4ID id); // 4.07: 0x40e6f0
+    void Clear(); // 4.07: 0x40e760
+    C4Def *ID2Def(C4ID id); // 4.07: 0x40e7a0
+    C4Def *GetDef(int iIndex, DWORD dwCategory); // 4.07: 0x40e7d0
+    int CheckEngineVersion(int ver1, int ver2, int ver3); // 4.07: 0x40e810 (removes newer defs, returns the count)
+    int ColorizeByMaterial(C4MaterialMap &rMats, BYTE bGBM); // 4.07: 0x40e8b0
+  };
 
 #if defined(__GNUC__)
 #pragma GCC diagnostic pop

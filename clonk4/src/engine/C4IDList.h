@@ -17,33 +17,37 @@ const int C4IDListSize = 30;
 class C4IDList
   {
   public:
-    C4IDList();
+    C4IDList(); // 4.07: 0x41c130
   public: // Port: public (Planet: protected) so the layout can be checked
 		C4ID id[C4IDListSize];
 		int32_t Count[C4IDListSize];
   public:
 		// General
-		void Default();
+		void Default(); // 4.07: 0x41c140
     // Access by direct index
-    C4ID GetID(int index, int *ipCount=NULL);
-    int  GetCount(int index);
-    BOOL SetCount(int index, int iCount);
+    C4ID GetID(int index, int *ipCount=NULL); // 4.07: 0x41c150
+    int  GetCount(int index); // 4.07: 0x41c180
+    BOOL SetCount(int index, int iCount); // 4.07: 0x41c1a0
     // Access by ID
-    int  GetIDCount(C4ID c_id);
-    BOOL IncreaseIDCount(C4ID c_id, BOOL fAddNewID=TRUE);
-    BOOL DecreaseIDCount(C4ID c_id, BOOL fRemoveEmptyID=TRUE);
-    int  GetNumberOfIDs();
+    int  GetIDCount(C4ID c_id); // 4.07: 0x41c1d0
+    BOOL IncreaseIDCount(C4ID c_id, BOOL fAddNewID=TRUE); // 4.07: 0x41c220
+    BOOL DecreaseIDCount(C4ID c_id, BOOL fRemoveEmptyID=TRUE); // 4.07: 0x41c290
+    int  GetNumberOfIDs(); // 4.07: 0x41c200
     // Access by category-sorted index
     // (These need C4DefList; see C4_HAVE_DEFLIST in C4IDList.cpp.)
-    C4ID GetID(C4DefList &rDefs, DWORD dwCategory, int index, int *ipCount=NULL);
-    int  GetNumberOfIDs(C4DefList &rDefs, DWORD dwCategory);
+    C4ID GetID(C4DefList &rDefs, DWORD dwCategory, int index, int *ipCount=NULL); // 4.07: 0x41c2f0
+    int  GetNumberOfIDs(C4DefList &rDefs, DWORD dwCategory); // 4.07: 0x41c390
     // Aux
-    BOOL Consolidate();
-    void ConsolidateValids(C4DefList &rDefs);
-		void SortByValue(C4DefList &rDefs);
-		int	 GetValue(C4DefList &rDefs);
-    void Load(C4DefList &rDefs, DWORD dwCategory);
-		// TODO: Draw (0x414f80) comes with the graphics code.
+    BOOL Consolidate(); // 4.07: 0x41c3f0
+    void ConsolidateValids(C4DefList &rDefs); // 4.07: 0x41c450
+		void SortByValue(C4DefList &rDefs); // 4.07: 0x41c490
+		int	 GetValue(C4DefList &rDefs); // 4.07: 0x41c520
+    void Load(C4DefList &rDefs, DWORD dwCategory); // 4.07: 0x41c560
+		// 4.07: a cdecl function with the list as first parameter (not a member
+		// call): draws the list's ids of dwCategory as a scrolled row of
+		// pictures at the current output surface, with counts if fCounts (zero
+		// counts only if fShowZero). Parameter names invented. 4.07?
+		static void Draw(C4IDList *pList, int iSelection, DWORD dwCategory, int iX, int iY, int iWdt, int iHgt, BOOL fShowZero, BOOL fCounts); // 4.07: 0x414f80
   };
 
 CHECK_OFFSET(C4IDList, id, 0x00);
