@@ -106,7 +106,7 @@ int C4Landscape::BlastMatCount[C4MaxMaterial];   // 4.07: 0x483818
 int C4Landscape::QBAPitch;                       // 4.07: 0x48386c
 int C4Sky::Width;                                // 4.07: 0x483870
 BYTE *C4Landscape::QBAPointer;                   // 4.07: 0x483874
-BYTE C4Sky::FadePalette[C4SkyPaletteColors*3];   // 4.07: 0x493eb8
+BYTE C4Sky::FadePalette[256*3];                  // 4.07: 0x493eb8 (0x300 bytes up to fctStatus 0x4941b8)
 SURFACE C4Landscape::Surface;                    // 4.07: 0x494304
 SURFACE C4Sky::Surface;                          // 4.07: 0x494308
 C4PXS C4PXSSystem::FirstChunk[PXSChunkSize];     // 4.07: 0x4968a8

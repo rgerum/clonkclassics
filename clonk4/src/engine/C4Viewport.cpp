@@ -230,7 +230,10 @@ void C4Viewport::GetScrollTarget(int &rX, int &rY)
     iX1=Min(iX1,rPlr.ViewX); iY1=Min(iY1,rPlr.ViewY);
     iX2=Max(iX2,rPlr.ViewX); iY2=Max(iY2,rPlr.ViewY);
     C4Viewport *pNext=NULL;
-    if (cvp->Right>-1)
+    // 4.07 bug: InitViewports gives the last of one or two viewports a right
+    // neighbour index that does not exist, and this reads its Status from
+    // behind the array. Port: an index past the array is not merged.
+    if (cvp->Right>-1) if (cvp->Right<ViewportCount)
       if (Viewports[cvp->Right].Status==C4VP_Merged)
         pNext=&Viewports[cvp->Right];
     cvp=pNext;

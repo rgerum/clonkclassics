@@ -23,7 +23,7 @@ class C4Sky
     // 4.07: the sky colors (20 RGB, 0x3c bytes). Init copies them into
     // the game palette at color 104 (0x4934d0, GraphicsResource.GamePalette);
     // SetFadePalette copies them back from there when C4S has no fade colors.
-    static BYTE FadePalette[C4SkyPaletteColors*3]; // 4.07: 0x493eb8
+    static BYTE FadePalette[256*3]; // 4.07: 0x493eb8; a whole palette (GroupReadSurface loads a sky's 256 colours into it), the fade uses the first C4SkyPaletteColors
   public:
     // 4.07: 0x42cb40
     // 4.07? The caller leaves Landscape.Height in ECX; Init does not read it.

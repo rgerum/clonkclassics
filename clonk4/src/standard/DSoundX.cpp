@@ -37,7 +37,7 @@ void DeInitDirectSound()
   }
 
 // Port: the chunk walk reads 32-bit words from the (unaligned) file buffer
-static inline DWORD DSReadDWord(const DWORD *pdw)
+static inline DWORD DSReadDWord(const void *pdw)
   {
   DWORD dw; memcpy(&dw,pdw,sizeof(dw)); return dw;
   }

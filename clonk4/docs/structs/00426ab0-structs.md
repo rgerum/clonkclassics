@@ -16,7 +16,7 @@
 - Tick flags (0 means this frame): 0x44b7b0 (Tick10), 0x44b7b4 (Tick35), 0x44b7c4/0x44b7cc (Volcano ticks), 0x44b7c8 (Tick3), 0x44bfa4 (Tick1000).
 - Game time in seconds: 0x0044c990.
 - PXS: Chunk[20] pointers at 0x0049b6c8..0x0049b718; static Chunk[0] buffer 0x004968a8 (20000 bytes); init flag 0x0049b718; PXS count 0x0044c794.
-- Sky: surface pointer 0x00494308, palette 0x00493eb8 (0x3c bytes = 20 RGB), backup palette 0x004934d0.
+- Sky: surface pointer 0x00494308, palette 0x00493eb8 (0x300 bytes, a whole palette; the fade uses the first 20 RGB), backup palette 0x004934d0.
 - SoundSystem: static C4Group 0x0049bb20; effect list head 0x0049d860; effect count 0x0049d858, total bytes 0x0049d85c.
 - Script: function table `C4ScriptFnMap` at 0x004463e0, 149 entries {char *Name; Fn} (ends 0x446888); FnStringPar buffer 0x0049b730 (500); format/message buffer 0x0049b928; call counter 0x004932f8.
 - Engine: main HWND 0x0049d864, app run state 0x0049d868 (1 run, 2 quit, 4 game over), language DLL HMODULE 0x0049d870, timer id 0x0049d874, timeBeginPeriod flag 0x0049d878, WinMain exit code 0x00447050.
