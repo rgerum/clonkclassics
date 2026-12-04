@@ -42,6 +42,10 @@ has ten keys, and you can change them in the game:
 | 2      | `I O P` / `K L ;` / `, . ?` / `M` |
 | 3      | numeric keypad `7 8 9` / `4 5 6` / `1 2 3` / `0` |
 
+New players use the first key block ("Left"); the original defaulted to the
+numeric keypad, which many laptops lack. Each player picks a block under
+Roster → player → Color Control.
+
 `F1` opens the help, `F5`/`F6` change the game speed during a round,
 `Esc` opens the round menu. `Alt+Enter` switches to full screen.
 

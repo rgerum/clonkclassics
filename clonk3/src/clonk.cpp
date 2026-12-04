@@ -753,7 +753,7 @@ PLAYERINFO *NewDefaultPlr2List(void)
   nplr->scorepot=0L;
   nplr->playsec=0L;
   nplr->face=0;
-  nplr->pfcol=0; nplr->pfcon=2;
+  nplr->pfcol=0; nplr->pfcon=0; // Left keys (QWE...); originally 2, the keypad
   nplr->inses=1;
   nplr->inrnd=0;
   nplr->pfgpos=0;
