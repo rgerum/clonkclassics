@@ -1,0 +1,137 @@
+/* Copyright (C) 1998-2000  Matthes Bender  RedWolf Design */
+
+/* Material definitions used by the landscape */
+
+/* 4.07: each *.c4m in Material.c4g is a binary dump of C4MaterialCore
+   (0x278 bytes, core version 0.5). Planet's text cores keep exactly this
+   field list. */
+
+#pragma once
+
+#include <C4Id.h>
+
+class C4MaterialCore
+  {
+  public:
+    int32_t Ver1,Ver2;
+    char Name[C4M_MaxName+1];
+    int32_t Color[C4M_ColsPerMat*3];
+    int32_t MapChunkType;
+    int32_t Density;
+    int32_t Friction;
+    int32_t DigFree;
+    int32_t BlastFree;
+    C4ID Dig2Object;
+    int32_t Dig2ObjectRatio;
+    int32_t Dig2ObjectOnRequestOnly;
+    C4ID Blast2Object;
+    int32_t Blast2ObjectRatio;
+    int32_t Blast2PXSRatio;
+    int32_t Instable;
+    int32_t MaxAirSpeed;
+    int32_t MaxSlide;
+    int32_t WindDrift;
+    int32_t Inflammable;
+    int32_t Incindiary;
+    int32_t Extinguisher;
+		int32_t Corrosive;
+		int32_t Corrode;
+    int32_t Soil;
+    char szBlastShiftTo[C4M_MaxName+1];
+    char szInMatConvert[C4M_MaxName+1];
+    char szInMatConvertTo[C4M_MaxName+1];
+    int32_t BelowTempConvert;
+    char szBelowTempConvertTo[C4M_MaxName+1];
+    int32_t AboveTempConvert;
+    char szAboveTempConvertTo[C4M_MaxName+1];
+		int32_t ColorAnimation;
+		int32_t TempConvStrength;
+		int32_t fbuf[98];
+	public:
+		// Port: loads the core from a memory copy of a *.c4m file, with the
+		// checks of C4MaterialMap::Load (0x41e360)
+		BOOL LoadFromBuffer(const BYTE *bpBuf, size_t iSize);
+		BOOL Valid();
+  };
+
+CHECK_OFFSET(C4MaterialCore, Ver1,                    0x000);
+CHECK_OFFSET(C4MaterialCore, Ver2,                    0x004);
+CHECK_OFFSET(C4MaterialCore, Name,                    0x008);
+CHECK_OFFSET(C4MaterialCore, Color,                   0x018);
+CHECK_OFFSET(C4MaterialCore, MapChunkType,            0x03c);
+CHECK_OFFSET(C4MaterialCore, Density,                 0x040);
+CHECK_OFFSET(C4MaterialCore, Friction,                0x044);
+CHECK_OFFSET(C4MaterialCore, DigFree,                 0x048);
+CHECK_OFFSET(C4MaterialCore, BlastFree,               0x04c);
+CHECK_OFFSET(C4MaterialCore, Dig2Object,              0x050);
+CHECK_OFFSET(C4MaterialCore, Dig2ObjectRatio,         0x054);
+CHECK_OFFSET(C4MaterialCore, Dig2ObjectOnRequestOnly, 0x058);
+CHECK_OFFSET(C4MaterialCore, Blast2Object,            0x05c);
+CHECK_OFFSET(C4MaterialCore, Blast2ObjectRatio,       0x060);
+CHECK_OFFSET(C4MaterialCore, Blast2PXSRatio,          0x064);
+CHECK_OFFSET(C4MaterialCore, Instable,                0x068);
+CHECK_OFFSET(C4MaterialCore, MaxAirSpeed,             0x06c);
+CHECK_OFFSET(C4MaterialCore, MaxSlide,                0x070);
+CHECK_OFFSET(C4MaterialCore, WindDrift,               0x074);
+CHECK_OFFSET(C4MaterialCore, Inflammable,             0x078);
+CHECK_OFFSET(C4MaterialCore, Incindiary,              0x07c);
+CHECK_OFFSET(C4MaterialCore, Extinguisher,            0x080);
+CHECK_OFFSET(C4MaterialCore, Corrosive,               0x084);
+CHECK_OFFSET(C4MaterialCore, Corrode,                 0x088);
+CHECK_OFFSET(C4MaterialCore, Soil,                    0x08c);
+CHECK_OFFSET(C4MaterialCore, szBlastShiftTo,          0x090);
+CHECK_OFFSET(C4MaterialCore, szInMatConvert,          0x0a0);
+CHECK_OFFSET(C4MaterialCore, szInMatConvertTo,        0x0b0);
+CHECK_OFFSET(C4MaterialCore, BelowTempConvert,        0x0c0);
+CHECK_OFFSET(C4MaterialCore, szBelowTempConvertTo,    0x0c4);
+CHECK_OFFSET(C4MaterialCore, AboveTempConvert,        0x0d4);
+CHECK_OFFSET(C4MaterialCore, szAboveTempConvertTo,    0x0d8);
+CHECK_OFFSET(C4MaterialCore, ColorAnimation,          0x0e8);
+CHECK_OFFSET(C4MaterialCore, TempConvStrength,        0x0ec);
+CHECK_OFFSET(C4MaterialCore, fbuf,                    0x0f0);
+CHECK_SIZE(C4MaterialCore, 0x278);
+
+class C4Material: public C4MaterialCore
+  {
+  public:
+    C4Material();
+  public:
+    int32_t BlastShiftTo;    // Cross-mapped material values
+    int32_t InMatConvert;    // mapped by C4MaterialMap::Load()
+    int32_t InMatConvertTo;
+    int32_t BelowTempConvertTo;
+    int32_t AboveTempConvertTo;
+  };
+
+// C4Material is a runtime class (C4MaterialMap::Map stride 0x28c); its
+// 1998 offsets are checked because the decompile indexes it. (A derived
+// class with members is not "standard layout"; offsetof still works.)
+#if defined(__GNUC__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+#endif
+CHECK_OFFSET(C4Material, BlastShiftTo,       0x278);
+CHECK_OFFSET(C4Material, InMatConvert,       0x27c);
+CHECK_OFFSET(C4Material, InMatConvertTo,     0x280);
+CHECK_OFFSET(C4Material, BelowTempConvertTo, 0x284);
+CHECK_OFFSET(C4Material, AboveTempConvertTo, 0x288);
+CHECK_SIZE(C4Material, 0x28c);
+#if defined(__GNUC__)
+#pragma GCC diagnostic pop
+#endif
+
+// TODO: C4MaterialMap (Default 0x41e310, Clear 0x41e330, Load 0x41e360,
+// Get 0x41e4a0, CrossMapMaterials 0x41e500) and the texture map come later.
+
+const int C4M_Flat    = 0,
+          C4M_TopFlat = 1,
+          C4M_Smooth  = 2,
+          C4M_Rough   = 3,
+
+          // Material Density Levels
+
+          C4M_Solid     = 50,
+          C4M_SemiSolid = 25,
+          C4M_Liquid    = 25;
+
+const int MNone = -1;
