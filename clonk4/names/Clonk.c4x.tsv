@@ -1,0 +1,937 @@
+address	name	comment
+00401000	CBitmap256Info::CBitmap256Info	[high] ZeroMem(this,0x436) = Default(); 0x436=sizeof(BITMAPFILEHEADER+BITMAPINFOHEADER+256 RGBQUAD). Inlined Default. Used by GroupReadSurface
+00401020	CBitmap256Info::Valid	[high] bfType=='BM' (0x445080), biBitCount==8, biCompression==0
+00401050	CBitmap256Info::FileBitsOffset	[high] bfOffBits-0x436
+00401060	SetRect	[high] inline helper of StdDDraw.cpp SetRect(rect,left,top,right,bottom); 4.07 not inlined
+00401080	CStdDDraw::Clear	[high] 4.07 DDrawX is free functions on globals (no class). Wipes primary/back (WipeSurface), DeleteObject(hFont 0x44ace8), releases palette/clipper/primary/DirectDraw. No back release (always attached)
+00401120	CStdDDraw::CreateDirectDraw	[high] "DDrawX: DirectDrawCreate Failed"; 4.07 merges CreateDirectDraw+SetCooperativeLevel(0x11=EXCLUSIVE|FULLSCREEN)+SetDisplayMode(x,y,8); errors via Log
+004011a0	CStdDDraw::CreatePrimarySurfaces	[high] "Create lpDDSPrimary/Attach lpDDSBack/Create Primary Palette/Create Primary Clipper Failed"; 4.07 always flip-complex fullscreen (caps 0x218, 1 backbuffer), merges CreatePrimaryPalette (256 black, entry 255 white, DDPCAPS 4) + CreatePrimaryClipper; no IDirectDrawSurface2 QueryInterface
+00401300	CStdDDraw::Init	[high] calls CreateDirectDraw, CreatePrimarySurfaces, stores 0x44acdc/0x44ace0 (primary/back), wipes both, sets ResX/ResY (0x44acb0/b4), resets text clip. Fullscreen-only in 4.07
+00401380	CStdFont::CreateFont	[high] SaveDC/SetGraphicsMode/ModifyWorldTransform/LOGFONT/CreateFontIndirect identical to Planet StdFont.cpp; free function in 4.07 DDrawX
+00401440	CStdDDraw::InitFont	[high] back->GetDC loop (DDERR_WASSTILLDRAWING), size*16/10, plus 4.07 scale *ResY/480; stores HFONT in 0x44ace8 (no bitmap font, GDI text)
+004014d0	CStdDDraw::SfcCall	[high] 0->1, WASSTILLDRAWING->0, SURFACELOST->OnSurfaceRestore(0x4194f0)+Primary->Restore, else -1
+00401510	CStdDDraw::SurfaceSetColorKey	[high] SetColorKey(DDCKEY_SRCBLT=8) loop via SfcCall
+00401570	CStdDDraw::CreateSurface	[high] DDSURFACEDESC 0x6c, flags 7, caps 0x840 (OFFSCREENPLAIN|SYSTEMMEMORY), colorkey 0. 4.07: no pixel format, no QueryInterface(Surface2); keeps stats 0x44acb8 created/0x44acc0 live/0x44acc4 pixel bytes
+00401630	CStdDDraw::DestroySurface	[high] Release; 4.07 calls GetSurfaceSize first and updates surface statistics (0x44acbc destroyed, 0x44acc0--, 0x44acc4-=w*h)
+00401690	CStdDDraw::WipeSurface	[high] Blt DDBLT_COLORFILL (0x400), fill 0, SfcCall loop
+00401700	CStdDDraw::DuplicateSurface	[high] GetSurfaceSize, CreateSurface, BlitSurface, DestroySurface on failure (Ghidra shows thiscall wrongly)
+00401770	CStdDDraw::SetPrimaryPalette	[high] RGB triplets -> 256 PALETTEENTRY, lpPalette->SetEntries(0,0,256)
+004017d0	CStdDDraw::SetPrimaryClipper	[high] static RGNDATA at 0x44ac70 (dwSize 0x20, RDH_RECTANGLES, 1 rect, 0x10), rect x1,y1,x2+1,y2+1, SetClipList+Back->SetClipper. 4.07 does not store ClipX1..ClipY2
+00401860	CStdDDraw::NoPrimaryClipper	[high] Back->SetClipper(NULL)
+00401870	CStdDDraw::PageFlip	[high] Primary->Flip(NULL,0) loop via SfcCall
+004018b0	CStdDDraw::LockSurface	[high] Lock loop, returns lpSurface, optional wdt/hgt, pitch = lPitch if DDSD_PITCH
+00401950	CStdDDraw::UnLockSurface	[high] sfc->Unlock(NULL)
+00401960	CStdDDraw::GetSurfaceSize	[high] GetSurfaceDesc loop; returns dwWidth/dwHeight
+004019d0	CStdDDraw::BlitFast	[high] BltFast(tx,ty,src,&frect,0) loop; same params as Planet
+00401a60	CStdDDraw::Blit	[high] Blt(&trect,src,&frect, fSrcColKey?DDBLT_KEYSRC:0); 4.07 no PageLock path
+00401b20	CStdDDraw::BlitRotate	[high] lock both, cos/sin(angle*pi/18000), double pixel write with BoundBy; 4.07 has only the free-rotation path (no 0/90/180/270 special cases, no angle normalisation)
+00401db0	CStdDDraw::BlitSurface	[high] GetSurfaceSize then Blt full rect to tx,ty
+00401e70	CStdDDraw::BlitSurfaceTile	[high] GetSurfaceSize + tiled Blit loops; 4.07 has no offset/colorkey params (fSrcColKey=0)
+00401f60	C4Facet::Set	[high] Surface,X,Y,Wdt,Hgt; 4.07 adds: Surface=NULL if Wdt<1 or Hgt<1
+00401fa0	C4Facet::DrawFast	[medium] 4.07-only (no Planet equivalent): BlitFast(Surface,X,Y,target,tx,ty,Wdt,Hgt), no colorkey
+00401fd0	C4Facet::DrawTile	[high] tiles facet over target rect via Blit; Planet routes through BlitSurfaceTile, 4.07 inlines loop using facet Wdt/Hgt
+004020a0	C4Facet::Draw	[high] Blt with DDBLT_KEYSRC from X+Wdt*phaseX,Y+Hgt*phaseY to tx,ty same size; 4.07 arg order (target,phaseX,phaseY,tx,ty) and direct Blt
+00402170	C4Facet::DrawX	[high] Blit(Surface,X+Wdt*phX,Y+Hgt*phY,Wdt,Hgt,target,x,y,w,h,TRUE)
+004021c0	C4Facet::DrawAspect	[medium] = Planet C4Facet::Draw(C4Facet &cgo,BOOL fAspect=TRUE,...) with cgo unpacked; aspect-preserving 100*w/Wdt compare, then DrawX
+00402280	CStdDDraw::SetTextClipper	[medium] 4.07-only: sets global text clip RECT 0x44aca0 (x,y,x+w,y+h) used by ExtTextOut in StringOut; called with SetPrimaryClipper by viewport code
+004022b0	CStdDDraw::NoTextClipper	[medium] 4.07-only: text clip RECT = 0,0,ResX,ResY
+004022e0	SLenUntil	[high] local copy in DDrawX (Planet Standard.cpp SLenUntil); used for '|' line length
+00402310	CStdDDraw::TextExtent	[high] 4.07 GDI-based: Back->GetDC, SelectObject(hFont), GetTextExtentPoint32 of first line (until '|'); Planet uses CStdFont bitmap font
+004023a0	CStdDDraw::StringOut	[medium] 4.07 GDI-based single-line text: GetDC, SetTextAlign by byForm (0 left, 1 center=6, 2 right=2), palette entry->SetTextColor/SetBkColor (iBCol -1=transparent), ExtTextOut clipped to text clip RECT, up to '|'. Caller 0x408490 presumably TextOut (line splitting)
+00402510	InitDirectInput	[high] anchor; identical strings/order to Planet DInputX.cpp; 4.07 SetMouseRange arg computation garbled by Ghidra
+004026a0	DeInitDirectInput	[high] Release g_pdi, g_pMouse, CloseHandle(g_hevtMouse)
+004026f0	ClipMouse2Range	[high] clamps MouseX/MouseY to DIRange
+00402740	DIMouseUpdatePosition	[high] fuzz + sensitivity (+1 double, -1 halve with remainder)
+004027e0	SetMouseRange	[high] stores DIRangeX1,Y1,X2,Y2 then ClipMouse2Range
+00402810	CenterMouse	[high] (X2-X1)/2,(Y2-Y1)/2
+00402850	DirectInputSyncAcquire	[high] Acquire (vtbl 0x1c) / Unacquire (0x20); 4.07 without Log messages
+00402870	DirectInputCritical	[high] WaitForSingleObject, GetDeviceData loop, DIERR_INPUTLOST->SyncAcquire, DIMOFS_X/Y/BUTTON0-2
+00402980	InitDirectSound	[high] DirectSoundCreate + SetCooperativeLevel(DSSCL_NORMAL=1); 0x44ad2c lpDS
+004029c0	DeInitDirectSound	[high] lpDS->Release
+004029e0	DSGetWaveResource	[high] RIFF/WAVE/'fmt '/'data' chunk parser
+00402ad0	DSFillSoundBuffer	[high] Lock, two memcpy, Unlock
+00402b90	DSLoadSoundBuffer	[high] DSBUFFERDESC size 0x14 flags 0x100e2, CreateSoundBuffer, DSFillSoundBuffer
+00402c40	DSndObjCreate	[high] LocalAlloc(LPTR,0x10+4*n), DuplicateSoundBuffer fallback to DSLoadSoundBuffer
+00402d20	DSndObjDestroy	[high] release buffers, LocalFree
+00402d60	DSndObjGetFreeBuffer	[high] GetStatus, cycle iCurrent, Stop/SetCurrentPosition, Restore+DSFillSoundBuffer on BUFFERLOST
+00402e20	DSndObjPlay	[high] looping check (flags&1, iAlloc==1), GetFreeBuffer->Play
+00402e70	DSndObjPlaying	[high] any buffer GetStatus&PLAYING
+00402ed0	DSndObjSetVolume	[high] SetVolume on all buffers
+00402f20	DSndObjStop	[high] Stop + SetCurrentPosition(0) on all buffers
+00402f70	ClearC4Log	[high] delete C4LogBuf (0x44ad30)
+00402f90	Log	[high] C4Log.cpp; time(&C4LogStartTime 0x44ad38), buffer new 0x1000 (Planet 30000), msg len 100 (Planet 500), SAppend + '|'; 4.07 printf("%s\n") if 0x44ad34 set instead of Console/fopen log/MessageBoard
+00403060	SaveC4Log	[high] fopen(name,"w"), SCopyUntil segments by '|', fputs + "\n", fclose
+004030f0	CloseLog	[high] 4.07 saves log (SaveC4Log) then ClearC4Log; Planet only clears
+00403110	MemScramble	[high] XOR 0xED + swap bytes 0/2 per triple
+00403160	C4Group_CopyItem	[medium] (szSource,szTarget): ItemExists->CopyItem; else truncate path to parent group, Open, EntryCount(child)>0, ExtractEntry(child,target). 4.07 much simpler than Planet (extract only, no target groups)
+00403340	DeleteBitmap	[high] DeleteObject(hbmp)
+00403350	C4Group_IsGroup	[high] local C4Group, Open, Close; Ghidra lost param
+00403400	C4GroupHeader::Init	[high] "RedWolf Design GrpFolder", Ver1=1, Ver2=1 (Planet 2), Entries=0, Maker "Unknown" (Planet "New C4Group"), Password[0]=0
+00403440	C4GroupEntry::C4GroupEntry	[high] ZeroMem(this,0x350)
+00403460	C4GroupEntry::Set	[high] (fdt,path): FileName from fdt.name(+0x14) max 0x100, Size=fdt.size(+0x10), Time=fdt.time_create(+4), DiskPath=path\name, Status=OnDisk, Packed=ChildGroup=0
+004034e0	C4Group::C4Group	[high] CStdFile ctor at +0x214, two C4GroupEntry ctors (+0x1628,+0x1978), Init, StdOutput=0, fnProcessCallback=0
+00403560	C4Group::Init	[high] "No Error"; Status, FileName, Mother, ExclusiveChild, FilePtr, EntryOffset, Modified, Head.Init, FirstEntry, SearchPtr, hFdt=-1
+004035c0	C4Group::~C4Group	[high] Clear() then ~CStdFile
+00403610	C4Group::Error	[high] SCopy(msg,ErrorString(+0x1cd0),100); returns FALSE
+00403630	C4Group::SetStdOutput	[high] +0x1cc8
+00403640	C4Group::Open	[high] anchor. 4.07: Open(szName,fCreate), no empty-name check, mother via new C4Group(0x1d38)
+00403840	C4Group::OpenReal	[high] SCopy FileName(0x200); attrib&_A_SUBDIR -> skip "."/"..", Status=GRPF_Folder, Maker="Open directory", ResetSearch; else OpenRealGrpFile, Status=GRPF_File. No _findfirst name-case fix, no C4Group_Ignore
+00403900	C4Group::OpenRealGrpFile	[high] anchor
+00403a90	C4Group::AddEntry	[high] "Add to folder: Invalid request"; 4.07 no fHoldBuffer param
+00403d90	C4Group::GetEntry	[high] folder->NULL; walk FirstEntry skipping Deleted, WildcardMatch name
+00403df0	C4Group::Close	[high] anchor; 4.07 no Creation/Original stamping, no SortByList
+00404200	C4Group::Clear	[high] free entry list, StdFile.Close, delete exclusive Mother, _findclose(hFdt), Init
+00404290	C4Group::AppendEntry2StdFile	[high] anchor
+004044f0	C4Group::ResetSearch	[high] File: SearchPtr=FirstEntry; Folder: _findclose, _findfirst(FileName\*.*), FolderSearchEntry.Set
+004045a0	C4Group::GetNextFolderEntry	[high] _findnext + FolderSearchEntry.Set
+004045f0	C4Group::SearchNextEntry	[high] File: skip Deleted, WildcardMatch; Folder: skip "."/"..", copy to LastFolderSearchEntry (0xd4 dwords)
+00404700	C4Group::SetFilePtr	[high] "Function not implemented for Folders"; RewindFilePtr/AdvanceFilePtr
+00404760	C4Group::Advance	[high] reads iOffset single bytes via Read (Planet same idea)
+004047a0	C4Group::Read	[high] anchor
+00404860	C4Group::AdvanceFilePtr	[high] recursive through Mother or StdFile.Advance; FilePtr+=offset. 4.07 no pByChild param
+004048c0	C4Group::RewindFilePtr	[high] no mother: StdFile.Rewind + Advance(EntryOffset); mother: SetFilePtr2Entry(FileName)+AdvanceFilePtr(EntryOffset)
+00404940	C4Group::Add	[high] Add(szFiles): "Adding", "%s...\n", "%d file(s) %s.\n", SCopySegment ';', _findfirst/_findnext, AddEntryOnDisk
+00404aa0	C4Group::AddEntryOnDisk	[medium] C4Group_IsGroup ? UncompressedFileSize : FileSize, FileTime, AddEntry(OnDisk...). Ghidra lost this/args. 4.07 no directory packing, no move
+00404b00	C4Group::Delete	[high] "%d file(s) deleted.\n", ';' segments recursive; 4.07 inlines DeleteEntry (File: Status=Deleted, Head.Entries--; Folder: EraseItem DiskPath)
+00404c20	C4Group::ExtractEntry	[high] anchor
+00404f40	C4Group::OpenAsChild	[high] anchor
+00405240	C4Group::AccessEntry	[high] FindEntry + SetFilePtr2Entry + SCopy name
+004052c0	C4Group::AccessNextEntry	[high] FindNextEntry + SetFilePtr2Entry + SCopy name
+00405340	C4Group::SetFilePtr2Entry	[high] File: GetEntry, Status==InGroup, SetFilePtr(Offset); Folder: StdFile.Close, path, StdFile.Open(path,C4Group_IsGroup)
+00405420	C4Group::FindEntry	[high] ResetSearch + FindNextEntry
+00405450	C4Group::FindNextEntry	[high] SearchNextEntry, SCopy name, *iSize=Size(+0x10c), *fChild=ChildGroup(+0x108); no fStartAtFilename
+004054b0	C4Group::Add	[medium] Add(szName,pBuffer,iSize,...) in-memory: time(NULL) + AddEntry(C4GRES_InMemory...). Ghidra lost args
+004054f0	C4Group::SubReadDDB	[high] read BITMAPFILEHEADER/INFOHEADER/palette, transcol -> color0 = (255,0,255), skip to bits, optional section via BufferBlitAspect, CreateDIBitmap
+004057d0	C4Group::ReadDDBSection	[high] GetDC(NULL) if no hdc, SubReadDDB, ReleaseDC; 4.07 single function (Planet also has ReadDDB)
+00405850	C4Group::GetName	[high] returns FileName (+4)
+00405860	C4Group::EntryCount	[high] "*.*" default, ResetSearch, count SearchNextEntry
+004058a0	C4Group::EntrySize	[high] "*.*" default, sum Size
+004058f0	C4Group::LoadEntry	[high] anchor
+004059a0	C4Group::SetMaker	[high] SEqual else Modified=1; SCopy to Head.Maker (+0x1464) max 30
+004059e0	C4Group::SetPassword	[high] SEqual else Modified=1; SCopy to Head.Password (+0x1483) max 30
+00405a20	C4Group::GetMaker	[high] returns Head.Maker (+0x1464)
+00405a30	GroupReadSurface	[high] Planet C4SurfaceFile.cpp: CBitmap256Info read/Valid, palette copy, Advance(FileBitsOffset), CreateSurface, LockSurface, bottom-up line reads with DWORD padding
+00405bc0	PlayMidi	[high] Midi.cpp; alias C4MUSIC (Planet ITSMYMUSIC); hwnd from global 0x49d864, no hwnd param
+00405c40	StopMidi	[high] "close all"
+00405c60	SetStringResource	[high] StdResStr.cpp; ResourceInstance (0x44b140) only, no fExtended
+00405c70	LoadResStr	[high] LoadString(ResourceInstance,id,ResourceString 0x44af48,500); 4.07 no extension/unscramble
+00405ca0	Swap	[high] Standard.cpp
+00405cc0	Max	[high] Standard.cpp
+00405cd0	Min	[high] Standard.cpp
+00405ce0	Toggle	[high] Toggle(BYTE&)
+00405cf0	FillMem	[high] (ptr,size,value) inlined memset
+00405d20	ZeroMem	[high] (ptr,size) inlined memset 0
+00405d40	MemCopy	[high] (src,dst,size) overlap-safe byte copy (memmove)
+00405d80	ForLine	[high] Bresenham with callback(x,y,iPar), lastx/lasty out
+00405fd0	CharCapital	[high] a-z and umlauts (0xe4/0xf6/0xfc -> 0xc4/0xd6/0xdc)
+00406000	IsIdentifier	[high] A-Z a-z 0-9 _ ~ + -
+00406070	SLen	[high] null-safe
+00406090	SCopy	[high] SCopy(src,dst) without max (Planet uses strcpy)
+004060c0	SCopyL	[high] SCopy(src,dst,iMaxL) bounded copy (Planet SCopyL)
+00406100	SCopyUntil	[high] SCopyUntil(src,dst,cUntil) unbounded variant
+00406140	SCopyUntil	[high] SCopyUntil(src,dst,cUntil,iMaxL) bounded variant (separate overload in 4.07)
+00406180	SEqual	[high] hand-written compare (Planet uses strcmp)
+004061c0	SEqualUntil	[high] stops at wildcard char
+00406200	SEqual2	[high] beginning of str1 matches str2
+00406240	SEqualNoCase	[high] CharCapital compare; 4.07 has no iLen param
+004062a0	SCharPos	[high] first index or -1; 4.07 no iIndex param
+004062d0	SCharLastPos	[high] last index or -1
+00406310	SAppend	[high] SCopy(src,dst+SLen(dst))
+00406330	SCopySegment	[high] (str,seg,target,sepa,iMaxL): SCharPos skip, SCopyUntil bounded/unbounded
+004063b0	SCharCount	[high] (c,str); 4.07 no cpUntil
+004063d0	SReplaceChar	[high] 
+00406400	SCapitalize	[high] CharCapital each char
+00406420	SSearch	[medium] 4.07 SSearch(szString,szIndex,fIdentifier): fIdentifier=0 behaves as Planet SSearch, else front/back IsIdentifier check like SSearchIdentifier (Planet split into two functions)
+004064c0	SAdvanceSpace	[high] skip ' ' \t \r \n (return value in EAX lost by Ghidra)
+004064f0	SAdvancePast	[high] 
+00406520	SCopyIdentifier	[high] unbounded (Planet has iMaxL)
+00406560	SClearFrontBack	[high] 
+004065c0	BufferBlit	[high] scaled byte blit with bottom-up handling of source/target buffer heights
+004066e0	BufferBlitAspect	[high] aspect adjust then BufferBlit
+004067b0	GetWorkingDirectory	[high] StdFile.cpp; _getcwd(static buf 0x44b148,0x200)
+004067d0	SetWorkingDirectory	[high] _chdir(path)==0
+004067f0	GetFilename	[high] pointer after last backslash; 4.07 scans backward from end (no NULL check)
+00406820	TruncateFilename	[medium] invented name (no Planet equivalent): *GetFilename(path)=0, keeps trailing backslash; only caller C4Config::Load on GetModuleFileName result (Planet uses TruncatePath+AppendBackslash there)
+00406850	GetExtension	[high] identical algorithm to Planet GetExtension
+004068a0	TruncatePath	[high] SCharLastPos('\\') then terminate; NULL check
+004068d0	AppendBackslash	[high] SLen; append "\\" if last char not backslash
+00406900	DefaultExtension	[high] if !*GetExtension: SAppend(".") SAppend(ext)
+00406940	MakeTempFilename	[high] DefaultExtension(fn,"tmp"); sprintf(ext,"%03d",n) while FileExists && n<999
+00406990	WildcardMatch	[high] GetFilename/SCapitalize/GetExtension/SEqualUntil('*') as Planet (bufs 256/10)
+00406ab0	FileAttributes	[high] _findfirst -> attrib
+00406b00	FileExists	[high] _findfirst; optional lpAttr out
+00406b50	FileSize	[high] fopen "rb", _filelength(_fileno), fclose
+00406b90	FileTime	[high] 4.07 uses _findfirst time_write (Planet uses _stat st_mtime)
+00406bd0	EraseFile	[high] 4.07: DeleteFileA directly (Planet _chmod+remove); returns void/BOOL of DeleteFile
+00406be0	RenameFile	[high] rename()>=0
+00406c00	CopyDirectory	[high] matches Planet: attr check, skip . and .., erase target, _mkdir, iterate "*.*" CopyItem
+00406de0	EraseDirectory	[high] skip . ..; ForEachFile("\\*.*",_A_SUBDIR,EraseDirectory) and (0x27,EraseFile); cwd check; _rmdir; no _chmod in 4.07
+00406ef0	ItemExists	[high] thin wrapper -> FileExists
+00406f10	EraseItem	[high] SUBDIR ? EraseDirectory : EraseFile
+00406f40	CopyItem	[high] 4.07 has no ItemIdentical check; FileExists target->EraseItem; dir->CopyDirectory else CopyFileA
+00406f90	ForEachFile	[high] _findfirst loop; attrib mask; builds path; callback count
+00407060	ReadFileLine	[high] fgetc loop; CR consumes LF; stops on LF/0/EOF
+004070f0	AdvanceFileLine	[high] fgetc until LF; rewind on EOF, max 2 loops
+00407130	CStdFile::CStdFile	[high] Status=hFile=hgzFile=0; ClearBuffer; ModeWrite=0 (4.07 no Name[0]=0)
+00407170	CStdFile::Create	[high] SCopy name(0x200); ModeWrite=1; gzopen "wb1" or fopen "wb"
+004071f0	CStdFile::Open	[high] ModeWrite=0; gzopen/fopen "rb"
+00407270	CStdFile::Close	[high] Status=0; SaveBuffer if ModeWrite&&BufferLoad; gzclose; fclose (4.07 no Name[0]=0)
+004072e0	CStdFile::Read	[high] buffered read; refuses in write mode
+004073a0	CStdFile::LoadBuffer	[high] fread/gzread 0x1000
+00407400	CStdFile::SaveBuffer	[high] fwrite/gzwrite BufferLoad
+00407470	CStdFile::ClearBuffer	[high] BufferLoad=BufferPtr=0
+00407480	CStdFile::Write	[high] buffered write, flush when 0x1000 full
+00407540	CStdFile::Rewind	[high] ClearBuffer; rewind(hFile) or gzclose+gzopen "rb"
+004075b0	CStdFile::Advance	[high] Read 1 byte iOffset times
+00407600	UncompressedFileSize	[high] gzopen rb; count gzread bytes
+00407660	CStdDDraw::DefinePattern	[high] 4.07 global function; only accepts power-of-2 patterns (quickmod), globals Pattern 0x44b598 etc.
+00407750	CStdDDraw::NoPattern	[high] delete Pattern; Pattern=NULL
+00407770	CStdDDraw::SetPrimaryClipper	[medium] 4.07: only stores ClipX1/Y1/X2/Y2 globals (0x4458cc/d4/d0/d8), no DirectDraw clipper
+004077a0	CStdDDraw::NoPrimaryClipper	[high] Clip = INT_MIN/INT_MAX
+004077c0	CStdDDraw::SetPixel	[high] clip check, LockSurface, write byte; 4.07 inner bounds test is degenerate (always unlocks w/o write if coords<0)
+00407870	CStdDDraw::GetPixel	[high] LockSurface; bounds; read byte
+004078f0	CStdDDraw::DrawBox	[high] clipped fill; pattern path uses PatWdtMod/PatHgtMod (quickmod only)
+00407ab0	CStdDDraw::DrawHorizontalLine	[high] (sfc,x1,x2,y,col) clip to Max(0,Clip)/Min(wdt-1,Clip); pattern variant; no Swap(x1,x2) in 4.07
+00407c20	CStdDDraw::DrawVerticalLine	[high] (sfc,x,y1,y2,col)
+00407d80	CStdDDraw::DrawFrame	[high] 2 hlines + 2 vlines; 4.07 vlines exclude corners (y1+1..y2-1)
+00407df0	LockSurfaceGlobal	[high] GLSBuffer global 0x44b59c
+00407e20	UnLockSurfaceGlobal	[high] 
+00407ef0	CStdDDraw::DrawLine	[high] LockSurfaceGlobal; ForLine(x1,y1,x2,y2,DLineSPix@0x407e50,col); unlock. DLineSPix (0x00407e50) is an unlisted label
+00407f50	CStdDDraw::SurfaceShiftColorRange	[high] 
+00408000	CStdDDraw::SurfaceShiftColor	[high] ShiftColorRange(0,255,shift)
+00408020	CStdDDraw::SurfaceAllowColor	[high] 
+004080f0	CStdDDraw::DrawPolygon	[high] scanline polygon, edges 0x1c bytes, static buffer 0x44b368 for <=20 vertices else new; draws via DrawHorizontalLine on global back surface 0x44ace4
+00408300	fill_edge_structure	[high] static helper of DrawPolygon
+004083a0	add_edge	[high] sorted insert (by top or by x)
+00408420	remove_edge	[high] 
+00408450	CStdDDraw::TextHeight	[medium] 4.07: cached GDI line height (TextExtent of "X"), reset when param!=0
+00408490	CStdDDraw::StringOut	[low] single-line GDI text output wrapper -> 0x4023a0 (ExtTextOut on back surface DC); Ghidra lost stack args
+004084c0	CStdDDraw::StringOutShadow	[low] calls single-line output twice (shadow+text); invented name; Planet StdFont::StringOut draws bcol at +1,+1 then fcol
+00408510	CStdDDraw::TextOut	[medium] splits text at '|' and outputs each line (single or shadowed), advancing by TextHeight
+00408590	CStdDDraw::TextExtent	[medium] multi-line ('|') extent: max width, summed height via GDI GetTextExtentPoint32
+00408620	StdGetJoyPos	[high] StdJoystick.cpp; 4.07 only extended joyGetPosEx (flags 0x183), takes joystick id param
+00408680	GetRegistryDWord	[high] StdRegistry.cpp; HKCU, checks REG_DWORD
+00408710	GetRegistryString	[high] HKCU; checks REG_SZ
+00408790	SetRegistryString	[high] RegCreateKeyEx HKCU, REG_SZ, SLen+1
+00408810	C4Action::C4Action	[high] Default inlined: Act=-1 etc., Facet.Set(0..); 4.07 Name at +0x40 (only first byte cleared), no t_attach
+00408860	C4Object::SetAction	[high] NoOtherAction, Inside ActNum, sound stop/start, IncompleteActivity, UpdateActionFace inlined, SetOCF, fix_x/y, StartCall; 4.07 takes (iAct,pTarget) only, StartCall always executed via C4Object::Call
+00408a60	C4Object::SetActionByName	[high] "ActIdle"/"Idle" -> SetAction(-1); search ActMap names
+00408b00	C4Object::SetDir	[high] Inside(Directions); 4.07 calls UpdateFace(0x4200e0) when dir changes
+00408b50	C4Object::GetProcedure	[high] ActMap[Act].Procedure or -1
+00408b80	NoAttachAction	[high] scale+COMD_Up corner scale, scale+stop jump +-1.0, else jump xdir; inactive: DoGravity, Mobile=1. 4.07 lacks DFA_PUSH GrabLost
+00408c30	C4Object::ContactAction	[high] switch on procedure by t_contact (CNAT bits) like Planet
+00409120	Towards	[high] 
+00409160	DoBridge	[high] 4.07 offsets differ slightly; DrawMaterialRect(Action.Data,tx-2,ty,4,3)
+00409270	DoGravity	[high] floatation (Def->Float, InLiquid) vs GravAccel; extra liquid density check (25..49)
+004093d0	StopActionDelayCommand	[high] ObjectComStop; AddCommand(Wait=10,...,100)
+00409400	ReduceLineSegments	[high] PathFree(vtx i,i+2) -> C4Shape::RemoveVertex(i+1)
+00409470	C4Object::ExecAction	[high] 5059-byte procedure switch; tail of Planet C4Object.cpp
+0040a910	CommandName	[high] anchor; 4.07 ids 0-based: Follow,MoveTo,Enter,Exit,Grab,Build,Throw,Chop,UnGrab,Jump,Wait
+0040a9a0	C4Command::C4Command	[high] Default inlined, 0x1c bytes
+0040a9c0	C4Object::ClearCommands	[high] delete whole Command list (obj+0x98)
+0040aa00	C4Object::ClearCommand	[high] delete from head up to and including pUntil
+0040aa40	C4Object::AddCommand	[high] new C4Command(0x1c); push front; (cmd,target,tx,ty,timer)
+0040aae0	C4Object::SetCommand	[high] ClearCommands+AddCommand; script call "Command"; NoCollectDelay handling
+0040ab40	C4Command::MoveTo	[high] 4.07: free function on C4Object*; per-procedure ComDir steering, exit if Contained
+0040ae50	C4Command::Follow	[high] 
+0040af60	C4Command::Enter	[high] 
+0040b0f0	C4Command::Exit	[high] 
+0040b250	C4Command::Grab	[high] ObjectActionPush (0x423800)
+0040b340	C4Command::Chop	[high] needs Physical.CanChop; ObjectActionChop (0x4247b0)
+0040b430	C4Command::Build	[high] ObjectActionBuild (0x424830)
+0040b530	C4Command::UnGrab	[high] ObjectComUnGrab; finish
+0040b560	C4Command::Throw	[high] 
+0040b5e0	C4Command::Jump	[high] ObjectComJump; finish
+0040b600	AdjustMoveToTarget	[medium] 4.07 version: skip if in liquid or DFA_FLOAT; FindSurface-like 0x425120 then +Shape.y
+0040b6c0	C4Command::InitEvaluation	[high] sets Evaluated; MoveTo->AdjustMoveToTarget, Exit->ObjectComCancelAttach
+0040b700	C4Command::Execute	[high] timer countdown, InitEvaluation, dispatch by command; Wait = empty stub
+0040b850	C4Config::GetRegistryDWord	[medium] invented helper: prepend "Software\RedWolf Design\Clonk 4\"+section then GetRegistryDWord
+0040b8b0	C4Config::LoadBoundedDWord	[medium] invented: registry dword with default, clamp to [min,max]; replaces Planet CStdConfig map loading
+0040b8f0	C4Config::C4Config	[high] ZeroMem(this,0xbe0) (Default inlined)
+0040b910	C4Config::Load	[high] hand-coded registry loads (Planet uses CStdConfig map); DetermineResolution inlined; ExePath via GetModuleFileName
+0040bdf0	C4Config::Registered	[medium] compares RegCode (+0x33) with code derived from UserName and key "Monsterangriff" (0x4291c0); Planet stubbed out
+0040be20	C4Config::AtExePath	[high] ExePath+file into static AtPathFilename 0x44b5a8
+0040be50	C4Config::AtTempPath	[high] 
+0040be80	C4Config::AtLogPath	[high] 
+0040beb0	C4Config::Save	[medium] 4.07 only writes MissionPasswords
+0040bee0	ConstructionCheck	[high] IDS_OBJ_UNDEF/NOCON/NOROOM/NOLEVEL/BLOCKED strings; 4.07 shows message at position (x,y-25) not on object
+0040c0c0	CreateConstructionSite	[high] ConstructionCheck then Game.CreateObjectConstruction; msg 0x3f0
+0040c140	ComName	[high] anchor
+0040c260	C4Object::CallControl	[high] "Control%s" script call
+0040c2b0	C4Object::ContainedControl	[medium] "Contained%s" script call on given object (4.07 simple)
+0040c300	C4Player::AdjustCursorCommand	[high] 4.07 free fn PlayerAdjustCursorCommand(iPlr) on Player[] array; hi-rank select; CursorFlash=30
+0040c3d0	C4Player::CursorRight	[high] 
+0040c460	C4Player::CursorLeft	[high] 
+0040c4f0	C4Player::UnselectCrew	[high] 
+0040c530	C4Player::SelectSingleByCursor	[high] 
+0040c590	C4Player::CursorToggle	[high] 
+0040c620	C4Player::SelectAllCrew	[high] IDS_PLR_ALLSELECTED msg + "Ding"
+0040c6b0	SellFromBase	[high] ELIMINATED/HOSTILE msgs; 4.07 selects by menu index among category 0x10017 contents
+0040c810	Buy2Base	[high] NOTAVAIL/NOWEALTH; 4.07 index into HomeBaseMaterial; crew via MakeCrewMember-like 0x424ea0
+0040caf0	C4Menu::MoveSelection	[low] invented: 4.07 object menu (obj+0xa4 type, +0xa8 sel) item count per menu type, clamps selection
+0040ccb0	C4Menu::Control	[low] 4.07 object menu nav: 0x32 -1, 0x33 +1, 0x35 close
+0040ccf0	C4Object::DirectCom	[high] ControlCount/DoExperience, NoCollectDelay, menu handling (types 1-11), contained/regular coms
+0040d760	C4Player::UpdateSelectionToggleStatus	[high] 
+0040d7c0	C4Player::ObjectCom	[high] eliminated check, ShowStartup reset, Cursor->DirectCom
+0040d850	C4Player::ObjectCommand	[high] 4.07 (plr,cmd,target,tx,ty): Throw/Jump via AddCommand to selected in range 16 else SetCommand
+0040d9d0	Com2MenuCom	[high] 4.07 COM codes: Left/Throw->0x32, Right/Dig->0x33, Up->0x34, Down->0x35
+0040da20	C4Player::DirectCom	[high] 0x1e CursorLeft, 0x1f CursorRight, 0x20 CursorToggle, 0xa0 SelectAllCrew, else ObjectCom
+0040db30	C4Player::InCom	[high] 4.07 PlayerInCom(iPlr,byCom,iData); records "PlayerInCom(%d,%d);" when recording; Com2MenuCom if menu
+0040dc40	C4Player::ExecuteControl	[high] LastCom single after C4DoubleClick, LastComDownDouble--, 4.07 extra timer +0x848/+0x84c
+0040dcc0	C4PlayerList::GetLocalByKbdSet	[medium] returns player index whose Control==set
+0040dcf0	C4Game::KeyDown	[medium] only player-control part: Config.Keyboard[4][10]==vk -> PlayerInCom(GetLocalByKbdSet, con2com[i], i)
+0040dd40	C4ActionDef::ResolveProcedure	[medium] invented; maps ProcedureName (+0x1f) to index via table WALK..CONNECT (17)
+0040dd80	C4DefCore::C4DefCore	[high] ctor member at +0x44c (0x41c130) then Default
+0040dda0	C4DefCore::Default	[high] ZeroMem 0x774; [0]=1,[1]=6; Name "New Definition" (Planet "Undefined"); +0x2f8=-1
+0040ddf0	C4Def::C4Def	[high] Default inlined: Picture/Image/Bitmap[4]/MainFace[4]/Desc/ActNum/ActMap/Next
+0040de60	C4Def::Clear	[high] DeleteObject Picture/Image, DestroySurface Bitmap[4], delete Script/ActMap/Desc
+0040def0	C4Def::Load	[high] C4DefCore.c4b raw 0x774 read, Graphics.bmp, ActMap.c4b, C4Script.c, Names.txt, Desc%s.txt; color shift 0x20-0x27
+0040e460	C4Def::ColorizeByMaterial	[high] SurfaceAllowColor(Bitmap[0],mat*3+gbm,..+2,TRUE)
+0040e4d0	C4DefList::C4DefList	[high] FirstDef=NULL
+0040e4f0	C4DefList::Load	[high] (C4Group&) loops "*.c4d" entries, new C4Def(0x814), Load, Add
+0040e600	C4DefList::Load	[medium] (const char* group file) overload: open group then Load(group)
+0040e6c0	C4DefList::Add	[high] overloads (Remove same id) then prepend
+0040e6f0	C4DefList::Remove	[high] (C4ID)
+0040e760	C4DefList::Clear	[high] 
+0040e7a0	C4DefList::ID2Def	[high] 
+0040e7d0	C4DefList::GetDef	[high] (iIndex,dwCategory)
+0040e810	C4DefList::CheckEngineVersion	[high] ver at def+0x600/0x604/0x608
+0040e8b0	C4DefList::ColorizeByMaterial	[high] 
+0040e8f0	C4PXSSystem::C4PXSSystem	[low] start of next file; clears first byte of 3000 16-byte entries, Count=0; called from C4Game ctor at Game+0x21708
+0040e920	C4EffectList::Clear	[medium] 4.07-only particle list (Game+0x21708, 3000 x 16-byte entries + count). Zeroes Status of every entry and Count. Called through thunk from ~C4Game. Planet replaced these particles with FXS1/FXU1/FXB1 objects.
+0040e940	C4EffectList::Execute	[medium] 4.07-only. Counts active entries and calls C4EffectParticle::Execute on each; called from C4Game::Execute after MassMover.
+0040e970	C4EffectList::Draw	[medium] 4.07-only. Draws every active particle; called from C4Game::Draw (0x411690).
+0040e990	C4EffectList::Create	[medium] 4.07-only. Finds a free slot and calls C4EffectParticle::Set(type,x,y,size,phase). Returns FALSE when all 3000 slots are used.
+0040e9e0	C4EffectParticle::Clear	[medium] 4.07-only. Status=0.
+0040e9f0	C4EffectParticle::Set	[medium] 4.07-only. Status=1, x(+4), y(+8), Type(+0xc), Size(+0xd), Phase(+0xe), Delay(+0xf)=0.
+0040ea20	C4EffectParticle::Execute	[medium] 4.07-only. Animates via the type table at 0x444070 (phases, delay, ydir, wind drift via Weather.GetWind, random x jitter with SafeRandom/Tick2), moves through landscape until density>=50 (then FindMatPath up), dies in solid/liquid/outside-liquid by type flags.
+0040edd0	C4EffectParticle::Draw	[medium] 4.07-only. Calls viewport particle blitter 0x41bb20(x,y,type,phase,size).
+0040ee00	Splash	[high] Anchor. Same as Planet Splash: BubbleOut + PXS.Create(ExtractMaterial) for liquid; sounds Splash1/Splash2. 4.07 has no pByObj param.
+0040ef90	BubbleOut	[high] Matches Planet BubbleOut position in C4Effect.cpp; 4.07 creates particle type 2 (bubble) in the effect list instead of FXU1 object; skipped when smoke disabled (0x44cf70 graphics level / 0x44c78c).
+0040efd0	Smoke	[high] Planet Smoke: level clamped (0..32 in 4.07 vs 3..32), creates particle type 1 with SafeRandom phase instead of FXS1 object.
+0040f050	Explosion	[high] Planet Explosion line by line: "Blast*" sound grade, ContainBlast loop (Def+0x5a4), Incinerate x4, BlastFree, BlastObjects twice. 4.07 creates effect particle type 0 instead of FXB1; no iCausedBy.
+0040f190	Randomize3	[high] C4Random.cpp: FRndBuf3[500]=Random(3)-1 (buffer 0x44bfb8).
+0040f1c0	Rnd3	[high] C4Random.cpp: FRndPtr3 (0x44c994) wrap at 500.
+0040f1f0	InitSafeRandom	[high] C4Random.cpp: SafeRndBuf[500]=Random(100) (buffer 0x44b7d0).
+0040f220	SafeRandom	[high] C4Random.cpp: SafeRndPtr (0x44c998) wrap at 500, % range.
+0040f260	C4Game::Sec1Timer	[high] Sets TimeGo (0x44b7c0)=TRUE; Planet identical. No callers (called via timer/window proc pointer).
+0040f270	C4Game::SetGameGo	[medium] Sets GameGo (0x44c790)=TRUE; Planet does this inside EngineCriticalTimer. 4.07-only helper, no direct callers.
+0040f280	C4Game::DefaultTicks	[medium] 4.07-only (tick part of Planet C4Game::Default): Randomize3, zeroes Time, object counters, iTick2..iTick1000, TimeGo, GameGo. Tick counters are file-static globals at 0x44b7b0.. in 4.07, not Game members. Called from C4Game::Init.
+0040f2f0	C4Game::Ticks	[high] Planet C4Game::Ticks: iTick2,3,5,10,35,255,500,1000 wrap; TimeGo -> Time++ (0x44c990), Sec1 flag (0x44bfa8). No FrameCounter/control ticks (4.07 increments FrameCounter in Execute).
+0040f3e0	Game_static_init	[high] compiler-generated static initializer
+0040f3f0	Game_static_atexit	[high] compiler-generated
+0040f410	C4Game::C4Game	[high] Constructor of global Game: member ctors in Planet order-ish (Defs +0xbe0, Material +0xbe4, Players[4]x0x858 +0xbec, Objects +0x2d4c, Weather +0x2d58, Landscape? +0x4060, TextureMap +0x4114, Rank +0x411c, MassMover +0x4240, Effects +0x21708, C4S +0x2dca0, 3x C4Group, 4x GamePadControl). Sets ScenarioTitle "Unknown". Planet-map hint C4Network::Default is wrong.
+0040f5c0	C4Game::~C4Game	[high] Destructor: frees record script buffer (+0x2d28c), destroys members in reverse order (thunks to their dtors).
+0040f6c0	C4Game::InitDefs	[high] Strings: Objects.c4g, "%d Objekte geladen aus %s" (IDS_PRC_DEFS), no-defs error, engine version check (Defs.CheckEngineVersion(4,0,7)). Loads global Objects.c4g then scenario-local defs.
+0040f7d0	C4Game::OpenScenario	[high] Planet OpenScenario: ScenarioFile.Open, C4S.Load, CheckScenarioAccess/"RedWolf Design" maker check, mission access, replay-only demo check, engine version exact(4.0.7)/minimum(<=407), Title.txt language section, loads C4Script%s.c / C4Script*.c into record script buffer (4.07-only).
+0040fb30	C4Game::CloseScenario	[high] ScenarioFile.Close(); Planet identical.
+0040fb40	C4Game::Init	[high] Planet C4Game::Init+ParseCommandLine+InitGame merged: srand(time), InitSafeRandom, InitLoaderScreen, parses /RECORD: /REPLAY *.c4s *.c4p args, InitReplay/InitRecord, players, OpenScenario, Sound/Music init, DefaultTicks, InitDefs, GraphicsSystem.Init, InitMaterialTexture, Defs.ColorizeByMaterial, Landscape.Init, LockQBA, Weather.ScenarioInit, Rank.Init("...ClonkRanks"), script "Initialize". Planet map hit C4Game::InitGame.
+00410070	C4Game::Clear	[high] CloseScenario, CloseRecord ("Recording error."), evaluation if GameOver&&!Replay (average player score, Player Evaluate+Save), then Weather/GraphicsSystem/PXS/Objects/Defs/TextureMap/... Clear. 4.07 evaluation inline (Planet Evaluate()).
+00410190	C4Game::GameOverCheck	[high] Planet GameOverCheck: no players / melee (C4S.Game mode +0x2dfbc) / CreateObjects (Con>=FullCon 100000) / ClearObjects (living only if Def category & 8) / ClearMaterial with MatCount. Sets GameOver (+0x36e08). Called every Tick255 in 4.07 (Planet: Tick35).
+00410400	C4Game::Execute	[high] Planet Execute order: GameGo check, Ticks, RecordCommand(NULL), FrameCounter++, LockQBA, ExecObjects, PXS, MassMover, Effects, Weather, Landscape, Players[4].Execute, UnLockQBA, ColorAnimation, ResetObjectRedraw, GamePadCon[4].Execute, Sound, Music, GameOverCheck (Tick255), ExecRecordScript. Returns GameOver.
+004104e0	C4Game::InitMaterialTexture	[high] Strings Material.c4g, TexMap.txt, texmap/textures/materials counts; TextureMap.LoadMap/LoadTextures, Material.Load, EnumerateMaterials. 4.07 has no scenario-local Material.c4g or material enumeration.
+00410680	C4Game::ClearObjectPtrs	[high] Iterates Objects calling C4Object::ClearPointers(pObj).
+004106b0	C4Game::ClearPlayerPtrs	[medium] 4.07 equivalent of Players.ClearPointers: loops the 4 fixed player slots (+0xbec, stride 0x858, active flag +0x3e4) and calls C4Player::ClearPointers.
+004106f0	C4Game::ClearPointers	[high] Planet ClearPointers: (Messages/GraphicsSystem 0x41a5b0).ClearPointers, ClearObjectPtrs, players.
+00410720	C4Game::NewObject	[high] operator new(0x520) -> C4Object ctor/Init, Objects.Add, then C4Object::SetCon? (0x422120 with con param). sizeof(C4Object)=0x520.
+00410830	C4Game::DeleteObjects	[high] Removes, clears and deletes every object in Objects.
+00410870	C4Game::CreateObject	[high] C4Id2Def(id) then NewObject(def,owner,...,con=FullCon 100000).
+004108c0	C4Game::CreateInfoObject	[high] Def from info->id (+8), NewObject with info pointer.
+00410920	C4Game::CreateObjectConstruction	[high] Planet CreateObjectConstruction: terrain mode DigFreeRect + RaiseTerrain + DrawMaterialRect basement (Def+0x548 width, material 0x445fa8) then NewObject with con.
+00410a30	C4Game::BlastObjects	[high] Planet BlastObjects: uncontained objects in shape get Blast(level); OCF 8 (alive?) objects in range get DoEnergy(-level/2) and Fling; contained case blasts container contents.
+00410bd0	C4Game::ShakeObjects	[high] Planet ShakeObjects: category 8 objects in range, Random(10), mobile, not on MVehic -> Fling(Rnd3,0).
+00410c70	C4Game::CrossCheckObjects	[high] Strings CatchBlow, FlyBase, RejectCollect, Collection. Planet CrossCheckObjects: hit/blow (Tick5/Tick35 masks), collection (Tick3, 'FLAG' id 0x47414c46 FlyBase action check), contained collisions (Tick10).
+004111e0	C4Game::AtObject	[high] First object at point matching OCF (C4Object::At), excluding pObj; returns OCF.
+00411260	C4Game::OverlapObject	[high] First uncontained object whose shape overlaps rect with category mask.
+00411330	C4Game::FindObject	[high] Planet FindObject: id, rect / (-1,-1) closest via distance (__ftol sqrt), OCF, action name (ActMap stride 0x16c), action target, exclude. No container/owner/findnext params in 4.07.
+004114e0	C4Game::ObjectRemovalCheck	[high] Deletes objects with Status 0 and removal delay byte (+8) 0. Called every Tick255.
+00411530	C4Game::ExecObjects	[high] Per-object Execute (0x421b80), TimerCall every Tick35 (Def+0x5b4 name), counts objects; CrossCheckObjects; resort pass (+0x18 flag); ObjectRemovalCheck every Tick255.
+00411660	C4Game::ResetObjectRedraw	[low] 4.07-only. Calls 0x4200f0 on each active object (sets per-buffer redraw flag obj+0x514[buffer]=1, +0x51e=0) for the dirty-rect viewport system.
+00411690	C4Game::Draw	[medium] Weather.Draw (0x42e680), Effects.Draw, objects/graphics draw (0x41b790). Called from the viewport draw 0x418610.
+004116c0	C4Game::InitRecord	[high] 4.07-only (Planet 4.65 has no record): allocates record script buffer, creates record group (RecordFilename +0x34e1c), copies scenario, adds the *.c4p player files.
+00411780	C4Game::CloseRecord	[high] 4.07-only: deletes Desc*.rtf/Title.bmp/Title.txt from record, sets maker/password "6547666716", rewrites C4Scenario core as replay, writes recorded script as C4Script.c, closes record group.
+00411900	C4Game::RecordCommand	[high] 4.07-only: appends "Frame%u: " + command + "; " lines to the record script; with NULL terminates the open frame with "return(1);".
+00411a80	C4Game::InitReplay	[medium] 4.07-only: opens scenario group and collects up to 4 *.c4p entries as "%s\%s" player filenames. Planet-map hint C4Group::ExtractEntry is wrong.
+00411ba0	C4Game::ExecRecordScript	[medium] 4.07-only: replay calls script label "Frame%u" every frame; otherwise every Tick10 calls "Script%i" counter (ScriptTimer +0x2d294). Planet moved Script%i timer into C4ScriptHost::Execute.
+00411c20	C4GamePadControl::C4GamePadControl	[high] Planet ctor: Status=0, Plr=-1, GamePad=0, Pos/Buttons/Last*=0, CallOkay=0. sizeof 40 (4.07 keeps X and Y separately).
+00411c50	C4GamePadControl::Initialize	[high] Status=TRUE, Plr, GamePad. No calibration call in 4.07.
+00411c70	C4GamePadControl::Execute	[high] Planet Execute: StdGetGamepad (0x408620), X/Y thresholds 0x80 -> LocalPlayerControl COM_Left/Right/Up/Down (0x40db30), button edges mapped via Config.Gamepad.Button[] (0x44cec4). Skipped when 0x47fa80 set.
+00411d80	C4Landscape::DrawChunk	[high] Planet DrawChunk: 8-vertex polygon with top_rough/side_rough; 4.07 uses rand() (no ChunkyRandom/static chunks). DrawPolygon 0x4080f0.
+00411f70	C4Landscape::DrawSmoothOChunk	[high] Planet DrawSmoothOChunk: 4-vertex polygon, flip param; uses rand().
+00412050	C4Landscape::ChunkOZoom	[high] Planet ChunkOZoom: chunk type Material+0x3c (flat/topflat/smooth/rough), IFT 0x40, smooth slope pieces. 4.07 zooms whole map (no segment clipping); landscape surface passed via global.
+004123a0	C4Landscape::GetTexUsage	[high] Counts map pixels &0x7f into DWORD[128]. Whole map only.
+00412440	C4Landscape::TexOZoom	[high] Strings "Landkarte: Textur %d nicht definiert." etc., "Pattern error". Planet TexOZoom.
+00412590	C4Landscape::SkyToLandscape	[high] Tiles Sky.Surface (0x494308) onto Landscape.Surface (0x494304) at full size (0x401e70).
+004125c0	C4Landscape::MapToLandscape	[high] GetTexUsage + TexOZoom on the full map (no clipper/segment as in Planet).
+00412620	C4Landscape::CreateMap	[high] C4S.Landscape.GetMapSize(w,h,StartupPlayerCount), CreateSurface, C4MapCreator::Create.
+004126c0	C4Game::EnumerateMaterials	[high] Anchor (existing name). System materials Vehicle/Tunnel/Water/Granite/Earth.
+00412800	C4Landscape::Init	[high] Static Landscape.bmp from ScenarioFile or CreateMap; Width=MapZoom*MapW clamped >=640, Height>=480, Width&~7; error if smaller than screen (0x44cdd0/d4); Sky.Init (0x42cb40), CreateSurface, SkyToLandscape, MapToLandscape, clears Dig/BlastMatCount. 4.07 has no exact-landscape mode.
+004129a0	C4Landscape::LockQBA	[high] QBAPointer (0x483874)=LockSurface(Surface).
+004129d0	C4Landscape::UnLockQBA	[high] Planet UnLockQBA.
+00412a00	C4Landscape::GetPix	[high] Planet GetPix: border Left/Right/Top/BottomOpen (C4S fields 0x47ce68..74) else Mat2PixCol(MVehic)+1; QBA or surface read. 4.07 Mat2PixCol(m)=m*3+0x80.
+00412ae0	C4Landscape::SetPix	[high] Planet SetPix plus 4.07 viewport dirty-pixel notify (0x419790).
+00412b70	C4Landscape::CheckInstability	[high] Material+0x68 Instable -> MassMover.Create (0x41ddd0 on Game+0x4240).
+00412c00	C4Landscape::CheckInstabilityRange	[high] Planet CheckInstabilityRange.
+00412c40	C4Landscape::ClearPix	[high] Planet ClearPix: IFT -> tunnel+Rnd3+IFT, else sky pixel clamped 0x68..0x7b.
+00412d10	C4Landscape::DigFreePix	[high] Material+0x48 DigFree.
+00412da0	C4Landscape::ShakeFreePix	[high] DigFree then PXS.Create (0x428860).
+00412e50	C4Landscape::BlastFreePix	[high] BlastShiftTo (Material+0x278), BlastFree (+0x4c). 3 color shades per material.
+00412fc0	C4Landscape::DigMaterial2Objects	[medium] 4.07-only (Planet: C4Object::DigOutMaterialCast): for each material with DigMatCount>=Dig2ObjectRatio (+0x54) and Dig2Object id (+0x50) (+0x58 request-only flag) CreateObject at position; resets count.
+00413070	C4Landscape::DigFree	[high] Circle rad (sqrt via __ftol), DigFreePix, counts DigMatCount, every Tick5 DigMaterial2Objects. No pByObj (4.07 counts globally).
+00413130	C4Landscape::ShakeFree	[high] Planet ShakeFree.
+004131b0	C4Landscape::DigFreeRect	[high] Planet DigFreeRect; counts DigMatCount, no object.
+00413210	C4Landscape::DigFreeMat	[high] Planet DigFreeMat.
+004132c0	CastObjects	[high] Planet C4Game::CastObjects body; 4.07 is a global cdecl function in the landscape file (explicit &Game).
+00413380	BlastCastObjects	[high] Planet C4Game::BlastCastObjects body; global in 4.07.
+00413440	C4Landscape::BlastFree	[high] Planet BlastFree: BlastMatCount, Blast2Object(+0x5c)/Ratio(+0x60) -> BlastCastObjects, Blast2PXSRatio(+0x64) -> PXS.Cast(...,60).
+00413570	C4Landscape::DrawMaterialRect	[high] Planet DrawMaterialRect (density +0x40, digfree +0x48 comparison), then viewport update rect (0x419750).
+004137d0	PixCol2Mat	[high] Planet PixCol2Mat (C4Wrappers): <0x80 -> MNone, (col&0x3f)/3.
+00413820	C4Landscape::RaiseTerrain	[high] Planet RaiseTerrain (density>=50 = solid, max 20).
+00413930	C4Landscape::AreaSolidCount	[high] Planet AreaSolidCount.
+00413a00	C4Landscape::FindMatTop	[high] Planet FindMatTop (MaxSlide Material+0x70).
+00413c30	C4Landscape::ExtractMaterial	[high] FindMatTop, ClearPix, CheckInstabilityRange.
+00413cd0	C4Landscape::InsertMaterial	[high] Planet InsertMaterial: move up through same density, FindMatSlide loop, PXS.Create or SetPix.
+00414060	C4Landscape::FindMatPath	[high] Planet FindMatPath (moves x by 1).
+00414380	C4Landscape::FindMatSlide	[high] Planet FindMatSlide (moves x by cslide and y).
+004146b0	C4Landscape::Incinerate	[high] Material+0x78 Inflammable -> CreateObject(C4Id("FLAM")).
+00414760	DrawTextClipped	[medium] 4.07-only menu helper: SetPrimaryClipper(x,y,w,h), TextOut (0x408510) with align 0/1/2, NoPrimaryClipper.
+00414820	DrawFacetValue	[medium] Precursor of C4Facet::DrawValue: wipes rect, draws facet phase scaled, prints "%d" value (color param, red when flagged).
+004148e0	DrawMenuFacetPhases	[medium] 4.07-only: draws a scrolled row of facet phases with selection highlight (used by bridge/main/surrender menus).
+004149f0	DrawMenuPlayerList	[medium] 4.07-only hostility menu row: player flags in player color (+0x3f8) with hostility marker from player Hostility[] (+0x42c).
+00414bb0	DrawDefPicture	[medium] Precursor of C4Def::Draw: picture rect from Def (+0x40c..0x418 or per-phase entries +0x78c), optional selection box.
+00414cb0	DrawObjectPicture	[medium] Precursor of C4Object::DrawPicture: DrawDefPicture(Def->id, Color(+0x4e0)).
+00414cf0	C4ObjectList::DrawList	[low] 4.07-only: draws contents objects in a scrolled row with selection.
+00414e00	C4ObjectList::DrawIDList	[medium] Planet C4ObjectList::DrawIDList: one picture per id with "%d" count (ListIDCount 0x424e00, GetListID 0x424d30, ObjectCount 0x4250c0).
+00414f80	C4IDList::Draw	[medium] Draws an IDList (by category, via Defs) as a scrolled row with counts (GetNumberOfIDs 0x41c390, GetID 0x41c2f0).
+00415110	DrawMenuSymbol	[high] Planet DrawMenuSymbol(iMenu,cgo,iOwner,cObj): cases construction, bridge, take/get, buy/sell (flag+entry), activate, main (flag+crew), hostility, put, magic. 4.07 menu numbering differs.
+004155e0	DrawPlayerInfo	[medium] 4.07-only: player name, wealth/value/score symbols via DrawFacetValue (score red when >= C4S goal 0x47aa34). Precursor of C4Viewport::DrawPlayerInfo.
+004157b0	DrawCursorTitle	[medium] 4.07-only: rank symbol, object picture, container, captain mark, name or "%s+%d". Precursor of C4ObjectInfo::Draw/DrawCursorInfo.
+004159d0	DrawContainedControls	[medium] 4.07-only: shows contained-building controls ("Contained%s" script labels via ComName) and base buy/sell symbols.
+00415c80	DrawCursorContents	[medium] 4.07-only: contents list, magic energy value, contained controls.
+00415db0	DrawEnergyBar	[medium] 4.07-only: energy (+0x3c0) bar relative to physical max.
+00415e20	DrawCursorInfo	[medium] Precursor of C4Viewport::DrawCursorInfo: title line, energy bar, contents line.
+00415ee0	DrawMagicCaster	[low] 4.07-only: caster picture plus magic energy value (+0x3c4/1000) in magic menu.
+00415f80	DrawPlayerEliminated	[medium] Like Planet DrawMenu eliminated branch: IDS eliminated/surrendered with player name, '/' segment by gender/plural flag 0x47a95c.
+00416060	DrawPlayerStartup	[medium] Planet C4Viewport::DrawPlayerStartup: control facet (keyboard/gamepad) + "%s|%s" player name.
+00416170	DrawControlKey	[high] Planet DrawControlKey (C4ObjectCom.cpp): key background facet, command symbol, optional key text.
+00416220	VKeyName	[high] Planet VKeyName (C4Viewport.cpp): "Undefined", VKEYSET1..4 string tables.
+00416340	ControlKeyName	[high] VKeyName(Config.Keyboard[profile][ccon]).
+00416360	GamePadKeyName	[high] Planet GamePadKeyName: IDS_CON_GAMEPAD, SideWinder names or "[%d]".
+00416400	PlrControlKeyName	[high] Keyboard profiles 0..3, gamepad 4..7.
+00416450	C4Viewport::DrawPlayerControls	[high] Planet DrawPlayerControls loop (10 controls, 3 columns, Tick35>18 blink, LastCom highlight); 4.07 takes player index and rect.
+00416560	DrawPlayerStatus	[medium] 4.07-only menu-type 0 view: DrawPlayerInfo plus DrawCursorInfo of the cursor (+0x81c).
+00416640	DrawMenuBridge	[high] String IDS_MENU_BRIDGE "Flach links|...". 4.07 menu 2.
+00416740	DrawMenuMain	[high] String "Angriff|Aufgeben/Aufhören" (IDS_MENU_MAIN). 4.07 menu 7.
+00416880	DrawMenuSurrender	[high] "Wirklich aufgeben?" (IDS_MENU_SURRENDER). 4.07 menu 9.
+00416990	DrawMenuHostility	[medium] Player list with attack/no attack caption. 4.07 menu 8.
+00416ad0	DrawDefComponents	[medium] Draws Def component IDList (+0x44c) with counts (construction menu side panel).
+00416c20	DrawMenuConstruction	[high] "Spieler %s|hat keine Baupläne." (IDS_PLR_NOBKNOW), "Konstruktion". 4.07 menu 1. Planet-map hint C4MessageBoard::Out is wrong.
+00416e90	DrawMenuMagic	[high] "Keine Zauber verfügbar." (IDS_PLR_NOMAGIC), magic IDList (player +0x72c), value. Menu 0xb.
+004170d0	DrawMenuBuy	[high] "%s kaufen", "Es gibt nichts zu kaufen." Base player's buy IDList (+0x440). Menu 4.
+00417330	DrawMenuSell	[high] "%s verkaufen", "%s ist leer." Menu 5.
+00417520	DrawMenuTake	[high] "%s nehmen", "%s ist leer." Menu 3.
+00417700	DrawMenuActivate	[high] "%s aktivieren", "%s ist leer." Menu 6.
+004178e0	DrawPlayerMenu	[medium] 4.07-only dispatcher: sets target to viewport status facet (viewport +0xfa64), eliminated/startup screens, then per cursor MenuMode (obj+0xa4) draws the menu. Planet: C4Viewport::DrawMenu/C4Menu::Draw.
+00417bf0	LockOutputSurface	[medium] 4.07-only: locks back surface (0x44ace4) into 0x493314.
+00417c20	UnLockOutputSurface	[medium] 4.07-only: unlock counterpart.
+00417c50	C4UpdateRect::Default	[medium] 4.07-only dirty rect (24 bytes: x,y,wdt,hgt,pObj,drawn flag).
+00417c70	C4UpdateList::C4UpdateList	[medium] 4.07-only: 500 rects then Clear.
+00417ca0	C4UpdateList::Clear	[medium] X=Y=-1, RectCount=0, PixCount=0.
+00417cc0	C4UpdateList::AddRect	[medium] 4.07-only: merges with an overlapping rect (when no object) or appends (max 500; overflow merges into rect 0).
+00417e70	C4UpdateList::AddPixel	[medium] 4.07-only: appends pixel (max 2500) else AddRect 1x1.
+00417ed0	C4UpdateList::Execute	[medium] 4.07-only: blits landscape rects to back buffer, records them in screen list 0x4838a8, debug outlines + "%d / %d" counter when 0x4932fc set, copies dirty pixels via QBA.
+00418170	RectOverlap	[medium] 4.07-only helper: two rects overlap.
+004181c0	C4UpdateList::Overlap	[medium] 4.07-only: rect overlaps any update rect or pixel.
+00418260	C4Viewport::C4Viewport	[medium] Constructs two C4UpdateList buffers (+0x44, stride 0x7d10) and defaults fields (-1 for +0x2c..+0x38). sizeof(C4Viewport)=0xfa78.
+004182c0	C4Viewport::GetLinkedMaster	[low] 4.07-only: follows mode-3 (linked) viewports via index +0x2c to the master viewport. Result unused (loop only).
+004182f0	C4Viewport::SetStatusRedraw	[low] 4.07-only: +0x3c = Min(+0x3c+n, 2).
+00418310	C4Viewport::SetViewPosition	[medium] Clamps ViewX(+0x20)/ViewY(+0x24) to landscape size minus ViewWdt(+0x18)/ViewHgt(+0x28).
+00418360	C4Viewport::GetScrollTarget	[low] 4.07-only: bounding box of player view targets (player +0x408/+0x40c) over linked viewports, clamped by border +0xc. Precursor of C4Viewport::AdjustPosition.
+004184e0	Distance	[high] int Distance(x1,y1,x2,y2)=(int)sqrt(dx*dx+dy*dy) (fild/fsqrt/__ftol, read from disassembly); Planet Standard.cpp Distance. Used by viewport earthquake shake
+00418510	C4Viewport::AdjustPosition	[medium] Gets player view center (00418360), adds random -2..+2 shake when Game.Weather+0xd7c effect (earthquake) is active and Distance<=radius, then bounds via SetViewPosition (00418310). Planet AdjustPosition has no shake and no player lock range
+004185c0	C4Viewport::CenterOnPlayer	[medium] 4.07-only: if Status==1 set view to Player[n].ViewX-Wdt/2, ViewY-Hgt/2 (via 00418310). Called once per viewport from InitGame through 004192a0
+00418610	C4Viewport::Draw	[medium] Sets current viewport (0x4932e8), redraws the landscape (full blit or dirty-region update 00417ed0 when view unchanged), sets clipper, draws PXS/Game.Draw(0x44c9a0)/DrawCursors/messages, removes clipper; then draws panel (fctPanel +0xfa64) while counter +0x3c>0, viewport messages and player controls. 4.07 renders by double-buffered dirty regions; Planet just blits the landscape
+00418840	C4Viewport::DrawPlayerControls	[medium] If player valid and Player+0x45c (ShowControl) set: size=Min(VPWdt/3,ViewHgt/3), placed bottom-center or (control style +0x460==1) right edge; calls 00416450 (draw control keys). Planet C4Viewport::DrawPlayerControls
+00418930	C4Viewport::DrawBolt	[medium] 4 points with random jitter (0040f1c0), polygon fill color 6 (004080f0), marks dirty rect +-5. Planet C4FacetEx::DrawBolt (lightning). Called through 0041bbf0
+00418ac0	C4Viewport::DrawLine	[medium] Clip test against view, DrawLine(col)+SetPixel(col2) at start, marks the dirty rect in the viewport region and in the global landscape region 0x4838a8. Planet C4FacetEx::DrawLine(x1,y1,x2,y2,col1,col2)
+00418c40	C4GraphicsSystem::InitViewports	[medium] 4.07-only: creates 1..4 split-screen viewports (count from 0x4837a4 clamped 1..4) as an array new(n*0xfa78), constructor 00418260; sets Status=1, player, sizes, neighbour links (+0x2c..+0x38), panel facets (+0xfa64) on panel surface. 4-way grid when 4 viewports, side-by-side otherwise. Planet creates one C4Viewport window/region per player instead
+00418f40	C4GraphicsSystem::GetMergedViewportCount	[medium] 4.07-only: counts how many right neighbours (+0x30) of viewport i have Status==3 (merged into i)
+00418fa0	C4GraphicsSystem::MergeViewports	[medium] 4.07-only: auto-merges adjacent split-screen viewports when all their players' views fit into one wider viewport (Status 2=merged owner, 3=merged away); resizes Wdt=(n+1)*VPWdt and clears both dirty regions. No Planet equivalent
+00419260	C4GraphicsSystem::AdjustViewports	[medium] 4.07-only: if Config auto-merge (0x44cdd8) MergeViewports; then AdjustPosition for each viewport
+004192a0	C4GraphicsSystem::CenterViewports	[medium] 4.07-only: CenterOnPlayer for every viewport. Called from InitGame
+004192d0	C4GraphicsSystem::ColorAnimation	[high] Matches Planet: if !Tick10 rotate 3 palette colors for each material with ColorAnimation (Mat+0xe8) in GamePalette (0x493398) incl. IFT colors, force field color 191 = (0,0,128+SafeRandom(128)). 4.07 sets the primary palette directly (00401770) instead of fSetPalette; called only when Config.Graphics.ColorAnimation (0x44cf68)
+004193d0	C4GraphicsSystem::ClearScreenMargin	[low] 4.07-only: with 3 viewports, fills the unused right strip (8 or 4 px by resolution index) black on both primary (0x44acdc) and back (0x44ace0) surfaces
+00419470	C4GraphicsSystem::DrawFullscreenBackground	[medium] Full redraw after RedrawBackground flag (0x446050): sets palette, invalidates status bar, sets each viewport's panel redraw counter=2 and clears both dirty regions, ClearScreenMargin, clears flag. Planet equivalent tiles fctBackground
+004194f0	OnSurfaceRestore	[high] Sets RedrawBackground (0x446050)=1; registered/called from DDraw code (004014d0). Same as Planet OnSurfaceRestore
+00419500	C4GraphicsSystem::DrawStatus	[medium] 4.07-only: draws game time "%02ld:%02ld:%02ld" (Game.Time 0x44c990 /3600) into the status bar facet (0x4941b8), and with debug flag 0x49330c "SMP %lu PSE %lu AT-O %lu FPS %02d" / "MMs: %lu PXS: %lu FX: %lu Objects: %lu Sfx %d (%dK)"
+00419700	C4GraphicsSystem::ExecuteSecond	[medium] 4.07-only: once per game second: DrawStatus, FPS=frames counted in DrawViewports (0x4932f0->0x4932ec), reset counters, sets low-FPS flag 0x44c78c = FPS<=Config value 0x44cf6c
+00419750	UpdateLandscapeRect	[medium] 4.07-only global: adds rect (x,y,w,h) to the landscape change region 0x48b5b8 (Region::AddRect 00417cc0) and resets region origin. Called from landscape rect drawing (00413570)
+00419790	UpdateLandscapePix	[medium] 4.07-only global: adds a pixel to the landscape change region 0x48b5b8 (00417e70). Called from SBackPix/SetPix (00412ae0)
+004197c0	C4GraphicsSystem::DistributeLandscapeUpdates	[medium] 4.07-only: copies changed landscape pixels (0x48e4a4 list) and rects (0x48b5c0 list) into both dirty regions (+0x44,+0x7d54) of every active viewport that sees them, then clears 0x48b5b8
+004199c0	C4GraphicsSystem::DrawViewports	[medium] Sets target=back surface (0x44ace0), Draw() each viewport, BlitStatus (0041a510), frame counter++
+00419a10	C4GraphicsSystem::Init	[medium] Creates panel surface (ResX x 2*PanelHgt, 00401570), InitViewports, InitStatus, Messages.Default. Planet Init only registers window class
+00419a60	C4GraphicsSystem::Clear	[medium] delete viewport array (0x4932e4), count=0. Called from C4Game::Clear (00410070)
+00419a90	C4GraphicsSystem::Execute	[medium] RedrawBackground check, ExecuteSecond, AdjustViewports, Messages.Execute, DistributeLandscapeUpdates, ColorAnimation (if Config), DrawViewports, PageFlip (00401870), toggle back-buffer index 0x4932d4. Planet Execute similar order (background, viewports, page flip)
+00419ae0	C4GraphicsSystem::ShowFullscreenMessage	[low] 4.07-only: forces full redraw+Execute, TextOut message on primary surface, plays sound "Ding", returns the character after '(' in the text (hotkey). Called from round-over handler 0042ed40 with IDS 0x1771 "Game Over"
+00419b90	LoadGraphicsFacet	[medium] Static helper in GraphicsResource: SCopy name, EnforceExtension "bmp", AccessEntry, read surface (00405a30); if pFacet: wdt/hgt<0 -> use full surface size, else Set(surface,0,0,wdt,hgt). Planet C4FacetEx::Load(hGroup,szName,iWdt,iHgt)
+00419c40	C4GraphicsResource::Init	[high] Graphics.c4g; Resource.bmp facets (ConSign 0,50,16,16; Cursor 32,40,9,13; Energy 68,41,11,17; InsideSymbol 50,40,17,20; MagicSymbol 230,0,25,34; ValueSymbol 281,0,39,18 ...), Control.bmp (Keyboard 0,0,80,36; Gamepad 0,156; Command 0,60,32,32; Key 0,92,64,64), Wood, Plank, Ranks 16, Blast 40, Smoke 32, Bubble 1, Fire 48, C4.pal<<2. 4.07 uses globals, sets force field color in palette to (0,0,255)
+0041a0e0	C4GraphicsResource::Clear	[high] File.Close + destroy all resource surfaces (Resource, Control, panel, Blast, Smoke, Bubble, Fire, landscape 0x494304/0x494308, Wood, Plank, Ranks)
+0041a210	C4GraphicsSystem::InitLoaderScreen	[high] existing anchor (Graphics.c4g, Loader%d.bmp)
+0041a420	C4GraphicsSystem::InvalidateStatus	[medium] 4.07-only: StatusRedraw (0x494338)=2 (one redraw per back buffer)
+0041a430	C4GraphicsSystem::InitStatus	[medium] 4.07-only: status bar facet 0x4941b8 on panel surface (width ResX, minus 8/4 for 3 viewports; height table 0x4440b8[res]); none for 4 viewports; tiles fctWood and draws status graphic facet (0x494230, 0,70,250,40)
+0041a510	C4GraphicsSystem::BlitStatus	[medium] 4.07-only: draws status facet to target while StatusRedraw>0; debug "Frame %u Script %u" (flag 0x493310)
+0041a590	C4GameMessageList::Default	[medium] Sets Delay=0 for all 6 fixed message slots (0x493698, stride 0x128). Planet uses a linked list
+0041a5b0	C4GameMessageList::ClearPointers	[medium] Clears slots whose Target==pObj (Target=0, Delay=0). Also used for viewport targets
+0041a5e0	C4GameMessageList::New	[medium] New(text,type,x,y,target,col) with C4GameMessage::Init inlined: first free slot of 6, SCopy text 256, type byte, X/Y, TextExtent (00408590), Target, Color, Delay=SLen*2. No '@' permanent messages in 4.07
+0041a690	GameMsgObject	[high] ClearPointers(obj); New(text,1,0,0,obj,col). Planet C4Wrappers.h GameMsgObject; many callers in object/command code
+0041a6c0	GameMsgPosition	[medium] 4.07-only wrapper: New(text,0,x,y,NULL,col) (fixed landscape position). Called from 0040bee0
+0041a6f0	GameMsgPlayer	[high] if ValidPlr and viewport index valid: target=viewport[iPlr]; ClearPointers; New(text,3,..). Planet GameMsgPlayer (4.07 targets the viewport, not the player number)
+0041a760	GameMsgGlobal	[high] Removes existing type-4 messages, New(text,4,...). Planet GameMsgGlobal
+0041a7b0	C4GameMessageList::Execute	[medium] Per slot with Delay>0: type1 follow target object (x, y-Shape.Hgt/2-5; line objects use vertex), type3 viewport center, type4 global position by status/screen height; compute draw pos; Delay--. Planet C4GameMessage::Execute
+0041a8c0	C4GameMessageList::DrawViewport	[medium] 4.07-only split of C4GameMessageList::Draw: draws type 3 (this viewport) and type 4 (global) messages, marking dirty rects in the viewport's master (004182c0)
+0041a9c0	DrawFire	[medium] 4.07 helper: fctFire (0x494260) phase%6,phase/6 stretched to (x,y,w,h). Inline part of Planet C4Object::Draw (fctFire.Draw(...,FirePhase))
+0041aa10	DrawVertex	[medium] 4.07 debug helper (ShowVertices): draws a small cross at vertex and a box when contact flag set, current viewport 0x4932e8
+0041aae0	DrawViewportText	[medium] 4.07 helper: TextExtent, TextOut centered above (x,y) in current viewport, marks dirty rect
+0041ab80	C4Object::DrawLine	[high] For each vertex pair calls C4Viewport::DrawLine with color 68 (Def->Line==1 power) else 23, second color 26 - matches Planet DrawLine colors (68,26)/(23,26). No rope/lightning line types in 4.07
+0041abf0	C4Object::Draw	[high] Planet-map match. Visibility test, ShowCommand text via CommandName "%s (%d)", dirty-region skip optimisation (004181c0 region test), Fire, ActMap facet/Action draw, select mark (0x493de8), Energy bar (fctEnergy) when ViewEnergy, ShowVertices/ShowAction debug, "%s (%d)" action name, energy/magic bars. Line objects -> DrawLine
+0041b560	C4Object::DrawTopFace	[high] Draws fctConSign (OCF bit 2, unfinished construction) and TopFace facet (+0x4f8) with ActMap facet offsets; same skip-if-unchanged logic. Planet C4Object::DrawTopFace
+0041b790	C4Game::DrawObjects	[medium] this=Game: for links in Game.Objects (Game+0x2d50, link={obj,next}) Draw(), then DrawTopFace() for objects with TopFace or ConSign. Planet C4ObjectList::Draw (two passes); 4.07 iterates First->Next
+0041b7e0	C4Game::DrawCursors	[high] Players 0..3 (stride 0x858): if LocalControl && (CursorFlash||SelectFlash) && Cursor: fctCursor phase=Contained!=0, name "%s|%s" RankName|Name if Rank>0. Same as Planet C4Game::DrawCursors
+0041b970	C4GameMessageList::Draw	[medium] Draws message slots of type <3 (positioned/object) that are inside the current viewport, marks dirty rect. Planet C4GameMessage::Draw (positioned branch)
+0041ba70	DrawViewportPix	[medium] 4.07-only global: draws pixel (x,y,col) in current viewport (direct write to locked surface 0x493314 with pitch 0x4932c8, else SetPixel), marks dirty pixel. Called by PXS draw (00428f10)
+0041bb20	DrawViewportEffect	[low] 4.07-only global: draws effect facet [type] (0x493e60+type*0x14: Blast/Smoke/Bubble, phases per row 0x4440c8[type]) at (x,y) centred, size iSize, marks dirty rect. Called from 0040edd0 (smoke/blast effect drawing)
+0041bbf0	DrawViewportBolt	[medium] 4.07-only wrapper: C4Viewport::DrawBolt on current viewport. Called by weather lightning (0042dac0)
+0041bc10	C4Landscape::Default	[high] Zeroes MatCount[21], ScanX=0, ScanSpeed=2, MatCountValid=0, ClearScanMatCount. Planet C4Landscape::Default (only the counting part exists in 4.07's class)
+0041bc40	C4Landscape::ScenarioInit	[high] ScanSpeed=BoundBy(Width/500,2,15); if C4S.Landscape.AutoScanSideOpen ScanSideOpen. Planet identical (4.07 has no gravity/open copy here)
+0041bc80	C4Landscape::Execute	[high] for cnt<ScanSpeed ExecuteScan. Planet identical
+0041bca0	C4Landscape::ClearScanMatCount	[high] ScanMatCount[21]=0
+0041bcb0	C4Landscape::ExecuteScan	[high] Column scan with temperature conversion (TempConvStrength +0xec, BelowTempConvert +0xc0 / To +0x284, AboveTempConvert +0xd4 / To +0x288), SBackPix + CheckInstabilityRange, MatCount=ScanMatCount at wrap. Same as Planet
+0041be90	C4Landscape::ScanSideOpen	[high] Scans x=0 and x=Width-1 for first SemiSolid (density>=25) and writes C4S.Landscape.LeftOpen/RightOpen directly (0x47ce70/0x47ce74); Planet stores in Landscape.LeftOpen/RightOpen
+0041bfb0	AddWeightedRating	[medium] 4.07-only helper of C4Scenario::GetDifficulty: (int value, double weight, int *sum, int *wsum): *sum+=(int)(value*weight); *wsum+=(int)(weight*100)
+0041bfe0	RatingPercent	[medium] 4.07-only helper: BoundBy(sum*100/wsum,0,100), 0 if wsum==0
+0041c010	GetAName	[high] Random name from names file, "Clonk" fallback, SafeRandom(1000) line skip, '#'/' ' skip, rewind twice. Same as Planet C4InfoCore.cpp GetAName
+0041c0c0	C4Id	[high] 4 chars to C4ID (0 for NULL). Planet C4Id.cpp
+0041c0f0	GetC4IdText	[high] id==0 -> "NONE" else 4 chars + 0. Planet C4Id.cpp
+0041c130	C4IDList::C4IDList	[high] ctor -> Default. 4.07 has fixed size 30, no Size member (sizeof 0xf0)
+0041c140	C4IDList::Default	[high] ZeroMem(this,0xf0)
+0041c150	C4IDList::GetID	[high] GetID(index,&count), index 0..29
+0041c180	C4IDList::GetCount	[high] Count[index]
+0041c1a0	C4IDList::SetCount	[high] Count[index]=n
+0041c1d0	C4IDList::GetIDCount	[high] Count for id (no iZeroDefVal parameter in 4.07)
+0041c200	C4IDList::GetNumberOfIDs	[high] count of nonzero ids
+0041c220	C4IDList::IncreaseIDCount	[high] Same as Planet
+0041c290	C4IDList::DecreaseIDCount	[high] Same as Planet (Consolidate on remove)
+0041c2f0	C4IDList::GetID	[high] GetID(rDefs,dwCategory,index,&count) overload; Def->Category at +0x560 (ID2Def 0040e7a0)
+0041c390	C4IDList::GetNumberOfIDs	[high] GetNumberOfIDs(rDefs,dwCategory) overload
+0041c3f0	C4IDList::Consolidate	[high] Shifts entries down over empty slots
+0041c450	C4IDList::ConsolidateValids	[high] Clears ids without definition, Consolidate
+0041c490	C4IDList::SortByValue	[high] Bubble sort by Def->Value (+0x558)
+0041c520	C4IDList::GetValue	[high] Sum Def->Value*Count
+0041c560	C4IDList::Load	[high] Load(rDefs,dwCategory): Default then id[i]=GetDef(i,cat)->id (0040e7d0)
+0041c5a0	C4NameList::C4NameList	[high] ctor -> Default; sizeof 0x160 (10 names of 31 chars + 10 counts)
+0041c5b0	C4NameList::Default	[high] ZeroMem(this,0x160)
+0041c5c0	C4SVal::C4SVal	[high] Set(0,0,0,100)
+0041c5e0	C4SVal::Set	[high] Std,Rnd,Min,Max
+0041c600	C4SVal::Evaluate	[high] BoundBy(Std+Random(2*Rnd+1)-Rnd,Min,Max)
+0041c640	C4SVal::GetPercent	[medium] 4.07-only: (Std-Min)*100/(Max-Min), 0 if Max==Min; used by difficulty rating
+0041c670	C4Scenario::C4Scenario	[high] Constructs all IDList/NameList/SVal members then Default. Gives the 4.07 C4Scenario layout (0x3500 bytes)
+0041c820	C4Scenario::Default	[high] Head, Game, PlrStart[4], Landscape, Animals, Weather, Disasters, Realism Default. No Definitions/Environment sections in 4.07
+0041c890	C4Scenario::GetDifficulty	[medium] 4.07-only: weighted rating 0..100 from Game/Landscape (stubs), Weather, Realism, Disasters, Animals and PlrStart[iPlayer] (or all 4 if iPlayer out of range). Called from 004284a0. Not in Planet
+0041ca10	C4Scenario::Load	[high] Binary C4Scenario.c4b, size must be 0x3500, version 10*Ver1+Ver2==16 (1.6). Planet loads text Scenario.txt
+0041ca80	C4Scenario::Save	[medium] hGroup.Add("C4Scenario.c4b",this,0x3500) (004054b0, args lost in decompile)
+0041caa0	C4SHead::Default	[high] ZeroMem 0x31c, Ver 1/6, Title "Default Title" (0x200), EnableRoundOptions=1, Icon=18, MaxPlayer=4
+0041cb10	C4SHead::NoMissionAccess	[medium] 4.07-only: returns TRUE if Head.MissionAccess (+0x209) is set and not in the ';' list (Config mission access, Game+0x233). Caller shows IDS 0xbe6 "No mission access."
+0041cbc0	C4SHead::IsUnregisteredExtension	[medium] 4.07-only: if Head+0x228 (extension key name) set, computes key from registered name (004291c0) and checks it against the ';' key list; TRUE -> IDS 0xbe4 "This is an unregistered extension pack."
+0041cc90	C4SGame::Default	[medium] Mode=0, Elimination=1 (EliminateCrew), EnableRemoveFlag=0, EnableSurrender=1, field +0x10=1, zero rest, CooperativeGoal(+0x41c)=0, ClearMaterial area. Layout differs from Planet (no Goals/Rules lists)
+0041ccf0	C4SGame::GetDifficulty	[low] Returns 0; identical stub also used for C4SLandscape::GetDifficulty (COMDAT folded). 4.07-only
+0041cd00	C4SPlrStart::Default	[high] Crew.Set(1,0,1,10), Wealth.Set(0,0,0,250), PositionX=PositionY=-1, zero rest (+0x6b8,0xa0). Matches Planet (no NativeCrew/Magic)
+0041cd50	C4SPlrStart::GetDifficulty	[medium] 4.07-only: 100-(Wealth+25*Crew+values of ReadyCrew/Base/Vehic + (ReadyMaterial/BuildKnowledge/HomeBaseMaterial)/10)*100/5000, clamped
+0041ce30	C4SLandscape::Default	[high] TopOpen=1, AutoScanSideOpen=1, VegLevel(50,30), InEarthLevel(50), MapWdt(100,0,64,250), MapHgt(50,0,40,250), MapZoom(10,0,5,15), Amplitude, Phase 50, Period 15, Random, MapPlayerExtend=0, Liquid "Water". No Material/Gravity/ExactLandscape in 4.07
+0041cf40	C4SLandscape::GetMapSize	[high] MapWdt/MapHgt Evaluate; if MapPlayerExtend Wdt=Min(Wdt*n,MapWdt.Max). Planet identical except no Max(n,1)
+0041cf90	C4SWeather::Default	[high] Climate(50,10), StartSeason(50,50), YearSpeed(50), Wind(0,70,-100,100), Precipitation "Water", zero tail. Same as Planet
+0041d000	C4SWeather::GetDifficulty	[medium] 4.07-only: weighted percents of Climate, Rain, Lightning, StartSeason, YearSpeed
+0041d0e0	C4SAnimals::Default	[medium] Only zeroes the reserved tail (+0x1e0, 400 bytes); does not clear FreeLife/EarthNest like Planet
+0041d100	C4SAnimals::GetDifficulty	[medium] 4.07-only: FreeLife.GetValue/3 clamped 0..100
+0041d130	C4SRealism::Default	[medium] 4 ints = 0,1,1,0 (Planet: ConstructionNeedsMaterial=0, StructuresNeedEnergy=1), zero tail 400. At C4Scenario+0x3360
+0041d160	C4SRealism::GetDifficulty	[medium] 4.07-only: weighted rating of the 4 realism flags (x100)
+0041d230	C4SDisasters::Default	[medium] Only zeroes tail (+0x30, 400 bytes); SVals Volcano/Earthquake/Meteorite keep constructor defaults
+0041d250	C4SDisasters::GetDifficulty	[medium] 4.07-only: weighted percents of Earthquake, Meteorite, Volcano
+0041d2f0	C4PlayerInfoCore::C4PlayerInfoCore	[high] LastRound ctor, ZeroMem 0x3e4, Ver1=0 Ver2=9. Planet ctor
+0041d320	C4PlayerInfoCore::Load	[high] Binary "C4Player.c4b", size 0x3e4, version 9. Planet's old-version branch
+0041d390	C4PlayerInfoCore::Save	[medium] hGroup.Add("C4Player.c4b",this,0x3e4) (args lost)
+0041d3b0	C4PhysicalInfo::PromotionUpdate	[high] CanDig/CanChop/CanConstruct at rank>=0, CanScale>=4, CanHangle>=6, Energy=Max(Energy,(50+5*BoundBy(rank,0,10))*100000/100). Same as Planet
+0041d430	C4ObjectInfoCore::C4ObjectInfoCore	[high] ZeroMem 0x1d4, Ver1=0 Ver2=7
+0041d460	C4ObjectInfoCore::Default	[high] Default(id,defs,namefile): Participation=1, Rank=0, Name=GetAName(file), RankName "Clonk", copy Def->Physical (0x2b ints from Def+0x4c), PromotionUpdate. 4.07 has no TypeName/name list
+0041d510	C4ObjectInfoCore::LoadNext	[high] AccessNextEntry "*.c4o", size 0x1d4, version 7. Planet LoadNext
+0041d580	C4ObjectInfoCore::Promote	[high] Rank=n, PromotionUpdate, RankName=Ranks.Name(n) (00429130)
+0041d5c0	C4ObjectInfoCore::Add	[high] Name+".c4o" -> hGroup.Add(fname,this,sizeof). Planet Add
+0041d610	C4RoundResult::C4RoundResult	[high] ctor -> Default
+0041d620	C4RoundResult::Default	[high] ZeroMem(this,0x24c)
+0041d630	C4MapCreator::C4MapCreator	[high] ctor -> Reset
+0041d640	C4MapCreator::Reset	[high] MapIFT=128, MapBuf=NULL, MapWdt=MapHgt=MapBufWdt=0, Exclusive=-1
+0041d660	C4MapCreator::SetPix	[high] Bounds, Exclusive check, MapBuf[MapBufWdt*y+x]=col
+0041d6c0	C4MapCreator::DrawLayer	[high] Random(9)-4, Random(3)-1, two pixels per step. Same as Planet
+0041d770	C4MapCreator::GetPix	[high] Same as Planet
+0041d7b0	C4MapCreator::Create	[high] existing anchor
+0041dd20	C4MassMoverSet::Default	[high] Set[10000].Mat=-1, Count=0, CreatePtr=0. Called from C4Game ctor (Game+0x4240)
+0041dd60	C4MassMoverSet::Clear	[low] No callers; like Default but leaves CreatePtr. Planet Clear is empty, so this may be a 4.07 Synchronize/Clear variant
+0041dd80	C4MassMoverSet::Execute	[high] Two passes from Set[9999] downwards, Count++ and Execute. Same as Planet
+0041ddd0	C4MassMoverSet::Create	[high] Advancing CreatePtr, Init, optional Execute. Same as Planet
+0041de40	C4MassMover::Init	[high] Bounds check, Mat=GBackMat, x,y
+0041ded0	C4MassMover::Execute	[high] Lost mat -> Cease (00428e90); FindMatPath (00414060, Density +0x40, MaxSlide +0x70); InMatConvert (+0x27c) -> PXS.Create (00428860); else SBackPix + MassMover.Create(..,!Rnd3); corrosion (Corrosive +0x84 / Incindiary +0x7c) and Incinerate (004146b0). Same as Planet
+0041e180	C4MassMover::Corrosion	[high] Incindiary(+0x7c) vs Extinguisher(+0x80), Random(100)<Corrosive(+0x84) && Random(100)<Corrode(+0x88); Extract, ClearBackPix, Smoke 1/5. Same as Planet
+0041e2e0	C4Material::C4Material	[high] BlastShiftTo/InMatConvert/InMatConvertTo/BelowTempConvertTo/AboveTempConvertTo (+0x278..+0x288)=-1
+0041e310	C4MaterialMap::Default	[medium] Num=0, Map=NULL. Folded body also used as C4TextureMap::Default (FirstEntry=FirstTexture=NULL) from the Game ctor (Game+0xbe4 and Game+0x4114)
+0041e330	C4MaterialMap::Clear	[high] delete[] Map; Num=0
+0041e360	C4MaterialMap::Load	[high] EntryCount "*.c4m", new C4Material[n] (0x28c each), binary core 0x278 bytes, version 0.5, CrossMapMaterials. Planet loads text cores
+0041e4a0	C4MaterialMap::Get	[high] SEqualNoCase on Map[i].Name (+8), MNone=-1
+0041e500	C4MaterialMap::CrossMapMaterials	[high] Name fields +0x90,+0xa0,+0xb0,+0xc4,+0xd8 -> indices +0x278..+0x288. Same as Planet
+0041e5f0	C4Texture::C4Texture	[high] Name[0]=0, Surface=NULL, Next=NULL (size 0x18)
+0041e600	C4Texture::~C4Texture	[high] DestroySurface(Surface) (00401630)
+0041e630	C4TextureMap::AddEntry	[high] new 0x28 entry: Index byte, MaterialTexture[0x1f+1], Next at +0x24
+0041e680	C4TextureMap::AddTexture	[high] new C4Texture, SCopy name 15, Surface, push front
+0041e730	C4TextureMap::Clear	[high] Deletes entries and textures
+0041e790	C4TextureMap::LoadMap	[high] LoadEntry, lines "n=Material-Texture", skip '#', strtol clamped 0..127 (Planet: Inside check instead of clamp)
+0041e890	C4TextureMap::LoadTextures	[high] ResetSearch, "*.bmp", read surface, strip extension, AddTexture
+0041e930	C4TextureMap::GetMaterialTexture	[high] Lookup by index
+0041e960	C4TextureMap::GetIndex	[high] Lookup name, optionally add at first free index 1..127
+0041e9f0	C4TextureMap::GetTexture	[high] Surface by texture name
+0041ebb0	RedirectForce	[high] fred=Min(Abs(from),FRedirect(0x494360)); from-=fred*Sign(from); to+=fred*tdir. Planet C4Movement.cpp (4.07 uses int instead of FIXED)
+0041ec00	ApplyFriction	[high] C4Movement.cpp; FFriction(0x494384)*percent/100 towards zero; called by DoMovement after contact
+0041ec50	ContactVtxCNAT	[high] C4Movement.cpp; loops Shape.VtxNum(+0xc4) over VtxContactCNAT(+0x2b4) & cnat_dir
+0041ec90	ContactVtxWeight	[high] C4Movement.cpp; first contact vertex, returns sign of VtxX
+0041ece0	ContactVtxFriction	[high] C4Movement.cpp; returns VtxFriction (+0x230) of first contacted vertex
+0041ed20	CNATName	[high] anchor; C4Movement.cpp
+0041eda0	C4Object::Contact	[high] C4Movement.cpp; if Def->ContactFunctionCalls(+0x5ac) sprintf(OSTR,"Contact%s",CNATName) + Call; 4.07 always returns 1 (Planet returns Call result)
+0041edf0	C4Object::DoMotion	[high] C4Movement.cpp; RemoveSolidMask, x/y+=, motion_x/y+=; 4.07 additionally calls SetRedraw (0x4200e0)
+0041ee30	C4Object::TargetBounds	[high] C4Movement.cpp; inline ForceLimits then Contact(cnat_low/hi)
+0041ee70	C4Object::ContactCheck	[high] C4Movement.cpp; Shape.ContactCheck(0x42c5c0), t_contact=Shape.ContactCNAT, Contact() per bit; 4.07 does not break on first positive Contact return
+0041eed0	C4Object::DoMovement	[high] C4Movement.cpp; DigFree/DigFreeRect, unattached/attached movement, rotation, PutSolidMask, InLiquid splash, ContactAction/NoAttachAction, Hit/Hit2/Hit3 calls; matches Planet line by line
+0041f7b0	C4Object::Stabilize	[high] C4Movement.cpp; StableRange=10, saves/restores Shape (0x2f4 bytes)
+0041f840	C4Object::CopyMotion	[high] C4Movement.cpp
+0041f880	C4Object::ForcePosition	[high] C4Movement.cpp; 4.07 calls SetRedraw+RemoveSolidMask on change, then UpdateSolidMask
+0041f8d0	C4Object::ExecMovement	[high] C4Movement.cpp; Contained->CopyMotion, StaticBack check, Mobile, Tick10 mobilization, out-of-bounds AssignDeath+AssignRemoval
+0041f9a0	SimFlightHitsLiquid	[high] C4Movement.cpp; liquid density 25..49 test, GBackLiquid(cx,cy+10), ydir+=GravAccel(0x494380)
+0041fba0	MusicFile_ctor	[medium] 4.07-only static initializer ($E): constructs global C4Group MusicFile at 0x494398 (calls C4Group::C4Group 0x4034e0)
+0041fbb0	MusicFile_atexit	[medium] 4.07-only static initializer: atexit(0x41fbc0) to destroy MusicFile
+0041fbd0	C4MusicSystem::Play	[high] C4MusicSystem.cpp; random song only (no szSongname): EntryCount("*.mid"), ResetSearch, SafeRandom, FindNextEntry, ExtractEntry to AtTempPath("~Music.tmp"), PlayMidi, fPlaying(0x4960d0)=1; 4.07 uses globals, no this
+0041fc80	C4MusicSystem::NotifySuccess	[high] C4MusicSystem.cpp; fPlaying=0
+0041fc90	C4MusicSystem::Init	[high] C4MusicSystem.cpp; MusicFile.Open(AtExePath("Music.c4g")) then Play(); 4.07 has no scenario-local music
+0041fcc0	C4MusicSystem::Clear	[high] C4MusicSystem.cpp; StopMidi, MusicFile.Close, EraseFile(AtTempPath("~Music.tmp"))
+0041fcf0	C4MusicSystem::Execute	[high] C4MusicSystem.cpp; if !Tick35 && Config.Sound.RXMusic && !fPlaying Play()
+0041fd20	C4Object::C4Object	[high] C4Object.cpp; 4.07 constructor fused with Planet Default()+Init(pDef,iOwner,pInfo,x,y,r,xdir,ydir,rdir): builds C4Action(+0x54), Contents(+0x3e4), Component(+0x3f0), copies Def->Shape/Component, ComponentConCutoff, ColorByOwner, UpdateFace; no Construction call, no id field; object size 0x520
+0041ffc0	C4Object::~C4Object	[high] C4Object.cpp; destroys cBitmap(+0x50c)/cSolidMask(+0x510) surfaces, ~C4ObjectList Contents
+00420040	C4Object::AssignRemoval	[high] C4Object.cpp; Extinguish, SetAction(-1), Status=0, recursive contents removal, Info->InAction=0(+0x1d8), Game.ClearPointers, ClearCommands, RemoveSolidMask, DestroySolidMask, RemovalDelay=2; 4.07 has no Destruction script call
+004200e0	C4Object::SetRedraw	[low] 4.07-only; clears per-page drawn flag +0x514[page] (page index 0x4932d4, double-buffer dirty redraw)
+004200f0	C4Object::ClearRedraw	[low] 4.07-only; sets +0x514[page]=1 and clears status-refresh flag +0x51e; called from drawing code
+00420110	C4Object::UpdateShape	[high] C4Object.cpp; Def->Line check, Shape=Def->Shape, Stretch/Jolt by Con, Rotate(r)
+004201c0	RecheckSurface	[high] C4Object.cpp; GetSurfaceSize/DestroySurface/CreateSurface
+00420240	C4Object::RecheckSolidMask	[high] C4Object.cpp; CreateSurface(Def->SolidMask.Wdt,Hgt), WipeSurface, Blit from Def->Bitmap[Color]
+004202d0	C4Object::DestroySolidMask	[high] C4Object.cpp
+00420300	C4Object::PutSolidMask	[high] C4Object.cpp; uses Def->SolidMask (+0x41c..) directly (no per-object SolidMask copy in 4.07); increments debug counter 0x44c98c
+00420510	C4Object::RemoveSolidMask	[high] C4Object.cpp; 4.07 has no fCauseInstability parameter, always calls CheckInstability
+00420670	C4Object::UpdateSolidMask	[high] C4Object.cpp
+004206d0	C4Object::UpdateFace	[high] C4Object.cpp; 4.07 calls SetRedraw first and has no UpdateActionFace at the end
+00420b90	C4Object::UpdateMass	[high] C4Object.cpp; Max(Def->Mass*Con/FullCon,1)+Contents.Mass; container chain iterated instead of recursion
+00420c30	C4Object::ComponentConCutoff	[high] C4Object.cpp; fixed 30-entry loop
+00420c90	C4Object::ComponentConGain	[high] C4Object.cpp; fixed 30-entry loop
+00420cf0	C4Object::SetOCF	[high] C4Object.cpp; OCF bits 0..20 (no NotContained/CrewMember/Edible/InLiquid... in 4.07); InMat set here
+00421020	C4Object::ExecFire	[high] C4Object.cpp; "Pshshsh", Smoke, Landscape Incinerate
+00421260	C4Object::BuyEnergy	[high] C4Object.cpp; cdecl(obj) in 4.07; Players[Base] Eliminated/Wealth>4, DoWealth(-5), DoEnergy(+100)
+004212c0	C4Object::ExecLife	[high] C4Object.cpp; growth, energy/magic reload from base, breathing ("DeepBreath"), corrosion, incineration, nonliving energy loss
+00421790	C4ObjectList::CloseMenus	[medium] called on Contents (+0x3e4); cdecl helper located inside C4Object.cpp block; CloseMenu on each object
+004217b0	C4Object::AutoSellContents	[high] C4Object.cpp; cdecl(obj) in 4.07; LORY contents, GOLD Sell2Home
+004218f0	C4Object::ExecBase	[high] C4Object.cpp; FLAG/"FlyBase"/"Trumpet"/"FlyAshes"; 4.07 sets Owner but no recolor/UpdateFace; snow dig gated by global 0x47d9ac
+00421ab0	C4Object::ExecMenu	[low] 4.07-only; every Tick10 closes the object menu (+0xa4) when invalid for the procedure (menu 1/2 need WALK and not contained, 3-5 need PUSH or container), propagates refresh flag +0x51e from container/push target
+00421b80	C4Object::Execute	[high] C4Object.cpp; SetOCF, ExecuteCommand, ExecAction, ExecMovement, ExecFire, ExecLife, ExecBase, ExecMenu; no Timer/TimerCall/UpdateAudible in 4.07
+00421bc0	C4Object::At	[high] C4Object.cpp; addtop=Max(18-Shape.Hgt,0), Entrance/Collection area verification
+00421d10	C4Object::AssignDeath	[high] C4Object.cpp; SetActionByName("Dead"), Call("Death") (before Extinguish in 4.07), Select=0, ClearCommands, Info->HasDied, contents exit, Player::ClearPointers
+00421df0	C4Object::ChangeDef	[high] C4Object.cpp; ID2Def, Exit, SetAction(-1), SetDir(0), Remove/DestroySolidMask, UpdateMass, UpdateFace, re-Enter
+00421eb0	C4Object::Incinerate	[high] C4Object.cpp; no iCausedBy/Incineration call in 4.07; "Inflame"/"Fire"
+00421fd0	C4Object::Extinguish	[high] C4Object.cpp; "Fire" sound off if Mass>=100
+00422010	C4Object::DoDamage	[high] C4Object.cpp; Damage+=iChange (no clamp to 0 in 4.07), Call("Damage") without parameters
+00422040	C4Object::DoEnergy	[high] C4Object.cpp; BoundBy(Energy+iChange*1000,0,Physical->Energy), AssignDeath on reaching 0
+004220c0	C4Object::Blast	[high] C4Object.cpp; DoDamage, DoEnergy(-iLevel/3), BlastIncinerate(+0x570)
+00422120	C4Object::DoCon	[high] C4Object.cpp; "Completion" call, removal at Con<=0, contents eject when incomplete; no fInitial param
+00422320	C4Object::DoExperience	[high] C4Object.cpp; Info->Experience(+0x54) clamp 0..100000, RankSystem.Experience(rank+1) -> Promote
+00422390	C4Object::Exit	[high] C4Object.cpp; no Ejection/Departure calls in 4.07; 4.07-only: removes non-living objects with Con<75% on exit
+00422470	C4Object::Enter	[high] C4Object.cpp; no Entrance call in 4.07
+00422520	C4Object::Fling	[high] C4Object.cpp; ObjectActionTumble else ObjectActionJump
+00422560	C4Object::ActivateEntrance	[high] C4Object.cpp; Hostile check, "ActivateEntrance" call; 4.07-only extra message IDS 0x3f1 when not hostile but entrance call failed
+00422650	C4Object::Explode	[high] C4Object.cpp; AssignRemoval then Explosion(x,y,level,container); no callers (script table)
+00422680	C4Object::Build	[high] C4Object.cpp; strings "braucht noch"/"%dx "/undefined component; takes builder Contents list instead of pBuilder; no Acquire command / BuildNeedsMaterial call
+004229b0	C4Object::Chop	[high] C4Object.cpp; DoDamage(+10) every Tick10
+004229f0	C4Object::Push	[high] C4Object.cpp; "Stuck"; mass-relative force only if global 0x47d9a4 set; stuck message gated by config 0x44cdec
+00422c20	C4Object::Lift	[high] C4Object.cpp; "Stuck"
+00422da0	C4Object::CreateContents	[high] C4Object.cpp; Game.CreateObject(id,Owner,50,50), Enter, else AssignRemoval
+00422df0	C4Object::CreateContentsByList	[high] C4Object.cpp; fixed 30-entry loop
+00422e60	C4Object::ActivateMenu	[medium] 4.07 version is trivial: sets Menu(+0xa4, 0..11), MenuSelect(+0xa8), MenuData(+0xac) and flags player redraw; actual menu built elsewhere
+00422ea0	C4Object::CloseMenu	[high] ActivateMenu(0,0,0)
+00422eb0	C4Object::GetArea	[high] C4Object.cpp
+00422f00	C4Object::GetEntranceArea	[high] C4Object.cpp
+00422fa0	C4Object::GetSpeed	[high] C4Object.cpp; Abs(xdir)+Abs(ydir)
+00422fc0	C4Object::GetName	[high] C4Object.cpp; Info->Name or Def->Name (+0xc)
+00422fd0	C4Object::GetValue	[high] C4Object.cpp; Def->Value*Con/FullCon, dead living = 0; 4.07-only hardcoded barrel rule: WBRL/ABRL/OBRL interpolate with BARL value by Action field +0x5c
+004230a0	C4Object::GetPhysical	[high] C4Object.cpp; Info->Physical(+0x128) or Def->Physical(+0x4c); no TemporaryPhysical
+004230c0	C4Object::Promote	[high] C4Object.cpp; RankSystem name check, Info->Promote, message 0x400/0x405, "Trumpet"
+00423160	C4Object::ClearPointers	[high] C4Object.cpp; Contained, Contents, Action.Target/Target2, Command list targets
+004231e0	ObjectActionWalk	[high] C4ObjectCom.cpp
+00423210	ObjectActionStand	[high] C4ObjectCom.cpp; ComDir(+0x5c)=COMD_Stop
+00423230	ObjectActionJump	[high] C4ObjectCom.cpp
+00423270	ObjectActionDive	[high] C4ObjectCom.cpp
+004232b0	ObjectActionTumble	[high] C4ObjectCom.cpp
+004232f0	ObjectActionGetPunched	[high] C4ObjectCom.cpp
+00423320	ObjectActionKneel	[high] C4ObjectCom.cpp
+00423350	ObjectActionFlat	[high] C4ObjectCom.cpp
+00423390	ObjectActionScale	[high] C4ObjectCom.cpp
+004233e0	ObjectActionHangle	[high] C4ObjectCom.cpp
+00423430	ObjectActionThrow	[high] C4ObjectCom.cpp; no pThing param in 4.07 (always first contents)
+00423520	ObjectActionDig	[high] C4ObjectCom.cpp
+00423550	ObjectActionBridge	[medium] 4.07-only (Planet uses DoBridge/bridge in ActMap); needs LOAM or METL in contents, sets Action.Data to MEarth/0x445fa8 material, consumes the item
+00423600	ObjectActionBuild	[high] C4ObjectCom.cpp
+00423620	ObjectActionPush	[high] C4ObjectCom.cpp
+00423640	ObjectActionFight	[high] C4ObjectCom.cpp
+00423660	ObjectActionChop	[high] C4ObjectCom.cpp
+00423680	CornerScaleOkay	[high] C4ObjectCom.cpp; 4.07 takes one range used for both x and y; checks t_contact&7
+004236c0	ObjectActionCornerScale	[high] C4ObjectCom.cpp; "KneelUp"; no separate CheckCornerScale in 4.07
+004237b0	ObjectComMovement	[high] C4ObjectCom.cpp; ComDir=comdir, PlayerObjectCommand(Owner,Follow(=0 in 4.07),cObj)
+004237e0	ObjectComStop	[high] C4ObjectCom.cpp
+00423800	ObjectComGrab	[high] C4ObjectCom.cpp; "Grab" call
+00423860	ObjectComUnGrab	[high] C4ObjectCom.cpp; clears Player LastComDownDouble (+0x834)
+004238e0	ObjectComJump	[high] C4ObjectCom.cpp; Physical Walk*2.8e-5, Jump*1e-4, SimFlightHitsLiquid -> Dive; no WALK procedure check in 4.07
+00423a20	ObjectComLetGo	[high] C4ObjectCom.cpp
+00423a40	ObjectComEnter	[high] C4ObjectCom.cpp; no NoPushEnter in 4.07; SetCommand(2=Enter)
+00423aa0	ObjectComUp	[high] C4ObjectCom.cpp; PlayerObjectCommand Enter(2) or Jump(9) (no WALK check)
+00423b10	ObjectComDig	[high] C4ObjectCom.cpp; IDS 0x3f2 "kann nicht graben"
+00423b90	ObjectComBuildInContainer	[low] 4.07-only helper of ObjectComConstruct: finds incomplete object of id in container contents or CreateObjectConstruction + Enter, then SetCommand(5=Build)
+00423c20	ObjectComConstruct	[low] 4.07-only (Planet: C4CMD_Construct/menu): id from Player Knowledge (+0x63c) by category/index; in container -> ObjectComBuildInContainer else consumes CNKT and CreateConstructionSite(x,y+10)
+00423d00	CreateLine	[high] C4ObjectCom.cpp; VtxNum=2, VtxX/VtxY, Action.Target/Target2
+00423da0	ObjectComLineConstruction	[high] C4ObjectCom.cpp; same flow and messages (German IDS 0x406-0x40f), SPIS/DPIP/PWRL types
+00424290	ObjectComDigDouble	[high] C4ObjectCom.cpp; contents "Activate" (any object, not just first), 4.07-only LOAM/METL bridge menu (2) and CNKT construction menu (1), LNKT, Chop, line pickup, "ControlDigDouble" call instead of "Activate"
+004244b0	ObjectComDownDouble	[high] C4ObjectCom.cpp; Build(5)/Grab(4)
+00424530	ObjectComPut	[high] C4ObjectCom.cpp; "RejectCollect","Put","Collection"; no pThing param
+00424620	ObjectComThrow	[high] C4ObjectCom.cpp; no pThing param
+004246a0	ObjectComDrop	[high] C4ObjectCom.cpp; NoCollectDelay(+0xa0)=2, ObjectComUnGrab
+004247b0	ObjectComChop	[high] C4ObjectCom.cpp; IDS 0x402 "keine Bäume fällen"
+00424830	ObjectComBuild	[high] C4ObjectCom.cpp
+00424870	ObjectComPutTake	[high] C4ObjectCom.cpp; menus 6 (activate) / 3 (get)
+004248e0	ObjectComGet	[medium] 4.07-only menu handler (Planet C4MN_Get via C4Menu): takes object #index (GetListID category 0x10017) from grabbed Action.Target into cObj, "Get" call
+00424980	ObjectComActivate	[high] C4ObjectCom.cpp; IDS 0x3fd "noch nicht fertig"; 4.07 takes menu index (GetListID) instead of id/pThing; SetCommand(3=Exit)
+00424a50	ObjectComPunch	[high] C4ObjectCom.cpp; "CatchBlow"; 4.07 also drains attacker energy by punch/5
+00424b70	ObjectComCancelAttach	[high] C4ObjectCom.cpp; procedure 14 = ATTACH
+00424ba0	ObjectComMagic	[medium] 4.07-only: spell id from Player Magic list (+0x72c), MagicEnergy cost Def->Value*1000, "Magic" action, CreateObject + "Activate" call; IDS 0x411/0x412
+00424ce0	C4ObjectList::C4ObjectList	[high] C4ObjectList.cpp; First/Last/Mass=0 (Default)
+00424d00	C4ObjectList::Clear	[high] C4ObjectList.cpp; deletes links; destructor thunk points here
+00424d30	C4ObjectList::GetListID	[high] C4ObjectList.cpp; static 500-id scratch array 0x4960d8, bubble sort
+00424e00	C4ObjectList::ListIDCount	[high] C4ObjectList.cpp
+00424ea0	C4ObjectList::Add	[high] C4ObjectList.cpp; new link (0xc bytes), sorted by Category&0x1f, Mass+=obj->Mass
+00424f50	C4ObjectList::Remove	[high] C4ObjectList.cpp
+00424fd0	C4ObjectList::Find	[high] C4ObjectList.cpp; (id, owner=-2 any)
+00425020	C4ObjectList::FindOther	[high] C4ObjectList.cpp
+00425070	C4ObjectList::GetObject	[high] C4ObjectList.cpp
+004250a0	C4ObjectList::GetLink	[high] C4ObjectList.cpp
+004250c0	C4ObjectList::ObjectCount	[high] C4ObjectList.cpp; id only, no category in 4.07
+004250f0	C4ObjectList::MassCount	[high] C4ObjectList.cpp
+00425120	AboveSemiSolid	[high] C4Landscape.cpp helper; density<25 / >=25 up/down search
+004252b0	AboveSolid	[high] C4Landscape.cpp helper
+00425510	SemiAboveSolid	[high] C4Landscape.cpp helper
+00425770	FindLiquidHeight	[high] C4Landscape.cpp helper
+00425940	FindSolidGround	[high] C4Landscape.cpp helper
+00425a50	FindSurfaceLiquid	[high] C4Landscape.cpp helper
+00425ce0	FindLiquid	[high] C4Landscape.cpp helper
+00425dc0	FindLevelGround	[high] C4Landscape.cpp helper
+00426010	FindConSiteSpot	[high] C4Landscape.cpp helper; hrange default Max(wdt/4,5), Game.OverlapObject
+00426380	PathFree	[high] C4Landscape.cpp; ForLine(x1,y1,x2,y2,PathFreePix=0x4262f0,...)
+004263b0	C4Game::ListExpandValids	[medium] C4Game.cpp; expands C4IDList to id array with ID2Def validation (thiscall, this unused)
+00426430	PlaceInEarth	[high] C4Game::PlaceInEarth; 35 tries, MEarth(0x445fa4), random rotation; free function in 4.07
+00426500	PlaceVegetation	[high] C4Game::PlaceVegetation; Def->Placement(+0x5f4), Growth random, surface/liquid cases
+00426870	PlaceAnimal	[high] C4Game::PlaceAnimal; FindSolidGround / FindSurfaceLiquid / FindLiquid / air
+00426ab0	C4Game::InitInEarth	[high] amt=(Wdt*Hgt/5000)*C4S.Landscape.InEarthLevel/100; ListExpandValids(C4S.Landscape.InEarth,vidlist,100); PlaceInEarth(vidlist[rand()%n]). Same as Planet; uses raw CRT rand()
+00426b40	C4Game::InitVegetation	[high] amt=(Wdt/50)*C4S.Landscape.VegLevel/100; ListExpandValids(C4S.Landscape.Vegetation); PlaceVegetation(id,0,0,Wdt,Hgt,-1). Matches Planet
+00426be0	C4Game::InitAnimals	[high] loops C4S.Animals.FreeLife (PlaceAnimal) then C4S.Animals.EarthNest (PlaceInEarth), 30 IDs each. Matches Planet
+00426c60	C4ObjectInfoList::NameExists	[high] 4.07: cdecl (int iPlayer, name); walks Game.Players[plr].CrewInfoList (C4Player+0x628, Next at info+0x1e4) comparing info Name (+0xc) with SEqual
+00426cb0	C4ObjectInfoList::MakeValidName	[high] for (i=2; NameExists; i++) sprintf(" %d") and append within 30 chars. 4.07: cdecl with player index
+00426d30	C4Player::C4Player	[high] ctor: C4PlayerInfoCore ctor, C4IDList ctors at +0x440/+0x530/+0x63c/+0x72c, C4ObjectList ctor at +0x62c, then ZeroMem(this,0x858). sizeof(C4Player)=0x858
+00426dc0	C4Player::~C4Player	[high] deletes CrewInfoList chain (+0x628, next +0x1e4) and destroys Crew C4ObjectList (+0x62c); Clear() inlined
+00426e30	C4ObjectInfoList::GetIdle	[high] this=C4Player (list at +0x628). Picks highest Experience(+0x54) info with valid def, Participation(+0x2c), !InAction(+0x1d8), !HasDied(+0x1dc); Recruit inlined (WasInAction+0x1d4=1, InAction=1). 4.07: no NativeCrew check for id 0
+00426ec0	C4ObjectInfoList::Add	[medium] this=C4Player. new C4ObjectInfo(0x1e8), copies 0x1d4-byte C4ObjectInfoCore from param, clears runtime fields, links at head of +0x628. Used by C4Player::Init when loading crew; Planet Load+Add combined
+00426f70	C4ObjectInfoList::New	[high] this=C4Player. new C4ObjectInfo(0x1e8); info core Default/Init with id, Game.Defs and Names.txt; MakeValidName(Number,Name); link at head of +0x628
+00427050	C4Player::ClearPointers	[high] clears Captain(+0x428), Crew.Remove loop, Cursor(+0x81c, then AdjustCursor + Select=1), FirstBase(+0x43c), ViewTarget(+0x410). No Menu in 4.07
+004270e0	C4Player::UpdateValue	[high] Value=Wealth + sum GetValue of owned objects; ObjectsOwned; ValueGain=Value-InitialValue; sets display-update flag +0x850. 4.07: no Points
+00427170	C4Player::Execute	[high] Tick35: home base production (inline ExecHomeBaseProduction), UpdateValue; elimination check by C4S goal mode (captain / crew count / 'FLAG'); 'Winning' when ValueGain>=C4S goal; UpdateView; flash countdowns. Planet split into helpers; 4.07 has Winning flag
+00427470	C4Player::Init	[high] sets Number, opens player group, C4PlayerInfoCore::Load, loads all crew info cores and adds them (00426ec0), sets runtime defaults (Color/Control/Position=-1, Flash=30). Planet Init+Load+DefaultRuntimeData merged
+00427610	C4Player::Save	[high] if not guest(+0x854): filename from Name+'.c4p' if none, open group, set maker and password '7548476146', core save, each crew info Save, close. Planet has no password
+004277a0	C4Player::PlaceReadyCrew	[high] (tx1,tx2,ty): C4S.PlrStart.ReadyCrew count; GetIdle or New('CLNK'); CreateInfoObject; add to Crew, set Cursor/Captain; enter FirstBase. Planet equivalent
+00427900	CreatePowerConnection	[high] CreateLine('PWRL', owner, fbase, tbase). Matches Planet static helper
+00427930	C4Player::PlaceReadyBase	[high] creates C4S ReadyBase structures via FindConSiteSpot+CreateObjectConstruction; first CanBeBase structure becomes FirstBase(+0x43c); power line from power producer to consumers if C4S flag
+00427af0	C4Player::PlaceReadyVehic	[high] C4S ReadyVehic list; FindSurfaceLiquid-style spot, CreateObject, enter FirstBase
+00427c60	C4Player::PlaceReadyMaterial	[high] if FirstBase: CreateContents list in base; else scatter ReadyMaterial objects on surface
+00427db0	C4PlayerList::PositionTaken	[high] 4.07: cdecl (pos, count) over static Players[] array field +0x400
+00427df0	C4PlayerList::ColorTaken	[high] 4.07: cdecl (color, count) field +0x3f8
+00427e30	C4PlayerList::ControlTaken	[high] 4.07: cdecl (control, count) field +0x3fc
+00427e70	C4Player::ScenarioInit	[high] Color from PrefColor (wrap 0..3), Control from PrefControl (4/5 = joystick init), Wealth, copy HomeBaseMaterial/Production/Knowledge/Magic IDLists from C4S.PlrStart[Number] (stride 0x758), default hostility for melee, start position calc, then PlaceReadyBase/Material/Vehic/Crew. Planet equivalent
+004282c0	C4Player::FinalInit	[high] if Status: UpdateValue; InitialValue=Value; UpdateValue; Execute
+00428300	C4Player::Sell2Home	[high] recursively sells contents, DoWealth(GetValue), WBRL/ABRL/OBRL -> ChangeDef BARL, HomeBaseMaterial.IncreaseIDCount(id, def+0x568 Rebuy), AssignRemoval. Planet equivalent
+00428400	C4Player::DoWealth	[high] Wealth=BoundBy(Wealth+chg,0,10000); sounds Cash/UnCash. 4.07: no LocalControl check
+00428470	C4Player::SetViewMode	[high] 4.07: mode 2 (target) ignored unless global flag 0x44cddc
+004284a0	C4Player::Evaluate	[high] LastRound.Title=ScenarioTitle, Date=time(), Duration, Won, Score (melee: Max(ValueGain,0)), Bonus=100*Won, FinalScore=(Score+Bonus)*Level/100, TotalScore; Rounds/RoundsWon/RoundsLost/TotalPlayingTime; crew info Rounds/Deaths inline. 4.07 has Level multiplier
+004285e0	C4Player::Surrender	[high] Surrendered(+0x3f0)=Eliminated(+0x3ec)=1, sound Eliminated. 4.07: no log message, no re-entry check
+00428610	C4Player::SetHostility	[high] 4.07: toggles Hostility[iOpponent] (int array +0x42c) instead of setting; Trumpet sound
+00428670	C4Player::GetHiRankActiveCrew	[high] Crew list, Alive(+0x3c8), compares Info(+0x14)->Rank(+0x30); decompiler dropped return value
+004286b0	PlayerUpdateDisplay	[medium] invented: cdecl(plr); if ValidPlr sets Players[plr]+0x850 (redraw/update flag checked in C4Player::Execute). Approximates Planet ViewWealth/ViewValue=C4ViewDelay
+004286e0	ValidPlr	[high] 0<=plr<=3 && Players[plr].Status. Planet C4PlayerList::Valid / global ValidPlr
+00428710	Hostile	[high] ValidPlr both && (Hostility[p1][p2] || Hostility[p2][p1]). Planet C4PlayerList::Hostile
+00428780	C4PXSSystem::Default	[high] clears Chunk[1..19], Chunk[0]=static buffer 0x4968a8, marks 500 slots Mat=-1. 4.07: first chunk static
+004287c0	C4PXSSystem::Clear	[high] deletes allocated chunks
+00428800	C4PXSSystem::New	[high] first free PXS (Mat==-1) over 20 chunks x 500; allocates chunk (20000 bytes)
+00428860	C4PXSSystem::Create	[high] (mat, double x,y,xdir,ydir)
+004288d0	C4PXS::Execute	[high] strings Pshshsh/Corrode; material reactions, wind drift, gravity, corrosion, insert into landscape. 4.07 uses double instead of FIXED
+00428e90	C4PXS::Deactivate	[high] Mat=-1
+00428ea0	C4PXSSystem::Execute	[high] executes all PXS, counts into global 0x44c794, frees empty chunks except 0
+00428f10	C4PXSSystem::Draw	[high] draws each PXS as material color pixel
+00428f90	C4PXSSystem::Cast	[high] (mat,num,tx,ty,level) random xdir/ydir *0.1
+00429060	C4RankSystem::Default	[high] Register[0]=0, RankName[0]=0, RankBase=1000
+00429080	C4RankSystem::Init	[high] (szRegister, szDefRanks, iRankBase); reads/writes Rank%03d registry values. Matches Planet
+00429130	C4RankSystem::Name	[high] reads Rank%03d registry value into buffer +0x101
+00429190	C4RankSystem::Experience	[high] pow(rank,1.5)*RankBase via CRT pow
+004291c0	CalcRegistrationCode	[medium] invented, 4.07 only: 10-digit numeric key from name and secret string (e.g. 'Monsterangriff'); returns static buffer 0x49b720. Used for unlock/registration checks (0040bdf0, 0041cbc0)
+004292c0	C4Thread::C4Thread	[high] ZeroMem(0x58); cScr=script pos; cObj=obj. 4.07 ctor takes args
+004292f0	C4Thread::~C4Thread	[high] frees error message string (+0x54)
+00429310	C4Thread::SetError	[high] stores error type (+0x50) and strdup message (+0x54). 4.07: no line info
+00429360	FnStringPar	[high] strips quotes into static 500-byte buffer 0x49b730
+004293b0	CheckEnergyNeedChain	[high] recursion guard via C4ObjectList, PWRL lines Action.Target(+0x68)/Target2(+0x6c). Matches Planet
+00429450	ObjectFindFillBarrel	[high] same-type barrel with fill(+0x5c)<200, else BARL. Matches Planet
+004294d0	StringBitEval	[high] matches Planet
+00429540	Fn_if	[high] script table entry 'if'; sets NextStatementAdjacent(+0x4c), SkipNextStatement(+0x44) if false
+004295f0	FnDeathAnnounce	[high] table 'DeathAnnounce'; random of 7 death strings (res 0x3f5+), GameMsgObject
+004296f0	FnExit	[high] table 'Exit'; matches Planet (relative to cObj, random r)
+00429c10	FnSetXDir	[high] table 'SetXDir'; xdir(+0x3c), Mobile(+0x20)=1
+00429d00	FnSetAction	[high] table 'SetAction'; sets Action.Target2(+0x6c), SetActionByName(name,target)
+00429e20	FnSetPhase	[high] table 'SetPhase'; Action.Phase at +0x70
+0042a0d0	FnGetVertex	[high] table 'GetVertex'; Shape.VtxX (+0xc8)/VtxY (+0x140)
+0042a4d0	FnComponentAll	[high] table 'ComponentAll'; uses Def+0x44c Component IDList directly (Planet uses GetComponents)
+0042af20	FnSetPlrView	[high] table 'SetPlrView'; SetViewMode(2,target)
+0042af60	FnSetPlrShowControl	[high] table; StringBitEval -> Players[plr]+0x840
+0042afb0	FnSetPlrShowControlPos	[high] table; Players[plr]+0x844
+0042aff0	FnGetPlrView	[high] table; returns ViewMode(+0x404)
+0042b020	FnGetWealth	[high] table; Wealth(+0x414)
+0042b050	FnGetHiRank	[high] table; GetHiRankActiveCrew
+0042b080	FnGetCrew	[high] table; Crew.GetObject(index)
+0042b0c0	FnGetCursor	[high] table; Cursor(+0x81c)
+0042b0f0	FnGetSelectCount	[high] table; SelectCount(+0x820)
+0042b520	FnRandom	[high] table 'Random'; rand()%n
+0042b5a0	FnCall	[high] table 'Call'; cObj->Call(FnStringPar(name),...)
+0042b5f0	FnObjectCall	[high] table 'ObjectCall'
+0042b660	FnCOMD_None	[high] returns 0; shared table entry for COMD_None, COMD_Stop, DIR_Left
+0042b710	LooksLikeID	[high] 4 chars A-Z/0-9. Planet C4Id.cpp
+0042b760	LooksLikeInteger	[high] matches Planet C4Thread.cpp
+0042b7a0	C4Thread::ExecuteStatement	[high] string/int/ID/function; 149-entry table at 0x4463e0; 'Undefined Function' error. 4.07: no object/global script function fallback
+0042ba00	C4Thread::Execute	[high] statement loop with skip/';' expected; error message to object/global message if debug flag 0x44cf78
+0042bae0	C4Object::Call	[high] this=C4Object; finds label 'name:' in Def->Script(+0x7dc) via SSearch, runs C4Thread with 5 params; counter 0x4932f8
+0042bc00	C4ScriptHost::Call	[medium] this=Game; Game.Script text at Game+0x2d28c; same as C4Object::Call with cObj=NULL. Planet Game.Script.Call
+0042bd10	C4Rect::Overlap	[high] matches Planet
+0042bd70	C4Shape::Rotate	[high] sin/cos of angle rotate vertices (VtxX +0x18, VtxY +0x90), sets bounding rect
+0042be40	C4Shape::Stretch	[high] scales x,y,wdt,hgt,FireTop and vertices by percent
+0042bf20	C4Shape::Jolt	[high] scales y,hgt,FireTop and VtxY
+0042bfb0	C4Shape::GetVertexOutline	[high] matches Planet
+0042c050	C4Shape::Attach	[high] (cx,cy,cnat_pos); sets AttachMat(+0x200); vehicle tunnel-background special-case
+0042c2d0	C4Shape::LineConnect	[high] (tx,ty,cvtx,ld) PathFree checks, inserts vertex
+0042c440	C4Shape::InsertVertex	[high] max 30
+0042c4a0	C4Shape::RemoveVertex	[high] 
+0042c4f0	C4Shape::CheckContact	[high] any vertex in solid
+0042c5c0	C4Shape::ContactCheck	[high] sets ContactCNAT(+0x1f8), ContactCount(+0x1fc), VtxContactCNAT(+0x204), VtxContactMat(+0x27c)
+0042c8f0	C4Sky::SetFadePalette	[high] 20-step gradient from C4S sky colors; copies default palette if all zero
+0042ca20	C4Sky::CreateColorFadeSky	[high] 64 x GBackHgt surface with dithered color fade indices 0x68..0x7a
+0042cb40	C4Sky::Init	[high] Sky.bmp from scenario, else random C4S SkyDef entry ('Default' skipped) from scenario/graphics group (size<50000 unless flag), else CreateColorFadeSky
+0042cd50	C4SoundEffect::C4SoundEffect	[high] ZeroMem(0x80), Default inlined; UsageTime=Game time
+0042cd90	C4SoundEffect::Clear	[high] stop & free DirectSound object (+0x74), free data (+0x70)
+0042cde0	C4SoundEffect::Load	[high] (szFileName, C4Group&) reads entry, creates sound object, copies name, UsageTime
+0042ce80	C4SoundEffect::Play	[high] iMode -1/0/1 looping counter (+0x78), matches Planet
+0042cf10	C4SoundEffect::Stop	[high] Looping=0, DSndObjStop
+0042cf30	C4SoundEffect::Playing	[high] wraps DSndObjPlaying
+0042cf40	C4SoundEffect::SetVolume	[high] BoundBy(0..100) -> (vol-100)*25 dB
+0042cf80	SoundGroup_static_init	[high] compiler-generated
+0042cf90	SoundGroup_static_atexit	[high] compiler-generated
+0042cfb0	C4SoundSystem::EffectInBank	[high] name+'.wav' compared against effect list 0x49d860
+0042d020	C4SoundSystem::AddEffect	[high] new C4SoundEffect(0x80); Load from Sound group else scenario group; link at head
+0042d100	C4SoundSystem::GetEffect	[high] '*' wildcard replaced by Random(EntryCount) digit 1..9; search list else AddEffect
+0042d220	SoundEffect	[high] (name, iLoop, volume) = C4SoundSystem::PlayEffect; GetEffect, SetVolume, Play
+0042d260	SoundLevel	[high] C4SoundSystem::SoundLevel; volume 0 stops if in bank, else loop
+0042d2e0	C4SoundSystem::Init	[high] opens Sound.c4g
+0042d310	C4SoundSystem::Clear	[high] deletes all effects, closes group
+0042d350	C4SoundSystem::Execute	[high] counts effects/bytes (0x49d858/0x49d85c), unloads unused effects after age 60-len*60/100000 s
+0042d420	C4Earthquake::Default	[medium] invented class (4.07 weather sub-object at Weather+0xd7c, 5 ints)
+0042d440	C4Earthquake::Launch	[medium] (x,y,radius,duration) loops 'Earthquake' sound at radius/4. Planet uses FXQ1 object
+0042d480	C4Earthquake::Execute	[medium] random landscape blasts (Game.Landscape.DigFree?) and shake-free of objects
+0042d590	C4Earthquake::Stop	[medium] stops Earthquake sound
+0042d5b0	C4WeatherTimer::Default	[low] invented; 10 entries x 5 ints at Weather+0x1240, purpose unknown
+0042d5d0	C4WeatherTimer::Execute	[low] if active, counter++ >= duration -> inactive
+0042d5f0	C4Cloud::C4Cloud	[medium] invented class, ZeroMem(0x20); 5 clouds at Weather+0x34
+0042d610	C4Cloud::Init	[medium] (x, width, strength 0..100, speed, precipitation material name[15])
+0042d660	C4Cloud::Execute	[medium] random precipitation PXS from cloud, drifts with wind. Planet uses FXP1 object
+0042d750	C4Lightning::Default	[medium] invented class 0x144 bytes, 10 at Weather+0xd4
+0042d770	C4Lightning::Clear	[medium] Status=Phase=0
+0042d780	C4Lightning::Launch	[medium] (type,x,y,xdir,xrange,ydir,yrange); 'Thunder*' sound. Planet uses FXL1 object
+0042d800	C4Lightning::Execute	[medium] grows 25-segment bolt; hits object -> Call 'LightningStrike'; branching; strikes SPRK cast
+0042dac0	C4Lightning::Draw	[medium] draws segment lines
+0042db00	C4Volcano::C4Volcano	[medium] invented class 0x18 bytes, 50 at Weather+0xd90
+0042db10	C4Volcano::Clear	[medium] Status=0
+0042db20	C4Volcano::Launch	[medium] (mat,x,y,size) requires solid; 'Lava*' sound. Planet uses FXV1 object
+0042dbe0	DrawVolcanoLine	[medium] invented static: draws material line of width between two points
+0042dcd0	C4Volcano::Execute	[medium] rising lava channel, branches, then erupts (PXS Cast, LAVA objects, 'Discharge')
+0042e050	C4Weather::C4Weather	[high] constructs clouds/lightnings/earthquake/volcanoes; Default inlined (TemperatureRange=30)
+0042e100	C4Weather::ScenarioInit	[high] Season, YearSpeed, Climate, Wind; Min(Wdt/500,4) clouds; LightningLevel, Meteorite/Volcano/Earthquake levels. Matches Planet field order
+0042e240	C4Weather::Execute	[high] season/temperature/wind/'Wind' sound; executes sub-objects; METO meteor, lightning, earthquake, volcano launches. Matches Planet structure
+0042e610	C4Weather::Clear	[high] stops earthquake
+0042e620	C4Weather::LaunchLightning	[high] (type,x,y,xdir,xrange,ydir,yrange) free slot of 10
+0042e680	C4Weather::Draw	[medium] draws all lightnings (4.07 only)
+0042e6a0	C4Weather::GetWind	[high] 0 inside IFT, else Wind
+0042e6d0	C4Weather::GetTemperature	[high] 
+0042e6e0	C4Weather::GetEarthquake	[low] invented accessor: returns &Earthquake (this+0xd7c), used by viewport shake
+0042e6f0	C4Weather::LaunchVolcano	[high] (mat,x,y,size) free slot of 50 plus earthquake
+0042e760	WinMain	[high] C4WinMain.cpp; init then PeekMessage idle loop calling Execute
+0042e7f0	InitApplication	[medium] registers 'Clonk4Window', creates 'Clonk 4 Engine' window, calls C4Engine::Init; sets run state=1. Planet C4Application::Init / WinMain init part
+0042e940	C4Engine::SetCriticalTimer	[high] timeBeginPeriod(28), timeSetEvent(28ms)
+0042e980	C4Engine::CloseCriticalTimer	[high] 
+0042e9b0	C4Engine::Init	[high] log Clonk4.log, version 4, Game ctor-ish init, language DLL C4XLng%s.dll, timer, DDraw, DInput, DSound, Game.Init
+0042eb30	C4Engine::Clear	[high] Game.Clear, DeInit DSound/DInput/DDraw, CloseCriticalTimer, close log, FreeLibrary language
+0042ed40	ExecuteApplication	[medium] idle step: Game.Execute; on game over run 'GameOver();' script, message 'Runde vorbei'/'Runde beendet.'; state 2 -> Clear+PostQuitMessage. Planet C4Application::Execute
+0042ee80	gzopen	[high] lib (zlib)
+0042f370	gzread	[high] lib (zlib)
+0042f580	gzwrite	[high] lib (zlib)
+0042f730	gzclose	[high] lib (zlib)
+00435270	nullsub	[high] lib; empty function (used for C4CMD_Wait)
+004352c0	__ftol	[high] lib (MSVC CRT float->long)
+004352f0	operator_delete	[high] lib
+00435300	printf	[high] lib
+00435340	operator_new	[high] lib
+00435350	time	[high] lib (GetLocalTime/GetTimeZoneInformation)
+00435480	fclose	[high] lib
+00435500	fputs	[high] lib
+00435580	fopen	[high] lib (wraps _fsopen 0x435550)
+00435900	_chkstk	[high] lib (_alloca_probe for large stack frames)
+00435a20	_chmod	[high] lib (Get/SetFileAttributesA), used by C4Group::Close(FileName,200)
+00435a70	_findfirst	[high] lib (FindFirstFileA)
+00435ba0	_findnext	[high] lib (FindNextFileA)
+00435cc0	_findclose	[high] lib (FindClose)
+00435f60	sprintf	[high] lib
+00435fd0	_utime	[high] lib, used by ExtractEntry to set file time
+00436180	_getcwd	[high] lib
+00436310	_chdir	[high] lib (SetCurrentDirectoryA)
+004363b0	rename	[high] lib (MoveFileA)
+004363f0	_mkdir	[high] lib (CreateDirectoryA)
+00436420	_rmdir	[high] lib (RemoveDirectoryA)
+00436450	rewind	[high] lib
+004364b0	fgetc	[high] lib
+004364e0	fread	[high] lib
+00436620	fwrite	[high] lib
+00436770	srand	[high] lib
+00436780	rand	[high] lib (MSVC LCG 0x343fd/0x269ec3)
+00436830	atexit	[high] lib
+00436890	eh_vector_destructor_iterator	[high] lib
+004369d0	eh_vector_constructor_iterator	[high] lib
+00436a70	strtol	[high] lib (C4TextureMap::LoadMap)
+00436d20	pow	[high] lib (_CIpow)
+00436f40	sscanf	[high] lib
+00443100	_filelength	[high] lib
+00443190	_fileno	[high] lib

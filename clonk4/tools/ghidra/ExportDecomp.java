@@ -25,14 +25,16 @@ public class ExportDecomp extends GhidraScript {
 		Listing listing = currentProgram.getListing();
 		ReferenceManager refs = currentProgram.getReferenceManager();
 		try (PrintWriter idx = new PrintWriter(new FileWriter(new File(out, "index.tsv")))) {
-			idx.println("address\tname\tsize\tcallees\tstrings");
+			idx.println("address\tname\tsize\tcallees\tstrings\tcallers");
 			for (Function f : currentProgram.getFunctionManager().getFunctions(true)) {
 				if (monitor.isCancelled()) break;
 				if (f.isThunk() || f.isExternal()) continue;
 				String addr = f.getEntryPoint().toString();
 				// Collect callees and referenced strings.
 				TreeSet<String> callees = new TreeSet<>();
-				for (Function c : f.getCalledFunctions(monitor)) callees.add(c.getName());
+				for (Function c : f.getCalledFunctions(monitor)) callees.add(c.getName(true));
+				TreeSet<String> callers = new TreeSet<>();
+				for (Function c : f.getCallingFunctions(monitor)) callers.add(c.getName(true));
 				LinkedHashSet<String> strs = new LinkedHashSet<>();
 				for (Address a : f.getBody().getAddresses(true)) {
 					for (Reference r : refs.getReferencesFrom(a)) {
@@ -43,13 +45,15 @@ public class ExportDecomp extends GhidraScript {
 						}
 					}
 				}
-				idx.println(addr + "\t" + f.getName() + "\t" + f.getBody().getNumAddresses() + "\t"
-					+ String.join(",", callees) + "\t" + String.join(" | ", strs));
+				idx.println(addr + "\t" + f.getName(true) + "\t" + f.getBody().getNumAddresses() + "\t"
+					+ String.join(",", callees) + "\t" + String.join(" | ", strs) + "\t" + String.join(",", callers));
 				DecompileResults res = di.decompileFunction(f, 120, monitor);
 				String code = res.decompileCompleted() ? res.getDecompiledFunction().getC()
 					: "/* decompilation failed: " + res.getErrorMessage() + " */\n";
 				try (PrintWriter w = new PrintWriter(new FileWriter(new File(fdir, addr + ".c")))) {
-					w.println("// " + f.getName() + " @ " + addr);
+					w.println("// " + f.getName(true) + " @ " + addr);
+					if (f.getComment() != null) w.println("// " + f.getComment().replace("\n", "\n// "));
+					if (!callers.isEmpty()) w.println("// called by: " + String.join(", ", callers));
 					if (!strs.isEmpty()) w.println("// strings: " + String.join(" | ", strs));
 					w.print(code);
 				}
