@@ -91,6 +91,8 @@ convert to the native structures and back without a byte changing.
 * The Sound Blaster driver, IRQ and port settings and the SVI help system
   are gone. The scenario editor's `SZENMAKE.PAL` was not part of the
   release, so the editor builds its palette from the game colors.
+* The DOS game had no icon. The window icon is the first captain portrait
+  from `DEBAKEL.AGC`, embedded in `src/dl/icon.h`.
 * `CLONK2_TEST_SCRIPT` feeds scripted key presses, clicks and screenshots
   in for automated smoke tests, also with `SDL_VIDEODRIVER=dummy`. See
   `src/dl/vga.cpp`.

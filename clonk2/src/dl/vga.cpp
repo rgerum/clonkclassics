@@ -16,6 +16,8 @@
 
 #include <SDL.h>
 
+#include "icon.h"
+
 //---------------------------- Video Memory ----------------------------------
 
 static BYTE VMem[0x40000];
@@ -161,6 +163,23 @@ int IsVGA(void)
   return 1;
   }
 
+// Port: the DOS game had no icon. The window shows a captain portrait,
+// scaled up 4x so the pixels stay sharp.
+static void SetIcon(void)
+  {
+  const int scale=4, size=IconSize*scale;
+  SDL_Surface *surf=SDL_CreateRGBSurfaceWithFormat(0,size,size,32,SDL_PIXELFORMAT_RGBA32);
+  if (!surf) return;
+  for (int y=0; y<size; y++)
+    for (int x=0; x<size; x++)
+      {
+      const unsigned char *col=IconPal[IconPix[(y/scale)*IconSize+x/scale]];
+      ((Uint32*) ((BYTE*) surf->pixels+y*surf->pitch))[x]=SDL_MapRGBA(surf->format,col[0],col[1],col[2],255);
+      }
+  SDL_SetWindowIcon(Win,surf);
+  SDL_FreeSurface(surf);
+  }
+
 void InitVGA(void)
   {
   if (Win) return;
@@ -170,6 +189,7 @@ void InitVGA(void)
   Win=SDL_CreateWindow("Clonk 2 Debakel",SDL_WINDOWPOS_CENTERED,SDL_WINDOWPOS_CENTERED,960,720,
                        SDL_WINDOW_RESIZABLE | SDL_WINDOW_ALLOW_HIGHDPI);
   if (!Win) { fprintf(stderr,"Cannot open window: %s\n",SDL_GetError()); exit(1); }
+  SetIcon();
   Ren=SDL_CreateRenderer(Win,-1,SDL_RENDERER_ACCELERATED | SDL_RENDERER_TARGETTEXTURE);
   if (!Ren) Ren=SDL_CreateRenderer(Win,-1,0);
   if (!Ren) { fprintf(stderr,"Cannot create renderer: %s\n",SDL_GetError()); exit(1); }
