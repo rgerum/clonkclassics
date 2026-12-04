@@ -30,8 +30,18 @@ public class ApplyNames extends GhidraScript {
 				ns = currentProgram.getSymbolTable().getOrCreateNameSpace(ns, full.substring(0, i), SourceType.USER_DEFINED);
 				name = full.substring(i + 2);
 			}
-			fn.setParentNamespace(ns);
-			fn.setName(name, SourceType.USER_DEFINED);
+			// A library-ID label of the same name may already sit at the address
+			// (e.g. "~CEdit" from Ghidra's function ID); drop it so the rename works.
+			for (Symbol s : currentProgram.getSymbolTable().getSymbols(a)) {
+				if (s.getSymbolType() != SymbolType.FUNCTION && s.getName().equals(name)) s.delete();
+			}
+			try {
+				fn.setParentNamespace(ns);
+				fn.setName(name, SourceType.USER_DEFINED);
+			} catch (Exception e) {
+				println("Cannot name " + c[0] + " " + full + ": " + e.getMessage());
+				continue;
+			}
 			if (c.length > 2 && !c[2].isBlank()) fn.setComment(c[2]);
 			n++;
 		}

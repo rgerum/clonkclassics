@@ -1,0 +1,998 @@
+address	name	comment
+00401000	CAboutDlg::CAboutDlg	[high] constructor: stores vtable 0x456628 (base CDialog); dialog IDD 125
+00401068	CAboutDlg::scalar_deleting_destructor	[high] vtable 0x456628 slot 1
+00401084	CAboutDlg::~CAboutDlg	[high] destructor: restores vtable 0x456628, called from the scalar deleting destructor (slot 1)
+004010ce	CAboutDlg::DoDataExchange	[high] virtual override, vtable 0x456628 slot 35 (CDialog::DoDataExchange)
+004010e0	CAboutDlg::GetMessageMap	[high] virtual override, vtable 0x456628 slot 12 (CDialog::GetMessageMap)
+004010e6	CAboutDlg::OnEraseBkgnd	[high] CDib::Draw of the about bitmap (0x9f), return TRUE
+00401103	CAboutDlg::OnInitDialog	[high] font, sizes the dialog to the bitmap, centres it, places the OK button at y=190
+004011c3	CAboutDlg::OnNcHitTest	[high] returns HTCAPTION (2): the borderless picture can be dragged
+004011c9	CAboutDlg::OnNcLButtonDblClk	[high] message box with Frontend version (clonk4.exe) and Engine version (clonk.c4x) FileVersion strings
+0040139c	CVersionInfo::GetFileVersion	[medium] GetString('FileVersion')
+004013d2	CBarCtrl::CBarCtrl	[high] constructor: stores vtable 0x456798 (base CStatic)
+0040142c	CBarCtrl::scalar_deleting_destructor	[high] vtable 0x456798 slot 1
+00401448	CBarCtrl::~CBarCtrl	[high] destructor: restores vtable 0x456798, called from the scalar deleting destructor (slot 1)
+00401453	CBarCtrl::GetMessageMap	[high] virtual override, vtable 0x456798 slot 12 (CStatic::GetMessageMap)
+00401459	CBarCtrl::OnPaint	[high] WM_PAINT: white background, bar of width +0x54 in colour +0x4c (+0x50 when focused) unless +0x48
+0040152d	CBarCtrl::SetValue	[high] stores value (+0x3c), maps it to bar pixels (+0x54) with ScaleValue(value,min+0x40,max+0x44,0,width); called by PreSubclassWindow and CCrewPage::OnProperties
+00401579	CBarCtrl::PreSubclassWindow	[high] virtual override, vtable 0x456798 slot 22 (CStatic::PreSubclassWindow)
+00401593	CBarCtrl::OnLButtonDown	[high] message map of CBarCtrl (0x456700): WM_LBUTTONDOWN, AfxSig_vwp
+004015bc	CBarCtrl::OnMouseMove	[high] left drag sets the bar (value = ScaleValue(x,0,width,min,max))
+00401619	CBarCtrl::OnRButtonDblClk	[high] cheat: if app+0xc0 > 3 the maximum (+0x44) doubles
+00401670	CObject::Dump	[medium] empty "ret 4" (release CObject::Dump, CObject vtable slot 4); folded with other empty one-argument virtuals (e.g. DoDataExchange of the CCheckListBox subclass)
+00401673	CRoundInfo::CRoundInfo	[high] scenario record, element of CRoundInfoArray (0x3528): C4Scenario (0x3500), CString path +0x3500, CString +0x3504, CDib title bitmap +0x3508, +0x3518 desc buffer, +0x3520 folder index (-1), +0x3524/0x3525 flags; also theApp+0x440 = round being edited
+004016e3	CRoundInfo::~CRoundInfo	[high] delete +0x3518, CDib clear, 2x ~CString
+00401741	CRoundInfo::Load	[medium] loads a scenario (C4Scenario.c4b, Title.txt, Title.bmp, Desc*.rtf); 'Load round failure'
+00401aff	CFolderInfo::CFolderInfo	[high] folder record (0x50), element of CFolderInfoArray and theApp+0x3968: CString path, CDib +4, +0x14 buffer, CUIntArray +0x1c, CMapStringToString +0x30 (title per language), bool +0x4c
+00401b56	CFolderInfo::~CFolderInfo	[high]
+00401bb3	CFolderInfo::Load	[medium] opens the .c4f group, reads Title.txt lines into the map (+0x30), title bitmap, *.c4s entries
+004020a0	CFolderInfo::Clear	[medium] +0x4c=1, delete +0x14, CDib clear
+004020be	CClonkInfo::CClonkInfo	[high] crew member record (0x1d8): C4ObjectInfoCore + bool at +0x1d4
+004020d1	CPlayerInfo::CPlayerInfo	[high] player record, element of CPlayerInfoArray (0x410 bytes): C4PlayerInfoCore at +0, CString filename +0x3e4, CDib portrait +0x3e8, CClonkInfoArray crew +0x3f8 (vtable 0x456858), participation +0x40c
+0040213d	CPlayerInfo::~CPlayerInfo	[high] ~crew array, CDib clear +0x3e8, ~CString +0x3e4
+0040218b	CPlayerInfo::Load	[medium] loads a .c4p (C4Player.c4b, crew *.c4o) into the record
+004022c5	CPlayerInfo::Save	[medium] writes C4Player.c4b and the crew back into the .c4p group; called after promotions
+004024c2	CFrontendDefList::CFrontendDefList	[medium] app+0x1cc: C4DefList (0x420a40) + CImageList at +4
+004024f3	CFrontendDefList::Load	[medium] (CString group, CString filter, int) C4DefList load (0x420b70) then builds the image list (0x402564); InitInstance: Objects.c4g, 'No object definitions available!' on failure
+0040271c	CClonkInfoArray::SetSize	[high] CArray::SetSize, element size 0x1d8
+0040282d	CClonkInfoArray::Add	[high] CArray<CClonkInfo,...>::Add: SetSize(n+1), copy 0x76 dwords (0x1d8 bytes)
+0040285e	CClonkInfoArray::~CClonkInfoArray	[high] CArray<CClonkInfo,CClonkInfo&> (vtable 0x456858, element 0x1d8) destructor
+0040289a	CClonkInfoArray::Serialize	[high] CArray::Serialize: WriteCount/ReadCount+SetSize, SerializeElements
+004028d9	CRoundInfoArray::SetSize	[high] CArray::SetSize, element size 0x3528 (theApp+0xf0)
+00402a0c	CRoundInfoArray::RemoveAt	[medium] (index, count) used by LoadRounds after a failed CRoundInfo::Load
+00402a87	CClonkInfoArray::scalar_deleting_destructor	[high] vtable 0x456858 slot 1
+00402c1c	CClonkApp::GetMessageMap	[high] vtable 0x4568c0 slot 12; map 0x456870 base CWinApp::messageMap 0x45bbf0
+00402c22	CClonkApp::CClonkApp	[high] theApp ctor: CWinApp(NULL); player/folder/round CArrays at +0xc8/+0xdc/+0xf0 (SetSize 0x10/8/0x20 grow); CStrings +0x104..+0x120; CStringArrays +0x124/+0x138; CDibs +0x14c/+0x15c/+0x16c; CImageLists +0x17c/+0x184; CFont +0x19c/+0x1a4; CPalette +0x1ac; CFrontendDefList +0x1cc; C4RankSystem +0x1d8/+0x2fc; CString +0x420; FE version 4.0.7 serial 12 at +0x428..+0x434; CRoundInfo +0x440; CFolderInfo +0x3968; CString +0x39b8
+00402e6b	CClonkApp::scalar_deleting_destructor	[high] vtable 0x4568c0 slot 1
+00402e87	CFrontendDefList::~CFrontendDefList	[medium] ~CImageList, C4DefList::Clear
+00402eb8	CClonkApp::~CClonkApp	[high] destructs the members of CClonkApp in reverse order, then ~CWinApp
+004030b5	dynamic_initializer_for_theApp	[high] CRT initializer: construct theApp (0x46f118) with CClonkApp::CClonkApp
+004030bf	dynamic_atexit_for_theApp	[high] CRT initializer: atexit(0x4030cb) which runs ~CClonkApp on theApp
+004030cb	dynamic_atexit_destructor_for_theApp	[high] mov ecx,0x46f118; jmp CClonkApp::~CClonkApp
+004030d5	CClonkApp::InitInstance	[high] slot 22: single-instance mutex (57446), srand(time), m_strSection='General', SetRegistryKey('RedWolf Design'), InitPaths, LoadConfig, writable test (CD mode), RegisterFileTypes, comctl version, language list/DLL, help file, fonts, palette 0x71, bitmaps 0x66/0x64/0x65, image lists, intro/splash dialog, CheckRegistration, RichEd32.dll, downgrade warning, LoadPlayers, LoadRounds, ImportNewObjects, object defs, rank systems, low-color warning, CMainDlg::DoModal, SaveParticipants; returns FALSE
+0040367f	CIntroDlg::~CIntroDlg	[high] CDib clear +0x160, 4x ~CBitmapButtonEx (+0x11c,+0xdc,+0x9c,+0x5c), ~CDialog
+004036f3	CMessageDlg::~CMessageDlg	[high] ~CString +0x194, ~CTransparentButton +0x154, 2x ~CBitmapButtonEx, ~CStatic +0x98, ~CTransparentStatic +0x5c
+00403776	CClonkApp::ExitInstance	[high] slot 28: erases TempPath+~EditRound.c4s, deletes TempPath+~Music.tmp, FreeLibrary RichEd32 (+0x190) and the language DLL (+0x18c), CWinApp::ExitInstance
+0040384a	CClonkApp::OnAppAbout	[high] ON_COMMAND(ID_APP_ABOUT 0xE140): CAboutDlg dlg; dlg.DoModal()
+00403891	CClonkApp::LoadPlayers	[high] clears the player array (+0xc8), FindFile PlayerPath+*.c4p, LoadPlayer each; lists invalid players (57418) in a message box; RestoreParticipants
+00403a81	CClonkApp::LoadPlayer	[high] (CString path, int index=-1): appends a CPlayerInfo when index==-1, CPlayerInfo::Load (0x40218b), removes it again on failure
+00403b33	CClonkApp::LoadRounds	[high] rebuilds folder array (+0xdc, *.c4f, CFolderInfo::Load) and round array (+0xf0, *.c4s, CRoundInfo::Load, skips '~' files), lists invalid rounds (57419)
+00403fa3	CClonkApp::PrepareEditRound	[medium] (CRoundInfo*): copies the selected scenario to TempPath+~EditRound.tmp (CopyItem or extract from its folder group) for the round options pages
+004041b0	CClonkApp::RestoreParticipants	[high] reads Participant0..3 from 'PlayerPage' and sets the participation flag of the matching players
+00404327	CClonkApp::SaveParticipants	[high] writes 'Participant%i' (57466) in section 'PlayerPage' (57468) for every participating player (CPlayerInfo +0x40c)
+00404438	CClonkApp::CountParticipants	[high] counts players with CPlayerInfo+0x40c != 0
+00404460	CClonkApp::SetDefaultKeys	[high] FirstRun only: writes Kbd%iKey%i (4 blocks x 10 keys, VK codes Q W E A S D Z X C V / numpad / I O P K L ... / 1-0) to the profile
+00404664	CClonkApp::InitPaths	[high] +0x10c current dir, +0x108 exe dir (GetModuleFileName), +0x110 TempPath (GetTempPath, falls back to exe dir / Windows dir if not writable), +0x104 LogPath (exe dir if writable else TempPath); writes TempPath/LogPath to the profile
+00404838	CClonkApp::LoadLanguageList	[high] FindFile C4Lng*.dll; for each DLL with GetLangName/GetVersion matching 4.0.7 (+0x428..+0x430) add file part to +0x124 and language name to +0x138 ('Deutsch' built in)
+004049ef	CClonkApp::LoadConfig	[high] profile 'General': PlayerPath(+0x114), RoundPath(+0x118), NarrowColumns(+0x1c8), FirstRun(+0x1bc), UserMode(+0xc4), SerialFEVersion(+0x438); section 'ShowDlgs' (string 57472): IntroDlg(+0x1b4), SplashDlg(+0x1b8), FEMusic(+0x1c0), FESamples(+0x1c4)
+00404bfb	CClonkApp::CreateFonts	[high] FEFontSize (default 8)/FEFontName -> CFont::CreatePointFontIndirect into +0x19c, then +2pt bold (700) into +0x1a4
+00404cc4	CClonkApp::CheckRegistration	[high] UserName (+0x420), RegCode; m_iRegistered(+0xc0)=1 if RegCode==CalcRegistrationCode(UserName,'Monsterangriff'); raised to 2/3 if m_lpCmdLine equals string 57358 (US 'Disasters', DE 'Katastrophen') or that + '_'
+00404e37	CClonkApp::CreateImageLists	[high] LoadImageListResource into +0x17c; CImageList::Create(bitmap 0x68, 16, 0, magenta) into +0x184
+00404e67	CClonkApp::SetHelpFile	[high] 'Clonk4'+language+'.hlp' in the exe dir; if it exists, replaces m_pszHelpFilePath (+0x8c) with _strdup
+00404f45	CClonkApp::LoadLanguageDll	[high] profile 'Language' -> +0x120; LoadLibrary('C4Lng'+lang+'.dll') -> +0x18c and AfxGetModuleState()->m_hCurrentResourceHandle
+0040502f	CPlayerInfoArray::SetSize	[high] CArray::SetSize, element size 0x410 (theApp+0xc8)
+00405162	CPlayerInfoArray::ElementAt	[high] returns m_pData + i*0x410
+00405172	CPlayerInfoArray::RemoveAt	[medium] used by LoadPlayer after a failed load
+004051d0	CPlayerInfoArray::~CPlayerInfoArray	[high] vtable 0x4569c8
+00405217	CPlayerInfoArray::Serialize	[high] CArray::Serialize
+00405256	CFolderInfoArray::SetSize	[high] CArray::SetSize, element size 0x50 (theApp+0xdc)
+00405382	CFolderInfoArray::RemoveAt	[medium] used by LoadRounds after a failed CFolderInfo::Load
+004053e0	CFolderInfoArray::~CFolderInfoArray	[high] vtable 0x4569b0
+00405427	CFolderInfoArray::Serialize	[high] CArray::Serialize
+00405466	CRoundInfoArray::~CRoundInfoArray	[high] vtable 0x456998
+004054ad	CRoundInfoArray::Serialize	[high] CArray::Serialize (calls SetSize 0x4028d9)
+004054ec	CPlayerInfoArray::scalar_deleting_destructor	[high] vtable 0x4569c8 slot 1
+00405508	CFolderInfoArray::scalar_deleting_destructor	[high] vtable 0x4569b0 slot 1
+00405524	CRoundInfoArray::scalar_deleting_destructor	[high] vtable 0x456998 slot 1
+004056a3	CFont::scalar_deleting_destructor	[high] app-module copy of the MFC CFont vtable (0x456980, inline ctor)
+004056f2	CPalette::scalar_deleting_destructor	[high] app-module copy of the MFC CPalette vtable (0x456968, inline ctor)
+0040574e	CClonkPropertiesDlg::CClonkPropertiesDlg	[high] CDialog(126 'Clonk Properties', parent); 14 statics, 12 CBarCtrl (max 100000, breath 150000), 6 skill check boxes, 2 edits, spin, 4 CStrings
+00405b10	CClonkPropertiesDlg::scalar_deleting_destructor	[high] vtable 0x456a48 slot 1
+00405b2c	CClonkPropertiesDlg::~CClonkPropertiesDlg	[high] called from slot 1 and after the stack dialog in CCrewPage::OnProperties; destroys CStrings +0xb78..+0xb50, spin +0xb14, buttons, bars, statics
+00405df8	CClonkPropertiesDlg::DoDataExchange	[high] DDX_Control for all; Text 1024 name +0xb50 (MaxChars), Check 1009/1010/1011/1014/1017/1033 -> +0xb54..+0xb68, Text 1028 int rank +0xb6c, Text 1032/1372/1371 -> +0xb70/+0xb74/+0xb78
+004061ae	CClonkPropertiesDlg::GetMessageMap	[high] virtual override, vtable 0x456a48 slot 12 (CDialog::GetMessageMap)
+004061b4	CClonkPropertiesDlg::OnInitDialog	[high] fonts, bar colour pairs (gradient red->green), below level 4 disables skills/bars and hides rank editing
+004066e4	CClonkPropertiesDlg::OnEraseBkgnd	[high] background painter app+0x16c
+004066fa	CClonkPropertiesDlg::OnHelpInfo	[high] WinHelp(ctrl id, HELP_CONTEXTPOPUP)
+00406717	CClonkPropertiesDlg::OnPaint	[high] ImageList_Draw(app+0x188 rank icons, rank) into static 1029
+004067a6	CStatic::scalar_deleting_destructor	[high] slot 1 of MFC vtable 0x45ab6c ("CStatic"); compiler-generated in the app module (inline ctor)
+004067c2	CEdit::scalar_deleting_destructor	[high] slot 1 of MFC vtable 0x45aebc ("CEdit")
+004067de	CSpinButtonCtrl::scalar_deleting_destructor	[high] slot 1 of MFC vtable 0x45b87c ("CSpinButtonCtrl")
+004067fa	CDisastersPage::CDisastersPage	[high] constructor: stores vtable 0x456b70 (base CDialog); dialog IDD 127
+00406935	CDisastersPage::scalar_deleting_destructor	[high] vtable 0x456b70 slot 1
+00406951	CDisastersPage::~CDisastersPage	[high] destroys 3 bitmaps (+0x328/0x338/0x348), 3 CValueSlider, 3 CTransparentStatic, 3 CStatic, ~CDialog; called by the scalar deleting dtor and ~CMainDlg
+00406a2e	CDisastersPage::DoDataExchange	[high] virtual override, vtable 0x456b70 slot 35 (CDialog::DoDataExchange)
+00406ada	CDisastersPage::GetMessageMap	[high] virtual override, vtable 0x456b70 slot 12 (CDialog::GetMessageMap)
+00406ae0	CDisastersPage::OnInitDialog	[high] virtual override, vtable 0x456b70 slot 49 (CDialog::OnInitDialog)
+00406b56	CDisastersPage::OnPaint	[high] WM_PAINT: draws bitmaps 0x75/0x74/0x78 into the icon statics 1052/1049/1055
+00406c77	CDisastersPage::OnEraseBkgnd	[high] WM_ERASEBKGND: tiles the app background bitmap (app+0x14c, member +0x324) with 0x41ad43; returns TRUE
+00406c8d	CDisastersPage::LoadScenario	[high] C4Scenario.Disasters (app+0x440+0x31a0) -> sliders: Earthquake->1053, Volcano->1056, Meteorite->1050 (Min/Max then SetStd/SetRnd); called by CMainDlg (0x40e4c6)
+00406d4a	CDisastersPage::SaveScenario	[high] sliders -> Disasters.Volcano/Earthquake/Meteorite Std+Rnd; called by CMainDlg 0x40fd88
+00406dbf	CEnvironmentPage::CEnvironmentPage	[high] constructor: stores vtable 0x456c98 (base CDialog); dialog IDD 128
+00406efb	CEnvironmentPage::scalar_deleting_destructor	[high] vtable 0x456c98 slot 1
+00406f17	CEnvironmentPage::~CEnvironmentPage	[high] reverse member destruction; called by scalar deleting dtor and ~CMainDlg
+00407030	CEnvironmentPage::DoDataExchange	[high] virtual override, vtable 0x456c98 slot 35 (CDialog::DoDataExchange)
+0040715a	CEnvironmentPage::GetMessageMap	[high] virtual override, vtable 0x456c98 slot 12 (CDialog::GetMessageMap)
+00407160	CEnvironmentPage::OnInitDialog	[high] virtual override, vtable 0x456c98 slot 49 (CDialog::OnInitDialog)
+00407462	CEnvironmentPage::OnEraseBkgnd	[high] message map of CEnvironmentPage (0x456c48): WM_ERASEBKGND, AfxSig_bD
+00407478	CEnvironmentPage::OnContextMenu	[high] menu 0x9a submenu 3 on one of the 4 ID lists: Add/Remove/'- name'/'+ name' -> CIDListBox::OnKeyDown
+00407699	CEnvironmentPage::LoadScenario	[high] binds the 4 CIDListBox to Animals.FreeLife/EarthNest and Landscape.Vegetation/InEarth (ConsolidateValids + Refresh), VegLevel/InEarthLevel -> sliders, UpdateComplexity
+004077b3	CEnvironmentPage::SaveScenario	[high] copies the 4 ID lists (0xf0 bytes) back into the scenario, sliders -> Landscape.VegLevel/InEarthLevel
+0040784a	CEnvironmentPage::UpdateComplexity	[high] nests shown from Advanced (app+0xc4 >= 1), vegetation and in-earth controls from Pro (>= 2); called by CMainDlg::OnMenu32775
+00407916	CMenu::scalar_deleting_destructor	[high] lib MFC inline emitted in the app module; CMenu vtable 0x45bec4 slot 1
+00407932	CMenu::~CMenu	[high] lib MFC inline (afxwin1.inl) emitted in the app: DestroyMenu, vtbl CObject
+00407965	CMenu::LoadMenu	[medium] CMenu helper: ::LoadMenu(AfxGetResourceHandle(), MAKEINTRESOURCE(id)) + CMenu::Attach (inline CMenu::LoadMenu(UINT)); used with menu 154 (0x9a) for context menus
+00407989	CEquipmentPage::CEquipmentPage	[high] constructor: stores vtable 0x456f10 (base CDialog); dialog IDD 129
+00407c33	CEquipmentPage::scalar_deleting_destructor	[high] vtable 0x456f10 slot 1
+00407c4f	CEquipmentPage::~CEquipmentPage	[high] reverse member destruction; called by scalar deleting dtor and ~CMainDlg
+00407e94	CEquipmentPage::DoDataExchange	[high] virtual override, vtable 0x456f10 slot 35 (CDialog::DoDataExchange)
+00408126	CEquipmentPage::GetMessageMap	[high] virtual override, vtable 0x456f10 slot 12 (CDialog::GetMessageMap)
+0040812c	CEquipmentPage::OnInitDialog	[high] virtual override, vtable 0x456f10 slot 49 (CDialog::OnInitDialog)
+00408700	CEquipmentPage::OnEraseBkgnd	[high] message map of CEquipmentPage (0x456d70): WM_ERASEBKGND, AfxSig_bD
+00408716	CEquipmentPage::OnPaint	[high] WM_PAINT: images 1 and 2 of the app image list (app+0x180) into statics 1084 (crew) and 1107 (wealth)
+004087ec	CEquipmentPage::SelectPlayer	[high] CheckRadioButton(1090,1094,1090+i); ShowPlayer(i); i==4 sets current=4 (all players)
+0040882d	CEquipmentPage::OnPlayerSelect	[high] ON_COMMAND_RANGE(1090..1094): new player index; 'All players' asks CMessageDlg (use for all players?) and copies the current lists to all 4 PlrStart, else ShowPlayer
+00408986	CEquipmentPage::ShowPlayer	[high] fills crew/wealth/X/Y edits from page arrays, points the 6 CIDListBox at PlrStart[i].ReadyBase/ReadyVehic/ReadyMaterial/BuildKnowledge/HomeBaseMaterial/HomeBaseProduction, ConsolidateValids, Refresh
+00408b69	CEquipmentPage::OnKillFocusCrew	[high] EN_KILLFOCUS 1083: BoundEditValue -> crew[cur] (+0x9a4) or all four
+00408baf	CEquipmentPage::OnKillFocusWealth	[high] EN_KILLFOCUS 1106: BoundEditValue -> wealth[cur] (+0x9b4) or all four
+00408bf5	CEquipmentPage::OnKillFocusStartX	[high] EN_KILLFOCUS 1096: bound -1..1000 -> posX[cur] (+0x9c4), single player only
+00408c2a	CEquipmentPage::OnKillFocusStartY	[high] EN_KILLFOCUS 1098: bound -1..1000 -> posY[cur] (+0x9d4), single player only
+00408c5f	CEquipmentPage::OnContextMenu	[high] menu 0x9a submenu 3 on one of the 6 ID lists: Add/Remove/'- name'/'+ name' -> CIDListBox::OnKeyDown(Insert/Delete/-/+)
+00408e94	CEquipmentPage::OnDeltaPosCrew	[high] UDN_DELTAPOS 1085 -> OnKillFocusCrew, *pResult=0
+00408ea3	CEquipmentPage::OnDeltaPosWealth	[high] UDN_DELTAPOS 1108 -> OnKillFocusWealth, *pResult=0
+00408eb2	CEquipmentPage::OnChangeBuildings	[high] notification 7 from CIDListBox 1075: in all-players mode copy the list to PlrStart[0..3].ReadyBase
+00408eea	CEquipmentPage::OnChangeVehicles	[high] notification 7 from 1104: copy to all PlrStart[].ReadyVehic
+00408f22	CEquipmentPage::OnChangeEquipment	[high] notification 7 from 1088: copy to all PlrStart[].ReadyMaterial
+00408f5a	CEquipmentPage::OnChangeProducable	[high] notification 7 from 1078: copy to all PlrStart[].BuildKnowledge
+00408f92	CEquipmentPage::OnChangePurchasable	[high] notification 7 from 1081: copy to all PlrStart[].HomeBaseMaterial
+00408fca	CEquipmentPage::OnChangeResupply	[high] notification 7 from 1101: copy to all PlrStart[].HomeBaseProduction
+00409002	CEquipmentPage::LoadScenario	[high] spin ranges from PlrStart[0].Crew/Wealth Min/Max (UDM_SETRANGE), copies Crew/Wealth/PositionX/Y of 4 players into page arrays; all 4 PlrStart equal -> 'All players' else player 1; UpdateComplexity
+004090e5	CEquipmentPage::SaveScenario	[high] page arrays -> PlrStart[i].Crew.Std, Wealth.Std, PositionX, PositionY (lists are edited in place)
+00409124	CEquipmentPage::UpdateComplexity	[high] home base lists from Advanced, start position X/Y from Pro
+00409214	CGameRulesPage::CGameRulesPage	[high] constructor: stores vtable 0x457110 (base CDialog); dialog IDD 130
+00409487	CGameRulesPage::scalar_deleting_destructor	[high] vtable 0x457110 slot 1
+004094a3	CGameRulesPage::~CGameRulesPage	[high] reverse member destruction; called by scalar deleting dtor and ~CMainDlg
+0040967f	CGameRulesPage::DoDataExchange	[high] virtual override, vtable 0x457110 slot 35 (CDialog::DoDataExchange)
+00409945	CGameRulesPage::GetMessageMap	[high] virtual override, vtable 0x457110 slot 12 (CDialog::GetMessageMap)
+0040994b	CGameRulesPage::OnInitDialog	[high] virtual override, vtable 0x457110 slot 49 (CDialog::OnInitDialog)
+00409c24	CGameRulesPage::OnPaint	[high] WM_PAINT: images 4,5,2,6,7 of the app image list (app+0x17c) into the group icon statics 1139,1127,1132,1147,1144
+00409cf7	CGameRulesPage::OnEraseBkgnd	[high] message map of CGameRulesPage (0x456fe8): WM_ERASEBKGND, AfxSig_bD
+00409d0d	CGameRulesPage::LoadScenario	[high] Game.Mode/Elimination/EnableRemoveFlag/EnableSurrender/AverageScore, Realism.ConstructionNeedsMaterial/StructuresNeedEnergy/StructuresSnowIn, Game.CooperativeGoal, Game.ValueGain -> DDX members; UpdateData(FALSE); app->fExtendedGoals (app+0x39bc) = goal==4
+00409de4	CGameRulesPage::SaveScenario	[high] UpdateData(TRUE), members -> scenario; cooperative goals rewrite Game: Goldmine = ClearObjects 'GOLD' + ClearMaterial "Gold" 150, Monsterkill = ClearObjects 'MONS', Economy = ValueGain>=100
+00409f4b	CGameRulesPage::OnCooperative	[high] BN_CLICKED 1137: EnableGoalControls(TRUE), enable 'Share cooperative score'
+00409f61	CGameRulesPage::OnMelee	[high] BN_CLICKED 1138 and 1141 (Melee, Melee teamwork): EnableGoalControls(FALSE), disable 'Share cooperative score'
+00409f77	CGameRulesPage::EnableGoalControls	[high] enables the goal radios 1129-1133 (1368 'Extended' only in Pro) and the economy edit/spin when 'Economy score' is checked
+0040a064	CGameRulesPage::OnGoalPlain	[high] BN_CLICKED 1131/1129/1130 (No goal, Goldmine, Monsterkill): disable economy edit/spin, fExtendedGoals=0
+0040a090	CGameRulesPage::OnEconomyScore	[high] BN_CLICKED 1133: enable economy edit/spin, fExtendedGoals=0
+0040a0bc	CGameRulesPage::OnExtended	[high] BN_CLICKED 1368: disable economy edit/spin, fExtendedGoals=1 (enables the Pro page goal lists)
+0040a0e8	CGameRulesPage::OnKillFocusValueGain	[high] EN_KILLFOCUS 1134: BoundEditValue(edit, 100, 30000)
+0040a0ff	CEdit::SetMargins	[high] lib MFC inline emitted in app: EM_SETMARGINS(EC_LEFTMARGIN|EC_RIGHTMARGIN, MAKELONG(l,r))
+0040a122	CSpinButtonCtrl::SetRange	[high] lib MFC inline emitted in app: UDM_SETRANGE MAKELONG(upper, lower)
+0040a145	CLandscapePage::CLandscapePage	[high] constructor: stores vtable 0x457400 (base CDialog); dialog IDD 131
+0040a38d	CLandscapePage::scalar_deleting_destructor	[high] vtable 0x457400 slot 1
+0040a3a9	CLandscapePage::~CLandscapePage	[high] reverse member destruction; called by scalar deleting dtor and ~CMainDlg
+0040a5a3	CLandscapePage::DoDataExchange	[high] virtual override, vtable 0x457400 slot 35 (CDialog::DoDataExchange)
+0040a845	CLandscapePage::GetMessageMap	[high] virtual override, vtable 0x457400 slot 12 (CDialog::GetMessageMap)
+0040a84b	CLandscapePage::OnEraseBkgnd	[high] message map of CLandscapePage (0x4571e8): WM_ERASEBKGND, AfxSig_bD
+0040a861	CLandscapePage::OnInitDialog	[high] virtual override, vtable 0x457400 slot 49 (CDialog::OnInitDialog)
+0040ab97	CLandscapePage::SaveScenario	[high] 8 sliders -> Landscape.MapWdt/MapHgt/MapZoom Std, Amplitude/Phase/Period/Random/LiquidLevel Std+Rnd; Top/BottomOpen, MapPlayerExtend from the check boxes; MapPreview.Update
+0040acd0	CLandscapePage::OnChange	[high] jmp SaveScenario; target of notification 7 from all 8 sliders and BN_CLICKED Top open/Bottom open
+0040acd5	CLandscapePage::OnShowWindow	[high] WM_SHOWWINDOW: Default(); bShow -> MapPreview.Update
+0040acf3	CLandscapePage::OnScreenSize	[high] BN_CLICKED 1188: MapPreview.fScreenSize (+0x3c), Update
+0040ad38	CLandscapePage::OnPreviewPlayers	[high] BN_CLICKED 1179..1182: GetCheckedRadioButton(1179,1182) -> MapPreview.nPlayers, Update
+0040ad62	CLandscapePage::OnScaleWidthToPlayerNumber	[high] BN_CLICKED 1178: EnablePlayerRadios(checked), SaveScenario
+0040ad92	CLandscapePage::EnablePlayerRadios	[high] enables the 4 'n Player' preview radios
+0040add0	CLandscapePage::EnableDynamicMapControls	[high] enables the 7 dynamic-map sliders, 'Scale width' and 'Layers'
+0040ae57	CLandscapePage::LoadScenario	[high] slider Min/Max and values from Landscape C4SVals, MapPreview AllocBuffer/SetSkyColor/LoadStaticMap, preview players = BoundBy(player count,1,4), static/dynamic mode, check boxes, UpdateData(FALSE), UpdateComplexity
+0040b0a0	CLandscapePage::UpdateComplexity	[high] map zoom, layers, scale width, details from Advanced; load/clear map buttons from Pro
+0040b16f	CLandscapePage::OnLayers	[high] BN_CLICKED 1187: MapPreview.fLayers (+0x40), Update
+0040b1b4	CLandscapePage::OnClearMap	[high] BN_CLICKED 1168: confirm, open the edited round group, delete Landscape.bmp, SetDynamicMap
+0040b2e0	CLandscapePage::OnLoadMap	[high] BN_CLICKED 1171: hint message, open-file dialog (bitmap), add as Landscape.bmp to the round group, SetStaticMap
+0040b432	CLandscapePage::SetStaticMap	[high] disables the dynamic controls, enables 'Clear map', label 'Static landscape:'
+0040b4c3	CLandscapePage::SetDynamicMap	[high] enables dynamic controls, disables 'Clear map', clears the preview bitmap, label 'Dynamic landscape:'
+0040b552	CProPage::CProPage	[high] constructor: stores vtable 0x457540 (base CDialog); dialog IDD 158
+0040b6a6	CProPage::scalar_deleting_destructor	[high] vtable 0x457540 slot 1
+0040b6c2	CProPage::~CProPage	[high] reverse member destruction (5 CStrings, 2 CIDListBox, CIconComboBox, CListBox)
+0040b772	CProPage::DoDataExchange	[high] virtual override, vtable 0x457540 slot 35 (CDialog::DoDataExchange)
+0040b8cb	CProPage::GetMessageMap	[high] virtual override, vtable 0x457540 slot 12 (CDialog::GetMessageMap)
+0040b8d1	CProPage::OnInitDialog	[high] virtual override, vtable 0x457540 slot 49 (CDialog::OnInitDialog)
+0040b9d0	CProPage::LoadScenario	[high] binds ID lists to Game.CreateObjects/ClearObjects, Game.ClearMaterial and Landscape.Layers as text, Head.Icon -> combo, lists the round group's files (Pro only), SkyDef/Liquid/Weather.Precipitation strings, C4XVer, MaxPlayer, EnableRoundOptions, Left/RightOpen, AutoScanSideOpen; UpdateData(FALSE)
+0040bc5f	CProPage::SaveScenario	[high] UpdateData(TRUE), members -> scenario head/landscape/weather; Layers from text; ClearMaterial only if cooperative with extended goals
+0040bd6a	CProPage::OnShowWindow	[high] message map of CProPage (0x4574d8): WM_SHOWWINDOW, AfxSig_vww
+0040bdd9	CProPage::OnAdd	[high] message map of CProPage (0x4574d8): WM_COMMAND BN_CLICKED id 1394 '&Add...', AfxSig_vv
+0040bf3f	CProPage::OnDelete	[high] message map of CProPage (0x4574d8): WM_COMMAND BN_CLICKED id 1395 '&Delete', AfxSig_vv
+0040c096	CListBox::scalar_deleting_destructor	[high] lib MFC inline emitted in app; CListBox vtable 0x45acfc slot 1
+0040c0b2	CWeatherPage::CWeatherPage	[high] constructor: stores vtable 0x457668 (base CDialog); dialog IDD 132
+0040c2cc	CMainDlg::OnOK	[medium] empty override (Enter does not close the tab pages/main dialog); COMDAT-folded 'ret' shared by many OnOK/OnCancel/AssertValid slots
+0040c2cd	CWeatherPage::scalar_deleting_destructor	[high] vtable 0x457668 slot 1
+0040c2e9	CWeatherPage::~CWeatherPage	[high] reverse member destruction; called by scalar deleting dtor and ~CMainDlg
+0040c46b	CWeatherPage::DoDataExchange	[high] virtual override, vtable 0x457668 slot 35 (CDialog::DoDataExchange)
+0040c5a7	CWeatherPage::GetMessageMap	[high] virtual override, vtable 0x457668 slot 12 (CDialog::GetMessageMap)
+0040c5ad	CWeatherPage::OnInitDialog	[high] virtual override, vtable 0x457668 slot 49 (CDialog::OnInitDialog)
+0040c65b	CWeatherPage::OnPaint	[high] WM_PAINT: bitmaps 0x72,0x77,0x7a,0x76,0x73 (+0x79 wind, Advanced) into the icon statics
+0040c86c	CWeatherPage::OnEraseBkgnd	[high] message map of CWeatherPage (0x457618): WM_ERASEBKGND, AfxSig_bD
+0040c882	CWeatherPage::LoadScenario	[high] Weather Climate/StartSeason/YearSpeed/Rain/Lightning/Wind C4SVals -> sliders 1336/1345/1351/1342/1339/1348; UpdateComplexity
+0040c9ee	CWeatherPage::SaveScenario	[high] sliders -> Weather C4SVals Std+Rnd
+0040cac3	CWeatherPage::UpdateComplexity	[high] wind label, icon and slider only from Advanced
+0040cb01	CVersionInfo::CVersionInfo	[medium] (LPCSTR file): GetFileVersionInfoSize/GetFileVersionInfo (0x40cb39)
+0040cb25	CVersionInfo::Free	[medium] delete pData, zero both members
+0040cb39	CVersionInfo::Load	[medium] GetFileVersionInfoSize/GetFileVersionInfo, VerQueryValue "\VarFileInfo\Translation" -> language/codepage (+4)
+0040cbae	CVersionInfo::GetValue	[medium] VerQueryValue '\\StringFileInfo\\%08lx\\%s'
+0040cc84	CIconComboBox::CIconComboBox	[high] constructor: stores vtable 0x457760 (base CComboBox)
+0040ccc8	CIconComboBox::scalar_deleting_destructor	[high] vtable 0x457760 slot 1
+0040cce4	CIconComboBox::~CIconComboBox	[high] destructor: restores vtable 0x457760, called from the scalar deleting destructor (slot 1)
+0040cd1b	CIconComboBox::GetMessageMap	[high] virtual override, vtable 0x457760 slot 12 (CComboBox::GetMessageMap)
+0040cd21	CIconComboBox::DrawItem	[high] virtual override, vtable 0x457760 slot 48 (CComboBox::DrawItem)
+0040cd6c	CIconComboBox::MeasureItem	[high] virtual override, vtable 0x457760 slot 49 (CComboBox::MeasureItem)
+0040cd79	CIconComboBox::Init	[high] Init(bitmap res, ?, cx, bpp, bNoItems, nSel): CImageList from resource (4 bpp) or 8-bit loader, CB_SETITEMHEIGHT, one item per image, CB_SETCURSEL; called by CProPage/CPlayerPage::OnInitDialog
+0040ce6e	CComboBox::scalar_deleting_destructor	[high] lib MFC inline emitted in app; CComboBox vtable 0x45addc slot 1
+0040ce8a	CIntroDlg::CIntroDlg	[high] constructor: stores vtable 0x4578c8 (base CDialog); dialog IDD 134
+0040cf25	CIntroDlg::scalar_deleting_destructor	[high] vtable 0x4578c8 slot 1
+0040cf41	CIntroDlg::DoDataExchange	[high] DDX_Control 1162 Welcome->+0x5c, 1161 Start game->+0x9c, 1160 Settle-Demo->+0xdc, 1159 Melee-Demo->+0x11c (CBitmapButtonEx)
+0040cf93	CIntroDlg::GetMessageMap	[high] virtual override, vtable 0x4578c8 slot 12 (CDialog::GetMessageMap)
+0040cf99	CIntroDlg::OnInitDialog	[high] icon 0x9b, theApp font on the four buttons
+0040d126	CIntroDlg::CreateSplash	[high] modeless CDialog::Create(134), hides the four buttons, shows it during loading (SplashDlg)
+0040d179	CIntroDlg::OnStartGame	[high] BN_CLICKED 1161: OnCancel() (vtbl+0xd0) closes the intro
+0040d181	CIntroDlg::OnWelcome	[high] BN_CLICKED 1162: theApp WinHelp('Welcome' 57393, HELP_KEY)
+0040d1d1	CIntroDlg::OnMeleeDemo	[high] BN_CLICKED 1159: PlayDemo(RoundPath+'demos.c4f\\melee.c4s')
+0040d1fe	CIntroDlg::OnSettleDemo	[high] BN_CLICKED 1160: PlayDemo(RoundPath+'demos.c4f\\settle.c4s')
+0040d22b	CIntroDlg::PlayDemo	[high] CreateProcess 'Clonk.c4x /replay \"<file>\"' with the dialog hidden, waits
+0040d427	CErrorDlg::~CErrorDlg	[medium] called from CErrorDlg::scalar_deleting_destructor; ~CDialog
+0040d458	CIntroDlg::OnEraseBkgnd	[high] CDib::StretchToWindow of the intro bitmap 0x7b (+0x160)
+0040d46e	CMapPreview::CMapPreview	[high] constructor: stores vtable 0x4579f0 (base CStatic)
+0040d64b	CMapPreview::scalar_deleting_destructor	[high] vtable 0x4579f0 slot 1
+0040d667	CMapPreview::~CMapPreview	[high] destructor: restores vtable 0x4579f0, called from the scalar deleting destructor (slot 1)
+0040d6ce	CMapPreview::GetMessageMap	[high] virtual override, vtable 0x4579f0 slot 12 (CStatic::GetMessageMap)
+0040d6d4	CMapPreview::AllocBuffer	[high] map buffer of Landscape.MapWdt.Max (rounded to 4) x MapHgt.Max bytes, then Update
+0040d72f	CMapPreview::Update	[high] dynamic: C4SLandscape::GetMapSize(players if MapPlayerExtend), MapZoom.Evaluate, C4MapCreator::Create into the buffer, DIB from buffer+palette, Invalidate; static: only zoom
+0040d7fd	CMapPreview::OnPaint	[high] WM_PAINT: stretch the map DIB; with fScreenSize frame the visible screen area (profile Graphics/Resolution, tables 0x4693f8/0x469408)
+0040d976	CMapPreview::LoadStaticMap	[high] opens the round group, loads Landscape.bmp into the bitmap; sets fStaticMap and the map size; returns fStaticMap
+0040da63	CMapPreview::SetSkyColor	[high] palette entry 0 = Landscape.SkyDefFade end colour, default (100,100,255)
+0040dac1	CGdiObject::~CGdiObject	[medium] lib MFC inline emitted in app (vtbl CGdiObject -> DeleteObject -> vtbl CObject); used for stack CBrush objects
+0040daf4	CErrorDlg::CErrorDlg	[high] constructor: stores vtable 0x457ad0 (base CDialog); dialog IDD 135
+0040db49	CErrorDlg::scalar_deleting_destructor	[high] vtable 0x457ad0 slot 1
+0040db65	CErrorDlg::DoDataExchange	[high] DDX_Text 1163 -> +0x5c m_strLog
+0040db7a	CErrorDlg::GetMessageMap	[high] virtual override, vtable 0x457ad0 slot 12 (CDialog::GetMessageMap)
+0040db80	CMainDlg::CMainDlg	[high] constructor: stores vtable 0x457d78 (base CDialog); dialog IDD 136
+0040dd09	CMainDlg::scalar_deleting_destructor	[high] vtable 0x457d78 slot 1
+0040dd25	CMainDlg::~CMainDlg	[high] destructor: restores vtable 0x457d78, called from the scalar deleting destructor (slot 1)
+0040de71	CMainDlg::DoDataExchange	[high] DDX_Control 1198 +Record->+0x5c CTransparentButton, 1201 MainTab->+0x98 CMainTabCtrl, 1199 Save->+0xd8, 1200 Start->+0x118, 1196 Previous->+0x158, 1197 Next->+0x198 (CBitmapButtonEx)
+0040dee7	CMainDlg::GetMessageMap	[high] virtual override, vtable 0x457d78 slot 12 (CDialog::GetMessageMap)
+0040deed	CMainDlg::OnInitDialog	[high] fonts, CenterWindow, icon 0x9b, hides +Record below registration level 4, deletes the Developer menu below 3, opens/plays the frontend MIDI, ShowPlayerRoster
+0040e0d6	CMainDlg::OnMainTabSelChange	[high] TCN_SELCHANGE 1201 in round-options mode: TCM_GETITEM lParam -> page 130/129/131/132/128/127/158, ShowPage
+0040e1da	CMainDlg::OnPrevious	[high] BN_CLICKED 1196: roster -> DestroyWindow (Quit), round selection -> ShowPlayerRoster, options -> ShowRoundSelection
+0040e1fb	CMainDlg::OnNext	[high] BN_CLICKED 1197: roster -> ShowRoundSelection, round selection -> ShowRoundOptions
+0040e214	CMainDlg::ShowPlayerRoster	[high] mode 0: single tab 'Players', page 144, buttons '&Quit'/'Round &Selection ->', caption 'Player roster'
+0040e33b	CMainDlg::ShowRoundSelection	[high] mode 1: tab 'Rounds', page 151, '<- Player &Roster'/'Round &Options ->' (Next enabled if the round allows options, is the user's own, or level>3), Start shown
+0040e4c6	CMainDlg::ShowRoundOptions	[high] mode 2: PrepareEditRound, tabs Game/Landscape/Equipment/Animals|Environment/Weather/Disasters/[Pro], creates all option pages and loads them from the edited C4Scenario, Save+Start shown
+0040e859	CMainDlg::ShowPage	[high] (CDialog* page, UINT idd, bool show): modeless Create into the tab control, fits TCM_ADJUSTRECT client rect, m_pCurPage (+0x35e4)
+0040e8ec	CMainDlg::HidePage	[high] hides m_pCurPage
+0040e909	CMainDlg::OnOptions	[high] menu 32775: COptionsSheet (PSH_NOAPPLYNOW) DoModal, restarts music, reloads option pages in mode 2
+0040e9df	CMainDlg::OnStart	[high] BN_CLICKED 1200: registration/extension/mission checks, record file dialog, builds 'Clonk.c4x \"<scenario>\" \"<player>\"... [\"/Replay\"] [\"/Record:<file>\"]', player count checks, CreateProcess + WaitForSingleObject, exit code 0 -> ShowErrorLog, 2 -> EvaluateRound
+0040f240	CMainDlg::ShowErrorLog	[high] reads LogPath+'Clonk4.log' into CErrorDlg (135); 57410 if no log
+0040f310	CMainDlg::EvaluateRound	[high] ShowRoundEvaluation; per participant: promotion check (0x41d850), CRankNameDlg for unnamed ranks, CPromotionDlg (57458), CPlayerInfo::Save; refreshes the roster
+0040f4e7	CRankNameDlg::~CRankNameDlg	[high] ~CString +0x114, ~CEdit +0xd8, ~CBitmapButtonEx +0x98, ~CTransparentStatic +0x5c
+0040f54c	CPromotionDlg::~CPromotionDlg	[medium] called by CMainDlg::EvaluateRound; CDib +0x15c, CStrings +0x154/+0x150, CEdit +0x114, CTransparentStatic +0xd8 ...
+0040f5de	CMainDlg::ShowRoundEvaluation	[high] reloads participating players and shows CRoundEvaluationDlg (152) with up to 4 player pointers
+0040f69f	CRoundEvaluationDlg::~CRoundEvaluationDlg	[high] 5 CTransparentStatic, 4 CStatic, 5 CBitmapButtonEx, ~CDialog
+0040f7b3	CMainDlg::OnEraseBkgnd	[high] CDib::Tile of the background (+0x35c8, bitmap 0x67), TRUE
+0040f7c9	CMainDlg::OnHelpInfo	[high] theApp WinHelp(pHelpInfo->iCtrlId, HELP_CONTEXTPOPUP)
+0040f7e6	CMainDlg::InvalidateTabArea	[high] (bool): invalidates the tab header rows and the two side strips
+0040f8c1	CMainDlg::OnPaletteChanged	[high] if pFocusWnd != this: OnQueryNewPalette
+0040f8cf	CMainDlg::OnQueryNewPalette	[high] InvalidateRect(m_hWnd, NULL, TRUE); TRUE
+0040f8e0	CMainDlg::OnMciNotify	[high] ON_MESSAGE(MM_MCINOTIFY): on MCI_NOTIFY_SUCCESSFUL rewind and replay the music (loop)
+0040f905	CMainDlg::OnSave	[high] BN_CLICKED 1199: needs registration (57442) and a writable dir (57502); save dialog loop (57433 outside RoundPath), SaveEditRound, copy, LoadRounds, caption
+0040fd88	CMainDlg::SaveEditRound	[high] pages -> theApp C4Scenario (+0x440), write C4Scenario.c4b into TempPath+~EditRound.tmp (drops Title.txt/Desc/Title.bmp if the maker differs), SetMaker, close
+0040ffc2	CMainDlg::OnRegister	[high] menu 32776: CRegistrationDlg; valid code -> 'Thank you' (57436), m_iRegistered=1, writes UserName/RegCode, ShowPlayerRoster; '4472982458' -> descrambled master-code text; else 57435
+00410182	CString::operator_LPCTSTR	[medium] app copy of the inline conversion: return m_pchData
+00410185	CRegistrationDlg::~CRegistrationDlg	[high] ~CString +0x60, +0x5c, ~CDialog
+004101c9	CMainDlg::OnImportClonk3Players	[high] menu 32774: OpenFileDialog 'Clonk.dat' (57387), import (0x4213d0) into PlayerPath, 57416 on error, refresh roster
+004102a0	CMainDlg::SetCaption	[high] (CString subtitle): 'Clonk 4 - '+subtitle, + DescrambleResString('**#12 ))', 57493) when unregistered
+0041039a	CMainDlg::OnRegisterExtension	[high] command 32777 (no menu item): needs registration (57440); CExtensionRegDlg; appends the code to 'AddOnRegCodes'
+004104ee	CExtensionRegDlg::~CExtensionRegDlg	[high] ~CString +0x5c, ~CDialog
+0041051f	CMainDlg::OnDeveloperCommand	[medium] empty 'ret' for menu 32773 Group File Editor, 32780 Test, 32785 MuesliScrambler, 32786 Object Manager; COMDAT-folded and also called as a no-op from load/error paths (C4Group error logging stub)
+00410520	CRankNameDlg::CRankNameDlg	[high] constructor: stores vtable 0x457e88 (base CDialog); dialog IDD 137
+004105c0	CRankNameDlg::scalar_deleting_destructor	[high] vtable 0x457e88 slot 1
+004105dc	CRankNameDlg::DoDataExchange	[high] DDX_Control 1203->+0x5c CTransparentStatic, IDOK->+0x98 CBitmapButtonEx, 1202->+0xd8 CEdit; DDX_Text 1202->+0x114; DDV_MaxChars 30
+00410633	CRankNameDlg::GetMessageMap	[high] virtual override, vtable 0x457e88 slot 12 (CDialog::GetMessageMap)
+00410639	CRankNameDlg::OnInitDialog	[high] fonts; EM_SETMARGINS 3,3 on the edit
+004106c0	CRankNameDlg::OnEraseBkgnd	[high] message map of CRankNameDlg (0x457e50): WM_ERASEBKGND, AfxSig_bD
+004106d6	CProgramPage::CProgramPage	[high] constructor: stores vtable 0x457ff8 (base CPropertyPage); dialog IDD 138
+004108e9	CProgramPage::scalar_deleting_destructor	[high] vtable 0x457ff8 slot 1
+00410905	CProgramPage::~CProgramPage	[high] destructor: ~CString +0x284/+0x280/+0x27c, control dtors +0x240..+0x94, ~CPropertyPage; called by the sdtor 0x4108e9 and ~COptionsSheet
+004109d6	CProgramPage::DoDataExchange	[high] virtual override, vtable 0x457ff8 slot 35 (CPropertyPage::DoDataExchange)
+00410acb	CProgramPage::GetMessageMap	[high] virtual override, vtable 0x457ff8 slot 12 (CPropertyPage::GetMessageMap)
+00410ad1	CProgramPage::OnInitDialog	[high] vtable 0x457ff8 slot 49: fills the 'Show dialogs' CCheckListBox (Splash dialog/screen + 6 confirmations, item data = message string id, checked from ShowDlgs\%i), language combo from app CStringArrays +0x124/+0x138, select app+0x120
+00410ec3	CProgramPage::OnOK	[high] vtable 0x457ff8 slot 51: writes General\Language (2 chars), FEFontName, RXFontName, FEFontSize, RXFontSize, ShowDlgs\<id>, ShowDlgs\IntroDlg, ShowDlgs\SplashDlg; CMessageDlg(57439 restart notice) if m_bRestart
+0041111c	CProgramPage::OnFrontendFont	[high] BN_CLICKED 1210 '&Load...' (frontend font): CFontDialog seeded with FEFontName (+0x284)/FEFontSize (+0x288), sizes 8..10; on OK GetFaceName + size/10, UpdateData(FALSE), m_bRestart(+0x90)=1
+00411241	CProgramPage::OnGameFont	[high] BN_CLICKED 1260 'Load...' (game font): CFontDialog with RXFontName (+0x280)/RXFontSize (+0x28c), sizes 6..16
+0041135f	CProgramPage::OnSelChangeLanguage	[high] CBN_SELCHANGE 1237 (Language combo): m_bRestart(+0x90)=1
+00411367	CProgramPage::OnGameFontDefault	[high] BN_CLICKED 1259 'Default': RXFontName = string 57490 'MS Sans Serif', RXFontSize=10, m_bRestart=1, UpdateData(FALSE)
+004113c8	CProgramPage::OnFrontendFontDefault	[high] BN_CLICKED 1209 '&Default': FEFontName = string 57489, FEFontSize=8, m_bRestart=1, UpdateData(FALSE)
+00411429	CButton::scalar_deleting_destructor	[high] lib MFC (compiler-generated in the app module): slot 1 of the CButton vtable 0x45ac34
+00411445	CCheckListBox::scalar_deleting_destructor	[high] lib MFC (compiler-generated in the app module): slot 1 of the CCheckListBox vtable 0x4580f0 (no app subclass)
+00411466	CFontDialog::GetFaceName	[high] lib MFC (inline, emitted in the app): CString GetFaceName() const = m_cf.lpLogFont->lfFaceName (+0x68 -> +0x1c)
+00411484	CGraphicsPage::CGraphicsPage	[high] constructor: stores vtable 0x4581f0 (base CPropertyPage); dialog IDD 139
+004115f4	CGraphicsPage::DoDataExchange	[high] slot 35: DDX_Radio 1254->+0x90 Resolution, 1264->+0x94 Smoke; DDX_Check 1238 LargeSkydefs +0x98, 1239 MergeSplitscreens +0x9c, 1275 TrackProjectiles +0xa0, 1207 ColorAnimation +0xa4, 1262 ShowBaseCommandOptions +0xa8, 1204 AnnounceDeath +0xac, 1205 AnnounceNoEntry +0xb0, 1206 AnnounceStuck +0xb4
+004116b5	CGraphicsPage::GetMessageMap	[high] virtual override, vtable 0x4581f0 slot 12 (CPropertyPage::GetMessageMap)
+004116bb	CGraphicsPage::OnInitDialog	[high] virtual override, vtable 0x4581f0 slot 49 (CPropertyPage::OnInitDialog)
+004116c4	CGraphicsPage::OnOK	[high] slot 51: writes the 10 values to registry section 'Graphics' (57465)
+00411800	CKeyboardPage::CKeyboardPage	[high] constructor: stores vtable 0x458350 (base CPropertyPage); dialog IDD 140
+00411a11	CKeyboardPage::scalar_deleting_destructor	[high] vtable 0x458350 slot 1
+00411a2d	CKeyboardPage::~CKeyboardPage	[high] destructor: 10 CStatic, 10 CHotKeyCtrl, CButton, ~CImageList(+0x90), ~CPropertyPage
+00411ba3	CKeyboardPage::DoDataExchange	[high] virtual override, vtable 0x458350 slot 35 (CPropertyPage::DoDataExchange)
+00411d2a	CKeyboardPage::GetMessageMap	[high] virtual override, vtable 0x458350 slot 12 (CPropertyPage::GetMessageMap)
+00411d30	CKeyboardPage::OnKeyboardBlock	[high] ON_COMMAND_RANGE 1212..1215 (AfxSig_vw, UINT nID): unless m_bNoSave(+0x9c) saves HKM_GETHOTKEY of the 10 hotkeys to Controls\Kbd<block>Key<1..10>; m_nBlock(+0x98)=nID-1211; loads the new block with HKM_SETHOTKEY
+00412230	CKeyboardPage::OnOK	[high] slot 51: OnKeyboardBlock(current) (stores the shown block), CPropertyPage::OnOK
+00412246	CKeyboardPage::OnInitDialog	[high] slot 49: m_bNoSave=1, HKM_SETRULES(0xfe) on all hotkeys, check 'Block 1', OnKeyboardBlock(1212)
+00412305	CKeyboardPage::OnSetToDefault	[high] BN_CLICKED 1216: AfxMessageBox(57438, MB_OKCANCEL|MB_ICONQUESTION); IDOK -> CClonkApp::SetDefaultKeys, m_bNoSave=1, OnKeyboardBlock(1212), CheckRadioButton(1212,1215,1212)
+0041234c	CKeyboardPage::OnPaint	[high] WM_PAINT: CPaintDC; DrawControlIcon for the 10 icon statics (+0x334..+0x550)
+0041244a	CHotKeyCtrl::scalar_deleting_destructor	[high] lib MFC (compiler-generated in the app module): slot 1 of the CHotKeyCtrl vtable 0x45b944
+00412466	CModePage::CModePage	[high] constructor: stores vtable 0x458468 (base CPropertyPage); dialog IDD 141
+004124b5	CGraphicsPage::scalar_deleting_destructor	[high] vtable 0x4581f0 slot 1; also CModePage (0x458468) slot 1 (folded: only ~CPropertyPage)
+004124d1	CModePage::DoDataExchange	[high] virtual override, vtable 0x458468 slot 35 (CPropertyPage::DoDataExchange)
+004124e9	CModePage::GetMessageMap	[high] virtual override, vtable 0x458468 slot 12 (CPropertyPage::GetMessageMap)
+004124ef	CModePage::OnInitDialog	[high] slot 49: hides the 'Pro' radio (1241) unless app+0xc0>=2 or app+0xc4 (UserMode)>=2
+00412529	CModePage::OnOK	[high] slot 51: General\UserMode = +0x90; AfxMessageBox(57498 pro-mode warning, MB_ICONEXCLAMATION) when switching to Pro; app+0xc4 = mode
+004125bb	CGamePadPage::CGamePadPage	[high] constructor: stores vtable 0x4585b0 (base CPropertyPage); dialog IDD 142
+00412724	CGamePadPage::scalar_deleting_destructor	[high] vtable 0x4585b0 slot 1
+00412740	CGamePadPage::~CGamePadPage	[high] destructor: 10 CStatic, ~CImageList(+0x90), ~CPropertyPage
+00412811	CGamePadPage::DoDataExchange	[high] slot 35: DDX_Control statics; DDX_Text(int)+DDV_MinMaxInt(1,10) 1243->+0x2f0, 1245->+0x2f4, 1246->+0x2f8, 1247->+0x2fc, 1249->+0x300, 1244->+0x304
+00412987	CGamePadPage::GetMessageMap	[high] virtual override, vtable 0x4585b0 slot 12 (CPropertyPage::GetMessageMap)
+0041298d	CGamePadPage::OnInitDialog	[high] slot 49: Controls\Pad1Key1,2,3,4,6,10 -> +0x2f0..+0x304, UpdateData(FALSE), edits 1248/1250/1251/1252 = string 57452 'Game pad'
+00412bd1	CGamePadPage::OnOK	[high] slot 51: writes Controls\Pad1Key1,2,3,4,6,10
+00412d20	CGamePadPage::OnPaint	[high] WM_PAINT: CKeyboardPage::DrawControlIcon for the 10 icon statics (+0x98..+0x2b4)
+00412e1e	CKeyboardPage::DrawControlIcon	[high] (CDC*, CWnd* pStatic, int nImage): ImageList_Draw(m_imlKeys(+0x90).m_hImageList, nImage) at the static's top-left in client coords; identical code shared with CGamePadPage::OnPaint (same member layout)
+00412e78	CGamePadPage::OnTest	[high] BN_CLICKED 1253 'Test': loops StdGetJoyPos(0,..) until a button is pressed, then GetJoyButtonIndex(buttons) and discards the result
+00412ea9	COptionsSheet::COptionsSheet	[high] constructor (LPCTSTR caption, CWnd* parent, UINT iSelectPage): CPropertySheet ctor, pages Graphics +0x88, Sound +0x140, Keyboard +0x2dc, GamePad +0x868, Program +0xb70, Mode +0xe00, CImageList +0xe94 (bitmap 0x70, 16px); sizeof 0xe9c (stack slot in CMainDlg 0x40e909)
+00412fb4	COptionsSheet::scalar_deleting_destructor	[high] vtable 0x4586e0 slot 1
+00412fd0	CSoundPage::~CSoundPage	[high] destructor: 4 CButton, ~CPropertyPage
+00413038	COptionsSheet::~COptionsSheet	[high] destructor: restores vtable 0x4586e0, called from the scalar deleting destructor (slot 1)
+004130d3	COptionsSheet::GetMessageMap	[high] virtual override, vtable 0x4586e0 slot 12 (CPropertySheet::GetMessageMap)
+004130d9	COptionsSheet::OnInitDialog	[high] vtable 0x4586e0 slot 50: CPropertySheet::OnInitDialog, ModifyStyleEx(0,WS_EX_CONTEXTHELP), tab icons if app+0x424>400, SetActivePage(0)
+004131ba	COptionsSheet::OnHelpInfo	[high] WM_HELP: AfxGetApp()->WinHelp(pHelpInfo->iCtrlId, HELP_CONTEXTPOPUP)
+004131d8	CPropertySheet::GetTabControl	[high] lib MFC (inline, emitted in the app): CTabCtrl* GetTabControl() const: PSM_GETTABCONTROL 0x474 -> CWnd::FromHandle; used by COptionsSheet/CPlayerSheet::OnInitDialog
+004131f1	CTabCtrl::SetImageList	[high] lib MFC (inline, emitted in the app): CImageList* SetImageList(CImageList*): TCM_SETIMAGELIST 0x1303 -> CImageList::FromHandle
+00413216	CSoundPage::CSoundPage	[high] constructor: stores vtable 0x458818 (base CPropertyPage); dialog IDD 143
+0041336b	CSoundPage::scalar_deleting_destructor	[high] vtable 0x458818 slot 1
+00413387	CSoundPage::DoDataExchange	[high] virtual override, vtable 0x458818 slot 35 (CPropertyPage::DoDataExchange)
+00413458	CSoundPage::GetMessageMap	[high] virtual override, vtable 0x458818 slot 12 (CPropertyPage::GetMessageMap)
+0041345e	CSoundPage::OnOK	[high] slot 51: app+0x1c0/+0x1c4 = FE music/samples; writes Sound\FEMusic, FESamples, RXSound, RXSoundLoops, RXMusic, RXSpeech, RXSubtitles
+00413627	CSoundPage::OnVolumeControl	[high] BN_CLICKED 1274: ShellExecute 'sndvol32.exe'
+0041363b	CSoundPage::OnSoundEffects	[high] BN_CLICKED 1271: EnableWindow('Looping sounds' 1269, sound effects checked)
+004136bf	CSoundPage::OnSpeech	[high] BN_CLICKED 1272: EnableWindow('Captions' 1273, speech checked)
+00413744	CCrewPage::CCrewPage	[high] CPropertyPage(145 'Crew'); clonk image list 0x69; SortColumn from profile
+00413845	CCrewPage::scalar_deleting_destructor	[high] vtable 0x458a38 slot 1
+00413861	CCrewPage::~CCrewPage	[high] writes SortColumn
+0041392a	CCrewPage::DoDataExchange	[high] DDX_Control 1046 Recruit +0xa0, 1048 Properties +0xe0, 1047 Participation +0x120, 1044 Retire +0x160, 1045 list +0x1a0
+00413991	CCrewPage::GetMessageMap	[high] virtual override, vtable 0x458a38 slot 12 (CPropertyPage::GetMessageMap)
+00413997	CCrewPage::OnOK	[high] virtual override, vtable 0x458a38 slot 51 (CPropertyPage::OnOK)
+0041399c	CCrewPage::OnEraseBkgnd	[high] message map of CCrewPage (0x458910): WM_ERASEBKGND, AfxSig_bD
+004139b2	CCrewPage::OnInitDialog	[high] fonts, LVS_EX_HEADERDRAGDROP, app image lists (+0x188 normal/small) and own state list, columns Name/Experience/Rounds/Deaths, FillCrewList, hides Recruit below level 4
+00413bf7	CCrewPage::FillCrewList	[high] lists the current player's (DAT_00469624) crew: name, image = rank, state = participation; Experience/Rounds/Deaths; sort, autosize
+00413ea2	CCrewPage::OnProperties	[high] button 1048: CClonkPropertiesDlg on the stack filled from the C4ObjectInfoCore (name, rank, physicals, Can* abilities, 'Type: %s, Experience: %d', 'Promotion to %s at %d.'); on OK renames (MakeUniqueClonkName)
+004141d1	CCrewPage::OnRetire	[high] button 1044: CMessageDlg 'retire all selected clonks?' (0xe03b), marks +0x1d4 and removes them
+004142d5	CCrewPage::OnCrewListDblClk	[high] NM_DBLCLK on list 1045 -> OnParticipation
+004142e4	CCrewPage::OnParticipation	[high] button 1047: toggles Participation (+0x2c) of the selected clonks, state image
+00414383	CCrewPage::OnRecruit	[high] button 1046: new 'CLNK' C4ObjectInfoCore named from Names.txt, unique name ('Newbie' fallback 0xe068), CClonkInfoArray::Add, refill
+00414464	CCrewPage::OnHelpInfo	[high] WinHelp(ctrl id, HELP_CONTEXTPOPUP)
+00414481	CCrewPage::MakeUniqueClonkName	[high] appends a counter while another crew member has the name
+0041458e	CCrewPage::OnCrewListItemChanged	[high] LVN_ITEMCHANGED: Retire enabled with a selection, Properties only with exactly one
+00414608	CCrewPage::OnContextMenu	[high] menu 154 sub 2 'CrewList' on list 1045
+004146ef	CCrewPage::OnCrewListColumnClick	[high] LVN_COLUMNCLICK: sort column +0x9c, LVM_SORTITEMS CompareClonks
+0041471d	CCrewPage::CompareClonks	[high] static sort callback: Name, Experience, Rounds, DeathCount
+0041484b	CCrewPage::OnCrewListKeyDown	[high] LVN_KEYDOWN Enter -> OnProperties
+0041486b	CClonkInfoArray::RemoveAt	[high] CArray::RemoveAt(nIndex, nCount) for 0x1d8-byte elements (memmove down)
+004148b5	CListCtrl::scalar_deleting_destructor	[high] slot 1 of MFC vtable 0x45b6ec ("CListCtrl")
+004148d1	CPlayerRosterPage::CPlayerRosterPage	[high] CDialog(144 'PlayerList' page, no parent); image list 0x6e (16px, mask magenta); SortColumn from profile; member of CMainDlg at +0x1e0
+004149ed	CPlayerRosterPage::scalar_deleting_destructor	[high] vtable 0x458c58 slot 1
+00414a09	CPlayerRosterPage::~CPlayerRosterPage	[high] writes SortColumn to the profile, destroys members
+00414ae4	CPlayerRosterPage::DoDataExchange	[high] DDX_Control 1290 static +0x80, 1282 Delete +0xbc, 1292 Properties +0xfc, 1286 Participation +0x13c, 1285 New +0x17c, 1283 list +0x1bc
+00414b5d	CPlayerRosterPage::GetMessageMap	[high] virtual override, vtable 0x458c58 slot 12 (CDialog::GetMessageMap)
+00414b63	CPlayerRosterPage::OnInitDialog	[high] fonts, LVS_EX_FULLROWSELECT|LVS_EX_HEADERDRAGDROP (LVM_SETEXTENDEDLISTVIEWSTYLE 0x30), own image list as LVSIL_STATE, 8 columns Name/Rank/Score/Rounds/Won/Lost/Playing time/Comment, FillPlayerList
+00414dd4	CPlayerRosterPage::OnNew	[high] button 1285 '&New': refused when running from CD (app+0x43c, 0xe09d); adds C4PlayerInfoCore::Default 'New player' (unique name) "I'm the new guy.", one Clonk (C4ObjectInfoCore::Default 'CLNK' from Names.txt, promoted to rank 1), writes the .c4p (Portrait1/2.bmp at random from Graphics.c4g), selects it, toggles participation, opens properties
+0041519a	CPlayerRosterPage::OnDelete	[high] button 1282 '&Delete': CMessageDlg 'delete this player?' (0xe03e), EraseItem(file), remove from CPlayerInfoArray, refill
+0041522e	CPlayerRosterPage::EditPlayer	[high] EditPlayer(entry*): finds the entry's index and runs DoPlayerProperties on it (used by the round evaluation 'Properties' buttons)
+00415277	CPlayerRosterPage::OnProperties	[high] button 1292 '&Properties': DoPlayerProperties
+0041527f	CPlayerRosterPage::DoPlayerProperties	[high] CPlayerSheet 'Player properties' (0xe070) on the stack: copies core fields to CPlayerPage, backs up crew, DoModal; on OK copies back, renames .c4p on name change (MakeUniquePlayerName, MoveFile), CPlayerInfo::Save, portrait load/remove; on cancel restores crew. Refused when running from CD
+004155d7	CPlayerRosterPage::OnPlayerListDblClk	[high] NM_DBLCLK on list 1283 -> OnParticipation
+004155e6	CPlayerRosterPage::OnParticipation	[high] button 1286: toggles entry+0x40c (max 4 participants), state image 2 (0x2000) on the list item
+004156af	CPlayerRosterPage::OnPlayerListColumnClick	[high] LVN_COLUMNCLICK: m_nSortColumn = iSubItem, LVM_SORTITEMS with ComparePlayers
+004156da	CPlayerRosterPage::ComparePlayers	[high] static LVM_SORTITEMS callback(i1,i2,column): Name/Comment lstrcmp, Score/Rounds/Won/Lost/PlayingTime numeric descending
+00415843	CPlayerRosterPage::OnContextMenu	[high] menu 154 sub 0 'PlayerList' (Participation/New/Delete/Properties), items disabled without selection
+00415910	CPlayerRosterPage::OnPlayerListItemChanged	[high] LVN_ITEMCHANGED: m_iSelected = item data, invalidates the portrait frame, enables Delete/Properties/Participation
+004159cc	CPlayerRosterPage::FillPlayerList	[high] LVM_DELETEALLITEMS, SetPlayerListItem for each player, reselect, sort, column widths auto (LVSCW_AUTOSIZE[_USEHEADER] by app+0x1c8)
+00415aef	CPlayerRosterPage::SetPlayerListItem	[high] inserts item i (LVIF_TEXT|LVIF_STATE|LVIF_PARAM: Name, state image 2 when participating, lParam = index) and sub items RankName/Score/Rounds/Won/Lost/TimeString(TotalPlayingTime)/Comment
+00415d03	CPlayerRosterPage::OnPaint	[high] draws the selected player's portrait (entry+0x3e8) into the frame static 1290
+00415db8	CPlayerRosterPage::OnEraseBkgnd	[high] background via app+0x14c painter (FUN_0041ad43)
+00415dcb	CPlayerRosterPage::MakeUniquePlayerName	[high] appends ' (%i)' (2,3,...) while another player has the name
+00415eaa	CPlayerRosterPage::Refresh	[medium] Refresh(bool bReload): optionally reloads the players from disk (app 0x403891), then FillPlayerList
+00415ec7	CPlayerRosterPage::OnPlayerListKeyDown	[high] LVN_KEYDOWN: Enter (with flag) -> OnProperties
+00415ee7	CClonkInfoArray::Copy	[high] CArray::Copy(const CArray&): SetSize(src.GetSize()), element copy 0x1d8; used to back up/restore the crew around the player sheet
+00415f2a	CPromotionDlg::CPromotionDlg	[high] CDialog(146 'Player promotion', parent); background bitmap 0xa3
+0041600b	CPromotionDlg::scalar_deleting_destructor	[high] vtable 0x458d68 slot 1
+00416027	CPromotionDlg::DoDataExchange	[high] DDX_Control 1 OK +0x5c, 1314 +0x9c, 1313 +0xd8, 1312 edit +0x114; DDX_Text 1312 -> CString +0x150 (+DDV_MaxChars); DDX_Text 1314 -> CString +0x154
+004160a4	CPromotionDlg::GetMessageMap	[high] virtual override, vtable 0x458d68 slot 12 (CDialog::GetMessageMap)
+004160aa	CPromotionDlg::OnInitDialog	[high] fonts, EM_SETMARGINS on the comment edit
+0041614f	CPromotionDlg::OnEraseBkgnd	[high] tiles its own bitmap +0x15c
+00416165	CPlayerPage::CPlayerPage	[high] CPropertyPage(147 'Player'); 20 transparent statics, portrait frame, 2 bitmap buttons, 2 edits, 4 side radio buttons, colour/control CIconComboBox, rank spin, 8 CStrings, portrait bitmap +0x830
+0041645f	CPlayerPage::scalar_deleting_destructor	[high] vtable 0x458ed8 slot 1
+0041647b	CPlayerPage::~CPlayerPage	[high] destructor
+00416714	CPlayerPage::DoDataExchange	[high] DDX_Control for all controls; DDX_Text 1293 int +0x818, CBIndex 1276 +0x81c, Text 1284 +0x7f8 (MaxChars), Text 1304/1302/1300/1298/1296/1288/1279 -> CStrings +0x7fc..+0x814, CBIndex 1280 +0x820, Radio 1305 +0x824
+00416a2e	CPlayerPage::GetMessageMap	[high] virtual override, vtable 0x458ed8 slot 12 (CPropertyPage::GetMessageMap)
+00416a34	CPlayerPage::OnInitDialog	[high] fonts, EM_SETMARGINS, rank spin range 0..100 (UDM_SETRANGE 0x465), fills the two icon combos (0x40cd79), hides rank editing below level 4
+00416dae	CPlayerPage::OnLoadPortrait	[high] button 1291: file dialog 'Windows Bitmap (.bmp)' (0xe029), loads it into +0x830, remembers the file in +0x8c, invalidates frame 1290
+00416e63	CPlayerPage::OnClearPortrait	[high] button 1289: +0x8c = "remove", clears +0x830 and the player's portrait pointer +0x90
+00416eca	CPlayerPage::OnEraseBkgnd	[high] background painter app+0x16c
+00416ee0	CPlayerPage::OnHelpInfo	[high] WM_HELP: AfxGetApp()->WinHelp(ctrl id, HELP_CONTEXTPOPUP 8)
+00416efd	CPlayerPage::OnPaint	[high] draws the new portrait +0x830 or the player's portrait (+0x90) into frame 1290
+00416fa9	CPlayerSheet::CPlayerSheet	[high] CPropertySheet(caption, parent, 0); AddPage(CPlayerPage +0x88), AddPage(CCrewPage +0x8c8); tab image list 0x70 +0xaa4
+0041703e	CPlayerSheet::scalar_deleting_destructor	[high] vtable 0x458ff0 slot 1
+0041705a	CPlayerSheet::~CPlayerSheet	[high] destructor
+004170b9	CPlayerSheet::GetMessageMap	[high] virtual override, vtable 0x458ff0 slot 12 (CPropertySheet::GetMessageMap)
+004170bf	CPlayerSheet::OnInitDialog	[high] CPropertySheet::OnInitDialog, WS_EX_CONTEXTHELP, with large screens (app+0x424 > 400) tab icons 7/9 (TCM_SETITEM 0x1306) and fonts for tab/OK/Cancel, SetActivePage(0)
+004171c0	CMessageDlg::CMessageDlg	[high] (UINT nTextID, BOOL bCancel, CWnd* pParent): IDD 148; m_strText=LoadResString(nTextID); +0x1a4 id, +0x1a0 bCancel, +0x198 theApp, +0x19c &theApp->m_dib (+0x16c)
+004172b4	CMessageDlg::scalar_deleting_destructor	[high] vtable 0x459110 slot 1
+004172d0	CMessageDlg::DoDataExchange	[high] DDX_Control 1317->+0x5c, 1316->+0x98, IDCANCEL->+0xd4, IDOK->+0x114, 1315->+0x154; DDX_Check 1315->+0x190; DDX_Text 1317->+0x194
+00417350	CMessageDlg::GetMessageMap	[high] virtual override, vtable 0x459110 slot 12 (CDialog::GetMessageMap)
+00417356	CMessageDlg::OnInitDialog	[high] fonts; without bCancel hides Cancel and centres OK; once per run on the 1st of a month OK/Cancel read 'Maybe'/'Dunno' (57500/57499, flag 0x4696b4)
+00417510	CMessageDlg::DoModal	[high] slot 48: skips (returns IDOK) if profile 'ShowDlgs'\\'%i'(nTextID)==0; else CDialog::DoModal and stores !m_bDontShow
+004175b1	CMessageDlg::OnPaint	[high] ImageList_Draw(theApp+0x180 image 3) at the 1316 icon placeholder
+0041763b	CMessageDlg::OnEraseBkgnd	[high] message map of CMessageDlg (0x4590c0): WM_ERASEBKGND, AfxSig_bD
+00417651	CMessageDlg::OnCancel	[high] slot 52: UpdateData(TRUE) (keep the checkbox), CDialog::OnCancel
+00417664	CExtensionRegDlg::CExtensionRegDlg	[high] constructor: stores vtable 0x459220 (base CDialog); dialog IDD 150
+004176b9	CExtensionRegDlg::scalar_deleting_destructor	[high] vtable 0x459220 slot 1
+004176d5	CExtensionRegDlg::DoDataExchange	[high] DDX_Text 1006->+0x5c; DDV_MaxChars 10
+004176f8	CExtensionRegDlg::GetMessageMap	[high] virtual override, vtable 0x459220 slot 12 (CDialog::GetMessageMap)
+004176fe	CExtensionRegDlg::OnHelp	[high] BN_CLICKED 1369: theApp WinHelp('Extension packs' 57506, HELP_KEY)
+0041774e	CRegistrationDlg::CRegistrationDlg	[high] IDD 149; name defaults to GetUserName, code empty
+004177d5	CRegistrationDlg::scalar_deleting_destructor	[high] vtable 0x459318 slot 1
+004177f1	CRegistrationDlg::DoDataExchange	[high] DDX_Text 1318->+0x5c (code, DDV_MaxChars 10), 1320->+0x60 (name)
+00417827	CRegistrationDlg::GetMessageMap	[high] virtual override, vtable 0x459318 slot 12 (CDialog::GetMessageMap)
+0041782d	CRoundEvaluationDlg::CRoundEvaluationDlg	[high] CDialog(152 'Round evaluation', parent); players[4] +0x3f4 = 0, roster page +0x404
+0041798c	CRoundEvaluationDlg::scalar_deleting_destructor	[high] vtable 0x4594a0 slot 1
+004179a8	CRoundEvaluationDlg::DoDataExchange	[high] DDX_Control 1110/1113/1116/1119 Properties buttons, 1 OK, statics 1123/1121/1118/1115/1112, portrait frames 1120/1117/1114/1111, 1122
+00417abd	CRoundEvaluationDlg::GetMessageMap	[high] virtual override, vtable 0x4594a0 slot 12 (CDialog::GetMessageMap)
+00417ac3	CRoundEvaluationDlg::OnInitDialog	[high] 'Round: %s' (LastRound.Title) and 'Time: %s' (LastRound.Duration), per player '%s\n%s\n\nValue: %d\nBonus: %d\nLevel: %d%%\n\nScore: %d'; disables unused Properties buttons
+00417e56	CRoundEvaluationDlg::OnPaint	[high] draws each participating player's portrait into its frame
+00417f44	CRoundEvaluationDlg::OnEraseBkgnd	[high] background painter app+0x16c
+00417f5a	CRoundEvaluationDlg::OnProperties1	[high] button 1110: m_pRoster->EditPlayer(m_pPlayer[0])
+00417f6d	CRoundEvaluationDlg::OnProperties2	[high] button 1113: EditPlayer(m_pPlayer[1])
+00417f80	CRoundEvaluationDlg::OnProperties3	[high] button 1116: EditPlayer(m_pPlayer[2])
+00417f93	CRoundEvaluationDlg::OnProperties4	[high] button 1119: EditPlayer(m_pPlayer[3])
+00417fa6	CRoundSelectPage::CRoundSelectPage	[high] CDialog(151 'RoundTree' page); m_iScenario=m_iFolder=-1; member of CMainDlg at +0x3d8
+004180b9	CRoundSelectPage::scalar_deleting_destructor	[high] vtable 0x459688 slot 1
+004180d5	CRoundSelectPage::~CRoundSelectPage	[high] destructor
+0041818b	CRoundSelectPage::DoDataExchange	[high] DDX_Control 1322 Delete +0x9c, 1328 Reload +0xdc, 1327 +0x11c, 1323 +0x158, 1325 +0x194, 1329 title frame +0x1d0, 1324 RichEdit +0x20c, 1330 tree +0x248
+00418228	CRoundSelectPage::GetMessageMap	[high] virtual override, vtable 0x459688 slot 12 (CDialog::GetMessageMap)
+0041822e	CRoundSelectPage::OnInitDialog	[high] fonts, TVM_SETIMAGELIST, remembers the two description rectangles, FillRoundTree, hides Reload for frontend complexity < 2 (app+0xc4)
+0041833c	CRoundSelectPage::OnRoundTreeItemExpanded	[high] TVN_ITEMEXPANDED: folder icon open/closed (image = action==TVE_EXPAND)
+0041836c	CRoundSelectPage::OnRoundTreeSelChanged	[high] TVN_SELCHANGED: item data <1000 scenario index, else 1000+folder; enables Start/Next on CMainDlg by access rights, shows description and title picture
+00418587	CRoundSelectPage::ShowDescription	[high] ShowDescription(cookie, EDITSTREAMCALLBACK, bool bFolder): resizes the RichEdit, EM_STREAMIN SF_RTF, font FEFontName ('MS Sans Serif')
+004186ee	CRoundSelectPage::OnContextMenu	[high] menu 154 sub 1 'RoundTree' (Start/Delete/Round Options) over the tree
+00418847	CRoundSelectPage::FillRoundTree	[high] inserts folders (title by language from the folder's CMapStringToString +0x30, else file name) with their scenarios, then the top-level scenarios; item data = index / 1000+folder
+00418ad8	CRoundSelectPage::OnPaint	[high] draws Title.bmp of the selected scenario (+0x3508) or folder (+4) into frame 1329
+00418bb4	CRoundSelectPage::OnEraseBkgnd	[high] message map of CRoundSelectPage (0x459578): WM_ERASEBKGND, AfxSig_bD
+00418bc7	CRoundSelectPage::StreamScenarioDesc	[high] static EDITSTREAMCALLBACK reading the scenario's RTF buffer (+0x3518/+0x351c), position DAT_00472af8
+00418c34	CRoundSelectPage::StreamFolderDesc	[high] static EDITSTREAMCALLBACK reading a folder's RTF buffer (+0x14/+0x18), position DAT_00472af4
+00418c98	CRoundSelectPage::OnDelete	[high] button 1322: confirms (CMessageDlg), deletes the scenario file (EraseItem) or folder and its scenarios, refills
+00418ea4	CRoundSelectPage::OnReload	[high] button 1328: ClearRoundTree, reload scenarios (app 0x403b33), FillRoundTree
+00418ef6	CRoundSelectPage::RefillRoundTree	[high] ClearRoundTree + FillRoundTree
+00418f07	CRoundSelectPage::OnStart	[high] menu 32779 '&Start': jmp CMainDlg::OnStart (via AfxGetApp()->m_pMainWnd)
+00418f12	CRoundSelectPage::OnRoundOptions	[high] menu 32778 '&Round Options...': jmp CMainDlg::OnNext
+00418f1d	CRoundSelectPage::ClearRoundTree	[high] m_bUpdating=1, WM_SETREDRAW off, TVM_DELETEITEM(TVI_ROOT)
+00418f50	CRoundSelectPage::OnShowWindow	[high] Default(); refills the tree once when m_bNeedRefill (+0x64)
+00418f6d	CFolderInfoArray::ElementAt	[high] returns m_pData + i*0x50 (app+0xdc folders)
+00418f7f	CRichEditCtrl::scalar_deleting_destructor	[high] slot 1 of MFC vtable 0x45bad4 ("CRichEditCtrl")
+00418f9b	CRegCodeDlg::OnChangeEdit	[medium] orphan message-map handler (map 0x459760, no GetMessageMap references it): EN_CHANGE on 1380/1382 of dialog 162 reads both edits, computes codes with 0x41b5f2/0x41b6ae and writes 1381/1385/1383 - a leftover registration-code generator
+0041915f	CValueSlider::CValueSlider	[high] constructor: stores vtable 0x4598c0 (base CStatic)
+004191c4	CValueSlider::scalar_deleting_destructor	[high] vtable 0x4598c0 slot 1
+004191e0	CValueSlider::~CValueSlider	[high] destructor: restores vtable 0x4598c0, called from the scalar deleting destructor (slot 1)
+004191eb	CValueSlider::GetMessageMap	[high] virtual override, vtable 0x4598c0 slot 12 (CStatic::GetMessageMap)
+004191f1	CValueSlider::GetStd	[high] knob pixel (+0x5c) -> value with ScaleValue(pos, knob, width-knob, Min+0x3c, Max+0x40)
+00419225	CValueSlider::GetRnd	[high] random-band pixel width (+0x60) -> value in RndMin..RndMax (+0x44/+0x48)
+00419254	CValueSlider::SetStd	[high] value -> knob pixel, invalidate
+004192ba	CValueSlider::SetRnd	[high] random value -> band pixel width, invalidate
+0041931b	CValueSlider::OnPaint	[high] WM_PAINT: sunken frame, random band (Advanced) and knob in colour +0x50 (+0x54 when focused), focus rect
+00419495	CValueSlider::OnMouseMove	[high] left button: move knob; right button (Advanced and random allowed): random band width; notifies parent WM_COMMAND(code 7, id)
+004195e2	CValueSlider::OnLButtonDown	[high] message map of CValueSlider (0x4597b0): WM_LBUTTONDOWN, AfxSig_vwp; also CValueSlider::OnRButtonDown
+0041960b	CValueSlider::OnLButtonUp	[high] ReleaseCapture; lies in CValueSlider's code and is its WM_LBUTTONUP/WM_RBUTTONUP handler; CBarCtrl's WM_LBUTTONUP entry points here too (identical code folded)
+00419614	CValueSlider::PreSubclassWindow	[high] resizes the static to knob height (2*knob), caches the client rect
+0041969b	CValueSlider::OnSetFocus	[high] WM_SETFOCUS and WM_KILLFOCUS: invalidate the knob rect
+004196ad	CValueSlider::OnKeyDown	[high] Left/Right move knob by 2 px, Up/Down widen/narrow the random band (Advanced); notifies parent with code 7
+004197d3	CValueSlider::OnGetDlgCode	[high] returns DLGC_WANTARROWS
+00419913	CIDListBox::CIDListBox	[high] constructor: stores vtable 0x4599b8 (base CListBox)
+00419966	CIDListBox::scalar_deleting_destructor	[high] vtable 0x4599b8 slot 1
+00419982	CIDListBox::~CIDListBox	[high] destructor: restores vtable 0x4599b8, called from the scalar deleting destructor (slot 1)
+004199b9	CIDListBox::GetMessageMap	[high] virtual override, vtable 0x4599b8 slot 12 (CListBox::GetMessageMap)
+004199bf	CIDListBox::DrawItem	[high] owner draw: def icon from app image list (app+0x1d4) via C4DefList index, count text '%ix' if +0x48, selection colours
+00419bd8	CIDListBox::PreSubclassWindow	[high] virtual override, vtable 0x4599b8 slot 22 (CListBox::PreSubclassWindow)
+00419c48	CIDListBox::Refresh	[high] LB_RESETCONTENT, one empty item per non-zero ID of the C4IDList (max 30), item data = index
+00419c99	CIDListBox::OnKeyDown	[high] Insert: CUnitSelectDlg (category +0x40, caption +0x44) and merge result, counts bounded by MaxUserSelect; Delete: remove; numpad +/-: count +-1 (max MaxUserSelect, removed below +0x4c); arrows move; notifies parent with code 7
+00419f4e	dynamic_initializer_for_0x472b08	[medium] CRT initializer: CDib ctor on the global CDib 0x472b08, atexit(0x419f6e)
+00419f58	CIDListHeader_InitButtonBitmap	[medium] dynamic initializer of the static button-strip bitmap 0x472b08 shared by all CIDListHeader
+00419f62	CIDListHeader_RegisterButtonBitmapDtor	[medium] atexit(0x419f6e) for the shared bitmap
+00419f6e	dynamic_atexit_destructor_for_0x472b08	[medium] guarded (0x472b00 bit 0) CDib::~CDib on 0x472b08
+00419f89	CIDListHeader::CIDListHeader	[high] constructor: stores vtable 0x459ae8 (base CStatic)
+00419fe3	CIDListHeader::scalar_deleting_destructor	[high] vtable 0x459ae8 slot 1
+00419fff	CIDListHeader::~CIDListHeader	[high] destructor: restores vtable 0x459ae8, called from the scalar deleting destructor (slot 1)
+0041a00a	CIDListHeader::GetMessageMap	[high] virtual override, vtable 0x459ae8 slot 12 (CStatic::GetMessageMap)
+0041a010	CIDListHeader::OnPaint	[high] WM_PAINT: draws the shared button bitmap 0x472b08
+0041a05d	CIDListHeader::OnLButtonDown	[high] click on the +/-/add strip: upper part -> list OnKeyDown('+'), middle '-', bottom Insert (add objects)
+0041a0ab	CIDListHeader::PreSubclassWindow	[high] resizes to width +0x44 (23) x height +0x40 (52)
+0041a120	CUnitSelectDlg::CUnitSelectDlg	[high] constructor: stores vtable 0x459c40 (base CDialog); dialog IDD 153
+0041a238	CUnitSelectDlg::scalar_deleting_destructor	[high] vtable 0x459c40 slot 1
+0041a254	CUnitSelectDlg::~CUnitSelectDlg	[high] destructor: restores vtable 0x459c40, called from the scalar deleting destructor (slot 1)
+0041a329	CUnitSelectDlg::DoDataExchange	[high] virtual override, vtable 0x459c40 slot 35 (CDialog::DoDataExchange)
+0041a3ad	CUnitSelectDlg::GetMessageMap	[high] virtual override, vtable 0x459c40 slot 12 (CDialog::GetMessageMap)
+0041a3b3	CUnitSelectDlg::OnInitDialog	[high] virtual override, vtable 0x459c40 slot 49 (CDialog::OnInitDialog)
+0041a6fe	CUnitSelectDlg::OnEraseBkgnd	[high] message map of CUnitSelectDlg (0x459ba8): WM_ERASEBKGND, AfxSig_bD
+0041a714	CUnitSelectDlg::OnOK	[high] adds every selected item's ID (item data) with count 1 to the result C4IDList (+0x64), CDialog::OnOK
+0041a759	CUnitSelectDlg::OnListDblClk	[high] NM_DBLCLK 1331: if an item is selected call OnOK (vtbl+0xcc)
+0041a78b	CUnitSelectDlg::OnViewMode	[high] BN_CLICKED 1332/1333: GetCheckedRadioButton -> view mode (+0x2c4), UpdateViewMode
+0041a7b1	CUnitSelectDlg::UpdateViewMode	[high] LVS_ICON / LVS_REPORT style, LVM_SORTITEMS by sort column with CompareItems, LVM_ARRANGE, column widths
+0041a8ad	CUnitSelectDlg::OnListColumnClick	[high] LVN_COLUMNCLICK 1331: toggle sort direction, remember column, LVM_SORTITEMS
+0041a8e7	CUnitSelectDlg::CompareItems	[high] LVM_SORTITEMS callback: column 0 by name (lstrcmp), 1 by Value (def+0x558), times the global sort direction 0x472b1c
+0041a95f	CDib::CDib	[high] packed-DIB wrapper (0x10): BITMAPINFO* +0, BITMAPINFOHEADER* +4, bits +8, bool owned +0xc
+0041a974	CDib::Clear	[high] frees the buffer if owned, zeroes all fields; also the destructor (thunk 0x41a96f)
+0041a99c	CDib::GetBits	[high] bits after the colour table by biBitCount (4/8/24)
+0041a9c9	CDib::LoadResource	[high] (UINT id, HMODULE=NULL -> theApp+0x194 language DLL): RT_BITMAP LockResource
+0041ac58	CDib::StretchToWindow	[high] (CDC*, CWnd*): Draw to the client rect, stretched
+0041ac8f	CDib::Draw	[high] (HDC, x, y, w, h, bStretch): selects theApp palette (+0x1ac), StretchDIBits
+0041ad43	CDib::Tile	[high] (CDC*, CWnd*): tiles the bitmap over the client rect (dialog backgrounds)
+0041afb7	CWaveSound::CWaveSound	[high] {HMODULE, LPCSTR name}; global g_ClickSound 0x472c40
+0041afc1	CWaveSound::Load	[high] (UINT waveId, HMODULE): stores the resource id; CBitmapButtonEx loads WAVE 0x9d
+0041afdd	CWaveSound::Play	[high] PlaySound(SND_RESOURCE|SND_ASYNC|SND_NODEFAULT|SND_NOWAIT), checks FESamples (+0x1c4)
+0041b00a	CMidiMusic::CMidiMusic	[high] {CString alias, HWND notify}; instance counter 0x472b28; CMainDlg+0x35e8
+0041b020	CMidiMusic::~CMidiMusic	[high] StopMidi, counter--
+0041b055	CMidiMusic::Open	[high] extracts Frontend.mid (57400) from Music.c4g into TempPath+~Music.tmp, mci 'open ... type sequencer alias music%i'
+0041b1fe	CMidiMusic::Play	[high] (bool bNotify): if FEMusic (+0x1c0): mci 'play <alias> [notify]' with the main window as callback
+0041b2dd	StopMidi	[high] engine, same as 0x00405c40 (similarity 1.00)
+0041b2f3	CMidiMusic::Rewind	[high] mci 'seek <alias> to start'
+0041b362	LoadPaletteResource	[high] (UINT bitmapId, CPalette*): 256-entry LOGPALETTE from the RT_BITMAP colour table in the language DLL; theApp+0x1ac from bitmap 0x71
+0041b3f3	LoadImageListResource	[medium] (UINT bitmapId, CImageList*, cx, cy): CBitmap::LoadBitmap, Create(ILC_COLOR|ILC_MASK), ImageList_AddMasked magenta
+0041b473	GetScreenBitsPerPixel	[high] GetDeviceCaps(GetDC(0), BITSPIXEL); InitInstance warns below 15
+0041b511	LoadResString	[high] CString LoadResString(UINT id): CString s; s.LoadString(id) (from the language DLL); ~70 callers
+0041b566	LoadResStringStatic	[high] char* (UINT id): LoadString into the static buffer 0x472b30 (256)
+0041b589	DescrambleResString	[medium] CString (CString key, UINT id): LoadResString(id) unscrambled with key (0x41b6ae); caption suffix and master-code message
+0041b5f2	ScrambleString	[medium] (CString s, CString key): Vigenere over 0x20..0x7e (0x41b76a), default key '+$-)&*#+,!'
+0041b6ae	UnscrambleString	[medium] inverse of ScrambleString (0x41b783)
+0041b76a	ScrambleChar	[medium] c + (k-0x20), wrapped to 0x20..0x7e
+0041b783	UnscrambleChar	[medium] c - (k-0x20), wrapped
+0041b79c	TimeString	[medium] CString (long seconds): hours + CTimeSpan::Format(':%M:%S')
+0041b854	MakeValidFileName	[medium] removes \"/:*?<>| and trims; empty -> a default name string
+0041b946	GetFileName	[high] CString (CString path): part after the last '\\'
+0041b9a7	GetPath	[high] CString (CString path): part before the last '\\' (empty if none)
+0041ba09	AddBackslash	[high] CString (CString path): appends '\\' unless it already ends with one
+0041ba91	GetFileTitle	[high] CString (CString path): file name without directory and extension
+0041bb36	GetExtension	[high] CString (CString path): part after the last '.'
+0041bb98	FileExists	[high] bool (const char*): CFileFind::FindFile
+0041bbf2	IsDirWritable	[high] bool (CString dir): create/delete dir+'~WriteTest.tmp' (57496)
+0041bcd1	OpenFileDialog	[high] CString (CString filter, ...): CFileDialog(TRUE) DoModal -> GetPathName or ''
+0041bda6	SaveFileDialog	[high] CString (CString filter, CString file, ...): CFileDialog(FALSE) DoModal -> GetPathName or ''
+0041be46	AfxGetApp	[high] app-module copy of the inline AfxGetApp(): AfxGetModuleState()->m_pCurrentWinApp (used as (CClonkApp*))
+0041be58	ScaleValue	[medium] int ScaleValue(v, from0, from1, to0, to1) = RoundToInt((to1-to0)*(v-from0)/(from1-from0)+to0) (double)
+0041be90	RoundToInt	[medium] _ftol then +1 if fraction >= 0.5
+0041beb9	BoundBy	[high] int BoundBy(v, lo, hi)
+0041bed3	BoundEditValue	[medium] int BoundEditValue(CWnd* pEdit, int lo, int hi): GetWindowText, atoi, BoundBy, writes back "%i"; returns value
+0041bf49	GetComCtlVersion	[high] comctl32.dll DllGetVersion -> major*100+minor (400 if missing); theApp+0x424
+0041bfb6	CBitmap::LoadBitmap	[medium] app copy of the inline CBitmap::LoadBitmap(UINT): ::LoadBitmap(AfxGetResourceHandle(), id) + Attach
+0041bfdf	dynamic_initializer_for_g_ClickSound	[high] CRT initializer: CWaveSound ctor on 0x472c40, atexit(0x41bfff)
+0041bfff	dynamic_atexit_destructor_for_g_ClickSound	[high] guarded (0x472c38 bit 0) call of the (empty) CWaveSound destructor on 0x472c40
+0041c01a	CBitmapButtonEx::CBitmapButtonEx	[high] constructor: stores vtable 0x459d70 (base CButton)
+0041c076	CBitmapButtonEx::scalar_deleting_destructor	[high] vtable 0x459d70 slot 1
+0041c092	CBitmapButtonEx::~CBitmapButtonEx	[high] destructor: restores vtable 0x459d70, called from the scalar deleting destructor (slot 1)
+0041c09d	CBitmapButtonEx::GetMessageMap	[high] virtual override, vtable 0x459d70 slot 12 (CButton::GetMessageMap)
+0041c0a3	CBitmapButtonEx::DrawItem	[high] owner-draw: tiles the button bitmap (theApp+0x15c), DrawEdge raised/sunken, white shadow + black/grey text, focus rect
+0041c22f	CBitmapButtonEx::OnLButtonDown	[high] g_ClickSound.Play(); Default()
+0041c247	CBitmapButtonEx::OnDrawItemReflect	[high] ON_WM_DRAWITEM_REFLECT target shared by CBitmapButtonEx and CMainTabCtrl: calls virtual DrawItem (vtbl+0xc0)
+0041c24f	CTransparentButton::CTransparentButton	[high] constructor: stores vtable 0x459e70 (base CButton)
+0041c261	CTransparentButton::scalar_deleting_destructor	[high] vtable 0x459e70 slot 1
+0041c27d	CTransparentButton::~CTransparentButton	[high] destructor: restores vtable 0x459e70, called from the scalar deleting destructor (slot 1)
+0041c288	CTransparentButton::GetMessageMap	[high] virtual override, vtable 0x459e70 slot 12 (CButton::GetMessageMap)
+0041c28e	CTransparentButton::CtlColor	[high] ON_WM_CTLCOLOR_REFLECT (shared with CTransparentStatic): SetBkMode(TRANSPARENT), GetStockObject(NULL_BRUSH)
+0041c2a4	CTransparentStatic::CTransparentStatic	[high] constructor: stores vtable 0x459f70 (base CStatic)
+0041c2b6	CTransparentStatic::scalar_deleting_destructor	[high] vtable 0x459f70 slot 1
+0041c2d2	CTransparentStatic::~CTransparentStatic	[high] destructor: restores vtable 0x459f70, called from the scalar deleting destructor (slot 1)
+0041c2dd	CTransparentStatic::GetMessageMap	[high] virtual override, vtable 0x459f70 slot 12 (CStatic::GetMessageMap)
+0041c2e3	CMainTabCtrl::CMainTabCtrl	[high] constructor: stores vtable 0x45a080 (base CTabCtrl)
+0041c31f	CMainTabCtrl::scalar_deleting_destructor	[high] vtable 0x45a080 slot 1
+0041c33b	CMainTabCtrl::~CMainTabCtrl	[high] destructor: restores vtable 0x45a080, called from the scalar deleting destructor (slot 1)
+0041c346	CMainTabCtrl::GetMessageMap	[high] virtual override, vtable 0x45a080 slot 12 (CTabCtrl::GetMessageMap)
+0041c34c	CMapPreview::OnEraseBkgnd	[high] message map of CMapPreview (0x4579a0): WM_ERASEBKGND, AfxSig_bD; also CMainTabCtrl::OnEraseBkgnd
+0041c352	CMainTabCtrl::DrawItem	[high] owner-draw tab: tab bitmap (theApp+0x14c), centred text with white shadow (+1px shift with comctl > 4.00)
+0041c54f	CRoundTreeCtrl::CRoundTreeCtrl	[high] constructor: stores vtable 0x45a180 (base CTreeCtrl)
+0041c561	CRoundTreeCtrl::scalar_deleting_destructor	[high] vtable 0x45a180 slot 1
+0041c57d	CRoundTreeCtrl::~CRoundTreeCtrl	[high] destructor: restores vtable 0x45a180, called from the scalar deleting destructor (slot 1)
+0041c588	CRoundTreeCtrl::GetMessageMap	[high] virtual override, vtable 0x45a180 slot 12 (CTreeCtrl::GetMessageMap)
+0041c58e	CRoundTreeCtrl::OnRButtonDown	[high] selects the item under the cursor (TVM_SELECTITEM TVGN_CARET) before the context menu, Default()
+0041c5d0	GetAName	[high] engine, same as 0x0041c010 (similarity 1.00)
+0041c680	RegisterFileClasses	[high] (exe path): registers Clonk4.Executable/.Folder/.Group/.Scenario/.Player/.Definition/.Object/.Material/.Binary with icons via 0x424340
+0041c780	C4Id	[medium] engine, same as 0x0041c0c0 (similarity 0.88; checked: identical, operand order only)
+0041c7d0	C4IDList::GetID	[high] engine, same as 0x0041c150 (similarity 1.00)
+0041c800	C4IDList::GetCount	[high] engine, same as 0x0041c180 (similarity 1.00)
+0041c820	C4IDList::SetCount	[high] engine, same as 0x0041c1a0 (similarity 1.00)
+0041c850	C4IDList::GetIDCount	[high] engine, same as 0x0041c1d0 (similarity 1.00)
+0041c8d0	C4IDList::IncreaseIDCount	[high] engine, same as 0x0041c220 (similarity 1.00)
+0041c940	C4IDList::DecreaseIDCount	[high] engine, same as 0x0041c290 (similarity 1.00)
+0041c9f0	C4IDList::Consolidate	[high] engine, same as 0x0041c3f0 (similarity 1.00)
+0041ca50	C4IDList::ConsolidateValids	[high] engine, same as 0x0041c450 (similarity 1.00)
+0041ca90	C4IDList::SortByCategory	[medium] frontend-only variant of 0x0041c490 C4IDList::SortByValue (similarity 0.92; checked: bubble sort by Def->Category(+0x560)&0x1f instead of Value(+0x558); Planet has C4IDList::SortByCategory); called by CIDListBox::OnKeyDown
+0041cce0	C4NameList::Write	[high] Planet C4NameList::Write(szTarget,fValues): 10 names of 0x1f, "%s; " / "%s=%d; ", SAppend
+0041cd90	C4SVal::Set	[high] engine, same as 0x0041c5e0 (similarity 1.00)
+0041cdb0	C4SVal::Evaluate	[high] engine, same as 0x0041c600 (similarity 1.00)
+0041cdf0	C4Scenario::C4Scenario	[high] engine, same as 0x0041c670 (similarity 1.00)
+0041cfa0	C4Scenario::Default	[high] engine, same as 0x0041c820 (similarity 1.00)
+0041d010	C4Scenario::Load	[high] engine, same as 0x0041ca10 (similarity 1.00)
+0041d080	C4Scenario::Save	[high] same body as Clonk.c4x 0x41ca80 (hGroup.Add("C4Scenario.c4b",this,size))
+0041d0a0	C4SHead::Default	[high] engine, same as 0x0041caa0 (similarity 1.00)
+0041d110	C4SHead::NoMissionAccess	[high] engine, same as 0x0041cb10 (similarity 1.00)
+0041d1c0	C4SHead::IsUnregisteredExtension	[high] engine, same as 0x0041cbc0 (similarity 1.00)
+0041d290	C4SGame::Default	[high] engine, same as 0x0041cc90 (similarity 1.00)
+0041d320	C4SPlrStart::Default	[high] engine, same as 0x0041cd00 (similarity 1.00)
+0041d4b0	C4SLandscape::Default	[high] engine, same as 0x0041ce30 (similarity 1.00)
+0041d5c0	C4SLandscape::GetMapSize	[high] engine, same as 0x0041cf40 (similarity 1.00)
+0041d610	C4SWeather::Default	[high] engine, same as 0x0041cf90 (similarity 1.00)
+0041d6a0	C4SRealism::Default	[high] engine, same as 0x0041d130 (similarity 1.00)
+0041d6f0	C4PlayerInfoCore::C4PlayerInfoCore	[high] engine, same as 0x0041d2f0 (similarity 1.00)
+0041d720	C4PlayerInfoCore::Default	[high] Planet C4PlayerInfoCore::Default(C4RankSystem*): ZeroMem 0x3e4, "Neuling", rank name
+0041d790	C4PlayerInfoCore::Load	[high] engine, same as 0x0041d320 (similarity 1.00)
+0041d800	C4PlayerInfoCore::Save	[high] same body as Clonk.c4x 0x41d390 (hGroup.Add("C4Player.c4b",this,0x3e4))
+0041d890	C4PhysicalInfo::PromotionUpdate	[high] engine, same as 0x0041d3b0 (similarity 1.00)
+0041d910	C4ObjectInfoCore::C4ObjectInfoCore	[high] engine, same as 0x0041d430 (similarity 1.00)
+0041d940	C4ObjectInfoCore::Default	[high] engine, same as 0x0041d460 (similarity 1.00)
+0041d9f0	C4ObjectInfoCore::LoadNext	[high] engine, same as 0x0041d510 (similarity 1.00)
+0041da60	C4ObjectInfoCore::Promote	[high] engine, same as 0x0041d580 (similarity 1.00)
+0041daa0	C4ObjectInfoCore::Add	[high] engine, same as 0x0041d5c0 (similarity 1.00)
+0041db10	MemScramble	[high] engine, same as 0x00403110 (similarity 1.00)
+0041dc20	C4GroupHeader::Init	[high] engine, same as 0x00403400 (similarity 1.00)
+0041dc80	C4GroupEntry::Set	[high] engine, same as 0x00403460 (similarity 1.00)
+0041dd80	C4Group::Init	[high] engine, same as 0x00403560 (similarity 1.00)
+0041de70	C4Group::Open	[medium] engine, same as 0x00403640 (similarity 0.89; checked: same steps; new C4Group is 0x1d30 bytes here, 0x1d38 in the engine)
+0041e070	C4Group::OpenReal	[high] engine, same as 0x00403840 (similarity 0.99)
+0041e130	C4Group::OpenRealGrpFile	[medium] engine, same as 0x00403900 (similarity 0.98)
+0041e2c0	C4Group::AddEntry	[medium] engine, same as 0x00403a90 (similarity 0.85; checked: control flow only)
+0041e580	C4Group::GetEntry	[high] engine, same as 0x00403d90 (similarity 1.00)
+0041e5e0	C4Group::Close	[medium] engine, same as 0x00403df0 (similarity 0.90; checked: same)
+0041e9f0	C4Group::Clear	[high] engine, same as 0x00404200 (similarity 1.00)
+0041ea80	C4Group::AppendEntry2StdFile	[medium] engine, same as 0x00404290 (similarity 0.90; checked: same)
+0041ecc0	C4Group::ResetSearch	[high] engine, same as 0x004044f0 (similarity 1.00)
+0041ed70	C4Group::GetNextFolderEntry	[high] engine, same as 0x004045a0 (similarity 1.00)
+0041edc0	C4Group::SearchNextEntry	[high] engine, same as 0x004045f0 (similarity 0.99)
+0041eed0	C4Group::SetFilePtr	[high] engine, same as 0x00404700 (similarity 1.00)
+0041ef30	C4Group::Read	[high] engine, same as 0x004047a0 (similarity 1.00)
+0041eff0	C4Group::AdvanceFilePtr	[high] engine, same as 0x00404860 (similarity 1.00)
+0041f050	C4Group::RewindFilePtr	[high] engine, same as 0x004048c0 (similarity 1.00)
+0041f0d0	C4Group::Add	[medium] engine, same as 0x00404940 (similarity 0.98)
+0041f220	C4Group::AddEntryOnDisk	[high] engine, same as 0x00404aa0 (similarity 1.00)
+0041f270	C4Group::Add	[medium] Add(szFile,szAddAs): "Adding %s as %s...\n" if StdOutput, AddEntryOnDisk (Planet C4Group::Add)
+0041f2b0	C4Group::Delete	[high] engine, same as 0x00404b00 (similarity 1.00)
+0041f3d0	C4Group::ExtractEntry	[medium] engine, same as 0x00404c20 (similarity 0.88; checked: members 8 bytes lower, no ResetSearch at the end)
+0041f6f0	C4Group::OpenAsChild	[medium] engine, same as 0x00404f40 (similarity 0.92; checked: no SetStdOutput/ResetSearch calls)
+0041f9f0	C4Group::AccessEntry	[medium] engine, same as 0x00405240 (similarity 0.98)
+0041fa60	C4Group::AccessEntry	[medium] engine, same as 0x00405240 (similarity 0.98)
+0041fad0	C4Group::SetFilePtr2Entry	[high] engine, same as 0x00405340 (similarity 1.00)
+0041fbe0	C4Group::FindNextEntry	[medium] engine, same as 0x00405450 (similarity 0.89; checked: no iSize null check)
+0041fc30	C4Group::Add	[high] in-memory Add(szName,pBuffer,iSize): time(NULL)+AddEntry, same as Clonk.c4x 0x4054b0
+0041fc60	C4Group::SubReadDDB	[high] engine, same as 0x004054f0 (similarity 1.00)
+0041ff40	C4Group::ReadDDBSection	[high] engine, same as 0x004057d0 (similarity 1.00)
+0041ffc0	C4Group::EntryCount	[high] engine, same as 0x00405860 (similarity 1.00)
+00420000	C4Group::EntrySize	[high] engine, same as 0x004058a0 (similarity 1.00)
+00420050	C4Group::LoadEntry	[high] engine, same as 0x004058f0 (similarity 1.00)
+00420100	C4Group::SetMaker	[high] engine, same as 0x004059a0 (similarity 1.00)
+00420140	C4Group::SetPassword	[high] engine, same as 0x004059e0 (similarity 1.00)
+00420190	SortRank	[high] Planet C4Group.cpp static SortRank(szElement, szSortList): SCopySegment '|' + WildcardMatch
+00420230	C4Group::Sort	[high] Planet C4Group::Sort(szSortList): "Sorting...\n", bubble sort of the entry list by SortRank
+00420320	C4ActionDef::ResolveProcedure	[high] engine, same as 0x0040dd40 (similarity 1.00)
+00420380	C4DefCore::Default	[high] engine, same as 0x0040dda0 (similarity 1.00)
+004203d0	C4Def::C4Def	[high] engine, same as 0x0040ddf0 (similarity 1.00)
+00420440	C4Def::Clear	[medium] engine, same as 0x0040de60 (similarity 0.96)
+00420a60	C4DefList::Load	[medium] engine, same as 0x0040e4f0 (similarity 0.89; checked: same)
+00420c30	C4DefList::Add	[high] engine, same as 0x0040e6c0 (similarity 1.00)
+00420c60	C4DefList::Remove	[high] engine, same as 0x0040e6f0 (similarity 1.00)
+00420cd0	C4DefList::Clear	[high] engine, same as 0x0040e760 (similarity 1.00)
+00420d10	C4DefList::ID2Def	[high] engine, same as 0x0040e7a0 (similarity 1.00)
+00420d70	C4DefList::GetDef	[high] engine, same as 0x0040e7d0 (similarity 1.00)
+00420e20	C4RankSystem::Default	[high] engine, same as 0x00429060 (similarity 1.00)
+00420e40	C4RankSystem::Init	[high] engine, same as 0x00429080 (similarity 1.00)
+00420ef0	C4RankSystem::Name	[high] engine, same as 0x00429130 (similarity 1.00)
+00420f50	C4RankSystem::Experience	[high] engine, same as 0x00429190 (similarity 1.00)
+00420f80	C4RankSystem::Check	[high] Planet C4RankSystem::Check(iRank, szDefRankName): "Rank%03d", GetRegistryString, else SetRegistryString
+00421e20	SetWorkingDirectory	[high] engine, same as 0x004067d0 (similarity 1.00)
+00421e40	GetFilename	[high] engine, same as 0x004067f0 (similarity 1.00)
+00421e70	GetExtension	[high] engine, same as 0x00406850 (similarity 1.00)
+00421ec0	TruncatePath	[high] engine, same as 0x004068a0 (similarity 1.00)
+00421ef0	AppendBackslash	[high] engine, same as 0x004068d0 (similarity 1.00)
+00421f20	DefaultExtension	[medium] engine, same as 0x00406900 (similarity 0.96)
+00421f60	MakeTempFilename	[high] engine, same as 0x00406940 (similarity 1.00)
+00421fb0	WildcardMatch	[medium] engine, same as 0x00406990 (similarity 0.89; checked: same, calls SCapitalize)
+004220d0	FileAttributes	[high] engine, same as 0x00406ab0 (similarity 1.00)
+00422120	FileExists	[high] engine, same as 0x00406b00 (similarity 1.00)
+00422170	FileSize	[high] engine, same as 0x00406b50 (similarity 1.00)
+004221b0	FileTime	[high] engine, same as 0x00406b90 (similarity 1.00)
+00422220	RenameFile	[high] engine, same as 0x00406be0 (similarity 1.00)
+00422240	CopyDirectory	[high] engine, same as 0x00406c00 (similarity 1.00)
+00422420	EraseDirectory	[medium] engine, same as 0x00406de0 (similarity 0.97)
+00422530	EraseItem	[high] engine, same as 0x00406f10 (similarity 1.00)
+00422560	CopyItem	[high] engine, same as 0x00406f40 (similarity 1.00)
+004225b0	ForEachFile	[high] engine, same as 0x00406f90 (similarity 1.00)
+00422680	ReadFileLine	[high] engine, same as 0x00407060 (similarity 1.00)
+00422710	AdvanceFileLine	[high] engine, same as 0x004070f0 (similarity 1.00)
+00422750	CStdFile::CStdFile	[high] engine, same as 0x00407130 (similarity 1.00)
+00422790	CStdFile::Create	[high] engine, same as 0x00407170 (similarity 1.00)
+00422810	CStdFile::Open	[high] engine, same as 0x004071f0 (similarity 1.00)
+00422890	CStdFile::Close	[high] engine, same as 0x00407270 (similarity 1.00)
+00422900	CStdFile::Read	[high] engine, same as 0x004072e0 (similarity 1.00)
+004229c0	CStdFile::LoadBuffer	[high] engine, same as 0x004073a0 (similarity 1.00)
+00422a20	CStdFile::SaveBuffer	[high] engine, same as 0x00407400 (similarity 1.00)
+00422a90	CStdFile::ClearBuffer	[high] engine, same as 0x00407470 (similarity 1.00)
+00422aa0	CStdFile::Write	[high] engine, same as 0x00407480 (similarity 1.00)
+00422b60	CStdFile::Rewind	[high] engine, same as 0x00407540 (similarity 1.00)
+00422bd0	C4Group::Advance	[high] engine, same as 0x00404760 (similarity 1.00)
+00422c20	UncompressedFileSize	[high] engine, same as 0x00407600 (similarity 1.00)
+00422c80	CalcRegistrationCode	[high] engine, same as 0x004291c0 (similarity 1.00)
+00422d80	Max	[high] engine, same as 0x00405cc0 (similarity 1.00)
+00422d90	Min	[high] engine, same as 0x00405cd0 (similarity 1.00)
+00422da0	ZeroMem	[high] engine, same as 0x00405d20 (similarity 1.00)
+00422df0	MemCopy	[high] engine, same as 0x00405d40 (similarity 1.00)
+00422e30	SLen	[high] engine, same as 0x00406070 (similarity 1.00)
+00422e50	SCopy	[high] engine, same as 0x00406090 (similarity 1.00)
+00422e80	SCopyL	[high] engine, same as 0x004060c0 (similarity 1.00)
+00422ec0	SCopyUntil	[high] engine, same as 0x00406100 (similarity 1.00)
+00422f00	SCopyUntil	[high] engine, same as 0x00406140 (similarity 1.00)
+00422f40	SEqual	[high] engine, same as 0x00406180 (similarity 1.00)
+00422f80	SEqualUntil	[high] engine, same as 0x004061c0 (similarity 1.00)
+00422fc0	SCharPos	[high] engine, same as 0x004062a0 (similarity 1.00)
+00422ff0	SCharLastPos	[high] engine, same as 0x004062d0 (similarity 1.00)
+00423030	SAppend	[high] engine, same as 0x00406310 (similarity 1.00)
+00423050	SCopySegment	[high] engine, same as 0x00406330 (similarity 1.00)
+004230d0	SCharCount	[high] engine, same as 0x004063b0 (similarity 1.00)
+004230f0	SReplaceChar	[high] engine, same as 0x004063d0 (similarity 1.00)
+004231b0	SClearFrontBack	[high] engine, same as 0x00406560 (similarity 1.00)
+00423210	CharCapital	[high] engine, same as 0x00405fd0 (similarity 1.00)
+00423240	SEqualNoCase	[high] engine, same as 0x00406240 (similarity 1.00)
+004233d0	BufferBlitAspect	[high] engine, same as 0x004066e0 (similarity 1.00)
+004234a0	C4Material::C4Material	[high] engine, same as 0x0041e2e0 (similarity 1.00)
+004234f0	C4MaterialMap::Clear	[high] engine, same as 0x0041e330 (similarity 1.00)
+00423520	C4MaterialMap::Load	[medium] engine, same as 0x0041e360 (similarity 0.93; checked: same)
+00423660	C4MaterialMap::Get	[high] engine, same as 0x0041e4a0 (similarity 1.00)
+004236c0	C4MaterialMap::CrossMapMaterials	[high] engine, same as 0x0041e500 (similarity 1.00)
+004237e0	C4TextureMap::AddEntry	[high] engine, same as 0x0041e630 (similarity 1.00)
+00423830	C4TextureMap::Clear	[high] engine, same as 0x0041e730 (similarity 1.00)
+00423890	C4TextureMap::LoadMap	[high] engine, same as 0x0041e790 (similarity 1.00)
+00423990	C4TextureMap::GetMaterialTexture	[high] engine, same as 0x0041e930 (similarity 1.00)
+004239c0	C4TextureMap::GetIndex	[high] engine, same as 0x0041e960 (similarity 1.00)
+00423a60	C4MapCreator::Reset	[high] engine, same as 0x0041d640 (similarity 1.00)
+00423a80	C4MapCreator::SetPix	[high] engine, same as 0x0041d660 (similarity 1.00)
+00423ae0	C4MapCreator::DrawLayer	[high] engine, same as 0x0041d6c0 (similarity 1.00)
+00423b90	C4MapCreator::GetPix	[high] engine, same as 0x0041d770 (similarity 1.00)
+00423bd0	C4MapCreator::Create	[high] engine, same as 0x0041d7b0 (similarity 1.00)
+00424140	StdGetJoyPos	[high] engine, same as 0x00408620 (similarity 1.00)
+004241a0	GetJoyButtonIndex	[medium] returns the lowest set bit index of a button mask (0..31) or -1; only caller CGamePadPage::OnTest; not in Clonk.c4x
+004241c0	GetRegistryString	[high] engine, same as 0x00408710 (similarity 1.00)
+00424240	SetRegistryString	[high] engine, same as 0x00408790 (similarity 1.00)
+004242c0	SetRegistryString	[high] engine, same as 0x00408790 (similarity 1.00)
+00424340	SetRegFileClass	[high] Planet StdRegistry.cpp SetRegFileClass (4.07 without content type): class root name, "%s\DefaultIcon" = "%s,%d", ".ext" -> class
+00424400	gzopen	[high] lib zlib 1.0.4: gzFile gzopen(const char* path, const char* mode) -> gz_open(path, mode, -1) (zlib 1.0.4)
+004248f0	gzread	[high] lib zlib 1.0.4: int gzread(gzFile, voidp, unsigned) (zlib 1.0.4)
+00424af0	gzwrite	[high] lib zlib 1.0.4: int gzwrite(gzFile, const voidp, unsigned) (zlib 1.0.4)
+00424ca0	gzclose	[high] lib zlib 1.0.4: int gzclose(gzFile) (zlib 1.0.4)
+0042a9b1	CListCtrl::~CListCtrl	[high] lib MFC: virtual ~CListCtrl(): vtbl 0x45b6ec ("CListCtrl"), DestroyWindow, ~CWnd
+0042a9e9	CListCtrl::InsertColumn	[high] lib MFC: int InsertColumn(int nCol, LPCTSTR lpszColumnHeading, int nFormat=LVCFMT_LEFT, int nWidth=-1, int nSubItem=-1): LVM_INSERTCOLUMN
+0042aa3c	CListCtrl::SetItem	[high] lib MFC: BOOL SetItem(int nItem, int nSubItem, UINT nMask, LPCTSTR lpszItem, int nImage, UINT nState, UINT nStateMask, LPARAM lParam): LVM_SETITEM 0x1006 (FID mislabels it CTreeCtrl::SetItem); used by the player/crew/object lists
+0042aa8a	CListCtrl::GetItemData	[high] lib MFC: DWORD GetItemData(int nItem) const: LVM_GETITEM LVIF_PARAM
+0042ab30	CTreeCtrl::~CTreeCtrl	[high] lib MFC: virtual ~CTreeCtrl(): vtbl 0x45b7b4 ("CTreeCtrl"), DestroyWindow, ~CWnd
+0042ab68	CTreeCtrl::GetItemData	[high] lib MFC: DWORD GetItemData(HTREEITEM hItem) const: TVM_GETITEM TVIF_PARAM
+0042ab96	CTreeCtrl::SetItem	[high] lib MFC: BOOL SetItem(HTREEITEM hItem, UINT nMask, LPCTSTR lpszItem, int nImage, int nSelectedImage, UINT nState, UINT nStateMask, LPARAM lParam) (FID)
+0042abe4	CTreeCtrl::InsertItem	[high] lib MFC: HTREEITEM InsertItem(UINT nMask, LPCTSTR lpszItem, int nImage, int nSelectedImage, UINT nState, UINT nStateMask, LPARAM lParam, HTREEITEM hParent, HTREEITEM hInsertAfter): TVM_INSERTITEM
+0042ac38	CTreeCtrl::HitTest	[high] lib MFC: HTREEITEM HitTest(CPoint pt, UINT* pFlags=NULL) const (FID)
+0042acc3	CSpinButtonCtrl::~CSpinButtonCtrl	[high] lib MFC: virtual ~CSpinButtonCtrl(): vtbl 0x45b87c ("CSpinButtonCtrl")
+0042acfb	CHotKeyCtrl::~CHotKeyCtrl	[high] lib MFC: virtual ~CHotKeyCtrl(): vtbl 0x45b944 ("CHotKeyCtrl")
+0042ad39	CTabCtrl::~CTabCtrl	[high] lib MFC: virtual ~CTabCtrl(): vtbl 0x45ba0c ("CTabCtrl")
+0042addc	CRichEditCtrl::~CRichEditCtrl	[high] lib MFC: virtual ~CRichEditCtrl(): vtbl 0x45bad4 ("CRichEditCtrl")
+0042ae14	CImageList::CImageList	[high] lib MFC: vtbl -> "CImageList", m_hImageList=0
+0042ae3d	CImageList::~CImageList	[high] lib MFC: DeleteImageList
+0042af0a	CImageList::DeleteImageList	[high] lib MFC: BOOL DeleteImageList(): ImageList_Destroy(Detach())
+0042af34	CImageList::FromHandle	[high] lib MFC: static CImageList* PASCAL FromHandle(HIMAGELIST)
+0042af66	CImageList::Create	[high] lib MFC: BOOL Create(int cx,int cy,UINT nFlags,int nInitial,int nGrow) (FID single match)
+0042af8e	CImageList::Create	[high] lib MFC: BOOL Create(LPCTSTR lpszBitmapID, int cx, int nGrow, COLORREF crMask): ImageList_LoadImage(AfxGetResourceHandle()) (also via inline Create(UINT nBitmapID,...))
+0042b18d	CFileFind::CFileFind	[high] lib MFC: m_pFoundInfo=m_pNextInfo=m_hContext=0, m_chDirSeparator='\\'
+0042b1f1	CFileFind::~CFileFind	[high] lib MFC: Close(); ~m_strRoot
+0042b233	CFileFind::Close	[high] lib MFC: FID single match
+0042b27d	CFileFind::FindFile	[high] lib MFC: BOOL FindFile(LPCTSTR pstrName=NULL, DWORD dwUnused=0): new WIN32_FIND_DATA (0x140), FindFirstFile, _tfullpath -> m_strRoot
+0042b4a2	CFileFind::FindNextFile	[high] lib MFC: virtual BOOL FindNextFile(): swap m_pFoundInfo/m_pNextInfo, ::FindNextFile
+0042b571	CFileFind::GetFilePath	[high] lib MFC: virtual CString GetFilePath() const: m_strRoot (+ m_chDirSeparator) + GetFileName()
+0042b698	CFileFind::GetFileName	[high] lib MFC: virtual CString GetFileName() const: m_pFoundInfo->cFileName
+0042b711	CRichEditCtrl::SetSel	[high] lib MFC: void SetSel(long nStartChar, long nEndChar) (FID)
+0042b73a	CRichEditCtrl::SetSelectionCharFormat	[high] lib MFC: BOOL SetSelectionCharFormat(CHARFORMAT& cf): cbSize=0x3c, EM_SETCHARFORMAT SCF_SELECTION
+0042bd20	__EH_prolog	[high] lib CRT: C++ EH frame setup (ExceptionList = frame)
+0042bd40	_mbscmp	[high] lib CRT: int _mbscmp(const uchar*,const uchar*) (MBCS ctype table, _MB_CP_LOCK 0x19); used by CString::Compare/operator==
+0042be40	strtok	[high] lib CRT: char* strtok(char*, const char*): 32-byte delimiter bitmap, per-thread _token (ptd+0x18)
+0042bf30	_chkstk	[high] lib CRT: _alloca_probe (same bytes as Clonk.c4x 0x435900)
+0042bf60	memcpy	[high] lib CRT: void* memcpy(void*,const void*,size_t) (overlap-safe MSVC memcpy/memmove code)
+0042c2a0	memset	[high] lib CRT: FID _memset
+0042c390	atexit	[high] lib CRT: int atexit(void(*)(void)): _onexit(f)==NULL ? -1 : 0 (same bytes as Clonk.c4x atexit 0x436830); registers global object destructors
+0042c3f0	srand	[high] lib CRT: void srand(unsigned); InitInstance srand(time(NULL))
+0042c400	rand	[high] lib CRT: int rand(): ptd->_holdrand*214013+2531011
+0042c430	time	[high] lib CRT: time_t time(time_t*): GetLocalTime/GetTimeZoneInformation
+0042c560	_chmod	[high] lib CRT: int _chmod(const char*, int mode): Get/SetFileAttributes (FILE_ATTRIBUTE_READONLY unless _S_IWRITE)
+0042c5b0	_strdup	[high] lib CRT: char* _strdup(const char*) (strlen + malloc + copy)
+0042c600	free	[high] lib CRT: void free(void*) (_HEAP_LOCK 9, small-block heap, HeapFree)
+0042c670	fclose	[high] lib CRT: int fclose(FILE*) (locked)
+0042c720	fgets	[high] lib CRT: char* fgets(char*, int, FILE*)
+0042c7f0	fopen	[high] lib CRT: FILE* fopen(const char*, const char*) -> _fsopen(..., _SH_DENYNO) (same bytes as Clonk.c4x 0x435580)
+0042c810	_mbsicmp	[high] lib CRT: int _mbsicmp(const uchar*,const uchar*) (stricmp under _MBCS; CString::CompareNoCase)
+0042ca70	memmove	[high] lib CRT: void* memmove(void*,const void*,size_t)
+0042ce80	_mbsstr	[high] lib CRT: uchar* _mbsstr(const uchar*,const uchar*) (falls back to strstr when not MBCS codepage); CString::Find(LPCTSTR)
+0042d260	DestroySurface	[medium] frontend dummy of the engine DestroySurface (empty), called by C4Def::Clear (0x420440) and 0x4237b0; folded with an empty CRT function
+0042d2b0	fread	[high] lib CRT: size_t fread(void*, size_t, size_t, FILE*) (locked wrapper of _fread_lk 0x42d2f0)
+0042d2f0	_fread_lk	[high] lib CRT: unlocked fread (same bytes as Clonk.c4x fread 0x4364e0)
+0042d430	_filelength	[high] lib CRT: long _filelength(int fd): _lseek(fd,0,SEEK_CUR/SEEK_END)
+0042d4e0	abs	[high] lib CRT: int abs(int)
+0042d4f0	strlen	[high] lib CRT: FID _strlen
+0042d56c	_ftol	[high] lib CRT: __ftol (same bytes as Clonk.c4x 0x4352c0)
+0042d5a0	atol	[high] lib CRT: long atol(const char*)
+0042d640	atoi	[high] lib CRT: int atoi(const char*) -> atol (0x42d5a0)
+0042d860	rewind	[high] lib CRT: void rewind(FILE*): _flush, clear _IOERR|_IOEOF, _lseek(fd,0,0) (locked)
+0042d8e0	strtol	[high] lib CRT: long strtol(const char*, char**, int) (same bytes as Clonk.c4x 0x436a70)
+0042dbb0	sprintf	[high] lib CRT: int sprintf(char*, const char*, ...) (same bytes as Clonk.c4x 0x435f60)
+0042dc20	printf	[high] lib CRT: int printf(const char*, ...): _stbuf/_output(stdout 0x46dfc0)
+0042dc80	_findfirst	[high] lib CRT: long _findfirst(const char*, struct _finddata_t*)
+0042ddb0	_findnext	[high] lib CRT: int _findnext(long, struct _finddata_t*)
+0042ded0	_findclose	[high] lib CRT: int _findclose(long): FindClose
+0042e180	_utime	[high] lib CRT: int _utime(const char*, struct _utimbuf*) (same bytes as Clonk.c4x 0x435fd0)
+0042e330	pow	[high] lib CRT: double pow(double, double) (same bytes as Clonk.c4x 0x436d20)
+0042e550	_mkdir	[high] lib CRT: int _mkdir(const char*): CreateDirectoryA
+0042e580	_getcwd	[high] lib CRT: char* _getcwd(char*, int): _ENV_LOCK + _getdcwd(0,...)
+0042e720	_chdir	[high] lib CRT: int _chdir(const char*): SetCurrentDirectoryA + "=X:" env var
+0042e7c0	rename	[high] lib CRT: int rename(const char*, const char*): MoveFileA
+0042e800	_rmdir	[high] lib CRT: int _rmdir(const char*): RemoveDirectoryA
+0042e830	fgetc	[high] lib CRT: int fgetc(FILE*) (locked)
+0042e880	fwrite	[high] lib CRT: size_t fwrite(const void*, size_t, size_t, FILE*) (locked wrapper of _fwrite_lk 0x42e8c0 = Clonk.c4x fwrite)
+0042e8c0	_fwrite_lk	[high] lib CRT: unlocked fwrite (same bytes as Clonk.c4x fwrite 0x436620)
+0042f0c0	_mbsrchr	[high] lib CRT: unsigned char* _mbsrchr(const unsigned char*, unsigned int); falls back to _strrchr when not MBCS; used by CFileFind::FindFile for the last '\\' and '/'
+00437c70	GroupReadSurface	[medium] frontend dummy of the engine GroupReadSurface (returns NULL: no DirectDraw in the frontend), called by C4Def::Load (0x4204d0) where the engine reads Graphics.bmp; COMDAT-folded with an MFC "return 0" function
+0043c3c0	VerQueryValueA_thunk	[high] Win32 import thunk: jmp [VerQueryValueA] (import thunk, VERSION.dll)
+0043c3c6	GetFileVersionInfoA_thunk	[high] Win32 import thunk: jmp [GetFileVersionInfoA] (import thunk, VERSION.dll)
+0043c3cc	GetFileVersionInfoSizeA_thunk	[high] Win32 import thunk: jmp [GetFileVersionInfoSizeA] (import thunk, VERSION.dll)
+0043c570	_fileno	[high] lib CRT: int _fileno(FILE*): stream->_file (+0x10)
+0043c710	operator_plus	[high] lib MFC: CString operator+(const CString& string, TCHAR ch)
+0043c772	operator_plus	[high] lib MFC: CString operator+(TCHAR ch, const CString& string)
+0043c7d4	CString::Mid	[high] lib MFC: CString Mid(int nFirst) const -> Mid(nFirst, GetLength()-nFirst)
+0043c7f7	CString::Mid	[high] lib MFC: CString Mid(int nFirst, int nCount) const
+0043c882	CString::Right	[high] lib MFC: CString Right(int nCount) const
+0043c8ff	CString::Left	[high] lib MFC: CString Left(int nCount) const
+0043c976	CString::SpanExcluding	[high] lib MFC: CString SpanExcluding(LPCTSTR lpszCharSet) const: Left(_mbscspn(m_pchData, set))
+0043c9a0	CString::ReverseFind	[high] lib MFC: int ReverseFind(TCHAR ch) const: _tcsrchr (_mbsrchr 0x42f0c0); used by the path helpers GetFileName/GetPath/GetExtension
+0043cc67	CString::Format	[high] lib MFC: void AFX_CDECL Format(LPCTSTR lpszFormat, ...) -> FormatV
+0043cc7a	CString::Format	[high] lib MFC: void AFX_CDECL Format(UINT nFormatID, ...): LoadString + FormatV
+0043ccc3	CString::TrimRight	[high] lib MFC: void TrimRight(): _istspace
+0043cd0c	CString::TrimLeft	[high] lib MFC: void TrimLeft()
+0043cd51	CFontDialog::CFontDialog	[high] lib MFC: CFontDialog(LPLOGFONT lplfInitial=NULL, DWORD dwFlags=CF_EFFECTS|CF_SCREENFONTS, CDC* pdcPrinter=NULL, CWnd* pParentWnd=NULL): m_cf (CHOOSEFONT 0x3c), nIDHelp AFX_IDD_FONT 0x7006
+0043ce4f	CFontDialog::DoModal	[high] lib MFC: virtual int DoModal(): ChooseFont, copy m_lf
+0043cf7b	CTimeSpan::Format	[high] lib MFC: CString Format(LPCTSTR pFormat) const: %D %H %M %S %%
+0043d0a7	CFileDialog::CFileDialog	[high] lib MFC: CFileDialog(BOOL bOpenFileDialog, LPCTSTR lpszDefExt=NULL, LPCTSTR lpszFileName=NULL, DWORD dwFlags=OFN_HIDEREADONLY|OFN_OVERWRITEPROMPT, LPCTSTR lpszFilter=NULL, CWnd* pParentWnd=NULL): m_ofn (0x4c), nIDHelp 0x7004/0x7005, '|' -> '\0' filter
+0043d219	CFileDialog::DoModal	[high] lib MFC: virtual int DoModal(): GetOpenFileName/GetSaveFileName
+0043d2d6	CFileDialog::GetPathName	[high] lib MFC: CString GetPathName() const: explorer -> GetParent()->SendMessage(CDM_GETSPEC 0x464 / CDM_GETFILEPATH 0x465), else m_ofn.lpstrFile
+0043dbae	CUIntArray::CUIntArray	[high] lib MFC: vtbl -> "CUIntArray"
+0043dbe1	CUIntArray::~CUIntArray	[high] lib MFC: delete[] m_pData
+0043dd3b	CUIntArray::SetAtGrow	[high] lib MFC: void SetAtGrow(int nIndex, UINT newElement)
+0043dd62	CStringArray::CStringArray	[high] lib MFC: vtbl -> "CStringArray"
+0043dd95	CStringArray::~CStringArray	[high] lib MFC: DestructElements + delete[] m_pData
+0043ddfb	CStringArray::SetSize	[high] lib MFC: void SetSize(int nNewSize, int nGrowBy=-1)
+0043df4e	CStringArray::SetAtGrow	[high] lib MFC: void SetAtGrow(int nIndex, LPCTSTR newElement)
+0043e22a	CMapStringToString::CMapStringToString	[high] lib MFC: CMapStringToString(int nBlockSize=10): vtbl 0x45b394
+0043e2c7	CMapStringToString::~CMapStringToString	[high] lib MFC: RemoveAll
+0043e3c4	CMapStringToString::Lookup	[high] lib MFC: BOOL Lookup(LPCTSTR key, CString& rValue) const
+0043e3ea	CMapStringToString::operator_subscript	[high] lib MFC: CString& operator[](LPCTSTR key)
+0043e531	CMapPtrToPtr::CMapPtrToPtr	[high] lib MFC: CMapPtrToPtr(int nBlockSize=10): vtbl -> "CMapPtrToPtr", m_nHashTableSize=17
+0043ea86	CDialog::~CDialog	[high] lib MFC: FID single match; DestroyWindow if m_hWnd
+0043eac4	CDialog::Create	[high] lib MFC: BOOL Create(LPCTSTR lpszTemplateName, CWnd* pParentWnd=NULL) (modeless; CreateIndirect); used via inline Create(UINT nIDTemplate, CWnd*)
+0043ed8d	CDialog::CDialog	[high] lib MFC: CDialog(UINT nIDTemplate, CWnd* pParentWnd): CWnd(); vtbl CDialog; zero 0x3c..0x5b; m_pParentWnd(+0x50); m_nIDHelp(+0x3c)=m_lpszTemplateName(+0x40)=MAKEINTRESOURCE(id)
+0043ee3b	CDialog::DoModal	[high] lib MFC: int DoModal(): FindResource(m_lpszTemplateName, RT_DIALOG), PreModal, CreateDlgIndirect, RunModalLoop
+0043f0c3	CDialog::OnInitDialog	[high] lib MFC: ExecuteDlgInit(m_lpDialogInit or m_lpszTemplateName), UpdateData(FALSE), GetDlgItem(ID_HELP)->ShowWindow
+0043f128	CDialog::OnOK	[high] lib MFC: virtual void OnOK(): if UpdateData(TRUE) EndDialog(IDOK)
+0043f141	CDialog::OnCancel	[high] lib MFC: virtual void OnCancel(): EndDialog(IDCANCEL)
+0043f334	CWnd::CWnd	[high] lib MFC: CWnd(): CCmdTarget(); vtbl CWnd; zero m_hWnd..; m_pCtrlCont=m_pCtrlSite=0
+0043f3c8	_AfxModifyStyle	[high] lib MFC: AFX_STATIC BOOL AFXAPI _AfxModifyStyle(HWND, int nStyleOffset, DWORD dwRemove, DWORD dwAdd, UINT nFlags)
+0043f419	CWnd::ModifyStyleEx	[high] lib MFC: static BOOL PASCAL ModifyStyleEx(HWND, DWORD dwRemove, DWORD dwAdd, UINT nFlags) -> _AfxModifyStyle(hWnd, GWL_EXSTYLE, ...)
+0043f5f4	CWnd::Default	[high] lib MFC: LRESULT Default(): DefWindowProc(m_lastSentMsg) (vtbl+0xa8)
+0043f69f	CWnd::FromHandle	[high] lib MFC: static CWnd* PASCAL FromHandle(HWND): afxMapHWND()->FromHandle, AttachControlSite
+0043ff87	CWnd::PreSubclassWindow	[high] lib MFC: empty virtual (slot 22 of CWnd vtables; COMDAT-folded empty 'ret')
+0043ff99	CWnd::DestroyWindow	[high] lib MFC: virtual BOOL DestroyWindow() (CWnd vtable slot 24)
+0044011e	CWnd::GetWindowText	[high] lib MFC: void GetWindowText(CString& rString) const
+00440218	CMenu::TrackPopupMenu	[high] lib MFC: BOOL TrackPopupMenu(UINT nFlags, int x, int y, CWnd* pWnd, LPCRECT lpRect=0)
+004419c4	CWnd::UpdateData	[high] lib MFC: BOOL UpdateData(BOOL bSaveAndValidate=TRUE): CDataExchange, DoDataExchange (vtbl+0x8c)
+00441a7d	CWnd::CenterWindow	[high] lib MFC: void CenterWindow(CWnd* pAlternateOwner = NULL): SystemParametersInfo(SPI_GETWORKAREA), 0x36b WM_QUERYCENTERWND
+0044207f	CWnd::CheckRadioButton	[high] lib MFC: void CheckRadioButton(int nIDFirst, int nIDLast, int nIDCheck)
+004420b1	CWnd::GetDlgItem	[high] lib MFC: CWnd* GetDlgItem(int nID) const
+004421c6	CWnd::ModifyStyleEx	[high] lib MFC: BOOL ModifyStyleEx(DWORD dwRemove, DWORD dwAdd, UINT nFlags=0) (calls the static 0x43f419 which passes GWL_EXSTYLE -0x14; ctrl-site vtbl+0x84); corrects the preliminary CWnd::ModifyStyle
+004421fa	CWnd::SetWindowText	[high] lib MFC: void SetWindowText(LPCTSTR lpszString)
+0044226b	CWnd::GetDlgCtrlID	[high] lib MFC: int GetDlgCtrlID() const
+00442286	CWnd::MoveWindow	[high] lib MFC: void MoveWindow(int x,int y,int nWidth,int nHeight,BOOL bRepaint=TRUE)
+00442316	CWnd::ShowWindow	[high] lib MFC: BOOL ShowWindow(int nCmdShow) (m_pCtrlSite check)
+0044233d	CWnd::IsWindowEnabled	[high] lib MFC: BOOL IsWindowEnabled() const
+00442358	CWnd::EnableWindow	[high] lib MFC: BOOL EnableWindow(BOOL bEnable)
+0044237f	CWnd::SetFocus	[high] lib MFC: CWnd* SetFocus(): ::SetFocus(m_hWnd) -> FromHandle
+004426e4	CCmdTarget::BeginWaitCursor	[high] lib MFC: AfxGetApp()->DoWaitCursor(1) (vtbl+0x98)
+004426f9	CCmdTarget::EndWaitCursor	[high] lib MFC: AfxGetApp()->DoWaitCursor(-1)
+004429b3	operator_new	[high] lib MFC: void* operator new(size_t): malloc loop with AfxGetModuleThreadState()->m_pfnNewHandler (afxmem.cpp)
+004429ef	operator_delete	[high] lib MFC: void operator delete(void*) (calls free)
+00442a00	CString::CString	[high] lib MFC: CString(): m_pchData = afxEmptyString
+00442a10	CString::CString	[high] lib MFC: CString(const CString& stringSrc) (refcount copy)
+00442ad6	CString::Empty	[high] lib MFC: void Empty(): Release() or operator=(&afxChNil)
+00442b4b	CString::~CString	[high] lib MFC: InterlockedDecrement nRefs (data-0xc) unless _afxPchNil, delete
+00442bb9	CString::CString	[high] lib MFC: CString(LPCTSTR lpsz) (HIWORD==0 -> LoadString)
+00442c44	CString::operator_assign	[high] lib MFC: const CString& operator=(const CString& stringSrc)
+00442c93	CString::operator_assign	[high] lib MFC: const CString& operator=(LPCTSTR lpsz): AssignCopy(lstrlen, lpsz)
+00442d3a	operator_plus	[high] lib MFC: CString operator+(const CString&, const CString&) (ConcatCopy)
+00442da0	operator_plus	[high] lib MFC: CString operator+(const CString&, LPCTSTR)
+00442e14	operator_plus	[high] lib MFC: CString operator+(LPCTSTR, const CString&)
+00442ee7	CString::operator_plus_assign	[high] lib MFC: const CString& operator+=(LPCTSTR lpsz)
+00442f23	CString::operator_plus_assign	[high] lib MFC: const CString& operator+=(const CString& string): ConcatInPlace
+00442f3b	CString::GetBuffer	[high] lib MFC: LPTSTR GetBuffer(int nMinBufLength)
+00442f8a	CString::ReleaseBuffer	[high] lib MFC: void ReleaseBuffer(int nNewLength=-1)
+00442fd2	CString::SetAt	[high] lib MFC: void SetAt(int nIndex, TCHAR ch): CopyBeforeWrite
+004439bd	CMenu::FromHandle	[high] lib MFC: static CMenu* PASCAL FromHandle(HMENU)
+004439ef	CMenu::Attach	[high] lib MFC: BOOL Attach(HMENU hMenu)
+00443a46	CMenu::DestroyMenu	[high] lib MFC: BOOL DestroyMenu(): ::DestroyMenu(Detach())
+00443a5c	CString::LoadString	[high] lib MFC: BOOL LoadString(UINT nID): AfxLoadString 256 then grow
+0044458c	CDC::CDC	[high] lib MFC: CDC(): vtbl -> "CDC", m_hDC=m_hAttribDC=m_bPrinting=0
+00444640	CDC::FromHandle	[high] lib MFC: static CDC* PASCAL FromHandle(HDC): afxMapHDC()->FromHandle
+00444656	CDC::Attach	[high] lib MFC: BOOL Attach(HDC hDC): map SetPermanent, SetAttribDC (vtbl+0x14)
+004446be	CDC::~CDC	[high] lib MFC: DeleteDC(Detach()) if m_hDC
+00444791	CDC::SelectGdiObject	[high] lib MFC: static CGdiObject* PASCAL SelectGdiObject(HDC hDC, HGDIOBJ h): ::SelectObject -> CGdiObject::FromHandle (used by inline CDC::SelectObject(CFont*/CBitmap*/CBrush*/CPen*))
+00444840	CDC::SelectPalette	[high] lib MFC: CPalette* SelectPalette(CPalette* pPalette, BOOL bForceBackground)
+0044489a	CDC::SetBkMode	[high] lib MFC: int SetBkMode(int nBkMode) (m_hDC and m_hAttribDC)
+00444c7c	CPaintDC::CPaintDC	[high] lib MFC: CPaintDC(CWnd* pWnd): BeginPaint(pWnd->m_hWnd,&m_ps); Attach
+00444cee	CPaintDC::~CPaintDC	[high] lib MFC: EndPaint, Detach
+00444db9	CGdiObject::FromHandle	[high] lib MFC: static CGdiObject* PASCAL FromHandle(HGDIOBJ): afxMapHGDIOBJ()->FromHandle
+00444dcf	CGdiObject::Attach	[high] lib MFC: BOOL Attach(HGDIOBJ hObject): m_hObject=h, SetPermanent
+00444e26	CGdiObject::DeleteObject	[high] lib MFC: BOOL DeleteObject(): ::DeleteObject(Detach())
+00444e86	CBrush::CBrush	[high] lib MFC: CBrush(int nIndex, COLORREF crColor): CreateHatchBrush
+00445077	CArchive::Read	[high] lib MFC: UINT Read(void* lpBuf, UINT nMax): m_lpBufCur/m_lpBufMax, m_pFile->Read (vtbl+0x3c)
+00445185	CArchive::Write	[high] lib MFC: void Write(const void* lpBuf, UINT nMax): Flush, m_pFile->Write (vtbl+0x40)
+00445351	CArchive::WriteCount	[high] lib MFC: void WriteCount(DWORD dwCount) (used by the CArray<> Serialize instantiations)
+0044537f	CArchive::ReadCount	[high] lib MFC: DWORD ReadCount()
+0044677c	DDX_Text	[high] lib MFC: void AFXAPI DDX_Text(CDataExchange*, int nIDC, int& value) ("%d", AFX_IDP_PARSE_INT 0xf110)
+004467ab	DDX_Text	[high] lib MFC: void AFXAPI DDX_Text(CDataExchange* pDX, int nIDC, CString& value) (FID)
+004467fd	DDX_Check	[high] lib MFC: void AFXAPI DDX_Check(CDataExchange* pDX, int nIDC, int& value): BM_GETCHECK/BM_SETCHECK
+0044684f	DDX_Radio	[high] lib MFC: void AFXAPI DDX_Radio(CDataExchange* pDX, int nIDC, int& value): WS_GROUP walk, BM_GETCHECK
+004468e0	DDX_CBString	[high] lib MFC: void AFXAPI DDX_CBString(CDataExchange* pDX, int nIDC, CString& value): CB_SELECTSTRING / GetWindowText
+00446960	DDX_CBIndex	[high] lib MFC: void AFXAPI DDX_CBIndex(CDataExchange* pDX, int nIDC, int& index): CB_GETCURSEL/CB_SETCURSEL
+00446a35	DDV_MinMaxInt	[high] lib MFC: void AFXAPI DDV_MinMaxInt(CDataExchange* pDX, int value, int minVal, int maxVal)
+00446a61	DDV_MaxChars	[high] lib MFC: void AFXAPI DDV_MaxChars(CDataExchange* pDX, CString const& value, int nChars): AFX_IDP_PARSE_STRING_SIZE 0xf114, EM_LIMITTEXT
+00446b09	DDX_Control	[high] lib MFC: void AFXAPI DDX_Control(CDataExchange* pDX, int nIDC, CWnd& rControl): SubclassWindow if rControl.m_hWnd==NULL
+00446cce	AfxMessageBox	[high] lib MFC: int AfxMessageBox(LPCTSTR lpszText, UINT nType=MB_OK, UINT nIDHelp=0): AfxGetApp()->DoMessageBox (vtbl+0x94)
+00446cef	AfxMessageBox	[high] lib MFC: int AFXAPI AfxMessageBox(UINT nIDPrompt, UINT nType=MB_OK, UINT nIDHelp=(UINT)-1): LoadString + DoMessageBox
+00446e40	CWinApp::OnHelpFinder	[high] lib MFC: void OnHelpFinder(): WinHelp(0, HELP_FINDER) (vtbl+0xa0); message-map target of ID_HELP_FINDER 0xE143 in the app's map
+00446e4d	CWinApp::WriteProfileInt	[high] lib MFC: BOOL WriteProfileInt(LPCTSTR lpszSection, LPCTSTR lpszEntry, int nValue)
+00446ec2	CWinApp::WriteProfileString	[high] lib MFC: BOOL WriteProfileString(LPCTSTR lpszSection, LPCTSTR lpszEntry, LPCTSTR lpszValue)
+004470d8	CStatic::~CStatic	[high] lib MFC: virtual ~CStatic(): vtbl 0x45ab6c ("CStatic"), DestroyWindow, ~CWnd
+00447110	CButton::~CButton	[high] lib MFC: virtual ~CButton(): vtbl 0x45ac34 ("CButton")
+00447148	CWnd::GetCheckedRadioButton	[high] lib MFC: int GetCheckedRadioButton(int nIDFirst, int nIDLast): IsDlgButtonChecked loop
+0044719e	CListBox::~CListBox	[high] lib MFC: virtual ~CListBox(): vtbl 0x45acfc ("CListBox")
+0044727f	CListBox::GetText	[high] lib MFC: void GetText(int nIndex, CString& rString) const: LB_GETTEXTLEN, LB_GETTEXT
+004472c2	CListBox::ItemFromPoint	[high] lib MFC: UINT ItemFromPoint(CPoint pt, BOOL& bOutside) const: LB_ITEMFROMPOINT
+004472fa	CComboBox::~CComboBox	[high] lib MFC: virtual ~CComboBox(): vtbl 0x45addc ("CComboBox")
+00447399	CEdit::~CEdit	[high] lib MFC: vtbl 0x45aebc (GetRuntimeClass -> "CEdit"); DestroyWindow; ~CWnd. Shared (identical-code folded) dtor of CStatic/CButton/CEdit/... subclasses
+004473f3	CDC::FillSolidRect	[high] lib MFC: void FillSolidRect(LPCRECT lpRect, COLORREF clr): SetBkColor + ExtTextOut(ETO_OPAQUE)
+0044741d	CFont::CreatePointFontIndirect	[high] lib MFC: BOOL CreatePointFontIndirect(const LOGFONT* lpLogFont, CDC* pDC=NULL): LOGPIXELSY, DPtoLP
+00447511	CPropertyPage::CPropertyPage	[high] lib MFC: CPropertyPage(UINT nIDTemplate, UINT nIDCaption=0): CDialog(); vtbl CPropertyPage; CommonConstruct(MAKEINTRESOURCE(id), nIDCaption)
+00447617	CPropertyPage::~CPropertyPage	[high] lib MFC: Cleanup, GlobalFree(m_hDialogTemplate?), ~m_strCaption (+0x84), ~CDialog
+00447854	CPropertyPage::OnOK	[high] lib MFC: virtual void OnOK(): empty in release (ASSERT_VALID only); 'ret'
+00447b64	CPropertySheet::CPropertySheet	[high] lib MFC: CPropertySheet(LPCTSTR pszCaption, CWnd* pParentWnd=NULL, UINT iSelectPage=0): CWnd(); m_pages (CPtrArray +0x64); m_strCaption (+0x78); CommonConstruct
+00447c20	CPropertySheet::~CPropertySheet	[high] lib MFC: delete[] m_psh.ppsp(+0x5c), ~m_strCaption, ~m_pages, ~CWnd
+00447db0	CPropertySheet::DoModal	[high] lib MFC: virtual int DoModal(): PreModal, CreatePropertySheet modal loop
+00447fb7	CPropertySheet::SetActivePage	[high] lib MFC: BOOL SetActivePage(int nPage): m_psh.nStartPage or PSM_SETCURSEL
+00447fdf	CPropertySheet::AddPage	[high] lib MFC: void AddPage(CPropertyPage* pPage): m_pages.SetAtGrow; PSM_ADDPAGE if created
+004480a2	CPropertySheet::OnInitDialog	[high] lib MFC: virtual BOOL OnInitDialog(): resizes tab control 0x3020 for modeless sheets, PSM_GETTABCONTROL 0x474
+004484ae	CCheckListBox::SetCheck	[high] lib MFC: void SetCheck(int nIndex, int nCheck): LB_GETITEMDATA/LB_SETITEMDATA (AFX_CHECK_DATA), InvalidateCheck
+00448529	CCheckListBox::GetCheck	[high] lib MFC: int GetCheck(int nIndex)
+0044cddb	CWinApp::CWinApp	[high] lib MFC: CWinApp(LPCTSTR lpszAppName=NULL): CWinThread(); vtbl CWinApp; m_pszAppName=_tcsdup; pModuleState->m_pCurrentWinApp=this
+0044cf25	CWinApp::~CWinApp	[high] lib MFC: deletes m_pDocManager, m_pRecentFileList, frees m_hDevMode/m_hDevNames, GlobalDeleteAtom
+0044d096	CWinApp::ExitInstance	[high] lib MFC: SaveStdProfileSettings unless m_pCmdInfo->m_nShellCommand==AppUnregister; m_lpfnDaoTerm; return m_msgCur.wParam
+0044d1ed	CWinApp::SetRegistryKey	[high] lib MFC: void SetRegistryKey(LPCTSTR lpszRegistryKey); InitInstance passes string 57462 'RedWolf Design'
+0044d2ff	CWinApp::GetProfileInt	[high] lib MFC: UINT GetProfileInt(LPCTSTR lpszSection, LPCTSTR lpszEntry, int nDefault)
+0044d36b	CWinApp::GetProfileString	[high] lib MFC: CString GetProfileString(LPCTSTR lpszSection, LPCTSTR lpszEntry, LPCTSTR lpszDefault=NULL): m_pszRegistryKey ? RegQueryValueEx : GetPrivateProfileString(m_pszProfileName)
+0044d80b	AfxGetModuleState	[high] lib MFC: AFX_MODULE_STATE* AfxGetModuleState() (thread-local _afxModuleThreadState->m_pModuleState or _afxBaseModuleState); +4 m_pCurrentWinApp, +0xc m_hCurrentResourceHandle
