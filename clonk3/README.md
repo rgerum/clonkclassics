@@ -64,8 +64,9 @@ New players use the first key block ("Left"); the original defaulted to the
 numeric keypad, which many laptops lack. Each player picks a block under
 Roster → player → Color Control.
 
-The window icon is the first default player face, read from
-`C3RGRAFX.GRP` at startup, so the repository holds no copy of it.
+The window icon is the C and the 3 of the "CLONK 3" logo in the menu
+graphics, cut out of `C3RGRAFX.GRP` at startup, so the repository holds
+no copy of it.
 
 `F1` opens the help, `F5`/`F6` change the game speed during a round,
 `Esc` opens the round menu. `Alt+Enter` switches to full screen.
