@@ -833,11 +833,22 @@ LRESULT CALLBACK AfxListViewProc(HWND hWnd, UINT nMsg, WPARAM wParam, LPARAM lPa
       AfxNotifyCode(hWnd, nCode);
       return 0;
       }
+    case WM_SYSKEYDOWN:
+      {
+      // Alt+key: the parent hears of it (the roster and crew open the
+      // properties on Alt+Enter), the rest is the default processing
+      NMLVKEYDOWN nm;
+      memset(&nm, 0, sizeof(nm));
+      nm.wVKey = (WORD)wParam; nm.flags = HIWORD(lParam);
+      AfxSendNotify(hWnd, LVN_KEYDOWN, &nm.hdr);
+      break;
+      }
     case WM_KEYDOWN:
       {
       NMLVKEYDOWN nm;
       memset(&nm, 0, sizeof(nm));
-      nm.wVKey = (WORD)wParam; nm.flags = (UINT)lParam;
+      // The flags are the key message's HIWORD(lParam) (KF_ALTDOWN ...)
+      nm.wVKey = (WORD)wParam; nm.flags = HIWORD(lParam);
       AfxSendNotify(hWnd, LVN_KEYDOWN, &nm.hdr);
       int iCur = pData->iFocus, n = (int)pData->Items.size();
       int iPage = std::max(1, CountPerPage(hWnd, pData) - 1);

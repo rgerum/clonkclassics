@@ -178,6 +178,7 @@ BOOL CWinThread::OnIdle(LONG lCount)
     CMenu::DeleteTempMap();
     CDC::DeleteTempMap();
     CGdiObject::DeleteTempMap();
+    CImageList::DeleteTempMap();
     }
   return lCount < 0; // nothing more to do if lCount >= 0
   }
@@ -501,4 +502,7 @@ void AFXAPI AfxWinTerm()
     if (AfxIsLiveWindow(*it)) DestroyWindow(*it);
   CWnd::DeleteTempMap();
   CMenu::DeleteTempMap();
+  CDC::DeleteTempMap();
+  CGdiObject::DeleteTempMap();
+  CImageList::DeleteTempMap();
   }
