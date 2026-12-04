@@ -355,10 +355,15 @@ void PlatformMidiStop()
   if (AT.Loaded) MidiClose();
   }
 
+BOOL PlatformMidiEnded()
+  {
+  return AT.Loaded && MidiEnded();
+  }
+
 void PlatformMidiPoll()
   {
   // The MCI notification for "play ... notify"
-  if (AT.Loaded && MidiEnded())
+  if (PlatformMidiEnded())
     C4WindowProc(hMainWindow,MM_MCINOTIFY,1,0); // MCI_NOTIFY_SUCCESSFUL
   }
 
@@ -373,6 +378,11 @@ BOOL PlatformMidiPlay(const char *szOSFilename)
 
 void PlatformMidiStop()
   {
+  }
+
+BOOL PlatformMidiEnded()
+  {
+  return FALSE;
   }
 
 void PlatformMidiPoll()

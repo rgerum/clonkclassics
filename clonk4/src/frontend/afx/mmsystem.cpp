@@ -12,24 +12,20 @@
      stop <a>|all [wait]
      close <a>|all [wait]
    "notify" posts MM_MCINOTIFY (MCI_NOTIFY_SUCCESSFUL) to the callback
-   window when the song has ended. The engine's player reports the end
-   through PlatformMidiPoll, which calls the engine's window procedure
-   (C4MusicSystem::NotifySuccess clears fMusicPlaying); a timer polls it. */
+   window when the song has ended: a timer (NULL window, TIMERPROC) polls
+   the engine's player with PlatformMidiEnded. */
 
 #include "stdafx.h"
 #include "afxwnd_impl.h"
 
 #include <PlatformSystem.h>
 #include <StdFile.h>
-#include <C4MusicSystem.h>
 #include <SDL.h>
 
 #include <map>
 #include <string>
 #include <vector>
 #include <cstring>
-
-void PlatformMidiPoll(); // SdlAudio.cpp
 
 //--------------------------------------- PlaySound -------------------------------
 
@@ -184,12 +180,7 @@ namespace
   void CALLBACK MciTimerProc(HWND hWnd, UINT nMsg, UINT_PTR nIDEvent, DWORD dwTime)
     {
     if (MciPlaying.empty()) { MciStopNotify(); return; }
-    BOOL fOldPlaying=fMusicPlaying;
-    fMusicPlaying=TRUE;
-    PlatformMidiPoll(); // C4WindowProc(MM_MCINOTIFY) clears fMusicPlaying when the song ended
-    BOOL fEnded=!fMusicPlaying;
-    fMusicPlaying=fOldPlaying;
-    if (!fEnded) return;
+    if (!PlatformMidiEnded()) return;
     HWND hNotify=MciNotifyWnd;
     UINT nDeviceID=MciDevices.count(MciPlaying) ? MciDevices[MciPlaying].nID : 0;
     MciStopNotify();

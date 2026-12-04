@@ -108,3 +108,6 @@ BOOL PlatformDSBufferSetVolume(IDirectSoundBuffer *pDSB, LONG lVolume);
 BOOL PlatformMidiPlay(const char *szOSFilename);
 // "close all"
 void PlatformMidiStop();
+// TRUE once, when the song that PlatformMidiPlay started has ended (the
+// frontend's MCI "notify"; the engine gets MM_MCINOTIFY from the pump)
+BOOL PlatformMidiEnded();
