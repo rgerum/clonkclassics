@@ -13,6 +13,7 @@
 #include "platform.h"
 
 #include <deque>
+#include <vector>
 
 #include <SDL.h>
 
@@ -161,6 +162,36 @@ int IsVGA(void)
   return 1;
   }
 
+// The DOS game had no icon. The window and Dock icon is the head of the red
+// clonk from the title picture (the third picture in CLONK.DLG), enlarged
+// with square pixels. Without the file the window keeps the default icon.
+static void SetWindowIconFromTitle(void)
+  {
+  const int PicSize=3+768+64000, CropX=20, CropY=36, CropSize=64, Zoom=4;
+  std::vector<BYTE> pic(PicSize);
+  int fhnd;
+  if (!DOSOpen("CLONK.DLG",&fhnd)) return;
+  BYTE ok=1;
+  for (int cnt=0; cnt<3 && ok; cnt++) ok=DOSRead(fhnd,pic.data(),PicSize);
+  DOSClose(fhnd);
+  if (!ok || memcmp(pic.data(),"DLG",3)) return;
+  const BYTE *pal=&pic[3], *pix=&pic[3+768];
+  const int size=CropSize*Zoom;
+  SDL_Surface *icon=SDL_CreateRGBSurfaceWithFormat(0,size,size,32,SDL_PIXELFORMAT_ARGB8888);
+  if (!icon) return;
+  for (int y=0; y<size; y++)
+    {
+    Uint32 *row=(Uint32*) ((BYTE*) icon->pixels+y*icon->pitch);
+    for (int x=0; x<size; x++)
+      {
+      const BYTE *rgb=pal+3*pix[(CropY+y/Zoom)*320+CropX+x/Zoom];
+      row[x]=0xFF000000u | (Uint32) (rgb[0]*255/63)<<16 | (Uint32) (rgb[1]*255/63)<<8 | (Uint32) (rgb[2]*255/63);
+      }
+    }
+  SDL_SetWindowIcon(Win,icon);
+  SDL_FreeSurface(icon);
+  }
+
 void InitVGA(void)
   {
   if (Win) return;
@@ -170,6 +201,7 @@ void InitVGA(void)
   Win=SDL_CreateWindow("Clonk",SDL_WINDOWPOS_CENTERED,SDL_WINDOWPOS_CENTERED,960,720,
                        SDL_WINDOW_RESIZABLE | SDL_WINDOW_ALLOW_HIGHDPI);
   if (!Win) { fprintf(stderr,"Cannot open window: %s\n",SDL_GetError()); exit(1); }
+  SetWindowIconFromTitle();
   Ren=SDL_CreateRenderer(Win,-1,SDL_RENDERER_ACCELERATED | SDL_RENDERER_TARGETTEXTURE);
   if (!Ren) Ren=SDL_CreateRenderer(Win,-1,0);
   if (!Ren) { fprintf(stderr,"Cannot create renderer: %s\n",SDL_GetError()); exit(1); }

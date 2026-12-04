@@ -101,7 +101,9 @@ The original German manual is in [original/CLONK.TXT](original/CLONK.TXT)
   * The window and menu toolkit. The surviving `VGAICON.H` is a later
     version than the one Clonk was built with, so its API was adapted.
 
-  The picture is shown at 4:3, like on a VGA monitor.
+  The picture is shown at 4:3, like on a VGA monitor. The DOS game had no
+  icon, so the window icon is the red clonk's head from the title picture,
+  cut out of `CLONK.DLG` at startup.
 
 For automated testing, the environment variable `CLONK_TEST_SCRIPT` feeds in
 scripted input and saves screenshots (see `src/dl/vga.cpp`). It also works
