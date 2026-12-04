@@ -67,6 +67,8 @@ namespace
     BOOL fQuitting;
     Uint32 dwQuitTicks;
     BOOL fInStep;
+    // Modifiers of the last key command, released once the key was processed
+    std::vector<SDL_Keycode> PendingModUps;
     } Test;
 
   void TestLog(const char *szFormat, ...)
@@ -167,7 +169,11 @@ namespace
     for (SDL_Keycode mod : Mods) AfxInjectKey(mod, TRUE);
     AfxInjectKey(key, TRUE);
     AfxInjectKey(key, FALSE);
-    for (size_t i = Mods.size(); i-- > 0; ) AfxInjectKey(Mods[i], FALSE);
+    // The modifiers stay down until the key messages were processed (the
+    // next step runs when the queue is empty): code like MFC's
+    // CPropertySheet::PreTranslateMessage asks GetAsyncKeyState(VK_CONTROL)
+    // while it handles the key
+    for (size_t i = Mods.size(); i-- > 0; ) Test.PendingModUps.push_back(Mods[i]);
     }
 
   // A path relative to the start directory
@@ -274,6 +280,13 @@ BOOL AfxTestStep()
     {
     if (dwNow - Test.dwQuitTicks > 2000) TestExit(0);
     return FALSE;
+    }
+  // Release the modifiers of the last key command
+  if (!Test.PendingModUps.empty())
+    {
+    for (SDL_Keycode mod : Test.PendingModUps) AfxInjectKey(mod, FALSE);
+    Test.PendingModUps.clear();
+    return TRUE;
     }
   // Waiting
   if (Test.fWaiting)
