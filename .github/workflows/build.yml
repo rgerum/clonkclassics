@@ -100,15 +100,19 @@ jobs:
         with:
           path: dist
           merge-multiple: true
+          # Keep the zips as the build jobs made them
+          skip-decompress: true
 
       - name: Publish
         run: |
-          ls -l dist
+          find dist -type f
+          mapfile -t zips < <(find dist -type f -name '*.zip' | sort)
+          [ ${#zips[@]} -eq 15 ] || { echo "expected 15 zips, found ${#zips[@]}"; exit 1; }
           if [[ "$GITHUB_REF" == refs/tags/* ]]; then
-            gh release create "$GITHUB_REF_NAME" dist/*.zip --title "Clonk Classics $GITHUB_REF_NAME" --generate-notes
+            gh release create "$GITHUB_REF_NAME" "${zips[@]}" --title "Clonk Classics $GITHUB_REF_NAME" --generate-notes
           else
             gh release delete nightly --yes --cleanup-tag || true
-            gh release create nightly dist/*.zip --prerelease --target "$GITHUB_SHA" \
+            gh release create nightly "${zips[@]}" --prerelease --target "$GITHUB_SHA" \
               --title "Nightly build" \
               --notes "Built from $GITHUB_SHA on $(date -u +%Y-%m-%d). Each zip holds one game for one system."
           fi
