@@ -29,7 +29,9 @@ This builds the frontend (`clonk4`, 1998's `Clonk4.exe`), the engine
 (`clonk4-engine`, 1998's `Clonk.c4x`, which the frontend starts) and two
 tools: `c4group` (list, extract or modify group files) and `c4dump` (print
 any binary core, such as `C4DefCore.c4b` or `C4Scenario.c4b`). The original
-game data is copied next to the programs. The frontend is reconstructed in
+game data is copied next to the programs. On Windows the frontend is
+`clonk4-frontend.exe`: file names there ignore case, and `clonk4.exe` would
+replace the original `Clonk4.exe`, whose resources the frontend loads. The frontend is reconstructed in
 `src/frontend` on a small MFC replacement (`src/frontend/afx`, see
 `docs/frontend/PORT.md` and `docs/frontend/AFX.md`). See
 `docs/CONVENTIONS.md` for how the code is reconstructed, and

@@ -2,8 +2,13 @@ name: build
 
 on:
   push:
+    branches: [main]
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
+
+env:
+  SDL2_VERSION: 2.32.10
 
 jobs:
   build:
@@ -14,8 +19,10 @@ jobs:
         game: [clonk1, clonk2, clonkape, clonk3, clonk4]
         os: [linux, macos, windows]
         include:
+          # The oldest supported Ubuntu, so the Linux builds run on older
+          # distributions too
           - os: linux
-            runner: ubuntu-latest
+            runner: ubuntu-22.04
           - os: macos
             runner: macos-latest
           - os: windows
@@ -25,15 +32,23 @@ jobs:
       run:
         shell: ${{ matrix.os == 'windows' && 'msys2 {0}' || 'bash' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install dependencies (Linux)
         if: matrix.os == 'linux'
         run: sudo apt-get update && sudo apt-get install -y libsdl2-dev zlib1g-dev ninja-build
 
+      # The official SDL2 framework (Homebrew's sdl2 is now sdl2-compat on
+      # SDL3, which is hard to ship); it is universal, so the games are too.
       - name: Install dependencies (macOS)
         if: matrix.os == 'macos'
-        run: brew install sdl2 ninja
+        run: |
+          brew install ninja
+          curl -sSLf -o SDL2.dmg "https://github.com/libsdl-org/SDL/releases/download/release-$SDL2_VERSION/SDL2-$SDL2_VERSION.dmg"
+          hdiutil attach -quiet -nobrowse -readonly -mountpoint "$RUNNER_TEMP/sdl2" SDL2.dmg
+          cp -R "$RUNNER_TEMP/sdl2/SDL2.framework" "$RUNNER_TEMP/"
+          hdiutil detach -quiet "$RUNNER_TEMP/sdl2"
+          echo "CMAKE_ARGS=-DSDL2_DIR=$RUNNER_TEMP/SDL2.framework/Resources/CMake -DCMAKE_OSX_ARCHITECTURES=arm64;x86_64 -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0" >> "$GITHUB_ENV"
 
       - name: Install dependencies (Windows)
         if: matrix.os == 'windows'
@@ -42,6 +57,7 @@ jobs:
           msystem: UCRT64
           update: true
           install: >-
+            zip
             mingw-w64-ucrt-x86_64-gcc
             mingw-w64-ucrt-x86_64-cmake
             mingw-w64-ucrt-x86_64-ninja
@@ -49,7 +65,7 @@ jobs:
             mingw-w64-ucrt-x86_64-zlib
 
       - name: Configure
-        run: cmake -S ${{ matrix.game }} -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+        run: cmake -S ${{ matrix.game }} -B build -G Ninja -DCMAKE_BUILD_TYPE=Release $CMAKE_ARGS
 
       - name: Build
         run: cmake --build build
@@ -59,3 +75,40 @@ jobs:
           SDL_VIDEODRIVER: dummy
           SDL_AUDIODRIVER: dummy
         run: ctest --test-dir build --output-on-failure
+
+      - name: Package
+        run: tools/package.sh ${{ matrix.game }} build ${{ matrix.os }} ${{ matrix.game }}-${{ matrix.os }}
+
+      # Uploaded as the zip itself, so the programs keep their permissions
+      - uses: actions/upload-artifact@v7
+        with:
+          path: ${{ matrix.game }}-${{ matrix.os }}.zip
+          archive: false
+
+  # Pushes to main update the "nightly" pre-release, tags v* make a release.
+  release:
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Publish
+        run: |
+          ls -l dist
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            gh release create "$GITHUB_REF_NAME" dist/*.zip --title "Clonk Classics $GITHUB_REF_NAME" --generate-notes
+          else
+            gh release delete nightly --yes --cleanup-tag || true
+            gh release create nightly dist/*.zip --prerelease --target "$GITHUB_SHA" \
+              --title "Nightly build" \
+              --notes "Built from $GITHUB_SHA on $(date -u +%Y-%m-%d). Each zip holds one game for one system."
+          fi

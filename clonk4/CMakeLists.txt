@@ -101,6 +101,11 @@ if(FRONTEND_SOURCES)
   target_link_libraries(clonk4 PRIVATE SDL2::SDL2)
   # The frontend starts clonk4-engine from its own directory
   add_dependencies(clonk4 clonk4-engine)
+  # Windows file names ignore case, so clonk4.exe would overwrite the
+  # original Clonk4.exe, whose resources (dialogs, bitmaps) the frontend loads.
+  if(WIN32)
+    set_target_properties(clonk4 PROPERTIES OUTPUT_NAME clonk4-frontend)
+  endif()
 else()
   message(STATUS "No frontend sources yet (src/frontend/**/*.cpp): clonk4 is not built")
 endif()

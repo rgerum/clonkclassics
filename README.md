@@ -18,6 +18,27 @@ Each one's history starts with the original release as it was published,
 unchanged in its `original/` folder, so `git log -- <folder>` shows every
 change made for the port.
 
+## Downloads
+
+Ready-built games are on the [releases page](../../releases): the
+"nightly" pre-release is the latest build of `main`. Each zip holds one game
+for one system; unpack it and start the program inside.
+
+| Game | Program to start |
+| --- | --- |
+| Clonk 1 | `clonk` (`clonk-setup` for the settings) |
+| Clonk 2 Debakel | `debakel` (`debakel-setup`, `szenedit` for the scenario editor) |
+| Clonk A.P.E. | `clonkape` |
+| Clonk 3 | `clonk3` |
+| Clonk 4 | `clonk4` (on Windows `clonk4-frontend.exe`, since `Clonk4.exe` is the original one it loads its dialogs from) |
+
+* **macOS** (11 or newer, Apple Silicon and Intel): the programs are not
+  notarized, so macOS blocks them at first. Right-click the program, choose
+  Open and confirm, or run `xattr -dr com.apple.quarantine <folder>` once.
+* **Linux** (x86-64, glibc 2.35 or newer): needs SDL2 from the system,
+  for example `sudo apt install libsdl2-2.0-0`.
+* **Windows** (64 bit): everything is included.
+
 ## Building
 
 You need CMake, a C++17 compiler and SDL2 (and zlib for Clonk 4):
