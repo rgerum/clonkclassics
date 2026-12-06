@@ -16,6 +16,11 @@
 
 #include <SDL.h>
 
+// SDL before 2.24 (Ubuntu 22.04) does not name this hint; it ignores it.
+#ifndef SDL_HINT_WINDOWS_DPI_AWARENESS
+#define SDL_HINT_WINDOWS_DPI_AWARENESS "SDL_WINDOWS_DPI_AWARENESS"
+#endif
+
 #include "icon.h"
 
 //---------------------------- Video Memory ----------------------------------
