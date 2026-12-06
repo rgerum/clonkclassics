@@ -1124,51 +1124,20 @@ extern BYTE Intro(void);
 
 //-------------------------- Port: window icon --------------------------------
 
-// Port: in the style of the Clonk 4 logo: the stone C from the CLONK lettering
-// of the title picture, with A, P and E from its red "ADVANCED PLAYERS
-// EDITION" line over the upper right. The sky and the meadow behind them are
-// keyed out by color.
+// Port: the window icon (icon.h), in the style of the Clonk 4 logo: the
+// stone C of the title picture with A, P and E from its red "ADVANCED
+// PLAYERS EDITION" line.
+#include "icon.h"
 
 static void SetIcon(void)
   {
-  const int isize=64;
-  std::vector<BYTE> pix;
-  BYTE pal[768];
-  WORD wdt,hgt;
-  if (LoadAGCImage("TITLE.AGC",pix,&wdt,&hgt,pal,"CLONK-APE-SCRAM") || (wdt<320) || (hgt<200)) return;
-  auto rgb=[&](int x, int y) { return pal+3*pix[y*wdt+x]; };
-  auto argb=[](const BYTE *c) { return 0xFF000000u | ((c[0]*255/63)<<16) | ((c[1]*255/63)<<8) | (c[2]*255/63); };
-  std::vector<uint32_t> icon(isize*isize,0);
-  // The C (x 16-72, y 2-52), everything but the blue sky
-  for (int y=0; y<51; y++)
-    for (int x=0; x<57; x++)
-      {
-      const BYTE *c=rgb(16+x,2+y);
-      if (!(c[2]>c[0]+15)) icon[(13+y)*isize+x]=argb(c);
-      }
-  // A, P and E (y 177-191), the red parts with a black outline
-  static const int letter[3][2]={{6,19},{125,137},{223,235}};
-  std::vector<uint32_t> text(isize*isize,0);
-  int tx=22;
-  for (auto &l : letter)
+  uint32_t icon[IconSize*IconSize];
+  for (int i=0; i<IconSize*IconSize; i++)
     {
-    for (int y=0; y<15; y++)
-      for (int x=0; x<=l[1]-l[0]; x++)
-        {
-        const BYTE *c=rgb(l[0]+x,177+y);
-        if ((c[0]>c[1]+12) && (tx+x<isize)) text[(9+y)*isize+tx+x]=argb(c);
-        }
-    tx+=l[1]-l[0]+2; // 1 pixel gap
+    const unsigned char *c=IconPal[IconPix[i]];
+    icon[i]=IconPix[i] ? 0xFF000000u | (c[0]<<16) | (c[1]<<8) | c[2] : 0;
     }
-  for (int y=0; y<isize; y++)
-    for (int x=0; x<isize; x++)
-      if (text[y*isize+x]) icon[y*isize+x]=text[y*isize+x];
-      else
-        for (int dy=-1; dy<=1; dy++)
-          for (int dx=-1; dx<=1; dx++)
-            if (Inside(x+dx,0,isize-1) && Inside(y+dy,0,isize-1) && text[(y+dy)*isize+x+dx])
-              icon[y*isize+x]=0xFF000000u;
-  DLSetWindowIcon(icon.data(),isize,isize);
+  DLSetWindowIcon(icon,IconSize,IconSize);
   }
 
 static void QuitSave(void) { SaveConfig(); SavePLog(Players); } // Port: closing the window keeps the data

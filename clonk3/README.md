@@ -65,8 +65,8 @@ numeric keypad, which many laptops lack. Each player picks a block under
 Roster → player → Color Control.
 
 The window icon is the C and the 3 of the "CLONK 3" logo in the menu
-graphics, cut out of `C3RGRAFX.GRP` at startup, so the repository holds
-no copy of it.
+graphics (`C3MENU1.AGC`), like the "C4" of Clonk 4. It is embedded in
+`src/icon.h` (made from `tools/icons/clonk3.png`).
 
 `F1` opens the help, `F5`/`F6` change the game speed during a round,
 `Esc` opens the round menu. `Alt+Enter` switches to full screen.

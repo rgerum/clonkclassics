@@ -93,7 +93,7 @@ convert to the native structures and back without a byte changing.
   release, so the editor builds its palette from the game colors.
 * The DOS game had no icon. The window icon puts the C and the 2 of the
   title lettering (`CLONK.AGC`) together, like the "C4" of Clonk 4. It is
-  embedded in `src/dl/icon.h`.
+  embedded in `src/dl/icon.h` (made from `tools/icons/clonk2.png`).
 * `CLONK2_TEST_SCRIPT` feeds scripted key presses, clicks and screenshots
   in for automated smoke tests, also with `SDL_VIDEODRIVER=dummy`. See
   `src/dl/vga.cpp`.

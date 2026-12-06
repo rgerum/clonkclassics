@@ -163,11 +163,11 @@ int IsVGA(void)
   return 1;
   }
 
-// Port: the DOS game had no icon. The window shows the C and the 2 of the
-// title lettering (see icon.h), scaled up 2x so the pixels stay sharp.
+// Port: the DOS game had no icon. The window shows the icon in icon.h,
+// scaled up 4x so the pixels stay sharp.
 static void SetIcon(void)
   {
-  const int scale=2, size=IconSize*scale;
+  const int scale=4, size=IconSize*scale;
   SDL_Surface *surf=SDL_CreateRGBSurfaceWithFormat(0,size,size,32,SDL_PIXELFORMAT_RGBA32);
   if (!surf) return;
   for (int y=0; y<size; y++)

@@ -102,8 +102,9 @@ The original German manual is in [original/CLONK.TXT](original/CLONK.TXT)
     version than the one Clonk was built with, so its API was adapted.
 
   The picture is shown at 4:3, like on a VGA monitor. The DOS game had no
-  icon, so the window icon is the stone "C" of the CLONK lettering, cut
-  out of `CLONK.DLG` at startup.
+  icon. The window icon is the stone "C" of the CLONK lettering in
+  `CLONK.DLG` with a gold 1, like the "C4" of Clonk 4. It is embedded in
+  `src/dl/icon.h` (made from `tools/icons/clonk1.png`).
 
 For automated testing, the environment variable `CLONK_TEST_SCRIPT` feeds in
 scripted input and saves screenshots (see `src/dl/vga.cpp`). It also works

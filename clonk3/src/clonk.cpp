@@ -2739,54 +2739,16 @@ static void QuitByWindowClose(void)
   if (!InRound) SaveConfigSystem();
   }
 
-// The window icon is the C and the 3 of the "CLONK 3" logo at the top of
-// C3MENU1.AGC, with the 3 tucked into the C like on the Clonk 4 icon.
-// The logo is painted onto wood (colors 248-253) and its letters touch, so
-// each letter is flood filled from a seed through its own colors and then
-// gets the dark outline (color 16) around it.
-static BYTE IconSheet[320*200];
-
-static void CutIconLetter(BYTE *icon, int isize, int x0, int y0, int x1, int y1,
-                          int sx, int sy, BYTE lowcol, BYTE hicol, int tx, int ty)
-  {
-  static BYTE mask[320*200];
-  static int stack[2*320*200];
-  ZeroMem(mask,sizeof(mask));
-  int sp=0; stack[sp++]=sx; stack[sp++]=sy;
-  while (sp)
-    {
-    int y=stack[--sp], x=stack[--sp];
-    if ((x<x0) || (x>=x1) || (y<y0) || (y>=y1) || mask[y*320+x]) continue;
-    BYTE c=IconSheet[y*320+x];
-    if ((c==0) || (c==16) || (c>=248 && c<=253) || (c<lowcol) || (c>hicol)) continue;
-    mask[y*320+x]=1;
-    stack[sp++]=x+1; stack[sp++]=y; stack[sp++]=x-1; stack[sp++]=y;
-    stack[sp++]=x; stack[sp++]=y+1; stack[sp++]=x; stack[sp++]=y-1;
-    }
-  for (int y=y0-1; y<=y1; y++) for (int x=x0-1; x<=x1; x++)
-    {
-    if ((x<0) || (x>=320) || (y<0) || (y>=200)) continue;
-    BYTE c=IconSheet[y*320+x];
-    int take=mask[y*320+x];
-    if (!take && (c==16))
-      for (int dy=-1; dy<=1; dy++) for (int dx=-1; dx<=1; dx++)
-        if ((x+dx>=0) && (x+dx<320) && (y+dy>=0) && (y+dy<200) && mask[(y+dy)*320+x+dx]) take=1;
-    int ix=tx+x-x0, iy=ty+y-y0;
-    if (take && (ix>=0) && (ix<isize) && (iy>=0) && (iy<isize)) icon[iy*isize+ix]=c;
-    }
-  }
+// The window icon (icon.h): the C and the 3 of the "CLONK 3" logo, at the
+// size and place of the C and the 4 on the Clonk 4 icon.
+#include "icon.h"
 
 static void SetWindowIcon(void)
   {
-  BYTE head[9+768],icon[40*40];
-  if (InitBFI("C3RGRAFX.GRP|C3MENU1.AGC")) return;
-  if (GetBFI(head,sizeof(head)) || GetBFI(IconSheet,sizeof(IconSheet))) return; // deinits on error
-  DeInitBFI();
-  if (!SEqual((char*)head,"AGC") || (head[5]+head[6]*256!=320) || (head[7]+head[8]*256!=200)) return;
-  ZeroMem(icon,sizeof(icon)); // color 0 is transparent; neither letter uses it
-  CutIconLetter(icon,40, 78,0,104,20, 85,10,   1,247, -2,6);  // C: silver
-  CutIconLetter(icon,40, 188,0,222,25, 205,10, 72,79, 8,13);  // 3: red
-  PlatformSetIcon(icon,40,40,head+9,0);
+  uint8_t pal[256*3]={0};
+  for (int i=0; i<(int)(sizeof(IconPal)/sizeof(IconPal[0])); i++)
+    for (int c=0; c<3; c++) pal[i*3+c]=IconPal[i][c]>>2; // PlatformSetIcon takes VGA colors
+  PlatformSetIcon(IconPix,IconSize,IconSize,pal,0);
   }
 
 int main(int argc, char *argv[])

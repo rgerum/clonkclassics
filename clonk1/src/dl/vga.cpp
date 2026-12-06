@@ -17,6 +17,8 @@
 
 #include <SDL.h>
 
+#include "icon.h"
+
 //---------------------------- Video Memory ----------------------------------
 
 static BYTE VMem[0x40000];
@@ -162,36 +164,22 @@ int IsVGA(void)
   return 1;
   }
 
-// The DOS game had no icon. The window and Dock icon is the stone "C" of the
-// CLONK lettering on the sprite picture (the second picture in CLONK.DLG),
-// enlarged with square pixels; the black around it becomes transparent.
-// Without the file the window keeps the default icon.
-static void SetWindowIconFromLogo(void)
+// Port: the DOS game had no icon. The window shows the icon in icon.h,
+// scaled up 4x so the pixels stay sharp.
+static void SetIcon(void)
   {
-  const int PicSize=3+768+64000, CropX=1, CropY=20, CropSize=18, Zoom=14;
-  std::vector<BYTE> pic(PicSize);
-  int fhnd;
-  if (!DOSOpen("CLONK.DLG",&fhnd)) return;
-  BYTE ok=1;
-  for (int cnt=0; cnt<2 && ok; cnt++) ok=DOSRead(fhnd,pic.data(),PicSize);
-  DOSClose(fhnd);
-  if (!ok || memcmp(pic.data(),"DLG",3)) return;
-  const BYTE *pal=&pic[3], *pix=&pic[3+768];
-  const int size=CropSize*Zoom;
-  SDL_Surface *icon=SDL_CreateRGBSurfaceWithFormat(0,size,size,32,SDL_PIXELFORMAT_ARGB8888);
-  if (!icon) return;
+  const int scale=4, size=IconSize*scale;
+  SDL_Surface *surf=SDL_CreateRGBSurfaceWithFormat(0,size,size,32,SDL_PIXELFORMAT_RGBA32);
+  if (!surf) return;
   for (int y=0; y<size; y++)
-    {
-    Uint32 *row=(Uint32*) ((BYTE*) icon->pixels+y*icon->pitch);
     for (int x=0; x<size; x++)
       {
-      BYTE col=pix[(CropY+y/Zoom)*320+CropX+x/Zoom];
-      const BYTE *rgb=pal+3*col;
-      row[x]=col ? 0xFF000000u | (Uint32) (rgb[0]*255/63)<<16 | (Uint32) (rgb[1]*255/63)<<8 | (Uint32) (rgb[2]*255/63) : 0;
+      BYTE index=IconPix[(y/scale)*IconSize+x/scale];
+      const unsigned char *col=IconPal[index];
+      ((Uint32*) ((BYTE*) surf->pixels+y*surf->pitch))[x]=SDL_MapRGBA(surf->format,col[0],col[1],col[2],index ? 255 : 0);
       }
-    }
-  SDL_SetWindowIcon(Win,icon);
-  SDL_FreeSurface(icon);
+  SDL_SetWindowIcon(Win,surf);
+  SDL_FreeSurface(surf);
   }
 
 void InitVGA(void)
@@ -203,7 +191,7 @@ void InitVGA(void)
   Win=SDL_CreateWindow("Clonk",SDL_WINDOWPOS_CENTERED,SDL_WINDOWPOS_CENTERED,960,720,
                        SDL_WINDOW_RESIZABLE | SDL_WINDOW_ALLOW_HIGHDPI);
   if (!Win) { fprintf(stderr,"Cannot open window: %s\n",SDL_GetError()); exit(1); }
-  SetWindowIconFromLogo();
+  SetIcon();
   Ren=SDL_CreateRenderer(Win,-1,SDL_RENDERER_ACCELERATED | SDL_RENDERER_TARGETTEXTURE);
   if (!Ren) Ren=SDL_CreateRenderer(Win,-1,0);
   if (!Ren) { fprintf(stderr,"Cannot create renderer: %s\n",SDL_GetError()); exit(1); }
