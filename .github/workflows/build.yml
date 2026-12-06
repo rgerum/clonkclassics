@@ -1,22 +1,86 @@
 name: build
 
+# Pushes and pull requests build the games whose folder changed, to check
+# that they still compile. Every night the games changed since the last
+# nightly are built and the "nightly" pre-release is renewed (the other
+# games keep their zips from the previous one); nothing changed, nothing
+# runs. Tags v* build everything and make a release. Changes outside the
+# game folders (.github, tools) count for every game.
 on:
   push:
     branches: [main]
     tags: ['v*']
   pull_request:
+  schedule:
+    - cron: '0 3 * * *'
   workflow_dispatch:
+    inputs:
+      all:
+        description: Build all games, not only the changed ones
+        type: boolean
+        default: false
 
 env:
   SDL2_VERSION: 2.32.10
 
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      games: ${{ steps.pick.outputs.games }}
+      release: ${{ steps.pick.outputs.release }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - id: pick
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          ALL: ${{ inputs.all }}
+        run: |
+          games="clonk1 clonk2 clonkape clonk3 clonk4"
+          release=none
+          base=
+          case "$EVENT" in
+            push)
+              if [[ "$GITHUB_REF" == refs/tags/* ]]; then release=tag; else base=$BEFORE; fi ;;
+            pull_request)
+              base=$PR_BASE ;;
+            schedule|workflow_dispatch)
+              release=nightly
+              [ "$ALL" = true ] || base=$(git rev-list -n1 nightly 2>/dev/null || true) ;;
+          esac
+          if [ -n "$base" ] && git cat-file -e "$base^{commit}" 2>/dev/null; then
+            changed=$(git diff --name-only "$base" HEAD)
+            echo "Changed since $base:"; echo "$changed"
+            if ! echo "$changed" | grep -qE '^(\.github|tools)/'; then
+              picked=
+              for g in $games; do echo "$changed" | grep -q "^$g/" && picked="$picked $g"; done
+              games=$picked
+            fi
+          else
+            echo "No base to compare with: building all games"
+          fi
+          json=$(jq -nc --arg g "$games" '$g | split(" ") | map(select(. != ""))')
+          echo "Building: $json, release: $release"
+          echo "games=$json" >> "$GITHUB_OUTPUT"
+          echo "release=$release" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: changes
+    if: needs.changes.outputs.games != '[]'
     name: ${{ matrix.game }} (${{ matrix.os }})
     strategy:
       fail-fast: false
       matrix:
-        game: [clonk1, clonk2, clonkape, clonk3, clonk4]
+        game: ${{ fromJSON(needs.changes.outputs.games) }}
         os: [linux, macos, windows]
         include:
           # The oldest supported Ubuntu, so the Linux builds run on older
@@ -85,16 +149,17 @@ jobs:
           path: ${{ matrix.game }}-${{ matrix.os }}.zip
           archive: false
 
-  # Pushes to main update the "nightly" pre-release, tags v* make a release.
   release:
-    needs: build
-    if: github.event_name == 'push'
+    needs: [changes, build]
+    if: needs.changes.outputs.release != 'none' && needs.build.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: write
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
+      BUILT: ${{ needs.changes.outputs.games }}
+      RELEASE: ${{ needs.changes.outputs.release }}
     steps:
       - uses: actions/download-artifact@v8
         with:
@@ -105,14 +170,21 @@ jobs:
 
       - name: Publish
         run: |
+          if [ "$RELEASE" = nightly ]; then
+            # The games not built now keep their zips from the last nightly
+            for g in clonk1 clonk2 clonkape clonk3 clonk4; do
+              echo "$BUILT" | jq -e --arg g "$g" 'index($g) != null' >/dev/null && continue
+              gh release download nightly -p "$g-*.zip" -D dist
+            done
+          fi
           find dist -type f
           mapfile -t zips < <(find dist -type f -name '*.zip' | sort)
           [ ${#zips[@]} -eq 15 ] || { echo "expected 15 zips, found ${#zips[@]}"; exit 1; }
-          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+          if [ "$RELEASE" = tag ]; then
             gh release create "$GITHUB_REF_NAME" "${zips[@]}" --title "Clonk Classics $GITHUB_REF_NAME" --generate-notes
           else
             gh release delete nightly --yes --cleanup-tag || true
             gh release create nightly "${zips[@]}" --prerelease --target "$GITHUB_SHA" \
               --title "Nightly build" \
-              --notes "Built from $GITHUB_SHA on $(date -u +%Y-%m-%d). Each zip holds one game for one system."
+              --notes "Built from $GITHUB_SHA on $(date -u +%Y-%m-%d); rebuilt this time: $(echo "$BUILT" | jq -r 'join(", ")'). Each zip holds one game for one system."
           fi

@@ -21,7 +21,8 @@ change made for the port.
 ## Downloads
 
 Ready-built games are on the [releases page](../../releases): the
-"nightly" pre-release is the latest build of `main`. Each zip holds one game
+"nightly" pre-release is rebuilt every night from `main` for the games that
+changed. Each zip holds one game
 for one system; unpack it and start the program inside.
 
 | Game | Program to start |
