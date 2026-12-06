@@ -204,6 +204,8 @@ void RunClonk(void) // Port: replaces execl("CLONK.EXE")
   printf("Error executing %s\n",game.c_str());
   }
 
+#include <SDL_main.h> // Port: on Windows, SDL2main starts the program at main
+
 int main(int argc, char **argv) // Port: was void main(void)
   {
   BYTE mainret;

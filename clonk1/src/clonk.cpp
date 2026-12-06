@@ -1855,6 +1855,8 @@ void SaveOnQuit(void) // Port: the window can be closed at any time
   if (SaveCFG) SaveConfig();
   }
 
+#include <SDL_main.h> // Port: on Windows, SDL2main starts the program at main
+
 int main(int argc, char **argv) // Port: was void main(void)
   {
   BYTE bexit=0;

@@ -1142,6 +1142,8 @@ static void SetIcon(void)
 
 static void QuitSave(void) { SaveConfig(); SavePLog(Players); } // Port: closing the window keeps the data
 
+#include <SDL_main.h> // Port: on Windows, SDL2main starts the program at main
+
 int main(int argc, char **argv) // Port: int main, command line
   {
   for (int cnt=1; cnt<argc; cnt++)

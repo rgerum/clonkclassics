@@ -847,7 +847,18 @@ BOOL FileTimeToLocalFileTime(const FILETIME *lpFileTime, LPFILETIME lpLocalFileT
   time_t t = (time_t)AfxFileTimeToUnix(*lpFileTime);
   struct tm tmLocal;
   localtime_r(&t, &tmLocal);
+#ifdef _WIN32
+  // Port: no tm_gmtoff on Windows; the offset from the UTC fields
+  struct tm tmUTC;
+  gmtime_r(&t, &tmUTC);
+  int iDays = tmLocal.tm_yday - tmUTC.tm_yday;
+  if (iDays > 1) iDays = -1; else if (iDays < -1) iDays = 1; // across New Year
+  long lOffset = ((iDays*24L + tmLocal.tm_hour - tmUTC.tm_hour)*60 + tmLocal.tm_min - tmUTC.tm_min)*60
+                 + tmLocal.tm_sec - tmUTC.tm_sec;
+  *lpLocalFileTime = AfxUnixToFileTime((int64_t)t + lOffset);
+#else
   *lpLocalFileTime = AfxUnixToFileTime((int64_t)t + tmLocal.tm_gmtoff);
+#endif
   return TRUE;
   }
 

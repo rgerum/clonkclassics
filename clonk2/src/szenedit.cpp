@@ -394,6 +394,8 @@ void MainPrg(void)
 
 //---------------------------- void main(void) -------------------------------
 
+#include <SDL_main.h> // Port: on Windows, SDL2main starts the program at main
+
 int main(int, char **) // Port: int main
   {
   if (InitSVI(1))

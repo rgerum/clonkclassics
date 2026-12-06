@@ -13,6 +13,43 @@
 #include <cmath>
 #include <ctime>
 
+#ifdef _WIN32
+// Port: on Windows (MinGW) the C runtime has its own versions of the MSVC
+// names the port implements (_findfirst, _getcwd, _chmod ...). Its headers
+// come first, then the port's versions are renamed below, so both exist
+// side by side and the code keeps calling the port's. The POSIX calls the
+// port uses get small wrappers around the CRT ones.
+#include <io.h>
+#include <direct.h>
+#include <unistd.h>
+#include <sys/stat.h>
+#include <sys/utime.h>
+
+inline int mkdir(const char *szPath, int) { return _mkdir(szPath); }
+inline char *realpath(const char *szPath, char *szResolved)
+  { return _fullpath(szResolved, szPath, 260); }
+inline int setenv(const char *szName, const char *szValue, int iOverwrite)
+  { return (!iOverwrite && getenv(szName)) ? 0 : _putenv_s(szName, szValue); }
+inline struct tm *localtime_r(const time_t *pTime, struct tm *pResult)
+  { return localtime_s(pResult, pTime) ? NULL : pResult; }
+inline struct tm *gmtime_r(const time_t *pTime, struct tm *pResult)
+  { return gmtime_s(pResult, pTime) ? NULL : pResult; }
+
+#undef _finddata_t
+#define _finddata_t PortFindData
+#define _findfirst PortFindFirst
+#define _findnext PortFindNext
+#define _findclose PortFindClose
+#define _mkdir PortMkdir
+#define _rmdir PortRmdir
+#define _chdir PortChdir
+#define _getcwd PortGetCwd
+#define _chmod PortChmod
+#define _filelength PortFileLength
+#define _utimbuf PortUtimbuf
+#define _utime PortUtime
+#endif
+
 typedef uint8_t  BYTE;
 typedef uint16_t WORD;
 typedef uint32_t UINT;

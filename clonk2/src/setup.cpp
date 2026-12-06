@@ -131,6 +131,8 @@ BYTE MainPrg()
   return eflag;
   }
 
+#include <SDL_main.h> // Port: on Windows, SDL2main starts the program at main
+
 int main(int, char **) // Port: int main
   {
   BYTE mainret;

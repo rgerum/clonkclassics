@@ -2357,6 +2357,8 @@ void MainPrg(void)
 
 static void QuitSave(void) { SaveConfig(); } // Port: closing the window keeps the configuration
 
+#include <SDL_main.h> // Port: on Windows, SDL2main starts the program at main
+
 int main(int argc, char **argv) // Port: int main
   {
   for (int cnt=1; cnt<argc; cnt++) // Port: command line

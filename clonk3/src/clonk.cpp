@@ -2751,6 +2751,8 @@ static void SetWindowIcon(void)
   PlatformSetIcon(IconPix,IconSize,IconSize,pal,0);
   }
 
+#include <SDL_main.h> // Port: on Windows, SDL2main starts the program at main
+
 int main(int argc, char *argv[])
   {
   const char *datadir=NULL;
